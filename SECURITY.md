@@ -310,7 +310,13 @@ The rule is absolute: nothing undisclosed ever publishes.
   security finding is embargoed when it says the weakness is unfixed or undisclosed, names a CVE
   or GHSA that no published advisory or threat lists, or names nothing publicly known, unless it
   cites the project's own advisory or a CVE record. Every advisory the watch has kept in
-  `knowledge/security/advisories.json`, each published by its project, counts as listed. A lab
+  `knowledge/security/advisories.json`, each published by its project, counts as listed. One in
+  its sources' own words (`inSourcesWords`) is what those sources published, not a finding of
+  ours: it cites no code (by kind, or a code, build or patch file by name), and every word that
+  makes it read as a finding is in one of its quotes. The publisher does not pass it out, since no
+  quote is confirmed yet: it goes to the evaluator's queue, its words withheld from the run log,
+  and there the recheck confirms every quote before two verifiers read it, and what the evaluator
+  rejects is withheld. A finding read out of code cannot pass this way. A lab
   run is embargoed on any failed test, a `SHA256SUMS` mismatch or no good builder signature.
   An LND release is checked as LND's own `scripts/verify-install.sh` checks it, with that script
   and the maintainers' keys read from LND's repository at the release tag, never from the release:
@@ -367,8 +373,8 @@ The rule is absolute: nothing undisclosed ever publishes.
 - **The gate lifts only its own holds.** Each hour, after the watch has read what is public, the
   gate runs its rule again on every held research candidate (`liftHolds` in
   `brain/src/security/gate.ts`). One it would no longer hold, because an advisory, a threat's term,
-  a CVE a published claim names or a disclosure source it now recognizes says what the candidate
-  says, goes to the review queue marked lifted: the gate screens it again there, every time, and
+  a CVE a published claim names, a disclosure source it now recognizes or its own sources, in its
+  words, say what the candidate says, goes to the review queue marked lifted: the gate screens it again there, every time, and
   the evaluator rechecks it before two verifiers read it, which is more than a new candidate that
   passed the gate gets. A lab finding, and any candidate the rule still holds, waits for the owner.
   The lift is recorded in `closed.jsonl` as the gate's, and nothing public says it happened.

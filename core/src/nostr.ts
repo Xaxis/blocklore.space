@@ -198,7 +198,8 @@ export function noteScreen(input: {
   const style = (t: string) => (hasDash(t) ? ["has a dash the house style refuses"] : []);
   return {
     claim: (c) => [
-      ...(input.released(c) ? [] : embargoReasons(c, input.disclosure)),
+      // A published claim's quotes were all found to publish it.
+      ...(input.released(c) ? [] : embargoReasons(c, input.disclosure, { quotes: true })),
       ...named(`${c.id}\n${c.statement}`),
     ],
     text: (t) => [

@@ -10,6 +10,12 @@
 // own only when this rule, with what is public by then, would no longer make it
 // (brain/src/security/gate.ts, `liftHolds`); a lab finding is never lifted.
 //
+// A candidate in its sources' own words (`inSourcesWords`: it cites no code, and every word that
+// makes it read as a finding is in one of its quotes) is what those sources published, not a
+// finding of ours. It passes only where every quote is confirmed at its source before anything
+// about it is public: the evaluator's queue, where the recheck comes first and rejections are
+// withheld, and claims already published, whose quotes were found to publish.
+//
 // The rule errs toward holding: a false hold costs the owner a minute; a false release could hurt
 // people. Pure: everything comes in as arguments.
 import type { Claim, Source } from "./schema.ts";
@@ -153,6 +159,9 @@ export interface DisclosureContext {
   knownIds: ReadonlySet<string>;
 }
 
+/** What the gate reads of a source: its URL, and its kind and quote when it has them. */
+type Cited = Pick<Source, "url"> & Partial<Pick<Source, "kind" | "quote">>;
+
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const names = (text: string, term: string) =>
   new RegExp(`(^|[^A-Za-z0-9_])${escapeRe(term)}($|[^A-Za-z0-9_])`, "i").test(text);
@@ -163,10 +172,13 @@ const names = (text: string, term: string) =>
  *   says the weakness is unpatched or undisclosed, without citing an advisory, or
  *   names no advisory, no publicly known threat and no public CVE.
  * A CVE or GHSA id that no published advisory lists holds it too, unless it cites an advisory.
+ * With `quotes`, the caller confirms every quote at its source before anything about the candidate
+ * is public, so one in its sources' own words (inSourcesWords) names something publicly known.
  */
 export function embargoReasons(
-  c: Pick<Claim, "statement"> & { sources: Pick<Source, "url">[] },
+  c: Pick<Claim, "statement"> & { sources: Cited[] },
   ctx: DisclosureContext,
+  opts: { quotes?: boolean } = {},
 ): string[] {
   const text = c.statement;
   if (!SENSITIVE.test(text)) return [];
@@ -180,9 +192,68 @@ export function embargoReasons(
     reasons.push("says a weakness is unfixed or undisclosed, and cites no advisory");
   const known =
     ids.some((id) => ctx.knownIds.has(id)) || ctx.knownTerms.some((t) => names(text, t));
-  if (!disclosed && !known && !reasons.length)
+  if (!disclosed && !known && !reasons.length && !(opts.quotes && inSourcesWords(c)))
     reasons.push("reads as a security finding, and names no advisory or publicly known threat");
   return reasons;
+}
+
+/**
+ * The gate reason for a candidate that passed the disclosure gate only in its sources' own words: it
+ * goes to the evaluator, which confirms every quote before two verifiers read it, never straight out.
+ */
+export const SOURCES_WORDS = "a security subject in its sources' own words";
+
+/** Code files, build files and configuration, by name. */
+const CODE_FILE =
+  /(\.(c|cc|cpp|cxx|h|hh|hpp|py|go|rs|scala|sc|java|kt|ts|tsx|js|mjs|sh|bash|sql|proto|cmake|m4|ac|am|in|mk|toml|ya?ml|json|lock|nix)|\/(Makefile|CMakeLists\.txt|Dockerfile))$/i;
+
+/**
+ * A source a program is built from rather than writing about one: code or a commit by kind, a code
+ * or build file by name, or a change (a commit, a comparison, a pull request's files or a patch).
+ * Whatever its kind says, a URL that names code is code.
+ */
+export function isCodeSource(s: Cited): boolean {
+  if (s.kind === "code" || s.kind === "commit") return true;
+  if (!s.url) return false;
+  let p: string;
+  try {
+    p = new URL(s.url).pathname;
+  } catch {
+    return true;
+  }
+  return (
+    CODE_FILE.test(p) ||
+    /\/(commit|commits|compare)\//.test(p) ||
+    /\/pull\/\d+\/(files|commits)\b/.test(p) ||
+    /\.(diff|patch)$/i.test(p)
+  );
+}
+
+const FINDING_WORDS = new RegExp(SENSITIVE.source, "gi");
+
+/** The words that make a text read as a finding, each by its first five letters: "attacker" and
+ * "attacks" are one word, "theft" and "steal" two. */
+const findingWords = (text: string) =>
+  [...text.matchAll(FINDING_WORDS)].map((m) =>
+    m[0]
+      .toLowerCase()
+      .replace(/[\s-]+/g, " ")
+      .slice(0, 5),
+  );
+
+/**
+ * Whether a candidate that reads as a security finding says it in its sources' own words: it cites
+ * no code, and every word that makes it read as a finding is in one of its quotes. A finding of our
+ * own, read out of code, cannot be: it would need the code to say it. Words alone, not their
+ * order: the verifiers judge whether the sources say what the claim says.
+ */
+export function inSourcesWords(c: Pick<Claim, "statement"> & { sources: Cited[] }): boolean {
+  if (c.sources.length === 0 || c.sources.some(isCodeSource)) return false;
+  const quoted = c.sources.flatMap((s) => findingWords(s.quote ?? ""));
+  const said = findingWords(c.statement);
+  return (
+    said.length > 0 && said.every((w) => quoted.some((q) => q.startsWith(w) || w.startsWith(q)))
+  );
 }
 
 export interface LabOutcome {

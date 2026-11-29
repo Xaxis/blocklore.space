@@ -335,13 +335,15 @@ export interface EvaluatorDeps {
 /**
  * The disclosure gate (security/gate.ts) over the review queue, before anything is evaluated or
  * published: a claim that waited from before the gate, or that what counts as public now flags,
- * leaves the queue for the owner's embargo list. One the owner released stays.
+ * leaves the queue for the owner's embargo list. One the owner released stays. Here a claim in its
+ * sources' own words passes: the recheck confirms every quote before a verifier reads it, and what
+ * the evaluator rejects is withheld.
  */
 export function screenEmbargo(pending: Pending[], store: Store, at: string): Pending[] {
   const ctx = disclosureContext(store);
   return pending.filter((p) => {
     if (p.reasons.includes(RELEASED)) return true;
-    const reasons = embargoReasons(p.candidate, ctx);
+    const reasons = embargoReasons(p.candidate, ctx, { quotes: true });
     if (reasons.length === 0) return true;
     holdPending(p, reasons, at);
     return false;

@@ -256,6 +256,69 @@ test("the gate lifts only the holds its own rule no longer makes", () => {
   });
 });
 
+test("a hold in its sources' own words is lifted to the evaluator; one that cites code stays", () => {
+  const paper = {
+    tier: "T1" as const,
+    kind: "paper" as "paper" | "code",
+    title: "Hijacking Bitcoin",
+    url: "https://arxiv.org/abs/1605.07524",
+    locator: "abstract",
+    quote: "We show that routing attacks can delay the delivery of a block to a node.",
+    accessed: "2026-11-21",
+    supports: "direct" as const,
+  };
+  const code = {
+    ...paper,
+    kind: "code" as const,
+    title: "net_processing.cpp",
+    url: "https://github.com/bitcoin/bitcoin/blob/dbe9eacd17ae1cc24581081613123a1e9c0f3a26/src/net_processing.cpp",
+  };
+  const draft = (id: string, sources: (typeof paper)[]) => ({
+    id,
+    statement: "A 2017 paper reported that routing attacks can delay a block's delivery to a node.",
+    kind: "fact" as const,
+    topics: ["p2p-network"],
+    depth: "builder" as const,
+    status: "established" as const,
+    confidence: "medium" as const,
+    people: [],
+    sources,
+  });
+  const words = draft("p2p-network.routing-delay-words", [paper]);
+  const fromCode = draft("p2p-network.routing-delay-code", [paper, code]);
+  for (const c of [words, fromCode])
+    hold({
+      kind: "research",
+      key: `${c.id}\n${c.statement}`,
+      title: `Research candidate ${c.id}`,
+      reasons: ["reads as a security finding, and names no advisory or publicly known threat"],
+      text: c.statement,
+      at: "2026-11-21T12:00:00Z",
+      detail: {
+        run: "2026-11-21-daily-p2p-network",
+        candidate: c,
+        verdict: null,
+        pending: {
+          candidate: c,
+          reasons: ["safety topic: p2p-network"],
+          run: "2026-11-21-daily-p2p-network",
+          proposed: { time: "2026-11-21T12:00:00Z", height: 977000 },
+          verdict: { id: c.id, verdict: "accept", reason: "the quote says it" },
+          method: "quote",
+          updates: false,
+        },
+      },
+    });
+  // Nothing public names a routing attack, but the paper says it in the claim's words.
+  const none: DisclosureContext = { knownTerms: [], knownIds: new Set() };
+  const r = liftHolds(none, new Set(), "2026-11-22T12:00:00Z");
+  assert.deepEqual(r.queued, [words.id]);
+  const queued = readPending().find((p) => p.candidate.id === words.id);
+  assert.deepEqual(queued?.reasons, ["safety topic: p2p-network", LIFTED]);
+  assert.ok(listEmbargo().some((i) => i.title === `Research candidate ${fromCode.id}`));
+  assert.ok(!listEmbargo().some((i) => i.title === `Research candidate ${words.id}`));
+});
+
 test("the security event log takes only public watch and lab events, newest first", () => {
   logEvent({ at: "2026-11-21T10:00:00Z", kind: "watch", text: "Read 7 watches", outcome: "ok" });
   logEvent({

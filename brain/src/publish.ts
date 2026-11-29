@@ -15,6 +15,7 @@ import {
   gateReasons,
   type ReviewCount,
   type Run,
+  SOURCES_WORDS,
   type Stamp,
   type Store,
   type Topic,
@@ -300,9 +301,8 @@ export async function publish(
     }
     const v = verdicts.get(f.value.id);
     // The disclosure gate comes first: a held finding leaves no public trace (security/gate.ts).
-    const embargo = [f.value, ...(v?.verdict === "revise" && v.revised ? [v.revised] : [])].flatMap(
-      (c) => embargoReasons(c, disclosure),
-    );
+    const drafts = [f.value, ...(v?.verdict === "revise" && v.revised ? [v.revised] : [])];
+    const embargo = drafts.flatMap((c) => embargoReasons(c, disclosure, { quotes: true }));
     if (embargo.length) {
       held++;
       await holdCandidate({
@@ -316,7 +316,12 @@ export async function publish(
       });
       continue;
     }
-    const reasons0 = gateReasons(f.value, flags, policy.contested_terms);
+    // One that passes only in its sources' own words goes to the evaluator, which confirms every
+    // quote before two verifiers read it; until then its words stay out of the run log.
+    const ownWords = drafts.some((c) => embargoReasons(c, disclosure).length > 0)
+      ? [SOURCES_WORDS]
+      : [];
+    const reasons0 = [...gateReasons(f.value, flags, policy.contested_terms), ...ownWords];
     const shown = (c: Candidate) =>
       SENSITIVE(c, reasons0) ? `(${c.id}: withheld, it touches a gated subject)` : c.statement;
     if (!v) {
@@ -361,7 +366,7 @@ export async function publish(
       });
       continue;
     }
-    const reasons = gateReasons(final, flags, policy.contested_terms);
+    const reasons = [...gateReasons(final, flags, policy.contested_terms), ...ownWords];
     const existing = claims.get(final.id);
     if (reasons.length > 0) {
       writePending({

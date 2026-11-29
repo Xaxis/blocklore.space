@@ -658,4 +658,19 @@ test("the screen holds any note that names an embargoed finding or breaks the ho
     [],
     "an article's claims were screened one by one",
   );
+  // A published claim's quotes were found to publish it, so one in its sources' own words passes;
+  // one that cites code is held as the gate holds it.
+  const paper = {
+    ...src("https://bitcoin.org/bitcoin.pdf"),
+    kind: "paper" as const,
+    quote: "The probability of an attacker catching up diminishes exponentially.",
+  };
+  const said = { ...tapr, statement: "The whitepaper says an attacker's odds fall exponentially." };
+  assert.deepEqual(s.claim({ ...said, sources: [paper] }), []);
+  const code = {
+    ...paper,
+    kind: "code" as const,
+    url: "https://github.com/bitcoin/bitcoin/blob/dbe9eacd17ae1cc24581081613123a1e9c0f3a26/src/pow.cpp",
+  };
+  assert.ok(s.claim({ ...said, sources: [paper, code] }).length > 0);
 });

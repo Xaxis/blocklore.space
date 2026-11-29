@@ -523,6 +523,85 @@ test("a canary the verifiers miss never publishes, and holds its whole batch", a
   assert.ok(record.paused);
 });
 
+test("a finding in its sources' own words reaches only the evaluator, and leaves no words on the way", async () => {
+  reset();
+  const paper = {
+    tier: "T1" as const,
+    kind: "paper" as "paper" | "code",
+    title: "Bitcoin: A Peer-to-Peer Electronic Cash System",
+    url: "https://bitcoin.org/bitcoin.pdf",
+    locator: "section 11",
+    quote:
+      "The probability of an attacker catching up diminishes exponentially as subsequent blocks are added.",
+    accessed: "2026-11-21",
+    supports: "direct" as const,
+  };
+  const draft = (id: string, statement: string, sources = [paper]) => ({
+    id,
+    statement,
+    kind: "fact" as const,
+    topics: ["taproot"],
+    depth: "builder" as const,
+    status: "established" as const,
+    confidence: "high" as const,
+    people: [],
+    sources,
+  });
+  const words = draft(
+    "taproot.attacker-odds",
+    "The Bitcoin whitepaper says an attacker's odds of catching up fall exponentially with each block.",
+  );
+  const run = "2026-11-21-daily-taproot-words";
+  const dir = path.join(ROOT, "agent", "staging", run);
+  mkdirSync(path.join(dir, "claims"), { recursive: true });
+  mkdirSync(path.join(dir, "verdicts"), { recursive: true });
+  writeFileSync(path.join(dir, "claims", `${words.id}.yaml`), stringify(words));
+  writeFileSync(
+    path.join(dir, "verdicts", `${words.id}.yaml`),
+    stringify({ id: words.id, verdict: "reject", reason: "the odds are the paper's, not a fact" }),
+  );
+  const chain = { name: "fake", tipHeight: async () => NOW.height } as never;
+  assert.equal(await publish(run, { commit: false, push: false }, chain), 0);
+  // Not held: its sources said it. Not public either: rejected before the evaluator confirmed its
+  // quotes, the log keeps its topic and never its words.
+  assert.equal(
+    existsSync(path.join(ROOT, "embargo")) ? readdirSync(path.join(ROOT, "embargo")).length : 0,
+    0,
+  );
+  const log = parse(readFileSync(path.join(KNOWLEDGE, "runs", "2026", `${run}.yaml`), "utf8"));
+  assert.equal(log.rejected.length, 1);
+  assert.match(log.rejected[0].statement, /withheld/);
+  assert.ok(!JSON.stringify(log).includes("exponentially"));
+  assert.ok(!knowledgeIds().includes(words.id));
+
+  // Waiting in the queue, the evaluator's screen keeps it, and moves one that cites code to the
+  // owner's embargo: a finding read out of code is ours, whatever the quote says.
+  const code = {
+    ...paper,
+    kind: "code" as const,
+    url: "https://github.com/bitcoin/bitcoin/blob/dbe9eacd17ae1cc24581081613123a1e9c0f3a26/src/validation.cpp",
+  };
+  const fromCode = draft("taproot.attacker-code", words.statement, [paper, code]);
+  for (const c of [words, fromCode])
+    writePending({
+      candidate: c,
+      reasons: ["a security subject in its sources' own words"],
+      run,
+      proposed: NOW,
+      verdict: { id: c.id, verdict: "accept", reason: "the quote says it" },
+      method: "quote",
+      updates: false,
+    });
+  const kept = ev.screenEmbargo(readPending(), loadStore(KNOWLEDGE).store, NOW.time);
+  assert.ok(kept.some((p) => p.candidate.id === words.id));
+  assert.ok(!kept.some((p) => p.candidate.id === fromCode.id));
+  assert.ok(!readPending().some((p) => p.candidate.id === fromCode.id), "it left the queue");
+  assert.equal(
+    readdirSync(path.join(ROOT, "embargo")).filter((f) => f.endsWith(".json")).length,
+    1,
+  );
+});
+
 test("the publisher refuses a canary on every path: a research run, a commit, an approval", async () => {
   reset();
   const v = fakeVerifier((id) => (isCanary(id) ? "reject" : "accept"));

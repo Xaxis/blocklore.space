@@ -139,8 +139,10 @@ The security watch describes threats so that people can defend against them.
 
 - A threat is described only as far as its public sources do: what it is, what it has done, what
   defends against it. Never as instructions, never with more detail than a defender needs.
-- Only disclosed weaknesses publish: the project's advisory, a CVE record, or a threat already
-  known by name. A finding that could be undisclosed is embargoed by the disclosure gate and
+- Only disclosed weaknesses publish: the project's advisory, a CVE record, a threat already
+  known by name, or what a paper, a BIP or a report published, in its own words, with no code
+  cited (the evaluator confirms those words at their sources before two verifiers read the
+  claim). A finding that could be undisclosed is embargoed by the disclosure gate and
   goes privately to the owner, who reports it to the project (SECURITY.md, T9). Once something
   public names what a held candidate says, the gate lifts its own hold and the evaluator decides
   the candidate like any other.

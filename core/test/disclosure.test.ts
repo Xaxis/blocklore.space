@@ -5,6 +5,8 @@ import {
   type DisclosureContext,
   disclosurePath,
   embargoReasons,
+  inSourcesWords,
+  isCodeSource,
   isDisclosureSource,
   labEmbargo,
 } from "../src/disclosure.ts";
@@ -74,6 +76,80 @@ test("published claims of the store's own kind pass the gate (calibration)", () 
     "Channel jamming is a denial-of-service attack on Lightning in which an attacker sends payments that it delays settling.",
   ];
   for (const s of real) assert.deepEqual(held(s, []), [], s);
+});
+
+test("a finding in its sources' own words passes only where its quotes are confirmed first", () => {
+  const paper = {
+    kind: "paper" as const,
+    url: "https://bitcoin.org/bitcoin.pdf",
+    quote:
+      "The probability of an attacker catching up diminishes exponentially as subsequent blocks are added.",
+  };
+  const s =
+    "The Bitcoin whitepaper says an attacker's chance of catching up falls exponentially with each block.";
+  const c = { statement: s, sources: [paper] };
+  assert.ok(inSourcesWords(c));
+  // The publisher's first screen holds it: nothing has confirmed the quote yet.
+  assert.ok(embargoReasons(c, ctx).length > 0);
+  // Where every quote is confirmed before anything about it is public, it passes.
+  assert.deepEqual(embargoReasons(c, ctx, { quotes: true }), []);
+
+  // A finding word the quotes do not have holds it.
+  const crash = { statement: `${s} The attacker can also crash a node.`, sources: [paper] };
+  assert.equal(inSourcesWords(crash), false);
+  assert.ok(embargoReasons(crash, ctx, { quotes: true }).length > 0);
+  // So does any code among its sources, whatever kind the draft calls it: a finding read out of code
+  // is ours, not the sources'.
+  const code = {
+    kind: "docs" as const,
+    url: "https://github.com/bitcoin/bitcoin/blob/dbe9eacd17ae1cc24581081613123a1e9c0f3a26/src/net_processing.cpp#L120",
+    quote: "an attacker can crash the node",
+  };
+  for (const sources of [[paper, code], [code]])
+    assert.ok(
+      embargoReasons({ statement: crash.statement, sources }, ctx, { quotes: true }).length,
+    );
+  // Saying it is unfixed needs an advisory, whatever its quotes say.
+  const open = {
+    statement: "An attacker can still crash nodes, and the flaw remains unpatched.",
+    sources: [{ ...paper, quote: "an attacker can crash nodes; the flaw remains unpatched" }],
+  };
+  assert.match(embargoReasons(open, ctx, { quotes: true }).join(" "), /unfixed or undisclosed/);
+  // A source with no quote lends no words, and no sources lend none.
+  assert.equal(inSourcesWords({ statement: s, sources: [{ ...paper, quote: undefined }] }), false);
+  assert.equal(inSourcesWords({ statement: s, sources: [] }), false);
+});
+
+test("code is code by kind or by name, and writing about it is not", () => {
+  const gh = "https://github.com/bitcoin/bitcoin";
+  const sha = "dbe9eacd17ae1cc24581081613123a1e9c0f3a26";
+  for (const s of [
+    { kind: "code" as const, url: "https://example.org/notes" },
+    { kind: "commit" as const, url: `${gh}/commit/${sha}` },
+    { kind: "docs" as const, url: `${gh}/blob/${sha}/src/net.cpp` },
+    { kind: "docs" as const, url: `${gh}/blob/${sha}/src/net.h#L10-L20` },
+    { url: `${gh}/commit/${sha}` },
+    { url: `${gh}/compare/v29.0...v30.0` },
+    { url: `${gh}/pull/31130/files` },
+    { url: `${gh}/pull/31130.patch` },
+    { url: `${gh}/blob/${sha}/src/Makefile` },
+    { url: `${gh}/blob/${sha}/CMakeLists.txt` },
+    { url: "https://raw.githubusercontent.com/lightningnetwork/lnd/v0.18.0/htlcswitch/link.go" },
+    { url: "not a url" },
+  ])
+    assert.equal(isCodeSource(s), true, s.url);
+  for (const s of [
+    { kind: "pr" as const, url: `${gh}/pull/31130` },
+    { kind: "bip" as const, url: `https://github.com/bitcoin/bips/blob/${sha}/bip-0340.mediawiki` },
+    {
+      kind: "release-notes" as const,
+      url: `${gh}/blob/${sha}/doc/release-notes/release-notes-0.21.0.md`,
+    },
+    { kind: "paper" as const, url: "https://arxiv.org/abs/1605.07524" },
+    { kind: "paper" as const, url: "https://bitcoin.org/bitcoin.pdf" },
+    { kind: "chain" as const },
+  ])
+    assert.equal(isCodeSource(s), false, s.url);
 });
 
 test("only advisories and CVE records count as disclosure sources", () => {

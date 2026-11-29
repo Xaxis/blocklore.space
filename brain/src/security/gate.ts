@@ -159,7 +159,8 @@ onRelease("research", async (item) => {
  * Lifts the holds the gate would no longer make. A research candidate is held when it reads as a
  * security finding and nothing public names what it describes; once something does (an advisory the
  * watch has kept, a threat's term, a CVE a published claim names, a disclosure source the gate has
- * learned to recognize), the same rule passes it. Code made the hold, so code lifts it, and the
+ * learned to recognize, or its own sources, in its words, with no code cited), the same rule passes
+ * it. Code made the hold, so code lifts it, and the
  * candidate goes where a new one would, only further: to the review queue, where the gate screens
  * it again, the evaluator rechecks it and two verifiers read it. A lab finding, and anything the
  * rule still holds, waits for the owner. A draft whose claim has moved on is closed, not queued: a
@@ -177,7 +178,8 @@ export function liftHolds(
     if (item.kind !== "research") continue;
     const d = item.detail as { candidate?: Candidate; pending?: Pending | null } | null;
     const texts = [d?.candidate, d?.pending?.candidate].filter((c): c is Candidate => !!c);
-    if (texts.length === 0 || texts.some((c) => embargoReasons(c, ctx).length > 0)) continue;
+    if (texts.length === 0 || texts.some((c) => embargoReasons(c, ctx, { quotes: true }).length))
+      continue;
     const p = d?.pending ?? null;
     const id = p?.candidate.id;
     let note = "lifted: nothing to queue, the verifier or the checks did not pass it in its run";
