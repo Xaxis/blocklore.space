@@ -20,11 +20,14 @@ process.env.BLOCKLORE_EMBARGO_DIR = path.join(tmp, "embargo");
 process.env.BLOCKLORE_SECURITY_DIR = path.join(tmp, "security");
 process.env.BLOCKLORE_CONTROL_DIR = path.join(tmp, "control");
 process.env.BLOCKLORE_REVIEW_DIR = path.join(tmp, "review");
+process.env.BLOCKLORE_AGENT_ROOT = path.join(tmp, "agent");
 const { decide, embargoView, hold, listEmbargo } = await import("../src/security/embargo.ts");
 const { holdCandidate, LIFTED, liftHolds, publicNotes, RELEASED } = await import(
   "../src/security/gate.ts"
 );
-const { readPending } = await import("../src/store.ts");
+const { readPending, writePending } = await import("../src/store.ts");
+const { holdPending } = await import("../src/security/gate.ts");
+const { namedInRun, readLinks, recordLinks } = await import("../src/security/threatlinks.ts");
 const { logEvent, securityEvents } = await import("../src/security/events.ts");
 const { coreSeverity, isCoreDisclosure } = await import("../src/security/advisories.ts");
 const { inboxAdvisories, newestTag } = await import("../src/security/watches.ts");
@@ -317,6 +320,116 @@ test("a hold in its sources' own words is lifted to the evaluator; one that cite
   assert.deepEqual(queued?.reasons, ["safety topic: p2p-network", LIFTED]);
   assert.ok(listEmbargo().some((i) => i.title === `Research candidate ${fromCode.id}`));
   assert.ok(!listEmbargo().some((i) => i.title === `Research candidate ${words.id}`));
+});
+
+test("a held claim keeps its threat links privately, and gets them back when it is lifted", async () => {
+  const paper = {
+    tier: "T1" as const,
+    kind: "paper" as const,
+    title: "Malicious Electrum versions",
+    url: "https://www.malwarebytes.com/blog/news/2019/04/electrum",
+    locator: "paragraph 2",
+    quote: "malicious versions of the Electrum wallet steal the coins of whoever installs them",
+    accessed: "2026-11-21",
+    supports: "direct" as const,
+  };
+  const draft = (id: string) => ({
+    id,
+    statement:
+      "Malwarebytes reported that malicious versions of the Electrum wallet steal the coins of whoever installs them.",
+    kind: "fact" as const,
+    topics: ["software-supply-chain"],
+    depth: "curious" as const,
+    status: "established" as const,
+    confidence: "high" as const,
+    people: [],
+    sources: [paper],
+  });
+  const run = "2026-11-21-daily-software-supply-chain";
+  const link = (claim: string) => ({
+    threat: "tampered-binaries",
+    part: "claims" as const,
+    claim,
+    run,
+  });
+  const none: DisclosureContext = { knownTerms: [], knownIds: new Set() };
+  const verdict = { id: "x", verdict: "accept" as const, reason: "the quote says it" };
+  const pendingOf = (c: ReturnType<typeof draft>) => ({
+    candidate: c,
+    reasons: [RELEASED],
+    run,
+    proposed: { time: "2026-11-21T12:00:00Z", height: 977000 },
+    verdict: { ...verdict, id: c.id },
+    method: "quote",
+    updates: false,
+  });
+
+  // 1. Held at publish with the links its run named: they wait in the hold, not in links.json.
+  const atPublish = draft("software-supply-chain.electrum-held");
+  hold({
+    kind: "research",
+    key: `${atPublish.id}\n${atPublish.statement}`,
+    title: `Research candidate ${atPublish.id}`,
+    reasons: ["reads as a security finding, and names no advisory or publicly known threat"],
+    text: atPublish.statement,
+    at: "2026-11-21T12:00:00Z",
+    detail: {
+      run,
+      candidate: atPublish,
+      verdict: null,
+      pending: pendingOf(atPublish),
+      links: [link(atPublish.id)],
+    },
+  });
+  // 2. Waiting in the queue with a link, then moved to the embargo by the evaluator's screen: its
+  // link leaves links.json with it, so the hourly step never drops it naming the claim.
+  const fromQueue = draft("software-supply-chain.electrum-queued");
+  writePending(pendingOf(fromQueue));
+  recordLinks([link(fromQueue.id)]);
+  holdPending(pendingOf(fromQueue), ["reads as a security finding"], "2026-11-21T13:00:00Z");
+  assert.deepEqual(
+    readLinks().filter((l) => l.claim.startsWith("software-supply-chain.electrum")),
+    [],
+  );
+  // 3. Held before holds kept links: its run's notes still name it.
+  const old = draft("software-supply-chain.electrum-old");
+  const dir = path.join(tmp, "agent", "staging", run);
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(
+    path.join(dir, "run.yaml"),
+    JSON.stringify({
+      summary: "Read reports of tampered wallet downloads.",
+      read: [],
+      threats: [{ threat: "tampered-binaries", explains: [old.id, "software-supply-chain.other"] }],
+    }),
+  );
+  hold({
+    kind: "research",
+    key: `${old.id}\n${old.statement}`,
+    title: `Research candidate ${old.id}`,
+    reasons: ["reads as a security finding, and names no advisory or publicly known threat"],
+    text: old.statement,
+    at: "2026-11-21T12:00:00Z",
+    detail: { run, candidate: old, verdict: null, pending: pendingOf(old) },
+  });
+
+  // A run whose notes are not YAML gives no links, and stops nothing.
+  const broken = "2026-11-21-daily-broken-notes";
+  mkdirSync(path.join(tmp, "agent", "staging", broken), { recursive: true });
+  writeFileSync(path.join(tmp, "agent", "staging", broken, "run.yaml"), 'open: ["a" covers only');
+  assert.deepEqual(namedInRun(broken, old.id), []);
+  assert.deepEqual(namedInRun("not a run id", old.id), []);
+
+  // Lifted (its sources' own words), each goes back to the queue with its link.
+  const r = liftHolds(none, new Set(), "2026-11-22T12:00:00Z");
+  for (const c of [atPublish, fromQueue, old]) assert.ok(r.queued.includes(c.id), c.id);
+  assert.deepEqual(
+    readLinks()
+      .filter((l) => l.claim.startsWith("software-supply-chain.electrum"))
+      .map((l) => l.claim)
+      .sort(),
+    [atPublish.id, fromQueue.id, old.id].sort(),
+  );
 });
 
 test("the security event log takes only public watch and lab events, newest first", () => {

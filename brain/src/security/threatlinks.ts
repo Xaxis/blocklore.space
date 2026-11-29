@@ -7,7 +7,9 @@
 //     Publishing keeps those privately in var/security/links.json, and the hourly tick links each
 //     once its claim is published and its statement names the threat (`researchLinks` in
 //     core/src/threatadmin.ts). Until 2026-11-26 only the owner linked, so a threat research had
-//     explained stayed a gap on the map and on the Safety Desk until someone clicked.
+//     explained stayed a gap on the map and on the Safety Desk until someone clicked. A candidate
+//     the disclosure gate holds keeps its links in its hold instead, and gets them back here when
+//     the gate lifts it or the owner releases it (security/gate.ts), so they wait unnamed meanwhile.
 // The view the admin shows comes from here too, built from this checkout.
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -29,6 +31,7 @@ import { z } from "zod";
 import { KNOWLEDGE, ROOT, VAR } from "../env.ts";
 import { formatYaml } from "../format.ts";
 import { commitAsOwner } from "../git.ts";
+import { RunNotes, runDir } from "../staging.ts";
 import { readPending } from "../store.ts";
 
 const LINKS = () =>
@@ -57,6 +60,42 @@ function writeLinks(links: readonly NamedLink[]) {
 /** Keeps the links a published run named, after those already waiting. */
 export function recordLinks(links: readonly NamedLink[]) {
   if (links.length) writeLinks([...readLinks(), ...links]);
+}
+
+/**
+ * Takes a claim's waiting links out of the file and returns them: a claim the disclosure gate moves
+ * to the embargo keeps its links there, privately, so the hourly step neither drops them nor names
+ * the claim in its note.
+ */
+export function takeLinks(claim: string): NamedLink[] {
+  const all = readLinks();
+  const mine = all.filter((l) => l.claim === claim);
+  if (mine.length) writeLinks(all.filter((l) => l.claim !== claim));
+  return mine;
+}
+
+/**
+ * The links a research run named for one claim, read again from the run's notes: for a hold made
+ * before holds kept their links. Nothing when the run's folder is gone or its notes, which the
+ * research role wrote, do not parse.
+ */
+export function namedInRun(run: string, claim: string): NamedLink[] {
+  let file: string;
+  try {
+    file = path.join(runDir(run), "run.yaml");
+  } catch {
+    return [];
+  }
+  if (!existsSync(file)) return [];
+  let raw: unknown;
+  try {
+    raw = parse(readFileSync(file, "utf8"));
+  } catch {
+    return [];
+  }
+  const notes = RunNotes.safeParse(raw);
+  if (!notes.success) return [];
+  return runLinks(notes.data.threats, run, new Set([claim]));
 }
 
 /**

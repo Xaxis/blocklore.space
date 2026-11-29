@@ -7,6 +7,7 @@ import {
   advisoryIds,
   type DisclosureContext,
   embargoReasons,
+  type NamedLink,
   type Run,
   type Store,
 } from "@blocklore/core";
@@ -15,6 +16,7 @@ import { checkClaim } from "../check.ts";
 import type { Candidate, RunNotes, Verdict } from "../staging.ts";
 import { type Pending, readPending, removePending, writePending } from "../store.ts";
 import { hold, lift, listEmbargo, onRelease } from "./embargo.ts";
+import { namedInRun, recordLinks, takeLinks } from "./threatlinks.ts";
 
 /** The reason a released finding waits for review with; the gate lets such a claim through. */
 export const RELEASED = "held by the disclosure gate, released by the owner";
@@ -60,6 +62,8 @@ export async function holdCandidate(input: {
   now: { time: string; height: number };
   chain: ChainSource;
   updates: boolean;
+  /** The threat links the run named for this candidate, kept with the hold until it is lifted. */
+  links?: NamedLink[];
 }): Promise<void> {
   const v = input.verdict;
   const final =
@@ -85,7 +89,13 @@ export async function holdCandidate(input: {
     title: `Research candidate ${c.id}`,
     reasons: input.reasons,
     text: [c.statement, ...c.sources.map((s) => `${s.title} ${s.url ?? ""}`)].join("\n"),
-    detail: { run: input.runId, candidate: c, verdict: v ?? null, pending },
+    detail: {
+      run: input.runId,
+      candidate: c,
+      verdict: v ?? null,
+      pending,
+      links: input.links ?? [],
+    },
     at: input.now.time,
   });
   console.log(`publish: ${c.id} is embargoed for the owner (${input.reasons.join("; ")})`);
@@ -109,6 +119,7 @@ export function holdPending(p: Pending, reasons: string[], at: string): void {
       candidate: c,
       verdict: p.verdict,
       pending: { ...p, reasons: [...p.reasons.filter((r) => r !== RELEASED), RELEASED] },
+      links: takeLinks(c.id),
     },
     at,
   });
@@ -149,11 +160,20 @@ export function publicNotes(
 
 /** Releasing a research finding queues it for the owner's ordinary review, never straight out. */
 onRelease("research", async (item) => {
-  const d = item.detail as { pending: Pending | null } | null;
+  const d = item.detail as { pending: Pending | null; links?: NamedLink[] } | null;
   if (!d?.pending) return "nothing to queue: the verifier or the checks did not pass it in its run";
   writePending(d.pending);
+  recordLinks(heldLinks(d.pending, d.links));
   return `queued ${d.pending.candidate.id} for review`;
 });
+
+/**
+ * The threat links a held candidate goes back to the queue with: those its hold kept, or for a hold
+ * made before holds kept them, those its run named for it.
+ */
+function heldLinks(p: Pending, kept: NamedLink[] | undefined): NamedLink[] {
+  return kept ?? namedInRun(p.run, p.candidate.id);
+}
 
 /**
  * Lifts the holds the gate would no longer make. A research candidate is held when it reads as a
@@ -176,7 +196,11 @@ export function liftHolds(
   let lifted = 0;
   for (const item of listEmbargo()) {
     if (item.kind !== "research") continue;
-    const d = item.detail as { candidate?: Candidate; pending?: Pending | null } | null;
+    const d = item.detail as {
+      candidate?: Candidate;
+      pending?: Pending | null;
+      links?: NamedLink[];
+    } | null;
     const texts = [d?.candidate, d?.pending?.candidate].filter((c): c is Candidate => !!c);
     if (texts.length === 0 || texts.some((c) => embargoReasons(c, ctx, { quotes: true }).length))
       continue;
@@ -192,6 +216,7 @@ export function liftHolds(
         ...p,
         reasons: [...p.reasons.filter((r) => r !== RELEASED && r !== LIFTED), LIFTED],
       });
+      recordLinks(heldLinks(p, d?.links));
       queued.push(id);
       note = `lifted: queued ${id} for review`;
     }

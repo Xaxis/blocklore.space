@@ -377,8 +377,10 @@ The rule is absolute: nothing undisclosed ever publishes.
   gate runs its rule again on every held research candidate (`liftHolds` in
   `brain/src/security/gate.ts`). One it would no longer hold, because an advisory, a threat's term,
   a CVE a published claim names, a disclosure source it now recognizes or its own sources, in its
-  words, say what the candidate says, goes to the review queue marked lifted: the gate screens it again there, every time, and
-  the evaluator rechecks it before two verifiers read it, which is more than a new candidate that
+  words, say what the candidate says, goes to the review queue marked lifted, with the threat
+  links its run named for it (kept in the hold, never in `var/security/links.json`, so no hourly
+  note names a held claim): the gate screens it again there, every time, and the evaluator
+  rechecks it before two verifiers read it, which is more than a new candidate that
   passed the gate gets. A held lab run is closed the same way once a later run of the same
   release, verified, passes every test it failed and all the rest (`supersedeLabHolds` in
   `brain/src/security/lab.ts`): the failure did not come back, and the held run never publishes.

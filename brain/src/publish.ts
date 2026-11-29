@@ -313,6 +313,7 @@ export async function publish(
         now,
         chain,
         updates: claims.has(f.value.id),
+        links: runLinks(run.notes.value?.threats ?? [], runId, new Set([f.value.id])),
       });
       continue;
     }
