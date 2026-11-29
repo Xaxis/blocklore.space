@@ -117,7 +117,7 @@ import {
   selectEclairSuites,
   tidyEclair,
 } from "./eclair.ts";
-import { type EmbargoItem, hold, onRelease } from "./embargo.ts";
+import { type EmbargoItem, hold, lift, listEmbargo, onRelease } from "./embargo.ts";
 import { logEvent } from "./events.ts";
 import {
   LDK_REPO,
@@ -158,6 +158,34 @@ const GUIX_SIGS = "https://github.com/bitcoin-core/guix.sigs";
 const HEAVY = path.join(os.homedir(), ".claude", "claude-core", "bin", "heavy");
 const DEFAULT_JOBS = 3;
 const RUN_TIMEOUT_MS = 90 * 60_000;
+
+/**
+ * By how much the functional tests' timeouts are scaled: Bitcoin Core's own CI default
+ * (TEST_RUNNER_TIMEOUT_FACTOR in ci/test/00_setup_env.sh, "because some ci machines have slow CPU
+ * or disk"). The devbox is shared: on 2026-11-23 p2p_ibd_stalling.py's wait_until() gave up after
+ * 60 s with the machine at four times its cores, and the same release passed it that evening. A
+ * test that waits for something that never happens still fails, only later.
+ */
+export const TIMEOUT_FACTOR = 40;
+
+/** test_runner.py's arguments: the tests, run as Core's CI runs them. */
+export function runnerArgs(input: {
+  runner: string;
+  tests: readonly string[];
+  jobs: number;
+  results: string;
+  tmp: string;
+}): string[] {
+  return [
+    input.runner,
+    `--jobs=${input.jobs}`,
+    `--resultsfile=${input.results}`,
+    `--tmpdirprefix=${input.tmp}`,
+    "--combinedlogslen=120",
+    `--timeout-factor=${TIMEOUT_FACTOR}`,
+    ...input.tests,
+  ];
+}
 
 // ---------------------------------------------------------------------------------------------
 // Pure pieces (tested in brain/test/lab.test.ts)
@@ -458,6 +486,43 @@ export function gateRun(
   return { held: null, published: true };
 }
 
+/**
+ * Closes each held lab run that a later run of the same release has answered: verified, it passed
+ * every test the held run failed, and everything else. The failure did not come back, so there is
+ * nothing to report; the held run never publishes, and closed.jsonl keeps it as the gate's. A run
+ * whose release did not verify is never closed this way, nor one whose failed tests the later run
+ * did not run.
+ */
+export function supersedeLabHolds(at: string, file = LAB_FILE()): string[] {
+  if (!existsSync(file)) return [];
+  const runs = Lab.parse(JSON.parse(readFileSync(file, "utf8"))).runs;
+  const notes: string[] = [];
+  for (const item of listEmbargo()) {
+    if (item.kind !== "lab") continue;
+    const held = LabRun.safeParse((item.detail as Partial<LabRecord> | null)?.run);
+    if (!held.success) continue;
+    const run = held.data;
+    const failed = run.tests.filter((t) => !t.ok).map((t) => t.name);
+    if (!run.verified.sha256 || run.verified.signatures === 0) continue;
+    if (failed.length === 0 || failed.includes(RELEASE_CHECK)) continue;
+    const project = run.project ?? "bitcoin-core";
+    const later = runs.find(
+      (r) =>
+        (r.project ?? "bitcoin-core") === project &&
+        r.version === run.version &&
+        r.at > run.at &&
+        labEmbargo(r).length === 0 &&
+        failed.every((n) => r.tests.some((t) => t.name === n && t.ok)),
+    );
+    if (!later) continue;
+    const note = `superseded: ${labRelease(run)} passed ${failed.join(", ")} again on ${later.at}`;
+    lift(item, at, note);
+    notes.push(note);
+    console.log(`lab: ${note}`);
+  }
+  return notes;
+}
+
 onRelease("lab", async (item) => {
   const run = LabRun.parse((item.detail as LabRecord).run);
   publishRun(run);
@@ -623,14 +688,7 @@ function runTests(input: {
 }): Promise<number> {
   const python = "/usr/bin/python3";
   const runner = path.join(input.src, "test", "functional", "test_runner.py");
-  const args = [
-    runner,
-    `--jobs=${input.jobs}`,
-    `--resultsfile=${input.results}`,
-    `--tmpdirprefix=${input.tmp}`,
-    "--combinedlogslen=120",
-    ...input.tests,
-  ];
+  const args = runnerArgs({ ...input, runner });
   const [cmd, argv] = existsSync(HEAVY) ? [HEAVY, [python, ...args]] : [python, args];
   return new Promise((resolve, reject) => {
     const out = createWriteStream(input.log);

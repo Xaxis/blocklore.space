@@ -8,7 +8,8 @@
 // Nostr. They go privately to the owner, in the admin, with the responsible-disclosure path of the
 // project concerned. The owner alone may release one, after a look. The gate lifts a hold of its
 // own only when this rule, with what is public by then, would no longer make it
-// (brain/src/security/gate.ts, `liftHolds`); a lab finding is never lifted.
+// (brain/src/security/gate.ts, `liftHolds`); a lab finding only once a later run of its release,
+// verified, passes every test it failed (brain/src/security/lab.ts, `supersedeLabHolds`).
 //
 // A candidate in its sources' own words (`inSourcesWords`: it cites no code, and every word that
 // makes it read as a finding is in one of its quotes) is what those sources published, not a

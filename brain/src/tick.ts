@@ -61,7 +61,7 @@ import { recheck } from "./recheck.ts";
 import { markResearched, runReports } from "./reports.ts";
 import { agenda, researchRun } from "./research.ts";
 import { disclosureContext, liftHolds } from "./security/gate.ts";
-import { lab } from "./security/lab.ts";
+import { lab, supersedeLabHolds } from "./security/lab.ts";
 import { linkResearch } from "./security/threatlinks.ts";
 import { watch } from "./security/watches.ts";
 import { publishedIds } from "./session.ts";
@@ -277,14 +277,15 @@ function stepEvent(name: string, note: string, before: { n: number } | null) {
   }
 }
 
-/** Lifts the holds the gate no longer makes, against the store as it stands now. */
+/**
+ * Lifts the holds the gate no longer makes, against the store as it stands now, and closes the lab
+ * runs a later run of the same release has answered.
+ */
 function liftStale(): void {
   const { store } = loadStore(KNOWLEDGE);
-  liftHolds(
-    disclosureContext(store),
-    new Set(store.claims.map((c) => c.id)),
-    new Date().toISOString(),
-  );
+  const at = new Date().toISOString();
+  liftHolds(disclosureContext(store), new Set(store.claims.map((c) => c.id)), at);
+  supersedeLabHolds(at);
 }
 
 function steps(tick: Tick): Step[] {

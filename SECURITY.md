@@ -361,7 +361,10 @@ The rule is absolute: nothing undisclosed ever publishes.
   its unit tests are LND's; a held LDK run names LDK alone (security@lightningdevkit.org, from
   LDK's SECURITY.md), for the same reason; a held Eclair run names Eclair alone
   (security@acinq.fr, from Eclair's SECURITY.md), and a held Core Lightning run Core Lightning
-  alone (security@blockstream.com, from its SECURITY.md). One thing is tried before an Eclair group
+  alone (security@blockstream.com, from its SECURITY.md). Bitcoin Core's functional tests run with
+  the timeout factor Core's own CI uses (`--timeout-factor=40`, `TEST_RUNNER_TIMEOUT_FACTOR` in its
+  `ci/test/00_setup_env.sh`, for slow machines), since this one is shared: a test waiting for what
+  never happens still fails, only later. One thing is tried before an Eclair group
   counts as failed: when every failure scalatest printed is a test timing out, or a test right
   after a timed out one in the same suite, the group runs once more, alone, and that attempt
   decides, passing only if every test passes; the run's record keeps both attempts and the
@@ -376,7 +379,10 @@ The rule is absolute: nothing undisclosed ever publishes.
   a CVE a published claim names, a disclosure source it now recognizes or its own sources, in its
   words, say what the candidate says, goes to the review queue marked lifted: the gate screens it again there, every time, and
   the evaluator rechecks it before two verifiers read it, which is more than a new candidate that
-  passed the gate gets. A lab finding, and any candidate the rule still holds, waits for the owner.
+  passed the gate gets. A held lab run is closed the same way once a later run of the same
+  release, verified, passes every test it failed and all the rest (`supersedeLabHolds` in
+  `brain/src/security/lab.ts`): the failure did not come back, and the held run never publishes.
+  A release that did not verify, and any candidate the rule still holds, waits for the owner.
   The lift is recorded in `closed.jsonl` as the gate's, and nothing public says it happened.
 - **What it holds is the owner's.** The embargo reaches the site's Redis (`ctl:embargo`) only so
   the signed-in owner can read it, like the review queue (T6b).

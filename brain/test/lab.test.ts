@@ -627,3 +627,78 @@ test("a libsecp256k1 program that fails holds the whole release and names libsec
     ],
   );
 });
+
+test("the functional tests run with Bitcoin Core's own CI timeout factor", () => {
+  const args = lab.runnerArgs({
+    runner: "/src/test/functional/test_runner.py",
+    tests: ["p2p_ibd_stalling.py --v2transport", "feature_block.py"],
+    jobs: 3,
+    results: "/runs/r.csv",
+    tmp: "/tmp/x",
+  });
+  assert.equal(args[0], "/src/test/functional/test_runner.py");
+  assert.ok(args.includes("--timeout-factor=40"));
+  assert.deepEqual(args.slice(-2), ["p2p_ibd_stalling.py --v2transport", "feature_block.py"]);
+});
+
+test("a held run closes once a later verified run of its release passes what it failed", () => {
+  const file = path.join(tmp, "supersede", "lab.json");
+  const failing = (version: string, over: Partial<LabRun> = {}) =>
+    run({
+      version,
+      at: "2026-11-23T05:10:03Z",
+      tests: [
+        { name: "feature_block.py", ok: true, seconds: 140 },
+        { name: "p2p_ibd_stalling.py", ok: false, seconds: 66 },
+      ],
+      ...over,
+    });
+  const title = (v: string) => `Lab: Bitcoin Core ${v}, 1 failed`;
+  lab.gateRun(record(failing("31.3")), { publish: false });
+  lab.gateRun(record(failing("30.5")), { publish: false });
+  lab.gateRun(record(failing("29.2")), { publish: false });
+  lab.gateRun(
+    record(failing("28.4", { verified: { sha256: false, signatures: 8, signers: 40 } })),
+    { publish: false },
+  );
+  const titles = () => listEmbargo().map((i) => i.title);
+  // Nothing published yet: every hold stands.
+  assert.deepEqual(lab.supersedeLabHolds("2026-11-24T00:00:00Z", file), []);
+
+  const passing = (version: string, over: Partial<LabRun> = {}) =>
+    run({
+      version,
+      at: "2026-11-23T20:17:49Z",
+      tests: [
+        { name: "feature_block.py", ok: true, seconds: 140 },
+        { name: "p2p_ibd_stalling.py", ok: true, seconds: 9 },
+      ],
+      ...over,
+    });
+  lab.publishRun(passing("31.3"), file);
+  // 30.5's later run left the failed test out; 29.2's passed it before the failure; 28.4's
+  // release did not verify when it failed.
+  lab.publishRun(
+    passing("30.5", { tests: [{ name: "feature_block.py", ok: true, seconds: 140 }] }),
+    file,
+  );
+  lab.publishRun(passing("29.2", { at: "2026-11-22T20:00:00Z" }), file);
+  lab.publishRun(passing("28.4"), file);
+  const notes = lab.supersedeLabHolds("2026-11-24T00:00:00Z", file);
+  assert.deepEqual(notes, [
+    "superseded: Bitcoin Core 31.3 passed p2p_ibd_stalling.py again on 2026-11-23T20:17:49Z",
+  ]);
+  assert.ok(!titles().includes(title("31.3")));
+  for (const v of ["30.5", "29.2"]) assert.ok(titles().includes(title(v)), v);
+  assert.ok(titles().some((t) => t.startsWith("Lab: Bitcoin Core 28.4")));
+  const closed = readFileSync(
+    path.join(process.env.BLOCKLORE_EMBARGO_DIR as string, "closed.jsonl"),
+    "utf8",
+  );
+  assert.match(closed, /"decision":"lifted".*superseded: Bitcoin Core 31\.3/);
+  // Closed, never published: lab.json holds only the runs that passed.
+  const published = Lab.parse(JSON.parse(readFileSync(file, "utf8"))).runs;
+  assert.ok(published.every((r) => r.tests.every((t) => t.ok)));
+  // Again, nothing changes.
+  assert.deepEqual(lab.supersedeLabHolds("2026-11-24T01:00:00Z", file), []);
+});
