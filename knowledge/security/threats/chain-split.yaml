@@ -3,8 +3,8 @@ title: "Chain splits: nodes that disagree on which blocks are valid"
 layer: consensus
 status: watching
 topic: consensus-security
-claims: []
-mitigations: [bip-process.buried-deployments]
+claims: [consensus-security.chain-split-definition, consensus-security.bip50-root-cause, consensus-security.bip66-motivation, cryptography.bip66-openssl-consensus-risk]
+mitigations: [bip-process.buried-deployments, consensus-security.bip50-resolution]
 history:
   - ref: "BIP 50"
     url: https://github.com/bitcoin/bips/blob/master/bip-0050.mediawiki

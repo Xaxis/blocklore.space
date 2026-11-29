@@ -3,8 +3,8 @@ title: "Merkle tree tricks that make a valid block look invalid"
 layer: consensus
 status: watching
 topic: consensus-security
-claims: []
-mitigations: []
+claims: [consensus-security.cve-2012-2459-mechanism, consensus-security.cve-2017-12842-what, consensus-security.mutated-blocks-advisory-2024]
+mitigations: [consensus-security.cve-2012-2459-defense, consensus-security.cve-2012-2459-test, consensus-security.mutated-blocks-early-check, consensus-security.bip54-64-byte-transactions]
 history:
   - ref: "CVE-2012-2459"
     url: https://nvd.nist.gov/vuln/detail/CVE-2012-2459
