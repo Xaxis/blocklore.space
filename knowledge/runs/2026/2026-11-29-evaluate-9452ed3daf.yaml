@@ -1,0 +1,34 @@
+id: 2026-11-29-evaluate-9452ed3daf
+kind: review
+started:
+  time: 2026-11-29T01:15:24Z
+  height: 978004
+finished:
+  time: 2026-11-29T01:19:13Z
+  height: 978005
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 9 waiting claim(s): 3 published, 5 rejected, 1 held."
+read: []
+published:
+  - consensus-security.cve-2018-17144-origin
+  - self-custody.malware-check-on-device
+  - self-custody.weak-randomness-recovery
+revised: []
+rejected:
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: "rejected by the structural rules: independent sources, it has 1 (github.com/bitcoin)"
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: "rejected by the structural rules: independent sources, it has 1 (bitcoinops.org)"
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise
+gated:
+  - topic: bitcoin-core-development
+    count: 1
+    reasons:
+      - held at first verifier (opus)
+open: []
+injections: []

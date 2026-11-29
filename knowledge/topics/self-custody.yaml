@@ -32,12 +32,14 @@ sections:
       - self-custody.address-poisoning
       - self-custody.address-poisoning-defense
       - self-custody.clipboard-malware
+      - self-custody.malware-check-on-device
   - id: backups
     title: Backups and where they fail
     depth: holder
     claims:
       - self-custody.passphrase
       - self-custody.passphrase-tradeoff
+      - self-custody.weak-randomness-recovery
   - id: signers-and-multisig
     title: Hardware signers and multisig
     depth: holder
