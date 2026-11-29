@@ -1,0 +1,37 @@
+id: 2026-11-29-daily-consensus-security
+kind: daily
+started:
+  time: 2026-11-29T02:05:57Z
+  height: 978006
+finished:
+  time: 2026-11-29T02:24:36Z
+  height: 978007
+agent: Claude Code headless, research role and verifier role (opus)
+summary: The notes of this run are withheld while the owner reviews part of it.
+read: []
+published: []
+revised: []
+rejected:
+  - statement: "Bitcoin Core PR #35949's title and description as a primary source for the template
+      timestamp claim"
+    reason: "research: the title and description name the rule after two people; the claim cites the
+      Optech coverage alone to keep named people out of a non-attributed claim"
+  - statement: Bitcoin Core's IsBlockMutated treats a block as mutated if any transaction is 64 bytes
+    reason: "research: its code comment limits this to blocks without a coinbase transaction, a subtlety
+      I could not state accurately in one self-contained claim without reading the whole function"
+  - statement: Bitcoin Inquisition activates BIP 54 on signet at a given height or deployment
+    reason: "research: the signet deployments are set through the INQ_DEPLOYMENTS_SIGNET macro, whose
+      definition I did not read"
+  - statement: The minimum relay size was lowered from 82 to 65 bytes in Bitcoin Core 25.0
+    reason: "research: release notes not fetched this run"
+  - statement: Optech's references about BIP 54 activation status and steps (November 2026)
+    reason: "research: activation discussion is attributed to a named person and edges toward predicting
+      outcomes; out of scope for this run"
+gated:
+  - topic: consensus-security
+    count: 17
+    reasons:
+      - contested topic
+      - contested subject
+open: []
+injections: []

@@ -1,6 +1,6 @@
 slug: consensus-security
 title: Consensus bugs and validation
-lede: consensus-security.full-nodes-check-value
+lede: consensus-security.chain-split-definition
 group: protocol
 contested: true
 safety: false
@@ -10,8 +10,6 @@ sections:
     title: What it is
     depth: curious
     claims:
-      - consensus-security.full-nodes-check-value
-      - consensus-security.max-money-sanity-check
       - consensus-security.chain-split-definition
       - consensus-security.value-overflow-2010
   - id: threats-in-plain-words
@@ -27,10 +25,12 @@ sections:
       - consensus-security.eol-no-security-fixes
       - consensus-security.disclosure-after-eol
       - consensus-security.cve-2018-17144-hashrate-upgraded
-  - id: value-overflow
-    title: The 2010 value overflow
+  - id: value-rules
+    title: Value rules and the 2010 overflow
     depth: builder
     claims:
+      - consensus-security.full-nodes-check-value
+      - consensus-security.max-money-sanity-check
       - consensus-security.value-overflow-fix-2010
   - id: duplicate-inputs
     title: Duplicate inputs (CVE-2018-17144)
