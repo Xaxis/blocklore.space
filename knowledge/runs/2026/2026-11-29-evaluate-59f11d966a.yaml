@@ -1,0 +1,29 @@
+id: 2026-11-29-evaluate-59f11d966a
+kind: review
+started:
+  time: 2026-11-29T03:19:09Z
+  height: 978014
+finished:
+  time: 2026-11-29T03:24:51Z
+  height: 978014
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 4 published, 4 rejected, 0 held."
+read: []
+published:
+  - consensus-security.bip30-rule-exceptions
+  - consensus-security.block-malleability-not-cached
+  - consensus-security.bip54-coinbase-locktime-rule
+  - consensus-security.value-overflow-test
+revised: []
+rejected:
+  - statement: "(consensus-security: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise
+  - statement: "(consensus-security: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said reject
+  - statement: "(consensus-security: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise
+  - statement: "(consensus-security: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

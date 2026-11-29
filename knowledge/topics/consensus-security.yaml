@@ -35,6 +35,7 @@ sections:
       - consensus-security.coinbase-amount-check
       - consensus-security.max-money-sanity-check
       - consensus-security.value-overflow-fix-2010
+      - consensus-security.value-overflow-test
   - id: duplicate-inputs
     title: Duplicate inputs (CVE-2018-17144)
     depth: builder
@@ -51,6 +52,7 @@ sections:
       - consensus-security.cve-2012-2459-mechanism
       - consensus-security.cve-2012-2459-defense
       - consensus-security.cve-2012-2459-test
+      - consensus-security.block-malleability-not-cached
       - consensus-security.block-download-retry-27608
       - consensus-security.mutated-blocks-advisory-2024
       - consensus-security.mutated-blocks-early-check
@@ -61,6 +63,7 @@ sections:
     depth: builder
     claims:
       - consensus-security.bip30-motivation
+      - consensus-security.bip30-rule-exceptions
       - consensus-security.bip30-test
       - consensus-security.bip34-height-in-coinbase
   - id: chain-splits
@@ -84,5 +87,6 @@ sections:
       - consensus-security.bip54-overview
       - consensus-security.bip54-sigops-consensus-limit
       - consensus-security.bip54-64-byte-transactions
+      - consensus-security.bip54-coinbase-locktime-rule
       - consensus-security.bip54-bip30-height
       - consensus-security.bip54-inquisition-signet-99

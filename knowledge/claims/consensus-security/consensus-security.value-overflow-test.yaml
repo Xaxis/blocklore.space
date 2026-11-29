@@ -1,0 +1,93 @@
+id: consensus-security.value-overflow-test
+statement: "Bitcoin Core's functional test test/functional/feature_block.py checks the MAX_MONEY
+  limits that followed the 2010 value overflow: it sends blocks with an output above MAX_MONEY and
+  with outputs summing above it, templates from test/functional/data/invalid_txs.py, and expects
+  bad-txns-vout-toolarge and bad-txns-txouttotal-toolarge rejections, as of commit afedb19."
+kind: trace
+topics:
+  - consensus-security
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core test/functional/data/invalid_txs.py, CreateTooLarge and CreateSumTooLarge
+    url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/test/functional/data/invalid_txs.py
+    locator: class CreateTooLarge
+    quote: return create_tx_with_script(self.spend_tx, 0, amount=MAX_MONEY + 1)
+    accessed: 2026-11-29
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core test/functional/data/invalid_txs.py, CreateTooLarge and CreateSumTooLarge
+    url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/test/functional/data/invalid_txs.py
+    locator: class CreateSumTooLarge
+    quote: reject_reason = 'bad-txns-txouttotal-toolarge'
+    accessed: 2026-11-29
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core test/functional/feature_block.py, invalid transaction templates
+    url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/test/functional/feature_block.py
+    locator: Loop over invalid_txs.iter_all_templates()
+    quote: 'self.log.info(f"Reject block with invalid tx: {TxTemplate.__name__}")'
+    accessed: 2026-11-29
+    supports: direct
+  - tier: T1
+    kind: commit
+    title: Bitcoin commit d4c6b90, fix for block 74638 overflow output transaction
+    url: https://github.com/bitcoin/bitcoin/commit/d4c6b90ca3f9b47adb1b2724a0c3514f80635c84
+    locator: Commit message
+    quote: fix for block 74638 overflow output transaction
+    accessed: 2026-11-29
+    supports: partial
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: afedb19cca4c3b40d89514fb0c66b0c20e4f5d62
+    path: test/functional/data/invalid_txs.py
+    text: reject_reason = 'bad-txns-vout-toolarge'
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: afedb19cca4c3b40d89514fb0c66b0c20e4f5d62
+    path: test/functional/feature_block.py
+    text: "for TxTemplate in invalid_txs.iter_all_templates():"
+    live: true
+first_seen:
+  time: 2026-11-29T03:24:51Z
+  height: 978014
+last_verified:
+  time: 2026-11-29T03:24:51Z
+  height: 978014
+  run: 2026-11-29-daily-consensus-security
+  method: quotes 4/4, code 2/2
+run: 2026-11-29-daily-consensus-security
+related:
+  - consensus-security.value-overflow-2010
+  - consensus-security.value-overflow-fix-2010
+  - consensus-security.max-money-sanity-check
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: consensus-security"
+  at: 2026-11-29T03:19:09Z
+  batch: 2026-11-29-evaluate-59f11d966a
+  checks:
+    - every quote and check confirmed again (quotes 4/4, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-11-29T03:24:51Z
+      height: 978014
+    run: 2026-11-29-daily-consensus-security
+    change: created
