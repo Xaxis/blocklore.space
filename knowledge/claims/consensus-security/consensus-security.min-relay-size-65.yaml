@@ -1,0 +1,76 @@
+id: consensus-security.min-relay-size-65
+statement: As a relay policy defense against the CVE-2017-12842 merkle tree weakness, Bitcoin Core
+  does not relay or mine transactions smaller than 65 non-witness bytes
+  (MIN_STANDARD_TX_NONWITNESS_SIZE in src/policy/policy.h), rejecting them from its mempool with the
+  reason tx-size-small, as of commit afedb19.
+kind: trace
+topics:
+  - consensus-security
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/validation.cpp, MemPoolAccept::PreChecks
+    url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/validation.cpp
+    locator: MemPoolAccept::PreChecks, minimum size
+    quote: Transactions smaller than 65 non-witness bytes are not relayed to mitigate CVE-2017-12842.
+    accessed: 2026-11-29
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/policy/policy.h, MIN_STANDARD_TX_NONWITNESS_SIZE
+    url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/policy/policy.h
+    locator: MIN_STANDARD_TX_NONWITNESS_SIZE
+    quote: "The minimum non-witness size for transactions we're willing to relay/mine: one larger than 64"
+    accessed: 2026-11-29
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: afedb19cca4c3b40d89514fb0c66b0c20e4f5d62
+    path: src/policy/policy.h
+    text: inline constexpr unsigned int MIN_STANDARD_TX_NONWITNESS_SIZE{65};
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: afedb19cca4c3b40d89514fb0c66b0c20e4f5d62
+    path: src/validation.cpp
+    text: '"tx-size-small"'
+    live: true
+first_seen:
+  time: 2026-11-29T03:19:07Z
+  height: 978014
+last_verified:
+  time: 2026-11-29T03:19:07Z
+  height: 978014
+  run: 2026-11-29-daily-consensus-security
+  method: quotes 2/2, code 2/2
+run: 2026-11-29-daily-consensus-security
+related:
+  - consensus-security.cve-2017-12842-what
+  - consensus-security.bip54-64-byte-transactions
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: consensus-security"
+  at: 2026-11-29T03:14:48Z
+  batch: 2026-11-29-evaluate-868968f090
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-11-29T03:19:07Z
+      height: 978014
+    run: 2026-11-29-daily-consensus-security
+    change: created

@@ -1,0 +1,29 @@
+id: 2026-11-29-evaluate-868968f090
+kind: review
+started:
+  time: 2026-11-29T03:14:48Z
+  height: 978013
+finished:
+  time: 2026-11-29T03:19:07Z
+  height: 978014
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 4 published, 4 rejected, 0 held."
+read: []
+published:
+  - consensus-security.min-relay-size-65
+  - consensus-security.coinbase-amount-check
+  - consensus-security.block-download-retry-27608
+  - consensus-security.cve-2012-2459-reintroduced
+revised: []
+rejected:
+  - statement: "(consensus-security: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(consensus-security: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(consensus-security: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(consensus-security: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

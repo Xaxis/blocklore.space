@@ -25,12 +25,14 @@ sections:
     claims:
       - consensus-security.eol-no-security-fixes
       - consensus-security.disclosure-after-eol
+      - consensus-security.cve-2012-2459-reintroduced
       - consensus-security.cve-2018-17144-hashrate-upgraded
   - id: value-rules
     title: Value rules and the 2010 overflow
     depth: builder
     claims:
       - consensus-security.full-nodes-check-value
+      - consensus-security.coinbase-amount-check
       - consensus-security.max-money-sanity-check
       - consensus-security.value-overflow-fix-2010
   - id: duplicate-inputs
@@ -49,9 +51,11 @@ sections:
       - consensus-security.cve-2012-2459-mechanism
       - consensus-security.cve-2012-2459-defense
       - consensus-security.cve-2012-2459-test
+      - consensus-security.block-download-retry-27608
       - consensus-security.mutated-blocks-advisory-2024
       - consensus-security.mutated-blocks-early-check
       - consensus-security.cve-2017-12842-what
+      - consensus-security.min-relay-size-65
   - id: duplicate-transactions
     title: Duplicate transactions (BIP 30 and BIP 34)
     depth: builder
