@@ -18,6 +18,8 @@ web/AGENTS.md
 web/.generated/
 *.tsbuildinfo
 *.log
+# Recorded test output is a fixture, not a log.
+!brain/test/data/**/*.log
 
 # OS and editors
 .DS_Store
