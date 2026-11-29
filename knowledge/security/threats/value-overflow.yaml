@@ -4,7 +4,7 @@ layer: consensus
 status: defended
 topic: consensus-security
 claims: [consensus-security.value-overflow-2010]
-mitigations: [halvings-and-supply.max-money-not-supply]
+mitigations: [halvings-and-supply.max-money-not-supply, consensus-security.value-overflow-test]
 history:
   - ref: "block 74,638"
     url: https://en.bitcoin.it/wiki/Value_overflow_incident

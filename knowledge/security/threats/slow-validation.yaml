@@ -4,7 +4,7 @@ layer: consensus
 status: watching
 topic: consensus-security
 claims: [consensus-security.slow-validation-what-it-is]
-mitigations: [segwit.bip143-sighash]
+mitigations: [segwit.bip143-sighash, consensus-security.bip54-sigops-consensus-limit]
 history:
   - ref: "BIP 143"
     url: https://github.com/bitcoin/bips/blob/master/bip-0143.mediawiki
