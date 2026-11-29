@@ -1,0 +1,19 @@
+id: 2026-11-29-evaluate-d177cbfcb8
+kind: review
+started:
+  time: 2026-11-29T03:24:54Z
+  height: 978014
+finished:
+  time: 2026-11-29T03:26:44Z
+  height: 978015
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 1 waiting claim(s): 0 published, 1 rejected, 0 held."
+read: []
+published: []
+revised: []
+rejected:
+  - statement: "(consensus-security: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise
+gated: []
+open: []
+injections: []
