@@ -1,0 +1,29 @@
+id: 2026-11-29-evaluate-8ebd1fedb7
+kind: review
+started:
+  time: 2026-11-29T00:53:11Z
+  height: 978004
+finished:
+  time: 2026-11-29T00:57:53Z
+  height: 978004
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 4 published, 4 rejected, 0 held."
+read: []
+published:
+  - self-custody.descriptor-backup
+  - self-custody.inheritance-timelock
+  - self-custody.hardware-signer
+  - self-custody.inheritance-costs
+revised: []
+rejected:
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said reject
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

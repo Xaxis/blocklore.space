@@ -41,8 +41,16 @@ sections:
     title: Hardware signers and multisig
     depth: holder
     claims:
+      - self-custody.hardware-signer
       - self-custody.multisig
       - self-custody.multisig-costs
+      - self-custody.descriptor-backup
+  - id: inheritance
+    title: Inheritance
+    depth: holder
+    claims:
+      - self-custody.inheritance-timelock
+      - self-custody.inheritance-costs
   - id: keys-and-derivation
     title: Keys and derivation
     depth: builder
