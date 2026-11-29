@@ -55,7 +55,10 @@ questions readers suggested, then the topic with the most open gaps. The brain p
 suggested question on a topic or declines it with a reason, marks it answered once the claims
 written for it publish, links new claims to the security threats they explain, and files the
 projects' advisories under those threats. Each research run is told which drafts failed and why,
-so they are written again rather than lost.
+so they are written again rather than lost. The disclosure gate lets go of its own holds: a
+security draft that cites no code and says only what its quoted sources say goes to the
+evaluator, which confirms every quote before two verifiers read it, and a lab failure that a
+later verified run of the same release passes is closed without being published.
 
 A few decisions stay with the owner on purpose: withdrawing a claim, the research agenda, which
 topics the gate treats as contested or as safety advice, releasing a security finding held back
