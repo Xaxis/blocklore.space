@@ -1,0 +1,29 @@
+id: 2026-11-29-evaluate-7182e0915b
+kind: review
+started:
+  time: 2026-11-29T03:08:53Z
+  height: 978011
+finished:
+  time: 2026-11-29T03:14:46Z
+  height: 978013
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 4 published, 4 rejected, 0 held."
+read: []
+published:
+  - consensus-security.bip54-bip30-height
+  - consensus-security.bip54-inquisition-signet-99
+  - consensus-security.bip50-double-spend
+  - consensus-security.bip54-sigops-consensus-limit
+revised: []
+rejected:
+  - statement: "(consensus-security: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(consensus-security: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said reject
+  - statement: "(consensus-security: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(consensus-security: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said reject
+gated: []
+open: []
+injections: []

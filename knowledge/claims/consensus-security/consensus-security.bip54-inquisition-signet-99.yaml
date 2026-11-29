@@ -1,0 +1,85 @@
+id: consensus-security.bip54-inquisition-signet-99
+statement: "Bitcoin Inquisition PR #99, merged into its 29.x branch, implements the BIP 54 consensus
+  cleanup rules on signet: limits on legacy signature operations per transaction, timewarp
+  prevention, coinbase transactions timelocked to the block height, and invalid 64-byte
+  transactions."
+kind: trace
+topics:
+  - consensus-security
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: pr
+    title: 'Bitcoin Inquisition PR #99, BIP54 "Consensus Cleanup" implementation'
+    url: https://github.com/bitcoin-inquisition/bitcoin/pull/99
+    locator: PR description
+    quote: This implements the BIP54 consensus rules.
+    accessed: 2026-11-29
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: "Bitcoin Optech Newsletter, 13 February 2026, Bitcoin Inquisition #99"
+    url: https://bitcoinops.org/en/newsletters/2026/02/13/#bitcoin-inquisition-99
+    locator: "Notable code and documentation changes, Bitcoin Inquisition #99"
+    quote: adds an implementation of the BIP54 consensus cleanup soft fork rules on signet.
+    accessed: 2026-11-29
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: "Bitcoin Optech Newsletter, 13 February 2026, Bitcoin Inquisition #99"
+    url: https://bitcoinops.org/en/newsletters/2026/02/13/#bitcoin-inquisition-99
+    locator: "Notable code and documentation changes, Bitcoin Inquisition #99"
+    quote: mandatory timelocking of coinbase transactions to the block height, and invalidation of
+      64-byte transactions.
+    accessed: 2026-11-29
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Inquisition src/test/bip54_tests.cpp
+    url: https://github.com/bitcoin-inquisition/bitcoin/blob/3db09a1b5821b049af295091055c39e0f80846c7/src/test/bip54_tests.cpp
+    locator: Test suite bip54_tests
+    quote: BOOST_AUTO_TEST_CASE(bip54_legacy_sigops)
+    accessed: 2026-11-29
+    supports: partial
+checks:
+  - type: code.contains
+    repo: bitcoin-inquisition/bitcoin
+    ref: 3db09a1b5821b049af295091055c39e0f80846c7
+    path: src/test/bip54_tests.cpp
+    text: BOOST_AUTO_TEST_SUITE(bip54_tests)
+first_seen:
+  time: 2026-11-29T03:14:46Z
+  height: 978013
+last_verified:
+  time: 2026-11-29T03:14:46Z
+  height: 978013
+  run: 2026-11-29-daily-consensus-security
+  method: quotes 4/4, code 1/1
+run: 2026-11-29-daily-consensus-security
+related:
+  - consensus-security.bip54-overview
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: consensus-security"
+  at: 2026-11-29T03:08:53Z
+  batch: 2026-11-29-evaluate-7182e0915b
+  checks:
+    - every quote and check confirmed again (quotes 4/4, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-11-29T03:14:46Z
+      height: 978013
+    run: 2026-11-29-daily-consensus-security
+    change: created

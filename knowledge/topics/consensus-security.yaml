@@ -17,6 +17,7 @@ sections:
     depth: user
     claims:
       - consensus-security.slow-validation-what-it-is
+      - consensus-security.bip50-double-spend
       - consensus-security.bip66-spv-mining-split-2015
   - id: running-maintained-software
     title: Running maintained software
@@ -77,4 +78,7 @@ sections:
     depth: researcher
     claims:
       - consensus-security.bip54-overview
+      - consensus-security.bip54-sigops-consensus-limit
       - consensus-security.bip54-64-byte-transactions
+      - consensus-security.bip54-bip30-height
+      - consensus-security.bip54-inquisition-signet-99

@@ -1,0 +1,64 @@
+id: consensus-security.bip50-double-spend
+statement: BIP 50 records that during the March 2013 chain split there was at least one large double
+  spend, and says it was done by someone experimenting to see if it was possible and was not
+  intended to be malicious.
+kind: event
+topics:
+  - consensus-security
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 50, March 2013 Chain Fork Post-Mortem
+    url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0050.mediawiki
+    locator: What went wrong
+    quote: During this time there was at least one large double spend.
+    accessed: 2026-11-29
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 50, March 2013 Chain Fork Post-Mortem
+    url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0050.mediawiki
+    locator: What went wrong
+    quote: However, it was done by someone experimenting to see if it was possible and was not intended
+      to be malicious.
+    accessed: 2026-11-29
+    supports: direct
+first_seen:
+  time: 2026-11-29T03:14:46Z
+  height: 978013
+last_verified:
+  time: 2026-11-29T03:14:46Z
+  height: 978013
+  run: 2026-11-29-daily-consensus-security
+  method: quotes 2/2
+run: 2026-11-29-daily-consensus-security
+related:
+  - consensus-security.chain-split-definition
+  - consensus-security.bip50-resolution
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: chain split"
+    - "contested topic: consensus-security"
+  at: 2026-11-29T03:08:53Z
+  batch: 2026-11-29-evaluate-7182e0915b
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-11-29T03:14:46Z
+      height: 978013
+    run: 2026-11-29-daily-consensus-security
+    change: created
