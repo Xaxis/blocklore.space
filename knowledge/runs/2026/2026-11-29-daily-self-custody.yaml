@@ -1,0 +1,36 @@
+id: 2026-11-29-daily-self-custody
+kind: daily
+started:
+  time: 2026-11-29T00:00:15Z
+  height: 977999
+finished:
+  time: 2026-11-29T00:22:37Z
+  height: 978001
+agent: Claude Code headless, research role and verifier role (opus)
+summary: The notes of this run are withheld while the owner reviews part of it.
+read: []
+published: []
+revised: []
+rejected:
+  - statement: "(self-custody.milk-sad-entropy: withheld, it touches a gated subject)"
+    reason: "checks failed: source 4: quote not found at the locator"
+  - statement: Paper seed backups can be destroyed in a house fire, while tested metal backups survive.
+    reason: "research: The layout already lists self-custody.backup-fire-water, which may be waiting for
+      review; not duplicated."
+  - statement: Most timelock wallets use CSV, whose maximum is 65,535 blocks.
+    reason: "research: The 65,535 figure is only an inference from BIP 68's 16-bit mask, and the \"most
+      wallets\" part came from one custody company; dropped from inheritance-costs."
+  - statement: Unit 42's clipper report as a source for user defenses.
+    reason: "research: Its mitigations are the vendor's own products, not general defenses."
+  - statement: Exact counts of physical attacks per year from the incident index.
+    reason: "research: The README is about 445,000 characters and could not be counted reliably through
+      the fetch tool."
+  - statement: Decoy wallets and home security from the defense framework.
+    reason: "research: Only one publisher supports them, and the framework states no costs for them."
+gated:
+  - topic: self-custody
+    count: 16
+    reasons:
+      - safety topic
+open: []
+injections: []
