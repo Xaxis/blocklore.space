@@ -23,6 +23,7 @@ sections:
     claims:
       - self-custody.seed-phrase
       - self-custody.seed-is-control
+      - self-custody.seed-phishing
       - self-custody.never-enter-seed
   - id: sending-safely
     title: Sending to the right address
@@ -51,10 +52,16 @@ sections:
     claims:
       - self-custody.inheritance-timelock
       - self-custody.inheritance-costs
+  - id: physical-threats
+    title: Physical threats
+    depth: holder
+    claims:
+      - self-custody.physical-attack-list-recent
   - id: keys-and-derivation
     title: Keys and derivation
     depth: builder
     claims:
+      - self-custody.bip32-tree
       - self-custody.bip39-seed-derivation
   - id: descriptors
     title: Descriptors
