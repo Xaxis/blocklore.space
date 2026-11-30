@@ -260,7 +260,8 @@ refers to ARCHITECTURE.md), `[-]` removed by the owner's decision, kept here as 
     longer than 2 days, and why: paused, no subscription, research off, every topic in review, or
     the evaluator taking the slots; a test claim let through; a gated claim waiting over 3 days;
     failed rechecks; a source's quote failing twice; reader reports open past a week; a rule broken
-    by 3 claims; agenda topics no session touched in 14 days). One the owner can act on carries an
+    by 3 claims; 3 drafts a verifier rejected for restating a published claim it names, added
+    2026-11-30; agenda topics no session touched in 14 days). One the owner can act on carries an
     existing admin command as a proposal; a lesson is built from the rule's own description, never
     from a model's words. The weekly tick writes `var/loop/reviews/<week>.json`, the daemon
     carries the latest to the admin's Weekly review (`/admin/loop`), whose buttons send only when

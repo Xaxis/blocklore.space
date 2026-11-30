@@ -39,6 +39,8 @@ export const QUOTE_FAILED_AT = 2;
 export const REPORT_OPEN_DAYS = 7;
 /** A gated claim waiting longer than this many days for a decision is a finding. */
 export const QUEUE_WAIT_DAYS = 3;
+/** Drafts a week the verifiers rejected as restating a published claim before it is a finding. */
+export const RESTATED_AT = 3;
 /** Evidence ids kept per finding; its numbers carry the whole count. */
 export const EVIDENCE_KEPT = 12;
 /** Test claims a proposal adds to each batch after one slipped through. */
@@ -61,6 +63,7 @@ export const FINDING_CODES = [
   "recheck.failed",
   "reports.open",
   "rule.broken",
+  "research.restated",
   "source.quote-failing",
   "agenda.stale",
 ] as const;
@@ -77,6 +80,7 @@ const BASE_WEIGHT: Record<FindingCode, number> = {
   "recheck.failed": 60,
   "reports.open": 50,
   "rule.broken": 40,
+  "research.restated": 35,
   "source.quote-failing": 30,
   "agenda.stale": 20,
 };
@@ -292,6 +296,12 @@ export function ruleLesson(rule: EvaluatorRule): string {
 const days = (ms: number) => Math.round((ms / DAY_MS) * 10) / 10;
 const weigh = (code: FindingCode, size: number) =>
   BASE_WEIGHT[code] + Math.max(0, Math.min(9, Math.floor(size)));
+/** How a verifier says a draft repeats a published claim, in the reasons it gives. */
+const RESTATES =
+  /\b(already (published|states|says|stated|covers|covered)|duplicat\w*|repeats|restates|same (substance|point))\b/i;
+/** A claim id as a reason names one: topic slug, a dot, the claim's slug. */
+const CLAIM_ID = /\b[a-z0-9]+(?:-[a-z0-9]+)*\.[a-z0-9]+(?:-[a-z0-9]+)*\b/g;
+
 const evidence = (kind: EvidenceKind, ids: readonly string[]): Evidence[] =>
   [...new Set(ids)].slice(0, EVIDENCE_KEPT).map((id) => ({ kind, id }));
 
@@ -530,6 +540,33 @@ export function compileLoopReview(i: LoopReviewInput): LoopReview {
           },
     });
   }
+
+  // Drafts a verifier rejected outright for saying what a published claim it names already says.
+  // Research's context lists every published claim and waiting draft to search before drafting
+  // (brain/src/research.ts), so this counts what that still lets through.
+  const published = new Set(i.claims.map((c) => c.id));
+  const outright = real.filter((d) => {
+    const s = d.stages.find((x) => !x.ok);
+    return (
+      d.outcome === "reject" && !!s && s.stage.startsWith("verifier") && /^reject\b/.test(s.detail)
+    );
+  });
+  const restated = outright.filter((d) => {
+    const detail = d.stages.find((x) => !x.ok)?.detail ?? "";
+    return (
+      RESTATES.test(detail) &&
+      [...detail.matchAll(CLAIM_ID)].some((m) => m[0] !== d.id && published.has(m[0]))
+    );
+  });
+  if (restated.length >= RESTATED_AT)
+    findings.push({
+      code: "research.restated",
+      weight: weigh("research.restated", restated.length),
+      subject: null,
+      numbers: { drafts: restated.length, rejected: outright.length },
+      evidence: evidence("decision", restated.map((d) => d.id).reverse()),
+      proposal: null,
+    });
 
   // Rechecks of published claims that failed this week: a daily recheck reports every open failure,
   // so a claim counts for a run only when that run read it again ("recheck of <id>").
@@ -785,6 +822,8 @@ export function findingText(f: Finding): string {
     }
     case "recheck.failed":
       return `${plural(num(f, "failed"), "published claim")} failed a recheck this week; ${num(f, "open")} still open, ${num(f, "changed")} revised since.`;
+    case "research.restated":
+      return `${num(f, "drafts")} of the ${plural(num(f, "rejected"), "draft")} the verifiers rejected outright this week said what a published claim already says. Research's task lists every published claim and waiting draft to search before drafting.`;
     case "source.quote-failing":
       return `${plural(num(f, "sources"), "source")} failed a quote check more than once this week (${num(f, "failures")} failures).`;
     case "reports.open":

@@ -304,6 +304,90 @@ test("a rule broken three times proposes its own description as a lesson, unless
   assert.match(findingText(k), /already a standing lesson/);
 });
 
+const verifierReject = (id: string, at: string, detail: string): DecisionLine =>
+  decision({
+    id,
+    at,
+    raw: "reject",
+    outcome: "reject",
+    stages: [
+      { stage: "recheck", ok: true, detail: "found again" },
+      { stage: "rules", ok: true, detail: "held" },
+      { stage: "verifier-a", ok: false, detail },
+    ],
+  });
+
+test("drafts the verifiers rejected for restating a published claim they name are a finding", () => {
+  const published = (id: string) => ({
+    id,
+    topic: id.split(".")[0] as string,
+    sources: [],
+    revisions: [{ at: "2026-11-10T00:00:00Z", change: "created" }],
+  });
+  const decisions: DecisionLine[] = [
+    verifierReject(
+      "taproot.bip30-rule",
+      "2026-11-17T10:00:00Z",
+      "reject: The quotes were found. The bigger problem is duplication: segwit.bip30 states the same rule.",
+    ),
+    verifierReject(
+      "taproot.status",
+      "2026-11-18T10:00:00Z",
+      "reject: In substance the claim duplicates the published segwit.overview.",
+    ),
+    verifierReject(
+      "segwit.worst-case",
+      "2026-11-19T10:00:00Z",
+      "reject: But the published claim taproot.timewarp already states the 38 days.",
+    ),
+    // Not counted: a claim it names that is not published, its own id, a reason that names a
+    // claim for another fault, a revise, and a rejection by the rules.
+    verifierReject(
+      "segwit.a",
+      "2026-11-19T11:00:00Z",
+      "reject: It repeats segwit.not-published-yet, which waits.",
+    ),
+    verifierReject("segwit.b", "2026-11-19T12:00:00Z", "reject: segwit.b already states it twice."),
+    verifierReject(
+      "segwit.c",
+      "2026-11-19T13:00:00Z",
+      "reject: The source is a wiki; segwit.overview cites the BIP instead.",
+    ),
+    verifierReject(
+      "segwit.d",
+      "2026-11-19T14:00:00Z",
+      "revise: The second sentence repeats segwit.overview; cut it.",
+    ),
+    ruleFail("segwit.e", "2026-11-19T15:00:00Z", "dated: segwit.overview already states it"),
+    // A test claim, and last week, count for nothing.
+    {
+      ...verifierReject("taproot.c", "2026-11-19T10:00:00Z", "reject: duplicates segwit.bip30."),
+      canary: { kind: "number", source: "taproot.x" },
+    },
+    verifierReject("taproot.old", "2026-11-15T23:00:00Z", "reject: duplicates segwit.bip30."),
+  ];
+  const claims = ["segwit.bip30", "segwit.overview", "taproot.timewarp", "segwit.b"].map(published);
+  const r = compileLoopReview(quiet({ decisions, claims }));
+  const f = find(r.findings, "research.restated");
+  assert.ok(f, "three restatements are a finding");
+  assert.deepEqual(f.numbers, { drafts: 3, rejected: 6 });
+  assert.deepEqual(
+    f.evidence.map((e) => [e.kind, e.id]),
+    [
+      ["decision", "segwit.worst-case"],
+      ["decision", "taproot.status"],
+      ["decision", "taproot.bip30-rule"],
+    ],
+  );
+  assert.equal(f.proposal, null);
+  assert.equal(
+    findingText(f),
+    "3 of the 6 drafts the verifiers rejected outright this week said what a published claim already says. Research's task lists every published claim and waiting draft to search before drafting.",
+  );
+  const two = compileLoopReview(quiet({ decisions: decisions.slice(1), claims }));
+  assert.equal(find(two.findings, "research.restated"), undefined, "two are not a finding");
+});
+
 test("a canary let through proposes more test claims a batch, up to ten", () => {
   const slipped = decision({
     id: "taproot.canary2",
@@ -560,6 +644,14 @@ test("every finding reads without a dash, and a done proposal is told from an op
       weight: 75,
       subject: null,
       numbers: { days: 4.2, waiting: 9, older: 3 },
+      evidence: [],
+      proposal: null,
+    },
+    {
+      code: "research.restated",
+      weight: 44,
+      subject: null,
+      numbers: { drafts: 1, rejected: 1 },
       evidence: [],
       proposal: null,
     },

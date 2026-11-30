@@ -38,6 +38,7 @@ const TITLE: Record<Finding["code"], string> = {
   "recheck.failed": "Published claims failed a recheck",
   "reports.open": "Reader reports wait",
   "rule.broken": "A rule held back many claims",
+  "research.restated": "Research drafted what was already published",
   "source.quote-failing": "Sources whose quotes keep failing",
   "agenda.stale": "Agenda topics research has not touched",
 };
