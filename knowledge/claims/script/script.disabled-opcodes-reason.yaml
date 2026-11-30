@@ -1,0 +1,64 @@
+id: script.disabled-opcodes-reason
+statement: BIP 347 reports, as what it calls folklore, that OP_CAT was disabled in 2010 because a
+  script could repeatedly duplicate and concatenate a stack element, making the memory needed to
+  evaluate it grow exponentially with the size of the script.
+kind: fact
+topics:
+  - script
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 347, OP_CAT in Tapscript
+    url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0347.mediawiki
+    locator: Motivation, history of OP_CAT
+    quote: Folklore states that OP_CAT was removed in this commit because it enabled the construction of
+      a script
+    accessed: 2026-11-30
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 347, OP_CAT in Tapscript
+    url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0347.mediawiki
+    locator: Motivation, worked example of memory growth
+    quote: For example, a script that pushed a 1-byte value on the stack and then repeated the opcodes
+      OP_DUP, OP_CAT 40 times
+    accessed: 2026-11-30
+    supports: direct
+first_seen:
+  time: 2026-11-30T01:18:45Z
+  height: 978136
+last_verified:
+  time: 2026-11-30T01:18:45Z
+  height: 978136
+  run: 2026-11-30-daily-script
+  method: quotes 2/2
+run: 2026-11-30-daily-script
+related:
+  - script.disabled-opcodes-2010
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: OP_CAT"
+    - "contested topic: script"
+  at: 2026-11-30T01:13:30Z
+  batch: 2026-11-30-evaluate-ff6f7a8c4b
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-11-30T01:18:45Z
+      height: 978136
+    run: 2026-11-30-daily-script
+    change: created

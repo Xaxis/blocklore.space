@@ -14,3 +14,24 @@ sections:
     depth: user
     claims:
       - script.address-3-p2sh
+  - id: timelocks
+    title: Timelock opcodes
+    depth: builder
+    claims:
+      - script.cltv
+      - script.csv
+  - id: limits
+    title: Resource limits
+    depth: builder
+    claims:
+      - script.block-sigops
+  - id: history
+    title: History
+    depth: researcher
+    claims:
+      - script.disabled-opcodes-reason
+  - id: proposals
+    title: Proposed new opcodes
+    depth: researcher
+    claims:
+      - script.bip347-op-cat

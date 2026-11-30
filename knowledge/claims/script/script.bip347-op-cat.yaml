@@ -1,0 +1,102 @@
+id: script.bip347-op-cat
+statement: BIP 347 specifies OP_CAT for Tapscript as a soft fork that would redefine OP_SUCCESS126
+  (0x7e) to concatenate two stack values, failing if the result exceeds 520 bytes, with no change to
+  OP_CAT outside Tapscript. As of 30 November 2026 its status is Complete, and Bitcoin Core still
+  treats opcode 126 as OP_SUCCESS.
+kind: fact
+topics:
+  - script
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 347, OP_CAT in Tapscript
+    url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0347.mediawiki
+    locator: Specification
+    quote: This opcode would be activated via a soft fork by redefining the tapscript opcode OP_SUCCESS126
+    accessed: 2026-11-30
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 347, OP_CAT in Tapscript
+    url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0347.mediawiki
+    locator: Specification, size limit
+    quote: if a concatenated value would have a combined size greater than the maximum script element
+      size of 520 bytes
+    accessed: 2026-11-30
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 347, OP_CAT in Tapscript
+    url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0347.mediawiki
+    locator: Backwards Compatibility
+    quote: The only change would be to OP_CAT usage in tapscript
+    accessed: 2026-11-30
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/script.cpp, IsOpSuccess
+    url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/script.cpp
+    locator: IsOpSuccess
+    quote: return opcode == 80 || opcode == 98 || (opcode >= 126 && opcode <= 129) ||
+    accessed: 2026-11-30
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, OP_CAT
+    url: https://bitcoinops.org/en/topics/op_cat/
+    locator: Topic summary
+    quote: Both the original OP_CAT and the new proposals for it concatenate two elements on the stack
+      into a single element.
+    accessed: 2026-11-30
+    supports: partial
+checks:
+  - type: bip.field
+    bip: 347
+    field: Status
+    expect: Complete
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: afedb19cca4c3b40d89514fb0c66b0c20e4f5d62
+    path: src/script/script.cpp
+    text: (opcode >= 126 && opcode <= 129)
+    live: true
+first_seen:
+  time: 2026-11-30T01:18:45Z
+  height: 978136
+last_verified:
+  time: 2026-11-30T01:18:45Z
+  height: 978136
+  run: 2026-11-30-daily-script
+  method: quotes 5/5, code 2/2
+run: 2026-11-30-daily-script
+related:
+  - script.disabled-opcodes-2010
+  - script.op-success
+  - script.bip348-csfs
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: OP_CAT"
+    - "contested topic: script"
+  at: 2026-11-30T01:13:30Z
+  batch: 2026-11-30-evaluate-ff6f7a8c4b
+  checks:
+    - every quote and check confirmed again (quotes 5/5, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-11-30T01:18:45Z
+      height: 978136
+    run: 2026-11-30-daily-script
+    change: created
