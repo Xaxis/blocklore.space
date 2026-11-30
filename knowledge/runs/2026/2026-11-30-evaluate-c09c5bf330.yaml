@@ -1,0 +1,40 @@
+id: 2026-11-30-evaluate-c09c5bf330
+kind: review
+started:
+  time: 2026-11-30T00:57:38Z
+  height: 978135
+finished:
+  time: 2026-11-30T01:02:20Z
+  height: 978135
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 12 waiting claim(s): 2 published, 10 rejected, 0 held."
+read: []
+published:
+  - cryptography.ecdsa-nonce-must-be-secret-and-unbiased
+  - cryptography.bip340-aux-randomness
+revised: []
+rejected:
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: "rejected by the structural rules: independent sources, it has 1 (github.com/bitcoin)"
+  - statement: "(fees-and-mempool: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: "rejected by the structural rules: primary evidence, media and social sources never carry a
+      gated claim alone, independent sources, it has 1 (mprnews.org)"
+  - statement: "(p2p-network: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(fees-and-mempool: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: "rejected by the structural rules: independent sources, it has 1 (help.blockstream.com)"
+  - statement: "(software-supply-chain: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(cryptography: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(software-supply-chain: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said reject
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: "rejected by the structural rules: independent sources, it has 1 (help.blockstream.com)"
+gated: []
+open: []
+injections: []
