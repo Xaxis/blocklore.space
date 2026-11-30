@@ -952,15 +952,15 @@ test("a session runs batch after batch until nothing is due, as one session, and
       return { code: a.code, out: `RESULT: ${a.message}` };
     },
     decisions: async () => undefined,
-    framing: async () => ({ decided: 0, note: "" }),
+    framing: async () => ({ decided: 1, note: "debate map ctv: framing accept" }),
   });
   assert.equal(r.code, 0, r.message);
   const applies = locked.filter((a) => a[0] === "evaluate");
   assert.equal(applies.length, 2, "one apply per batch");
   assert.deepEqual(
-    locked.map((a) => a[0]),
-    ["evaluate", "evaluate", "ship"],
-    "shipping waits for the last batch",
+    locked.map((a) => a.slice(0, 2).join(" ")),
+    [`evaluate apply`, `evaluate apply`, "debates settle", "ship"],
+    "a decided map is settled under the lock after the batches, and shipping waits for both",
   );
   assert.equal(v.seen.length, 4, "two verifiers a batch");
   assert.equal(readPending().length, 0, "the queue drained");
@@ -976,6 +976,36 @@ test("a session runs batch after batch until nothing is due, as one session, and
     r.message,
     /^2 batches \(.+\): 2 to publish, 0 held, 0 rejected; stopped: nothing waits for the evaluator/,
   );
+});
+
+test("a session whose verifiers could not run reviews no debate map's framing", async () => {
+  reset();
+  const s = settings({ batchSize: 1 });
+  controlStore().saveSettings(s);
+  let framing = 0;
+  const { evaluateJob } = await import("../src/evaljob.ts");
+  const r = await evaluateJob({
+    evaluator: () =>
+      deps(async () => ({ ok: false, subtype: "error_during_execution" }) as never, { s }),
+    lock: (args) => {
+      if (args[0] !== "evaluate") return { code: 0, out: "RESULT: shipped" };
+      const a = ev.applyBatch(
+        args[2] as string,
+        NOW,
+        { commit: false, push: false },
+        s,
+        ev.evaluatorFiles(EVAL),
+      );
+      return { code: a.code, out: `RESULT: ${a.message}` };
+    },
+    decisions: async () => undefined,
+    framing: async () => {
+      framing++;
+      return { decided: 0, note: "" };
+    },
+  });
+  assert.match(r.message, /session ended error_during_execution/);
+  assert.equal(framing, 0, "the same verifiers are not trusted with a map");
 });
 
 test("without the subscription token, or with the owner deciding, nothing is evaluated", async () => {

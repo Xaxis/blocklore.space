@@ -186,6 +186,8 @@ export async function evaluateJob(
   let applied = 0;
   let code = 0;
   let stop = "";
+  /** Set when a batch shows the verifiers cannot be trusted or run now: no framing review then. */
+  let halted = false;
   feedNow(
     "evaluate",
     "The evaluator is checking waiting claims: sources again, the rules, two verifiers",
@@ -197,6 +199,7 @@ export async function evaluateJob(
       control.saveCurrent({ ...current, phase: "verify" });
       const r = await evaluateBatch(deps);
       say(r.message);
+      if (r.batch && (r.trouble || !r.publishing)) halted = true;
       let ok = false;
       if (r.batch) {
         batches.push(r.batch);
@@ -224,7 +227,8 @@ export async function evaluateJob(
       }
       say(`another batch: claims are still due and one fits in this session's minutes`);
     }
-    const framed = await j.framing(readSettings(), say);
+    const now = readSettings();
+    const framed = halted || now.paused ? { decided: 0, note: "" } : await j.framing(now, say);
     if (framed.note) notes.push(framed.note);
     if (framed.decided > 0) {
       control.saveCurrent({ ...current, phase: "publishing" });
