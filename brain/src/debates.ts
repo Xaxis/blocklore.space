@@ -13,7 +13,6 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import path from "node:path";
 import {
   type Claim,
-  canonicalJson,
   claimId,
   Debate,
   type DebateClaim,
