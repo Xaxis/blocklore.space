@@ -10,9 +10,8 @@
 //   daily     recheck the stalest claims, read every cited passage at its repository's head,
 //             snapshot when claims changed; then ship
 //   weekly    the retrieval bench (free), published to knowledge/bench.json; the security lab
-//             (Bitcoin Core's own tests in regtest under heavy, on the newest release of each
-//             maintained major, one after another, and the libsecp256k1 each ships, its own test
-//             programs); the review of the loop's week
+//             started in its own unit (each project's own tests on its newest releases, for hours,
+//             outside the tick lock: weeklyLab); the review of the loop's week
 //             that just ended (brain/src/loopreview.ts), private to var/loop/reviews/; then ship
 //   research  one research run on the agenda topic with the most open gaps (brain/src/plan.ts;
 //             paid). No timer: the daemon schedules research sessions as the owner set in the
@@ -24,14 +23,7 @@
 // Ship: commit the wire, push what the steps committed, and deploy when the live site is behind:
 // at once when claims, topics or snapshots changed, otherwise at most every 6 hours.
 import { execFileSync, spawnSync } from "node:child_process";
-import {
-  appendFileSync,
-  existsSync,
-  mkdirSync,
-  readdirSync,
-  readFileSync,
-  writeFileSync,
-} from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { Settings } from "@blocklore/core/control";
 import type { Activity } from "@blocklore/core/feed";
@@ -42,10 +34,12 @@ import { refreshBips, refreshCoreBips } from "./bips.ts";
 import { refreshBolts } from "./bolts.ts";
 import { refreshChainparams } from "./chainparams.ts";
 import { readSettings } from "./control.ts";
-import { KNOWLEDGE, ROOT, SITE, SITE_HEADERS, VAR } from "./env.ts";
+import { KNOWLEDGE, LAB_LOCK, ROOT, SITE, SITE_HEADERS } from "./env.ts";
 import { feedDone, feedEvent, feedNow } from "./feed.ts";
 import { commitAsOwner, takeInOrigin } from "./git.ts";
 import { ingest } from "./ingest.ts";
+import { lockHeld } from "./lock.ts";
+import { LOOP, recordStep } from "./looplog.ts";
 import { weeklyReview } from "./loopreview.ts";
 import { nostrChannelStep } from "./nostr.ts";
 import { nostrStep } from "./orangecheck.ts";
@@ -67,7 +61,6 @@ import { watch } from "./security/watches.ts";
 import { publishedIds } from "./session.ts";
 import { snapshot } from "./snapshot.ts";
 
-const LOOP = path.join(VAR, "loop");
 const STATE = path.join(LOOP, "state.json");
 const DEPLOY_EVERY_HOURS = 6;
 /** Paths whose change sends a deploy at once rather than on the 6-hour cadence. */
@@ -95,13 +88,8 @@ const writeState = (s: State) => {
   writeFileSync(STATE, `${JSON.stringify(s, null, 2)}\n`);
 };
 
-function record(tick: Tick, step: string, ok: boolean, ms: number, note = "") {
-  mkdirSync(LOOP, { recursive: true });
-  const at = new Date().toISOString();
-  const line = { at, tick, step, ok, ms, note: note.slice(0, 500) };
-  appendFileSync(path.join(LOOP, `${at.slice(0, 10)}.jsonl`), `${JSON.stringify(line)}\n`);
-  console.log(`[${tick}] ${ok ? "ok  " : "FAIL"} ${step} (${ms} ms)${note ? `: ${note}` : ""}`);
-}
+const record = (tick: Tick, step: string, ok: boolean, ms: number, note = "") =>
+  recordStep(tick, step, ok, ms, note);
 
 const git = (...args: string[]) =>
   execFileSync("git", args, { cwd: ROOT, encoding: "utf8", timeout: 120_000 }).trim();
@@ -360,7 +348,7 @@ function steps(tick: Tick): Step[] {
     case "weekly":
       return [
         ["bench", async () => quiet(await bench({ publish: true, commit: true }))],
-        ["lab", async () => quiet(await lab({ publish: true, commit: true, push: false }))],
+        ["lab", weeklyLab],
         ["review", async () => weeklyReview()],
         ["ship", ship],
       ];
@@ -406,6 +394,36 @@ export function tickSkip(t: Tick, s: Settings, force: boolean): string | null {
   if (s.paused) return "the owner paused the brain";
   if (t !== "research" && !s.ticks[t]) return `the owner turned the ${t} tick off`;
   return null;
+}
+
+export const LAB_UNIT = "blocklore-lab.service";
+
+/**
+ * Starts the week's lab in its own unit (tools/systemd/blocklore-lab.service). It tests releases
+ * for hours: run in this tick it held the tick lock all that time, so the hourly ticks waited, and
+ * on 2026-11-30 the unit's 4-hour limit killed it before it committed what had passed. In its own
+ * unit it takes the tick lock only to gate and commit each release (lab.ts, gateFinished), and
+ * logs "lab finished" on this tick's row. A checkout without that unit runs it here, as before.
+ */
+async function weeklyLab(): Promise<string> {
+  if (lockHeld(LAB_LOCK)) return "last week's lab is still running; it goes on";
+  const loaded = spawnSync(
+    "systemctl",
+    ["--user", "show", "-p", "LoadState", "--value", LAB_UNIT],
+    {
+      encoding: "utf8",
+      timeout: 10_000,
+    },
+  );
+  if (loaded.error || loaded.stdout.trim() !== "loaded")
+    return lab({ publish: true, commit: true, push: false });
+  const r = spawnSync("systemctl", ["--user", "start", "--no-block", LAB_UNIT], {
+    encoding: "utf8",
+    timeout: 30_000,
+  });
+  if (r.status !== 0)
+    throw new Error(`could not start ${LAB_UNIT}: ${(r.stderr ?? "").trim().slice(0, 300)}`);
+  return `started in ${LAB_UNIT}, outside the tick lock; each release publishes as it finishes`;
 }
 
 export async function tick(kind: string | undefined, force = false): Promise<number> {

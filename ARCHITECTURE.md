@@ -141,7 +141,7 @@ core reads the clock or randomness; time comes in as an argument.
 | `review` | when the owner decides, in the admin or the CLI | no | approves or rejects gated claims; the admin's decisions name each claim by the hash of what the owner saw |
 | `tick` | the timers' entry point (`tools/timers.sh`, systemd user units, one lock) | only `research` | hourly: ingest, BIP index, proof upgrades, pulling new reader suggestions, reader reports, the security watches that are due, the Nostr channel's notes while the owner has posting on; daily: recheck, snapshot; weekly: bench, published to `knowledge/bench.json`, the security lab on each maintained Core release and LND's newest, and the review of the loop's week that just ended (`review-loop`); research (by hand only): the topic `planResearch` picks from the gap map, with the gaps in its task; each then ships: commits the wire, pushes main, deploys at once when claims changed and otherwise at most every 6 hours. `var/loop/<day>.jsonl` records every step. Each tick skips when the owner paused the brain or turned it off in the admin. |
 | `watch` | hourly, each watch at its own cadence | no | `knowledge/security/watches.json`: the seven security watches (below); `knowledge/security/advisories.json` when the advisories watch reads (every advisory it knows, and up to 8 NVD records a run); `knowledge/chain/signaling.json` once the tip's difficulty period is read to the tip (the version bits); `var/security/blocks.json`, which also keeps every block's version in the tip's period and the one before |
-| `lab` | weekly, under `heavy`, each maintained Core release one after another, with the libsecp256k1 it ships, then LND's newest release, then LDK's, then Eclair's, then Core Lightning's | no | `knowledge/security/lab.json` (one run per release), or the embargo for a release where anything failed; `var/security/lab/<version>/`, `var/security/lab/lnd/<version>/`, `var/security/lab/go/`, `var/security/lab/ldk/<version>/`, `var/security/lab/rust/`, `var/security/lab/eclair/<version>/`, `var/security/lab/java/`, `var/security/lab/cln/<version>/`, `var/security/lab/cln-deps/` |
+| `lab` | weekly, in its own unit (`blocklore-lab.service`, which the weekly tick starts) outside the tick lock, each release gated and committed under that lock as it finishes; under `heavy`, each maintained Core release one after another, with the libsecp256k1 it ships, then LND's newest release, then LDK's, then Eclair's, then Core Lightning's | no | `knowledge/security/lab.json` (one run per release), or the embargo for a release where anything failed; `var/security/lab/<version>/`, `var/security/lab/lnd/<version>/`, `var/security/lab/go/`, `var/security/lab/ldk/<version>/`, `var/security/lab/rust/`, `var/security/lab/eclair/<version>/`, `var/security/lab/java/`, `var/security/lab/cln/<version>/`, `var/security/lab/cln-deps/` |
 | `embargo` | when the owner decides, in the admin or the CLI | no | releases or dismisses a finding the disclosure gate held in `var/embargo/` |
 | `daemon` | always (`blocklore-brain.service`) | no; it starts sessions | the control plane's devbox side (ADMIN.md): syncs with the site, applies the owner's signed commands, runs research `session`s on the owner's schedule (off, daily, continuous) as children, the model phase without the tick lock and publishing under it; `var/control/` |
 
@@ -362,7 +362,15 @@ and never publishes something that could be an undisclosed vulnerability.
   duration, mapped to threats; `lab.json` keeps up to 12 runs of each major. A release that cannot run (a failed download) does not stop the others. The test
   framework's ports start where nothing on the shared machine listens (`portBase`), so another
   project's server can not fail a test and hold a false finding. Readers see the run on the newest
-  release of each of the three newest majors it has (`labReleases`).
+  release of each of the three newest majors it has (`labReleases`). The weekly tick starts the
+  lab in its own unit (`tools/systemd/blocklore-lab.service`, `weeklyLab` in `brain/src/tick.ts`)
+  rather than running it: the lab takes hours, and inside the tick it held the tick lock all that
+  time, so the hourly ticks waited, and on 2026-11-30 the tick's 4-hour limit killed it before its
+  one commit. Now it tests without the tick lock and takes it only to gate and commit each release
+  as that release finishes (`gateFinished`, `brain lab gate`); a commit names every run the
+  committed `lab.json` lacks (`unpublishedRuns`), so one a stopped lab left is published by the
+  next. Its own lock (`var/loop/lab.lock`) keeps two labs apart, and its result is a "lab
+  finished" line on the weekly tick's row.
 - **LND in the lab** (`brain/src/security/lnd.ts`) follows Core's runs: LND's newest final
   release (`newestLndRelease`, never an rc), checked the way LND's own `scripts/verify-install.sh`
   does, with that script and `scripts/keys/` read from LND's repository at the release tag (a

@@ -1,5 +1,14 @@
 import assert from "node:assert/strict";
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { spawn } from "node:child_process";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { after, test } from "node:test";
@@ -12,6 +21,8 @@ process.env.BLOCKLORE_SECURITY_DIR = path.join(tmp, "security");
 process.env.BLOCKLORE_CONTROL_DIR = path.join(tmp, "control");
 process.env.BLOCKLORE_LAB_DIR = path.join(tmp, "lab");
 process.env.BLOCKLORE_LAB_FILE = path.join(tmp, "knowledge", "security", "lab.json");
+process.env.BLOCKLORE_TICK_LOCK = path.join(tmp, "loop", "tick.lock");
+process.env.BLOCKLORE_LOOP_DIR = path.join(tmp, "loop");
 after(() => rmSync(tmp, { recursive: true, force: true }));
 
 const lab = await import("../src/security/lab.ts");
@@ -701,4 +712,71 @@ test("a held run closes once a later verified run of its release passes what it 
   assert.ok(published.every((r) => r.tests.every((t) => t.ok)));
   // Again, nothing changes.
   assert.deepEqual(lab.supersedeLabHolds("2026-11-24T01:00:00Z", file), []);
+});
+
+test("in its own unit the lab gates each release under the tick lock, waiting while a tick holds it", async () => {
+  const file = labFile();
+  rmSync(file, { force: true });
+  const before = embargoFiles().length;
+  const write = (r: LabRun) => {
+    const f = path.join(tmp, `${r.version}-${r.at.replace(/:/g, "")}.json`);
+    writeFileSync(f, JSON.stringify(record(r)));
+    return f;
+  };
+  const opts = { publish: true, commit: false, push: false, lock: true };
+
+  // A tick holds the lock for two seconds: the gate waits for it, then publishes.
+  const lockFile = process.env.BLOCKLORE_TICK_LOCK as string;
+  mkdirSync(path.dirname(lockFile), { recursive: true });
+  const tick = spawn("flock", [lockFile, "sleep", "2"], { stdio: "ignore" });
+  await new Promise((r) => setTimeout(r, 300));
+  const t0 = Date.now();
+  const passing = run({ at: "2026-11-30T08:00:00Z", version: "30.5" });
+  const g = lab.gateFinished(record(passing), write(passing), opts);
+  assert.ok(Date.now() - t0 >= 1000, "the gate waited for the tick");
+  await new Promise((r) => tick.once("exit", r));
+  assert.deepEqual(g, { held: null, published: true });
+  const runs = Lab.parse(JSON.parse(readFileSync(file, "utf8"))).runs;
+  assert.deepEqual(
+    runs.map((r) => r.version),
+    ["30.5"],
+  );
+
+  // A failure is held in the child, and the lab hears which finding it became.
+  const failing = run({
+    at: "2026-11-30T09:00:00Z",
+    version: "27.2",
+    tests: [{ name: "feature_assumeutxo.py", ok: false, seconds: 2400 }],
+  });
+  const h = lab.gateFinished(record(failing), write(failing), opts);
+  assert.equal(h.published, false);
+  assert.match(h.held?.id ?? "", /^[0-9a-f]{16}$/);
+  assert.ok(h.held?.reasons.length);
+  assert.equal(embargoFiles().length, before + 1);
+
+  // A record the child cannot read fails that release, saying why.
+  assert.throws(
+    () => lab.gateFinished(record(passing), path.join(tmp, "missing.json"), opts),
+    /the gate under the tick lock failed \(exit 1\).*missing\.json/s,
+  );
+});
+
+test("a commit of lab.json names every run it publishes, including ones a stopped lab left", () => {
+  const committed = [run({ version: "32.1" }), run({ version: "31.3" })];
+  const left = run({ version: "30.5", at: "2026-11-30T06:00:00Z" });
+  const now = run({ version: "32.1", at: "2026-11-30T07:00:00Z" });
+  assert.deepEqual(
+    lab.unpublishedRuns([now, left, ...committed], committed).map((r) => `${r.version} ${r.at}`),
+    ["32.1 2026-11-30T07:00:00Z", "30.5 2026-11-30T06:00:00Z"],
+  );
+  assert.deepEqual(lab.unpublishedRuns(committed, committed), []);
+});
+
+test("the lab's one line counts what published, what was held and what passed unpublished", () => {
+  assert.equal(
+    lab.labSummary([{ result: "published" }, { result: "published" }, { result: "held" }]),
+    "3 releases: 2 published, 1 held for the owner",
+  );
+  assert.equal(lab.labSummary([{ result: "passed" }]), "1 release: 1 passed, not published");
+  assert.equal(lab.labSummary([]), "0 releases: none ran");
 });

@@ -31,7 +31,8 @@ import {
   WAITING,
 } from "./evaluator.ts";
 import { feedDone, feedNow } from "./feed.ts";
-import { runMinutes, underLock } from "./session.ts";
+import { underLock } from "./lock.ts";
+import { runMinutes } from "./session.ts";
 import { nowStamp } from "./store.ts";
 
 const last = (out: string) =>
@@ -69,7 +70,7 @@ export function stopAfter(i: {
 /** What a session runs on: the evaluator's own dependencies, the tick lock, Nostr. */
 export interface JobDeps {
   evaluator: (say: (text: string) => void) => EvaluatorDeps;
-  /** Runs a brain command under the tick lock (session.ts's underLock). */
+  /** Runs a brain command under the tick lock (lock.ts's underLock). */
   lock: (args: string[]) => { code: number; out: string };
   decisions: () => Promise<string | undefined>;
 }

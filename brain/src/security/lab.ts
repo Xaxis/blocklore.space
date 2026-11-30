@@ -100,6 +100,7 @@ import {
 import { loadStore } from "@blocklore/core/node";
 import { KNOWLEDGE, ROOT, VAR } from "../env.ts";
 import { commitAsOwner } from "../git.ts";
+import { underLock } from "../lock.ts";
 import {
   CLN_REPO,
   type ClnRecord,
@@ -146,6 +147,11 @@ export interface LabOptions {
   publish: boolean;
   commit: boolean;
   push: boolean;
+  /**
+   * The lab runs in its own unit (tools/systemd/blocklore-lab.service), outside the tick lock, so
+   * it takes that lock to gate and commit each release as it finishes (gateFinished).
+   */
+  lock?: boolean;
 }
 
 export const LAB_DIR = process.env.BLOCKLORE_LAB_DIR || path.join(VAR, "security", "lab");
@@ -486,6 +492,90 @@ export function gateRun(
   return { held: null, published: true };
 }
 
+/** What the gate decided on one finished run, as the lab reports it. */
+export interface Gated {
+  held: Pick<EmbargoItem, "id" | "reasons"> | null;
+  published: boolean;
+}
+
+/** The line `brain lab gate` ends with, which the lab reads back. */
+export const GATED = "lab gated: ";
+
+/**
+ * The disclosure gate on a finished run, whose record is already at `file`. Run inline (by hand,
+ * or by a tick without the lab's unit) the lab gates here. In its own unit it has tested for hours
+ * without the tick lock, so it takes that lock for this one release (`brain lab gate`), which
+ * gates and commits it; the hourly tick waits seconds at most and ships it.
+ */
+export function gateFinished(rec: LabRecord, file: string, opts: LabOptions): Gated {
+  if (!opts.lock) return gateRun(rec, { publish: opts.publish });
+  const r = underLock([
+    "lab",
+    "gate",
+    file,
+    ...(opts.publish ? [] : ["--no-publish"]),
+    ...(opts.commit ? ["--commit"] : []),
+  ]);
+  const said = r.out
+    .split("\n")
+    .findLast((l) => l.startsWith(GATED))
+    ?.slice(GATED.length);
+  if (r.code !== 0 || !said)
+    throw new Error(`the gate under the tick lock failed (exit ${r.code}): ${r.out.slice(-300)}`);
+  return JSON.parse(said) as Gated;
+}
+
+/**
+ * `brain lab gate <record> [--no-publish] [--commit]`, under the tick lock: the gate on one run the
+ * lab finished in its own unit, then a commit of what it published, on main only, as a tick would.
+ */
+export function labGate(file: string, opts: { publish: boolean; commit: boolean }): Gated {
+  const raw = JSON.parse(readFileSync(file, "utf8")) as LabRecord;
+  const rec: LabRecord = { ...raw, run: LabRun.parse(raw.run) };
+  if (opts.commit) {
+    const branch = execFileSync("git", ["rev-parse", "--abbrev-ref", "HEAD"], {
+      cwd: ROOT,
+      encoding: "utf8",
+    }).trim();
+    if (branch !== "main") throw new Error(`the checkout is on ${branch}, not main`);
+  }
+  const g = gateRun(rec, { publish: opts.publish });
+  if (g.published && opts.commit) commitLab(false);
+  return { held: g.held && { id: g.held.id, reasons: g.held.reasons }, published: g.published };
+}
+
+/**
+ * The runs in lab.json that the committed one lacks: what a commit of it publishes, named in its
+ * message. More than the release just finished when an earlier lab stopped before its commit.
+ */
+export function unpublishedRuns(now: readonly LabRun[], committed: readonly LabRun[]): LabRun[] {
+  const key = (r: LabRun) => `${r.project} ${r.version} ${r.at}`;
+  const had = new Set(committed.map(key));
+  return now.filter((r) => !had.has(key(r)));
+}
+
+/** Commits lab.json, naming every run it publishes. */
+function commitLab(push: boolean): void {
+  const rel = path.relative(ROOT, LAB_FILE());
+  const runs = (text: string) => Lab.parse(JSON.parse(text)).runs;
+  let committed: LabRun[] = [];
+  try {
+    committed = runs(execFileSync("git", ["show", `HEAD:${rel}`], { cwd: ROOT, encoding: "utf8" }));
+  } catch {
+    // the first run ever
+  }
+  const fresh = unpublishedRuns(runs(readFileSync(LAB_FILE(), "utf8")), committed);
+  const one = fresh.length === 1;
+  const done =
+    fresh.length > 0 &&
+    commitAsOwner(
+      [rel],
+      `Publish the lab's ${one ? "run" : "runs"} on ${labReleaseList(fresh)}, so readers on ${one ? "that release" : "each"} can see it still passes its own tests of the attacks and defenses the threat map lists.`,
+      push,
+    );
+  if (!done) console.log("lab: nothing to commit");
+}
+
 /**
  * Closes each held lab run that a later run of the same release has answered: verified, it passed
  * every test the held run failed, and everything else. The failure did not come back, so there is
@@ -776,7 +866,7 @@ const lsRemote = (repo: string) =>
  * cannot run (a download that fails, a runner that reports nothing) does not stop the others; the
  * lab fails at the end, naming it.
  */
-export async function lab(opts: LabOptions): Promise<number> {
+export async function lab(opts: LabOptions): Promise<string> {
   const triple = platformTriple();
   const projects = opts.projects?.length ? opts.projects : LAB_PROJECTS;
   const named = splitVersions(opts.versions ?? []);
@@ -852,22 +942,28 @@ export async function lab(opts: LabOptions): Promise<number> {
   const published = outcomes.filter((o) => o.result === "published");
   if (published.length) {
     console.log(`lab: published to ${path.relative(ROOT, LAB_FILE())}`);
-    if (opts.commit) {
-      const one = published.length === 1;
-      const committed = commitAsOwner(
-        [path.relative(ROOT, LAB_FILE())],
-        `Publish the lab's ${one ? "run" : "runs"} on ${labReleaseList(published)}, so readers on ${one ? "that release" : "each"} can see it still passes its own tests of the attacks and defenses the threat map lists.`,
-        opts.push,
-      );
-      if (!committed) console.log("lab: nothing to commit");
-    }
+    // In its own unit each release was committed as it finished (gateFinished).
+    if (opts.commit && !opts.lock) commitLab(opts.push);
   }
   const failed = outcomes.filter((o) => o.result === "error");
   if (failed.length)
     throw new Error(
       `the lab could not run ${failed.map((o) => `${labRelease(o)} (${o.note})`).join("; ")}`,
     );
-  return 0;
+  return labSummary(outcomes);
+}
+
+/** One line on a whole lab: how many releases published, were held, or passed unpublished. */
+export function labSummary(outcomes: readonly Pick<LabOutcome, "result">[]): string {
+  const n = (r: LabOutcome["result"]) => outcomes.filter((o) => o.result === r).length;
+  const parts = (
+    [
+      [n("published"), "published"],
+      [n("held"), "held for the owner"],
+      [n("passed"), "passed, not published"],
+    ] as const
+  ).flatMap(([k, what]) => (k ? [`${k} ${what}`] : []));
+  return `${outcomes.length} ${outcomes.length === 1 ? "release" : "releases"}: ${parts.join(", ") || "none ran"}`;
 }
 
 /**
@@ -933,7 +1029,7 @@ async function labLndRelease(
   const passed = run.tests.filter((t) => t.ok).length;
   if (r.verified) console.log(`lab: ${passed} of ${run.tests.length} passed in ${run.seconds} s`);
   else console.log("lab: the release did not verify; nothing was extracted or built");
-  const g = gateRun(rec, { publish: opts.publish });
+  const g = gateFinished(rec, path.join(runsDir, `${runId}.json`), opts);
   const outcome = {
     project,
     version,
@@ -1022,7 +1118,7 @@ async function labLdkRelease(
   const passed = run.tests.filter((t) => t.ok).length;
   if (r.verified) console.log(`lab: ${passed} of ${run.tests.length} passed in ${run.seconds} s`);
   else console.log("lab: the release did not verify; nothing was built");
-  const g = gateRun(rec, { publish: opts.publish });
+  const g = gateFinished(rec, path.join(runsDir, `${runId}.json`), opts);
   const outcome = {
     project,
     version,
@@ -1110,7 +1206,7 @@ async function labEclairRelease(
   const passed = run.tests.filter((t) => t.ok).length;
   if (r.verified) console.log(`lab: ${passed} of ${run.tests.length} passed in ${run.seconds} s`);
   else console.log("lab: the release did not verify; nothing was built");
-  const g = gateRun(rec, { publish: opts.publish });
+  const g = gateFinished(rec, path.join(runsDir, `${runId}.json`), opts);
   const outcome = {
     project,
     version,
@@ -1203,7 +1299,7 @@ async function labClnRelease(
   const passed = run.tests.filter((t) => t.ok).length;
   if (r.verified) console.log(`lab: ${passed} of ${run.tests.length} passed in ${run.seconds} s`);
   else console.log("lab: the release did not verify; nothing was extracted or built");
-  const g = gateRun(rec, { publish: opts.publish });
+  const g = gateFinished(rec, path.join(runsDir, `${runId}.json`), opts);
   const outcome = {
     project,
     version,
@@ -1261,7 +1357,7 @@ async function labCoreRelease(
       tail: "",
     };
     writeFileSync(path.join(runsDir, `${runId}.json`), `${JSON.stringify(rec, null, 2)}\n`);
-    const g = gateRun(rec, { publish: opts.publish });
+    const g = gateFinished(rec, path.join(runsDir, `${runId}.json`), opts);
     console.log(`lab: the release did not verify; held privately for the owner (${g.held?.id})`);
     return {
       project: "bitcoin-core",
@@ -1372,7 +1468,7 @@ async function labCoreRelease(
     `lab: ${passed} of ${run.tests.length} passed in ${run.seconds} s${code === null ? "" : ` (runner exit ${code})`}${parsed.skipped.length ? `; skipped: ${parsed.skipped.join(", ")}` : ""}`,
   );
 
-  const g = gateRun(rec, { publish: opts.publish });
+  const g = gateFinished(rec, path.join(runsDir, `${runId}.json`), opts);
   const outcome = {
     project: "bitcoin-core" as const,
     version,

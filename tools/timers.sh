@@ -14,6 +14,8 @@ root="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 units="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
 timers=(blocklore-tick-hourly.timer blocklore-tick-daily.timer blocklore-tick-weekly.timer)
 daemon=blocklore-brain.service
+# The security lab: no timer; the weekly tick starts it (brain/src/tick.ts, weeklyLab).
+lab=blocklore-lab.service
 # The research timer before the daemon scheduled research; removed on install.
 retired=blocklore-tick-research.timer
 
@@ -40,6 +42,8 @@ case "${1:-}" in
     systemctl --user list-timers --all 'blocklore-*' --no-pager
     echo
     systemctl --user status "$daemon" --no-pager --lines 5 || true
+    echo
+    systemctl --user status "$lab" --no-pager --lines 3 || true
     log="$root/var/loop/$(date -u +%F).jsonl"
     if [[ -f "$log" ]]; then
       echo
@@ -49,6 +53,7 @@ case "${1:-}" in
     ;;
   uninstall)
     systemctl --user disable --now "${timers[@]}" "$daemon" "$retired" >/dev/null 2>&1 || true
+    systemctl --user stop "$lab" >/dev/null 2>&1 || true
     rm -f "$units"/blocklore-*
     systemctl --user daemon-reload
     echo "removed every blocklore-* unit"

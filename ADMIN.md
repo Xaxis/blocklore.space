@@ -201,7 +201,9 @@ wrote into the review queue failed every sync of the old daemon until it was res
   billed per token; the plan's usage is shared with the owner's other Claude use. The role sees
   only that one secret.
 - **The ticks** (hourly, daily, weekly) stay systemd timers; each reads the settings first and
-  skips when the owner paused the brain or turned that tick off.
+  skips when the owner paused the brain or turned that tick off. The weekly tick starts the
+  security lab in its own unit, so the hours it tests never hold up the other ticks; the status
+  line says when it is running.
 
 State lives in `var/control/` on the devbox: `settings.json`, `seen.json` (applied command ids),
 `results.jsonl`, `jobs.json` (queued work), `live.jsonl` (the current session's events).

@@ -4,14 +4,18 @@
 //   pnpm brain lab [--version X.Y,0.X.Y-beta,ldk:0.X.Y,eclair:0.X.Y,cln:YY.MM.N]
 //                  [--project core|lnd|ldk|eclair|cln] [--jobs N]
 //                  [--tests a.py,secp256k1/tests,lnd/sweep,ldk/ln/monitor_tests,eclair/router,
-//                  cln/penalties] [--no-publish] [--commit] [--push]
+//                  cln/penalties] [--no-publish] [--commit] [--push] [--lock]
 //                                        the newest release of each maintained Core major, LND's
 //                                        newest, LDK's newest, Eclair's newest and Core
 //                                        Lightning's newest, or the ones named, or one project's:
 //                                        Core's functional tests and libsecp256k1's programs,
 //                                        LND's packages' unit tests, LDK's modules' and Eclair's
 //                                        suite groups' tests, Core Lightning's groups of unit
-//                                        test programs
+//                                        test programs. --lock: run outside the tick lock, as
+//                                        tools/systemd/blocklore-lab.service does, taking it to
+//                                        gate and commit each release, and log how it went
+//   pnpm brain lab gate <record.json> [--no-publish] [--commit]   that one release's gate, under
+//                                        the tick lock (the lab in its own unit runs it)
 //   pnpm brain embargo [list | show <id> | release <id> | dismiss <id>]
 //   pnpm brain advisories [--nvd N | --nvd all] [--commit] [--push]   every advisory matched to
 //                                         the threats, and the threat map's CVE ids against NVD
@@ -19,11 +23,12 @@ import path from "node:path";
 import { LAB_PROJECTS, type LabProject } from "@blocklore/core";
 import { ROOT } from "../env.ts";
 import { commitAsOwner } from "../git.ts";
+import { recordStep } from "../looplog.ts";
 import { advisoriesCommand, NVD_PER_RUN } from "./advisorylog.ts";
 import { type Decision, decide, listEmbargo, readItem } from "./embargo.ts";
 // Each kind registers how a release works when its module loads.
 import "./gate.ts";
-import { LAB_FILE, lab } from "./lab.ts";
+import { GATED, LAB_FILE, lab, labGate } from "./lab.ts";
 import { watch } from "./watches.ts";
 
 /**
@@ -63,8 +68,15 @@ export function securityCommands(
         commit: has("--commit"),
         push: has("--push"),
       }),
-    lab: () =>
-      lab({
+    lab: async () => {
+      if (args[0] === "gate") {
+        const file = args[1];
+        if (!file) throw new Error("usage: brain lab gate <record.json> [--no-publish] [--commit]");
+        const g = labGate(file, { publish: !has("--no-publish"), commit: has("--commit") });
+        console.log(`${GATED}${JSON.stringify(g)}`);
+        return 0;
+      }
+      const opts = {
         versions: opt("--version")?.split(","),
         projects: labProjects(opt("--project")),
         jobs: opt("--jobs") ? Number(opt("--jobs")) : undefined,
@@ -72,7 +84,23 @@ export function securityCommands(
         publish: !has("--no-publish"),
         commit: has("--commit"),
         push: has("--push"),
-      }),
+        lock: has("--lock"),
+      };
+      if (!opts.lock) {
+        console.log(`lab: ${await lab(opts)}`);
+        return 0;
+      }
+      // In its own unit, which the weekly tick started: the weekly row shows how it went.
+      const started = Date.now();
+      try {
+        const note = await lab(opts);
+        recordStep("weekly", "lab finished", true, Date.now() - started, note);
+        return 0;
+      } catch (e) {
+        recordStep("weekly", "lab finished", false, Date.now() - started, (e as Error).message);
+        throw e;
+      }
+    },
     embargo: () => embargoCommand(args),
     advisories: () => {
       const n = opt("--nvd");

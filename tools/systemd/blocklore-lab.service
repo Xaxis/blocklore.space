@@ -1,0 +1,16 @@
+# The security lab (brain/src/security/lab.ts), which the weekly tick starts. It tests each
+# project's releases for hours, so it runs outside the tick lock and the hourly tick goes on; it
+# takes that lock only to gate and commit each release as it finishes. Its own lock keeps two labs
+# from overlapping. Installed by tools/timers.sh, which fills in @ROOT@ and @PATH@; no timer.
+[Unit]
+Description=Blocklore brain, the security lab
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=@ROOT@
+Environment=PATH=@PATH@
+ExecStart=/usr/bin/flock -n @ROOT@/var/loop/lab.lock pnpm -s brain lab --lock --commit
+TimeoutStartSec=20h
+Nice=10

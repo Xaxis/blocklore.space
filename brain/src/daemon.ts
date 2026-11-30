@@ -7,7 +7,7 @@
 // Quick commands (ping, settings, lessons, stopping a session) apply in this process. Long ones run
 // one at a time as `brain job <id>` children, so the sync and the live feed keep going during an
 // hour-long research session.
-import { type ChildProcess, execFileSync, spawn, spawnSync } from "node:child_process";
+import { type ChildProcess, execFileSync, spawn } from "node:child_process";
 import { mkdirSync, rmSync } from "node:fs";
 import { hostname } from "node:os";
 import path from "node:path";
@@ -44,10 +44,11 @@ import {
   newId,
   removeLesson,
 } from "./control.ts";
-import { ROOT, SITE, SITE_HEADERS, TICK_LOCK } from "./env.ts";
+import { LAB_LOCK, ROOT, SITE, SITE_HEADERS, TICK_LOCK } from "./env.ts";
 import { evaluatorSignature, evaluatorView, evaluatorWanted } from "./evaluator.ts";
 import { buildFeed } from "./feed.ts";
 import { LONG, needsLock } from "./jobs.ts";
+import { lockHeld } from "./lock.ts";
 import { latestLoopReview, loopReviewStamp } from "./loopreview.ts";
 import { channelLogStamp, channelState, nostrView } from "./nostr.ts";
 import { publisherState } from "./orangecheck.ts";
@@ -675,9 +676,6 @@ export async function daemon(opts: { cycles?: number } = {}): Promise<number> {
     return { decision: d, runsToday };
   };
 
-  const lockHeld = () =>
-    spawnSync("flock", ["-n", "-E", "75", TICK_LOCK, "true"], { timeout: 3000 }).status === 75;
-
   const buildState = (sched: {
     decision: { at: string | null; why: string };
     runsToday: number;
@@ -719,10 +717,17 @@ export async function daemon(opts: { cycles?: number } = {}): Promise<number> {
         since: running.job.started ?? started,
         run: kind === "research" ? (cur?.run ?? null) : null,
       };
-    } else if (lockHeld())
+    } else if (lockHeld(TICK_LOCK))
       activity = {
         kind: "tick",
         label: "a scheduled tick is running",
+        since: now.toISOString(),
+        run: null,
+      };
+    else if (lockHeld(LAB_LOCK))
+      activity = {
+        kind: "tick",
+        label: "the security lab is testing this week's releases; ticks and sessions go on",
         since: now.toISOString(),
         run: null,
       };

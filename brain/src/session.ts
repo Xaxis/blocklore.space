@@ -6,15 +6,15 @@
 //
 // Exit 0 when the session ran, 1 when it failed, 3 when there was nothing to research (every
 // agenda topic waits for review); the daemon backs off an hour on 3.
-import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import type { RunSummary } from "@blocklore/core/control";
 import { parse } from "yaml";
 import { usageLedger } from "./agent.ts";
 import { controlStore, readSettings } from "./control.ts";
-import { ROOT, TICK_LOCK } from "./env.ts";
+import { ROOT } from "./env.ts";
 import { feedDone, feedEvent, feedNow, publicTopic } from "./feed.ts";
+import { underLock } from "./lock.ts";
 import {
   type AskedQuestion,
   currentPlanInput,
@@ -29,25 +29,6 @@ import { markResearched, type ReportTarget } from "./reports.ts";
 import { agenda, researchRun } from "./research.ts";
 
 export const NOTHING_TO_RESEARCH = 3;
-
-/** Runs a brain command under the tick lock, waiting up to an hour for it, as the timers do. */
-export function underLock(args: string[]): { code: number; out: string } {
-  mkdirSync(path.dirname(TICK_LOCK), { recursive: true });
-  const r = spawnSync(
-    "flock",
-    [
-      "-w",
-      "3600",
-      TICK_LOCK,
-      process.execPath,
-      "--env-file-if-exists=.env",
-      "brain/cli.ts",
-      ...args,
-    ],
-    { cwd: ROOT, encoding: "utf8", timeout: 2 * 3600_000, env: process.env },
-  );
-  return { code: r.status ?? 1, out: `${r.stdout ?? ""}${r.stderr ?? ""}`.trim() };
-}
 
 /** The ids of the claims a published run log says it published or revised. */
 export function publishedIds(runId: string): string[] {

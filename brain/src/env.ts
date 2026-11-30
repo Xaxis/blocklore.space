@@ -26,7 +26,9 @@ export const CHAIN_DIR = path.join(VAR, "chain");
 /** The daemon's and the admin's state on the devbox (ADMIN.md): settings, jobs, results, live. */
 export const CONTROL_DIR = process.env.BLOCKLORE_CONTROL_DIR || path.join(VAR, "control");
 /** The one lock every tick, publish, review and ship takes, so git work never overlaps. */
-export const TICK_LOCK = path.join(VAR, "loop", "tick.lock");
+export const TICK_LOCK = process.env.BLOCKLORE_TICK_LOCK || path.join(VAR, "loop", "tick.lock");
+/** The security lab's own lock: it runs for hours outside the tick lock, one lab at a time. */
+export const LAB_LOCK = process.env.BLOCKLORE_LAB_LOCK || path.join(VAR, "loop", "lab.lock");
 /** The live site the loop ships to and the daemon syncs with. */
 export const SITE = process.env.BLOCKLORE_SITE || "https://blocklore.vercel.app";
 
