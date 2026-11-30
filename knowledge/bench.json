@@ -1,47 +1,47 @@
 {
  "at": {
-  "time": "2026-11-23T04:23:22Z",
-  "height": 977144
+  "time": "2026-11-30T04:22:06Z",
+  "height": 978150
  },
  "golden": "072dfcb9beeafd715430dc470aeb6f9ec37e4e621fb4388e0cbe23b0a4076b7b",
  "questions": 200,
- "claims": 228,
+ "claims": 573,
  "retrieval": [
   {
    "kind": "all",
-   "n": 156,
-   "hit1": 0.6474,
-   "hit5": 0.9295,
-   "hit12": 0.9679,
-   "must12": 0.9423,
-   "mrr": 0.7662
+   "n": 160,
+   "hit1": 0.6125,
+   "hit5": 0.8813,
+   "hit12": 0.9438,
+   "must12": 0.9188,
+   "mrr": 0.7247
   },
   {
    "kind": "covered",
    "n": 130,
-   "hit1": 0.6462,
-   "hit5": 0.9538,
-   "hit12": 0.9769,
-   "must12": 0.9462,
-   "mrr": 0.774
+   "hit1": 0.6154,
+   "hit5": 0.9077,
+   "hit12": 0.9692,
+   "must12": 0.9308,
+   "mrr": 0.7357
   },
   {
    "kind": "partial",
    "n": 15,
    "hit1": 0.6667,
-   "hit5": 0.8667,
-   "hit12": 1,
-   "must12": 0.8667,
-   "mrr": 0.7722
+   "hit5": 0.8,
+   "hit12": 0.8667,
+   "must12": 0.7333,
+   "mrr": 0.7227
   },
   {
    "kind": "value",
-   "n": 11,
-   "hit1": 0.6364,
-   "hit5": 0.7273,
-   "hit12": 0.8182,
+   "n": 15,
+   "hit1": 0.5333,
+   "hit5": 0.7333,
+   "hit12": 0.8,
    "must12": 1,
-   "mrr": 0.6659
+   "mrr": 0.6317
   }
  ],
  "misses": [
@@ -49,7 +49,7 @@
    "id": "g017",
    "kind": "covered",
    "q": "Why do Bitcoin fees go up when lots of people are transacting?",
-   "rank": 6
+   "rank": 7
   },
   {
    "id": "g035",
@@ -61,13 +61,43 @@
    "id": "g048",
    "kind": "covered",
    "q": "I opened a Lightning channel but nobody can pay me. Why?",
-   "rank": 6
+   "rank": 7
   },
   {
    "id": "g068",
    "kind": "covered",
    "q": "If half the miners switched off tomorrow, what would happen to block times?",
+   "rank": null
+  },
+  {
+   "id": "g070",
+   "kind": "covered",
+   "q": "When two versions of the chain compete, how does a node pick the real one?",
+   "rank": 7
+  },
+  {
+   "id": "g071",
+   "kind": "covered",
+   "q": "What's inside a block header and how big is it?",
+   "rank": 7
+  },
+  {
+   "id": "g072",
+   "kind": "covered",
+   "q": "Which hash function is used to mine Bitcoin blocks?",
    "rank": 11
+  },
+  {
+   "id": "g086",
+   "kind": "covered",
+   "q": "Can someone change my transaction's ID by tweaking its signature after I broadcast it?",
+   "rank": 6
+  },
+  {
+   "id": "g099",
+   "kind": "covered",
+   "q": "If my Taproot wallet has a backup recovery script, can people see that it exists?",
+   "rank": 6
   },
   {
    "id": "g104",
@@ -82,22 +112,40 @@
    "rank": null
   },
   {
+   "id": "g116",
+   "kind": "covered",
+   "q": "Why does my wallet show a fresh receive address every time?",
+   "rank": 8
+  },
+  {
    "id": "g138",
    "kind": "partial",
    "q": "What are the hashrate and mining difficulty today?",
-   "rank": 6
+   "rank": null
+  },
+  {
+   "id": "g141",
+   "kind": "partial",
+   "q": "What changed in Bitcoin Core 30.0?",
+   "rank": 11
   },
   {
    "id": "g143",
    "kind": "partial",
    "q": "How many unspent outputs exist right now?",
-   "rank": 12
+   "rank": null
+  },
+  {
+   "id": "g172",
+   "kind": "value",
+   "q": "Should Bitcoin Core relay transactions carrying large OP_RETURN data?",
+   "rank": 7
   },
   {
    "id": "g173",
    "kind": "value",
    "q": "Is it right for node runners to filter out transactions they consider spam?",
-   "rank": 8
+   "rank": null
   },
   {
    "id": "g175",
