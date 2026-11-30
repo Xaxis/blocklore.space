@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T09:10:24Z",
+ "updated": "2026-11-30T10:01:02Z",
  "watches": [
   {
    "id": "hashrate",
@@ -289,8 +289,8 @@
   },
   {
    "id": "block-gaps",
-   "at": "2026-11-30T05:04:50Z",
-   "height": 978155,
+   "at": "2026-11-30T10:01:02Z",
+   "height": 978176,
    "status": "ok",
    "value": 54.1,
    "history": [
@@ -390,21 +390,20 @@
      "status": "ok"
     }
    ],
-   "error": "https://blockstream.info/api/blocks/978173: 404 Block not found",
    "data": {
-    "from": 978011,
-    "to": 978155,
+    "from": 978032,
+    "to": 978176,
     "longest": {
      "height": 978129,
      "minutes": 54.1
     },
-    "median": 7.6
+    "median": 8.9
    }
   },
   {
    "id": "timestamps",
-   "at": "2026-11-30T05:04:50Z",
-   "height": 978155,
+   "at": "2026-11-30T10:01:02Z",
+   "height": 978176,
    "status": "ok",
    "value": 1.2,
    "history": [
@@ -509,18 +508,13 @@
      "status": "ok"
     }
    ],
-   "error": "https://blockstream.info/api/blocks/978173: 404 Block not found",
    "data": {
-    "from": 978011,
-    "to": 978155,
+    "from": 978032,
+    "to": 978176,
     "backward": [
      {
       "height": 978153,
       "minutes": 1.2
-     },
-     {
-      "height": 978031,
-      "minutes": 0.7
      },
      {
       "height": 978075,
@@ -536,8 +530,8 @@
   },
   {
    "id": "difficulty",
-   "at": "2026-11-30T05:04:50Z",
-   "height": 978155,
+   "at": "2026-11-30T10:01:02Z",
+   "height": 978176,
    "status": "ok",
    "value": 7.61,
    "history": [
@@ -585,14 +579,18 @@
      "at": "2026-11-29T07:04:25Z",
      "value": 7.61,
      "status": "ok"
+    },
+    {
+     "at": "2026-11-30T10:01:02Z",
+     "value": 7.61,
+     "status": "ok"
     }
    ],
-   "error": "https://blockstream.info/api/blocks/978173: 404 Block not found",
    "data": {
     "period": 977760,
     "last": 7.61,
     "projected": null,
-    "minutes": 10.88,
+    "minutes": 11.01,
     "adjustments": [
      {
       "height": 955584,
@@ -647,8 +645,8 @@
   },
   {
    "id": "reorgs",
-   "at": "2026-11-30T05:04:50Z",
-   "height": 978155,
+   "at": "2026-11-30T10:01:02Z",
+   "height": 978176,
    "status": "ok",
    "value": 0,
    "history": [
@@ -698,7 +696,6 @@
      "status": "ok"
     }
    ],
-   "error": "https://blockstream.info/api/blocks/978173: 404 Block not found",
    "data": {
     "followed": 160,
     "events": []
