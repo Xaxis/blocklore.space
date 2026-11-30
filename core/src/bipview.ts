@@ -1,23 +1,25 @@
 // One BIP as Blocklore can show it from its own record: the index entry at the commit it was read
 // at, the changes the brain has seen to that entry, the published claims that cite the BIP's text
-// grouped by topic and depth, the code and pull requests those claims cite, and what Bitcoin
-// Core's own list of the BIPs it implements (doc/bips.md) says of it, in Core's words. Nothing here
-// is written about a BIP; every field is the index's, Core's or a published claim's. Pure: the compiled
-// bundle comes in as an argument.
+// grouped by topic and depth, the code and pull requests those claims cite, and what each
+// implementation's own list of the BIPs it implements (doc/bips.md: Bitcoin Core's, Bitcoin
+// Knots') says of it, in that project's words. Nothing here is written about a BIP; every field is
+// the index's, a project's or a published claim's. Pure: the compiled bundle comes in as an argument.
 import {
+  BIP_LIST_IDS,
+  BIP_LISTS,
   type BipChange,
   type BipEntry,
   type BipIndex,
+  type BipListId,
   type Claim,
-  type CoreBipChange,
-  type CoreBips,
   DEPTHS,
   type Depth,
+  type ImplBipChange,
+  type ImplBips,
   type Stamp,
 } from "./schema.ts";
 
 const BIPS_REPO = "https://github.com/bitcoin/bips/blob";
-const CORE_REPO = "https://github.com/bitcoin/bitcoin";
 
 /** The BIP a source's link points into (bitcoin/bips' `bip-NNNN.mediawiki` or `.md`), or null. */
 export function bipOf(url: string | undefined): number | null {
@@ -76,49 +78,56 @@ export interface BipView {
   marks: Record<string, ClaimMark[]>;
   /** Code and pull requests that claims citing the BIP cite; nothing without such a claim. */
   implementations: BipImplementation[];
-  /** What Bitcoin Core's doc/bips.md says of the BIP, or null when it does not name it. */
-  core: BipInCore | null;
+  /** What each implementation's doc/bips.md says of the BIP, or null where it does not name it. */
+  lists: Record<BipListId, BipInList | null>;
 }
 
-/** Bitcoin Core's own entry for a BIP, as doc/bips.md states it at `commit`. */
-export interface BipInCore {
-  /** Core's words; an entry may cover several BIPs, as Taproot's covers 340, 341 and 342. */
+/** One implementation's own entry for a BIP, as its doc/bips.md states it at `commit`. */
+export interface BipInList {
+  /** The project's words; an entry may cover several BIPs, as Taproot's covers 340, 341 and 342. */
   text: string;
   /** The other BIPs the same entry names. */
   with: number[];
-  /** The first version the entry names, as Core writes it. */
+  /** The first version the entry names, as the project writes it. */
   since: string | null;
-  prs: { n: number; url: string }[];
+  /** Each pull request the entry links, in bitcoin/bitcoin or the project's own repository. */
+  prs: { n: number; repo: string; url: string }[];
   commit: string;
   read: Stamp;
   /** The entry's line in doc/bips.md at `commit`. */
   url: string;
-  /** Every change the brain has seen to Core's words for this BIP, oldest first. */
-  history: CoreBipChange[];
+  /** Every change the brain has seen to the project's words for this BIP, oldest first. */
+  history: ImplBipChange[];
 }
 
-/** BIP `n` in Core's list, or null. A BIP named by two entries shows the first. */
-export function bipInCore(list: CoreBips | null | undefined, n: number): BipInCore | null {
-  if (!list) return null;
-  const e = list.entries.find((x) => x.bips.includes(n));
-  const history = list.changes.filter((c) => c.n === n);
-  if (!e) return null;
+/** BIP `n` in implementation `id`'s list, or null. A BIP named by two entries shows the first. */
+export function bipInList(
+  id: BipListId,
+  list: ImplBips | null | undefined,
+  n: number,
+): BipInList | null {
+  const e = list?.entries.find((x) => x.bips.includes(n));
+  if (!list || !e) return null;
+  const at = `https://github.com/${BIP_LISTS[id].repo}`;
   return {
     text: e.text,
     with: e.bips.filter((x) => x !== n),
     since: e.since ?? null,
-    prs: e.prs.map((p) => ({ n: p, url: `${CORE_REPO}/pull/${p}` })),
+    prs: e.prs.map((p) => {
+      const { repo, n: pr } = typeof p === "number" ? { repo: "bitcoin/bitcoin", n: p } : p;
+      return { n: pr, repo, url: `https://github.com/${repo}/pull/${pr}` };
+    }),
     commit: list.commit,
     read: list.read,
-    url: `${CORE_REPO}/blob/${list.commit}/doc/bips.md#L${e.line}`,
-    history,
+    url: `${at}/blob/${list.commit}/doc/bips.md#L${e.line}`,
+    history: list.changes.filter((c) => c.n === n),
   };
 }
 
 /** What bipView reads from the compiled bundle. */
 export interface BipViewInput {
   bips: BipIndex | null;
-  coreBips?: CoreBips | null;
+  bipLists?: Partial<Record<BipListId, ImplBips | null>>;
   bipCitations: Record<number, string[]>;
   claims: Record<string, Claim>;
   topics: { slug: string; title: string; sections: { claims: string[] }[] }[];
@@ -245,6 +254,8 @@ export function bipView(b: BipViewInput, n: number): BipView | null {
       .sort((x, y) => x.c.at.time.localeCompare(y.c.at.time) || x.i - y.i)
       .map(({ c }) => c),
     ...g,
-    core: bipInCore(b.coreBips, n),
+    lists: Object.fromEntries(
+      BIP_LIST_IDS.map((id) => [id, bipInList(id, b.bipLists?.[id], n)]),
+    ) as BipView["lists"],
   };
 }

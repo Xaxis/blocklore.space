@@ -1,17 +1,21 @@
 // The BIP index: bitcoin/bips README.mediawiki read at the repository's head commit, parsed into
 // knowledge/bips.json, and diffed against the last reading so every status change is kept with the
-// commit and block it was first seen at. Beside it, Bitcoin Core's own list of the BIPs it
-// implements (doc/bips.md in bitcoin/bitcoin) into knowledge/core-bips.json the same way.
-// Deterministic: no model reads or writes either.
+// commit and block it was first seen at. Beside it, each implementation's own list of the BIPs it
+// implements (doc/bips.md: Bitcoin Core's in bitcoin/bitcoin, Bitcoin Knots' in
+// bitcoinknots/bitcoin) into its own file under knowledge/ the same way (core's BIP_LISTS).
+// Deterministic: no model reads or writes any of them.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import {
+  BIP_LISTS,
   type BipChange,
   type BipEntry,
   BipIndex,
-  type CoreBipChange,
-  type CoreBipEntry,
-  CoreBips,
+  type BipListId,
+  type ImplBipChange,
+  type ImplBipEntry,
+  ImplBips,
+  type ListedPr,
   undash,
 } from "@blocklore/core";
 import { type ChainSource, chainSource } from "./chain.ts";
@@ -21,7 +25,6 @@ import { get } from "./http.ts";
 import { nowStamp } from "./store.ts";
 
 export const BIPS_FILE = path.join(ROOT, "knowledge", "bips.json");
-export const CORE_BIPS_FILE = path.join(ROOT, "knowledge", "core-bips.json");
 
 const cell = (line: string) => line.replace(/^\|\s?/, "").trim();
 
@@ -142,18 +145,21 @@ export async function refreshBips(
 }
 
 // ---------------------------------------------------------------------------------------------
-// Bitcoin Core's doc/bips.md
+// An implementation's doc/bips.md (Bitcoin Core's, Bitcoin Knots'; the same format)
 
 const BIP_LINK =
   /\[`(?:BIP )?\d+`\]\(https:\/\/github\.com\/bitcoin\/bips\/blob\/[^/)]+\/bip-(\d{4})\.(?:mediawiki|md)\)/g;
 const HEAD = new RegExp(`^\\* ((?:${BIP_LINK.source}\\s*)+):?\\s*(.*)$`);
+/** A release as a list writes it: Core's "v0.21.0", "0.13.0", "v0.10.0rc1"; Knots' "v28.1.knots20250301". */
+const VERSION = /v?\d+(?:\.\d+)*(?:rc\d+)?(?:\.knots\d{8})?/.source;
 
 /** Markdown inline text as plain words: links to their text, emphasis and code marks dropped. */
 function plain(md: string): string {
   return undash(
     md
       .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
-      .replace(/\*\*([^*]+)\*\*/g, "$1")
+      // Bold closed with one star, as Knots' "**v0.13.2.knots20161221*", is still bold.
+      .replace(/\*\*([^*]+)\*\*?/g, "$1")
       .replace(/\*([^*]+)\*/g, "$1")
       .replace(/`([^`]*)`/g, "$1")
       .replace(/\s+/g, " ")
@@ -162,14 +168,15 @@ function plain(md: string): string {
 }
 
 /**
- * Bitcoin Core's doc/bips.md as entries: each top-level bullet with the BIPs its links name (a
+ * An implementation's doc/bips.md as entries: each top-level bullet with the BIPs its links name (a
  * bullet may name several, as Taproot's names 340, 341 and 342), its words, the first version it
- * names in bold, the pull requests it links and the line it starts on. A bullet that names no BIP
- * is an error, so a change of format stops the reading instead of losing entries silently.
+ * names in bold, the pull requests it links in bitcoin/bitcoin or `repo` (the list's own) and the
+ * line it starts on. A bullet that names no BIP is an error, so a change of format stops the
+ * reading instead of losing entries silently.
  */
-export function parseCoreBips(md: string): CoreBipEntry[] {
+export function parseBipList(md: string, repo: string): ImplBipEntry[] {
   const lines = md.split("\n");
-  const out: CoreBipEntry[] = [];
+  const out: ImplBipEntry[] = [];
   for (let i = 0; i < lines.length; i++) {
     if (!lines[i]?.startsWith("* ")) continue;
     const start = i;
@@ -179,40 +186,44 @@ export function parseCoreBips(md: string): CoreBipEntry[] {
     const joined = parts.join(" ");
     const head = HEAD.exec(joined);
     if (!head)
-      throw new Error(`doc/bips.md line ${start + 1} names no BIP: ${joined.slice(0, 120)}`);
+      throw new Error(
+        `${repo} doc/bips.md line ${start + 1} names no BIP: ${joined.slice(0, 120)}`,
+      );
     const bips = [...(head[1] as string).matchAll(BIP_LINK)].map((m) => Number(m[1]));
     const rest = head[head.length - 1] as string;
-    const since = /\*\*(v?\d+(?:\.\d+)*(?:rc\d+)?)\*\*/.exec(rest)?.[1];
-    const prs = [
-      ...new Set(
-        [...rest.matchAll(/https:\/\/github\.com\/bitcoin\/bitcoin\/pull\/(\d+)/g)].map((m) =>
-          Number(m[1]),
-        ),
-      ),
-    ];
+    const since = new RegExp(`\\*\\*(${VERSION})\\*`).exec(rest)?.[1];
+    const prs: ListedPr[] = [];
+    const seen = new Set<string>();
+    for (const [, r, num] of rest.matchAll(
+      /https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/pull\/(\d+)/g,
+    )) {
+      if ((r !== "bitcoin/bitcoin" && r !== repo) || seen.has(`${r}#${num}`)) continue;
+      seen.add(`${r}#${num}`);
+      prs.push(r === "bitcoin/bitcoin" ? Number(num) : { repo: r as string, n: Number(num) });
+    }
     out.push({ bips, text: plain(rest), ...(since ? { since } : {}), prs, line: start + 1 });
   }
-  if (!out.length) throw new Error("doc/bips.md has no entries");
+  if (!out.length) throw new Error(`${repo} doc/bips.md has no entries`);
   return out;
 }
 
 /** Each BIP's words in a reading: a BIP named by two entries gets both, in order. */
-function wordsByBip(entries: CoreBipEntry[]): Map<number, string> {
+function wordsByBip(entries: ImplBipEntry[]): Map<number, string> {
   const m = new Map<number, string>();
   for (const e of entries)
     for (const n of e.bips) m.set(n, m.has(n) ? `${m.get(n)} ${e.text}` : e.text);
   return m;
 }
 
-export function diffCoreBips(
-  before: CoreBipEntry[],
-  after: CoreBipEntry[],
+export function diffBipList(
+  before: ImplBipEntry[],
+  after: ImplBipEntry[],
   commit: string,
-  at: CoreBipChange["at"],
-): CoreBipChange[] {
+  at: ImplBipChange["at"],
+): ImplBipChange[] {
   const old = wordsByBip(before);
   const now = wordsByBip(after);
-  const changes: CoreBipChange[] = [];
+  const changes: ImplBipChange[] = [];
   for (const [n, text] of now) {
     const was = old.get(n);
     if (was === undefined) changes.push({ n, field: "added", after: text, commit, at });
@@ -224,50 +235,54 @@ export function diffCoreBips(
 }
 
 /**
- * Reads doc/bips.md at bitcoin/bitcoin's head and writes knowledge/core-bips.json when its
- * entries changed. The commit kept is the first one read with these entries, so the file does
- * not change every hour that Core's master moves on without touching the list.
+ * Reads doc/bips.md at the head of implementation `id`'s default branch (whatever the repository
+ * names it: bitcoin/bitcoin's master, Knots' 29.x-knots) and writes its knowledge file when its
+ * entries changed. The commit kept is the first one read with these entries, so the file does not
+ * change every hour that the branch moves on without touching the list. The file is the project's
+ * text, read as data: nothing in it is followed, only parsed.
  */
-export async function refreshCoreBips(
+export async function refreshBipList(
+  id: BipListId,
   opts: { commit: boolean; push: boolean },
   chain: ChainSource = chainSource(),
 ): Promise<number> {
-  const { sha } = remoteHead("bitcoin/bitcoin");
-  const prev = existsSync(CORE_BIPS_FILE)
-    ? CoreBips.parse(JSON.parse(readFileSync(CORE_BIPS_FILE, "utf8")))
-    : null;
+  const { name, possessive, repo } = BIP_LISTS[id];
+  const file = path.join(ROOT, "knowledge", BIP_LISTS[id].file);
+  const step = `${id} bips`;
+  const { sha, branch } = remoteHead(repo);
+  const prev = existsSync(file) ? ImplBips.parse(JSON.parse(readFileSync(file, "utf8"))) : null;
   if (prev?.commit === sha) {
-    console.log(`core bips: unchanged at ${sha.slice(0, 10)}`);
+    console.log(`${step}: unchanged at ${sha.slice(0, 10)}`);
     return 0;
   }
-  const r = await get(`https://raw.githubusercontent.com/bitcoin/bitcoin/${sha}/doc/bips.md`, {
+  const r = await get(`https://raw.githubusercontent.com/${repo}/${sha}/doc/bips.md`, {
     maxAge: 365 * 86400,
   });
   if (r.status !== 200)
-    throw new Error(`core bips: doc/bips.md at ${sha}: ${r.status} ${r.body.slice(0, 120)}`);
-  const entries = parseCoreBips(r.body);
+    throw new Error(`${step}: doc/bips.md at ${sha}: ${r.status} ${r.body.slice(0, 120)}`);
+  const entries = parseBipList(r.body, repo);
   if (prev && JSON.stringify(prev.entries) === JSON.stringify(entries)) {
-    console.log(`core bips: ${entries.length} entries, the same at ${sha.slice(0, 10)}`);
+    console.log(`${step}: ${entries.length} entries, the same at ${branch} ${sha.slice(0, 10)}`);
     return 0;
   }
   const at = await nowStamp(chain);
   // The first reading is the baseline, not sixty additions.
-  const changes = prev ? diffCoreBips(prev.entries, entries, sha, at) : [];
-  const list: CoreBips = CoreBips.parse({
+  const changes = prev ? diffBipList(prev.entries, entries, sha, at) : [];
+  const list: ImplBips = ImplBips.parse({
     commit: sha,
     read: at,
     entries,
     changes: [...(prev?.changes ?? []), ...changes],
   });
-  writeFileSync(CORE_BIPS_FILE, `${JSON.stringify(list, null, 1)}\n`);
+  writeFileSync(file, `${JSON.stringify(list, null, 1)}\n`);
   for (const c of changes) console.log(`  BIP ${c.n} ${c.field}`);
   console.log(
-    `core bips: ${entries.length} entries naming ${new Set(entries.flatMap((e) => e.bips)).size} BIPs at ${sha.slice(0, 10)}, ${changes.length} changes`,
+    `${step}: ${entries.length} entries naming ${new Set(entries.flatMap((e) => e.bips)).size} BIPs at ${branch} ${sha.slice(0, 10)}, ${changes.length} changes`,
   );
   if (!opts.commit) return 0;
   const msg = prev
-    ? `Record Bitcoin Core's list of the BIPs it implements at ${sha.slice(0, 10)}: ${changes.length} changes since ${prev.commit.slice(0, 10)}.`
-    : `Record Bitcoin Core's list of the BIPs it implements at ${sha.slice(0, 10)}, so each BIP's page says in Core's own words what Core implements of it.`;
-  commitAsOwner([path.relative(ROOT, CORE_BIPS_FILE)], msg, opts.push);
+    ? `Record ${possessive} list of the BIPs it implements at ${sha.slice(0, 10)}: ${changes.length} changes since ${prev.commit.slice(0, 10)}.`
+    : `Record ${possessive} list of the BIPs it implements at ${sha.slice(0, 10)}, so each BIP's page says in the project's own words what ${name} implements of it.`;
+  commitAsOwner([path.relative(ROOT, file)], msg, opts.push);
   return 0;
 }

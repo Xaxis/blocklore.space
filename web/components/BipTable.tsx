@@ -1,6 +1,6 @@
 "use client";
 
-import type { BipEntry } from "@blocklore/core";
+import { BIP_LIST_IDS, BIP_LISTS, type BipEntry, type BipListId } from "@blocklore/core";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { TableWrap } from "@/components/TableWrap";
@@ -8,8 +8,8 @@ import { bipStatusTone } from "@/lib/labels";
 
 export interface BipRow extends BipEntry {
   cites: { id: string; statement: string }[];
-  /** Whether Bitcoin Core's doc/bips.md names it, and the first version it names. */
-  core: { since: string | null } | null;
+  /** Whether each implementation's own doc/bips.md names it, and the first version it names. */
+  lists: Record<BipListId, { since: string | null } | null>;
 }
 
 /**
@@ -77,9 +77,11 @@ export function BipTable({
                 Layer
               </th>
               <th scope="col">Status</th>
-              <th scope="col" className="hide-phone">
-                In Bitcoin Core
-              </th>
+              {BIP_LIST_IDS.map((id) => (
+                <th key={id} scope="col" className="hide-phone">
+                  In {BIP_LISTS[id].name}
+                </th>
+              ))}
               <th scope="col" className="hide-phone">
                 On Blocklore
               </th>
@@ -96,15 +98,20 @@ export function BipTable({
                 <td>
                   <span className={`badge ${bipStatusTone(r.status)}`}>{r.status}</span>
                 </td>
-                <td className="hide-phone">
-                  {r.core ? (
-                    <Link href={`/proposals/${r.n}#bitcoin-core`}>
-                      {r.core.since ? `Since ${r.core.since}` : "Listed"}
-                    </Link>
-                  ) : (
-                    <span className="muted">Not listed</span>
-                  )}
-                </td>
+                {BIP_LIST_IDS.map((id) => {
+                  const e = r.lists[id];
+                  return (
+                    <td key={id} className="hide-phone">
+                      {e ? (
+                        <Link href={`/proposals/${r.n}#${BIP_LISTS[id].anchor}`}>
+                          {e.since ? `Since ${e.since}` : "Listed"}
+                        </Link>
+                      ) : (
+                        <span className="muted">Not listed</span>
+                      )}
+                    </td>
+                  );
+                })}
                 <td className="hide-phone">
                   {r.cites.length > 0 ? (
                     <details>

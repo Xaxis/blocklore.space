@@ -1,10 +1,18 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { bipInCore, bipOf, bipView, claimMarks } from "../src/bipview.ts";
+import { bipInList, bipOf, bipView, claimMarks } from "../src/bipview.ts";
 import { compile, type Store } from "../src/bundle.ts";
 import { loadStore } from "../src/node/index.ts";
 import { storeMoment } from "../src/node/moment.ts";
-import type { BipIndex, Claim, CoreBips, Source, Topic } from "../src/schema.ts";
+import {
+  BIP_LIST_IDS,
+  BIP_LISTS,
+  type BipIndex,
+  type Claim,
+  type ImplBips,
+  type Source,
+  type Topic,
+} from "../src/schema.ts";
 import { claim } from "./fixtures.ts";
 
 // A page per BIP (BACKLOG 16): the view is assembled from the compiled bundle alone, so every
@@ -319,7 +327,7 @@ test("the committed store: every BIP in the index has a view whose lines all tra
 test("Bitcoin Core's own entry shows on each BIP it names, linked at its line, with its changes", () => {
   const at = { time: "2026-11-24T05:19:06Z", height: 977324 };
   const commit = "d".repeat(40);
-  const list: CoreBips = {
+  const list: ImplBips = {
     commit,
     read: at,
     entries: [
@@ -333,37 +341,121 @@ test("Bitcoin Core's own entry shows on each BIP it names, linked at its line, w
     ],
     changes: [{ n: 341, field: "added", after: "Validation rules...", commit, at }],
   };
-  const v = bipInCore(list, 341);
+  const v = bipInList("core", list, 341);
   assert.deepEqual(v, {
     text: "Validation rules for Taproot are implemented as of v0.21.0 (PR 19953).",
     with: [340, 342],
     since: "v0.21.0",
-    prs: [{ n: 19953, url: "https://github.com/bitcoin/bitcoin/pull/19953" }],
+    prs: [
+      { n: 19953, repo: "bitcoin/bitcoin", url: "https://github.com/bitcoin/bitcoin/pull/19953" },
+    ],
     commit,
     read: at,
     url: `https://github.com/bitcoin/bitcoin/blob/${commit}/doc/bips.md#L58`,
     history: list.changes,
   });
-  assert.equal(bipInCore(list, 9), null);
-  assert.equal(bipInCore(null, 341), null);
-  assert.deepEqual(bipView({ ...bundle, coreBips: list }, 341)?.core, v);
-  assert.equal(bipView(bundle, 341)?.core, null);
+  assert.equal(bipInList("core", list, 9), null);
+  assert.equal(bipInList("core", null, 341), null);
+  assert.deepEqual(bipView({ ...bundle, bipLists: { core: list } }, 341)?.lists, {
+    core: v,
+    knots: null,
+  });
+  assert.deepEqual(bipView(bundle, 341)?.lists, { core: null, knots: null });
 });
 
-test("the committed store: Core's list reaches the bundle and every BIP it names that the index lists", () => {
+test("Bitcoin Knots' own entry shows beside Core's, each from its own list, repository and commit", () => {
+  const at = { time: "2026-11-30T12:00:00Z", height: 978200 };
+  const core: ImplBips = {
+    commit: "d".repeat(40),
+    read: at,
+    entries: [{ bips: [141], text: "Core's words.", since: "v0.13.0", prs: [8149], line: 41 }],
+    changes: [],
+  };
+  const knots: ImplBips = {
+    commit: "e".repeat(40),
+    read: at,
+    entries: [
+      {
+        bips: [110],
+        text: "Knots' words about 110.",
+        prs: [{ repo: "bitcoinknots/bitcoin", n: 238 }],
+        line: 37,
+      },
+      {
+        bips: [141],
+        text: "Knots' words about 141.",
+        since: "v0.13.0",
+        prs: [8149, { repo: "bitcoinknots/bitcoin", n: 1 }],
+        line: 45,
+      },
+    ],
+    changes: [
+      { n: 110, field: "added", after: "Knots' words about 110.", commit: "e".repeat(40), at },
+    ],
+  };
+  const lists = { core, knots };
+  const v141 = bipView({ ...bundle, bipLists: lists }, 141)?.lists;
+  assert.equal(v141?.core?.text, "Core's words.");
+  assert.equal(v141?.knots?.text, "Knots' words about 141.");
+  assert.equal(
+    v141?.core?.url,
+    `https://github.com/bitcoin/bitcoin/blob/${"d".repeat(40)}/doc/bips.md#L41`,
+  );
+  assert.equal(
+    v141?.knots?.url,
+    `https://github.com/bitcoinknots/bitcoin/blob/${"e".repeat(40)}/doc/bips.md#L45`,
+  );
+  // Each pull request links the repository it is in: bitcoin/bitcoin's by number, Knots' by name.
+  assert.deepEqual(v141?.knots?.prs, [
+    { n: 8149, repo: "bitcoin/bitcoin", url: "https://github.com/bitcoin/bitcoin/pull/8149" },
+    { n: 1, repo: "bitcoinknots/bitcoin", url: "https://github.com/bitcoinknots/bitcoin/pull/1" },
+  ]);
+  // A BIP one list names and the other does not shows only that one, with only its own changes.
+  const v110 = bipView({ ...bundle, bipLists: lists }, 110);
+  assert.equal(v110, null, "BIP 110 is not in the test index");
+  const k110 = bipInList("knots", knots, 110);
+  assert.equal(k110?.since, null);
+  assert.deepEqual(
+    k110?.history.map((c) => c.field),
+    ["added"],
+  );
+  assert.equal(bipInList("core", core, 110), null);
+  assert.deepEqual(v141?.knots?.history, []);
+});
+
+test("the committed store: each implementation's list reaches the bundle and every BIP it names that the index lists", () => {
   const real = loadStore();
   assert.deepEqual(
-    real.issues.filter((i) => i.file === "knowledge/core-bips.json"),
+    real.issues.filter((i) =>
+      BIP_LIST_IDS.some((id) => i.file === `knowledge/${BIP_LISTS[id].file}`),
+    ),
     [],
   );
   const { bundle: b } = compile(real.store, storeMoment(real.store));
-  assert.ok(b.coreBips && b.coreBips.entries.length > 50, "knowledge/core-bips.json is loaded");
-  for (const e of b.coreBips.entries)
-    for (const n of e.bips) {
-      if (!b.bips?.bips.some((x) => x.n === n)) continue;
-      const v = bipView(b, n);
-      assert.equal(v?.core?.text, e.text, `BIP ${n} shows Core's words`);
-      assert.match(v?.core?.url ?? "", /\/doc\/bips\.md#L\d+$/);
-    }
-  assert.equal(bipView(b, 341)?.core?.since, "v0.21.0");
+  for (const id of BIP_LIST_IDS) {
+    const list = b.bipLists[id];
+    assert.ok(list && list.entries.length > 50, `knowledge/${BIP_LISTS[id].file} is loaded`);
+    for (const e of list.entries)
+      for (const n of e.bips) {
+        if (!b.bips?.bips.some((x) => x.n === n)) continue;
+        const v = bipView(b, n)?.lists[id];
+        assert.equal(v?.text, e.text, `BIP ${n} shows ${BIP_LISTS[id].possessive} words`);
+        assert.ok(
+          v?.url.startsWith(
+            `https://github.com/${BIP_LISTS[id].repo}/blob/${list.commit}/doc/bips.md#L`,
+          ),
+          `BIP ${n} links ${BIP_LISTS[id].repo}'s line at the commit read`,
+        );
+      }
+    assert.equal(bipView(b, 341)?.lists[id]?.since, "v0.21.0");
+  }
+  // Each list is shown as its own: a BIP only one names has only that one's entry.
+  const knotsOnly = b.bipLists.knots?.entries
+    .flatMap((e) => e.bips)
+    .find((n) => !b.bipLists.core?.entries.some((e) => e.bips.includes(n)));
+  if (knotsOnly !== undefined && b.bips?.bips.some((x) => x.n === knotsOnly)) {
+    const v = bipView(b, knotsOnly);
+    assert.equal(v?.lists.core, null);
+    assert.ok(v?.lists.knots);
+  }
 });

@@ -206,7 +206,7 @@ export function openapi(server: string) {
       ),
       "/api/v1/bips/{n}": get(
         "One BIP as its page shows it",
-        "The entry at the index's commit, its recorded changes, the claims citing it, the code they cite, and Bitcoin Core's own entry for it in doc/bips.md.",
+        "The entry at the index's commit, its recorded changes, the claims citing it, the code they cite, and Bitcoin Core's and Bitcoin Knots' own entries for it in their doc/bips.md (bitcoin_core, bitcoin_knots).",
         [path("n", "A BIP number.", "^\\d{1,4}$")],
         true,
       ),

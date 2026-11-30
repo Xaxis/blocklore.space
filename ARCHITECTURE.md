@@ -89,8 +89,10 @@ YAML files, one entity per file, validated by zod schemas in `core/`:
 - `snapshots/<n>.json` and `<n>.json.ots`: published states, hashed and timestamped on Bitcoin. A
   snapshot file is never rewritten; only its proof grows when a calendar completes it.
 - `bips.json`: the BIP index at a commit (owners left out) and every change to it since.
-- `core-bips.json`: Bitcoin Core's own list of the BIPs it implements (`doc/bips.md`), each entry in
-  Core's words at the first commit read with them, and every change per BIP since. Not claims.
+- `core-bips.json` and `knots-bips.json`: Bitcoin Core's and Bitcoin Knots' own lists of the BIPs
+  they implement (`doc/bips.md` in each repository), each entry in that project's words at the first
+  commit read with them, and every change per BIP since. One reader and one shape for both (core's
+  `BIP_LISTS`, `ImplBips`); each list is shown as its own, never compared. Not claims.
 - `bolts.json`: BOLT #0, the Lightning specification's own index, at a commit, the SHA-256 of each
   BOLT's text there, and every change since (added, removed, retitled, text). Not claims.
 - `at-head.json`: each passage a claim quotes from a file at a pinned GitHub commit, as last read
@@ -132,8 +134,9 @@ core reads the clock or randomness; time comes in as an argument.
 | `publish` | after verify | no | merges into `knowledge/`, gate to `var/review/`, commits |
 | `snapshot` | after each publish that changed claims; `--upgrade` hourly until a block holds the proof | no | `knowledge/snapshots/`, OTS stamp at four public calendars |
 | `bips` | with ingest | no | `knowledge/bips.json`: the BIP index at the head commit and its changes |
-| `core bips` | hourly, after `bips`; also in `pnpm brain bips` | no | `knowledge/core-bips.json`: Bitcoin Core's `doc/bips.md` at bitcoin/bitcoin's head, written only when an entry changed (`brain/src/bips.ts`, `refreshCoreBips`) |
-| `chainparams` | hourly, after `core bips`; also in `pnpm brain bips` | no | `knowledge/chain/chainparams.json`: the version bits deployments `CMainParams` defines at Bitcoin Core's newest release, read only when that release changes (`brain/src/chainparams.ts`) |
+| `core bips` | hourly, after `bips`; also in `pnpm brain bips` | no | `knowledge/core-bips.json`: Bitcoin Core's `doc/bips.md` at bitcoin/bitcoin's head, written only when an entry changed (`brain/src/bips.ts`, `refreshBipList`) |
+| `knots bips` | hourly, after `core bips`; also in `pnpm brain bips` | no | `knowledge/knots-bips.json`: Bitcoin Knots' `doc/bips.md` at the head of bitcoinknots/bitcoin's default branch (resolved from the remote each run, `29.x-knots` at the first reading), written only when an entry changed; the same reader as Core's (`refreshBipList`) |
+| `chainparams` | hourly, after `knots bips`; also in `pnpm brain bips` | no | `knowledge/chain/chainparams.json`: the version bits deployments `CMainParams` defines at Bitcoin Core's newest release, read only when that release changes (`brain/src/chainparams.ts`) |
 | `bolts` | hourly, after `chainparams`; also `pnpm brain bolts` | no | `knowledge/bolts.json`: BOLT #0, the Lightning specification's index, and the SHA-256 of each BOLT's text at lightning/bolts' head, written only when the index or a text changed (`brain/src/bolts.ts`) |
 | `bench` | weekly, retrieval only | no | internal measurement, never shown to readers as answers: `var/bench/<time>.json` holds retrieval hit rates over the golden set (`brain/bench/golden.yaml`, 200 questions with known answers) and, with `--ask`, each answer the pipeline in `core/src/ask.ts` writes from the claims, scored by kind. `--publish` writes `knowledge/bench.json`, from which the gap map takes the questions the store covers only in part or not at all; a run without `--ask` keeps the last full answer scores |
 | `review-loop` | weekly, in the tick, for the week that just ended; on demand for any week | no | the weekly review of the loop (`core/src/loopreview.ts`, BACKLOG 31): from the daemon's sessions, the run logs, the evaluator's decisions, rechecks, reader reports, the agenda, the gap map and the review queue, it counts the week and lists findings, each a fixed code with its numbers, its evidence and, when an admin command fits, that command as a proposal (a lesson from a rule's own description, research on a topic, a batch, a setting); `var/loop/reviews/<week>.json`, private, carried to the admin's Weekly review by the daemon and never in the bundle |

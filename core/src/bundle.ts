@@ -27,11 +27,12 @@ import {
 import type {
   AtHead,
   BipIndex,
+  BipListId,
   BoltIndex,
   Claim,
-  CoreBips,
   Debate,
   EvaluatorRecord,
+  ImplBips,
   Proposal,
   Recheck,
   Rechecks,
@@ -78,8 +79,8 @@ export interface Store {
   bips: BipIndex | null;
   /** The Lightning specification's own index, BOLT #0 (knowledge/bolts.json). */
   bolts?: BoltIndex | null;
-  /** Bitcoin Core's own list of the BIPs it implements (knowledge/core-bips.json). */
-  coreBips?: CoreBips | null;
+  /** Each implementation's own list of the BIPs it implements (knowledge/core-bips.json, ...). */
+  bipLists?: Partial<Record<BipListId, ImplBips | null>>;
   claims: Claim[];
   topics: Topic[];
   proposals: Proposal[];
@@ -186,8 +187,8 @@ export interface Bundle {
   bips: BipIndex | null;
   /** BOLT #0's index of the Lightning specification as the brain last read it. */
   bolts: BoltIndex | null;
-  /** Bitcoin Core's doc/bips.md as the brain last read it; each BIP's page shows its entry. */
-  coreBips: CoreBips | null;
+  /** Each implementation's doc/bips.md as the brain last read it; each BIP's page shows its entries. */
+  bipLists: Partial<Record<BipListId, ImplBips | null>>;
   wire: Wire | null;
   scorecard: Scorecard | null;
   evaluator: EvaluatorRecord | null;
@@ -578,7 +579,7 @@ export function compile(store: Store, now: Stamp): { bundle: Bundle; issues: Fil
       generated: now,
       bips: store.bips,
       bolts: store.bolts ?? null,
-      coreBips: store.coreBips ?? null,
+      bipLists: store.bipLists ?? {},
       wire: store.wire,
       scorecard: store.scorecard ?? null,
       evaluator: store.evaluator ?? null,

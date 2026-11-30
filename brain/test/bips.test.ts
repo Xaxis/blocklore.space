@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { test } from "node:test";
-import { diffBips, diffCoreBips, parseBipIndex, parseCoreBips } from "../src/bips.ts";
+import { ImplBips } from "@blocklore/core";
+import { diffBipList, diffBips, parseBipIndex, parseBipList } from "../src/bips.ts";
 
 // Three rows of bitcoin/bips README.mediawiki as of a7f91321f25b5be8d93e901775621c21519e80b7.
 const README = `Intro text.
@@ -135,7 +138,7 @@ const CORE_MD = `BIPs that are implemented by Bitcoin Core:
   always active as of **v24.0** ([PR 23536](https://github.com/bitcoin/bitcoin/pull/23536)).`;
 
 test("Core's list parses into entries with their BIPs, words, first version, pull requests and line", () => {
-  const e = parseCoreBips(CORE_MD);
+  const e = parseBipList(CORE_MD, "bitcoin/bitcoin");
   assert.deepEqual(
     e.map((x) => x.bips),
     [[9], [61], [70, 71, 72], [144], [340, 341, 342]],
@@ -164,14 +167,17 @@ test("Core's list parses into entries with their BIPs, words, first version, pul
 
 test("a bullet in Core's list that names no BIP stops the reading instead of losing it", () => {
   assert.throws(
-    () => parseCoreBips(`${CORE_MD}\n* A new kind of entry with no BIP link.`),
+    () => parseBipList(`${CORE_MD}\n* A new kind of entry with no BIP link.`, "bitcoin/bitcoin"),
     /names no BIP/,
   );
-  assert.throws(() => parseCoreBips("BIPs that are implemented by Bitcoin Core:\n"), /no entries/);
+  assert.throws(
+    () => parseBipList("BIPs that are implemented by Bitcoin Core:\n", "bitcoin/bitcoin"),
+    /no entries/,
+  );
 });
 
 test("changes to Core's list are kept per BIP: added, removed and new words", () => {
-  const before = parseCoreBips(CORE_MD);
+  const before = parseBipList(CORE_MD, "bitcoin/bitcoin");
   const after = before
     .filter((x) => x.bips[0] !== 61)
     .map((x) => (x.bips[0] === 9 ? { ...x, text: `${x.text}.` } : x));
@@ -185,12 +191,98 @@ test("changes to Core's list are kept per BIP: added, removed and new words", ()
   const at = { time: "2026-11-24T05:00:00Z", height: 977330 };
   const commit = "a".repeat(40);
   assert.deepEqual(
-    diffCoreBips(before, after, commit, at).map((c) => [c.n, c.field]),
+    diffBipList(before, after, commit, at).map((c) => [c.n, c.field]),
     [
       [9, "text"],
       [61, "removed"],
       [434, "added"],
     ],
   );
-  assert.deepEqual(diffCoreBips(before, before, commit, at), []);
+  assert.deepEqual(diffBipList(before, before, commit, at), []);
+});
+
+// Bitcoin Knots' doc/bips.md: real lines of the file at bitcoinknots/bitcoin b4c8f9f4aa (its default
+// branch 29.x-knots, 2026-11-30), in its order: BIPs 9, 20, 65, 67, 70 to 72, 93, 110, 125, 141,
+// 157, 322 and 340 to 342. The same format as Core's, with Knots' own release names and pull
+// requests in both bitcoin/bitcoin and bitcoinknots/bitcoin.
+const KNOTS_MD = readFileSync(
+  path.join(import.meta.dirname, "data", "knots-bips-b4c8f9f4aa.txt"),
+  "utf8",
+);
+const KNOTS = "bitcoinknots/bitcoin";
+
+test("Knots' list parses with the same reader: its BIPs, words, release names, pull requests and lines", () => {
+  const e = parseBipList(KNOTS_MD, KNOTS);
+  assert.deepEqual(
+    e.map((x) => x.bips),
+    [[9], [20], [65], [67], [70, 71, 72], [93], [110], [125], [141], [157], [322], [340, 341, 342]],
+  );
+  const by = new Map(e.map((x) => [x.bips[0], x]));
+  // Knots names its own releases; they are its first version as written.
+  assert.equal(by.get(93)?.since, "v25.0.knots20230823");
+  assert.equal(by.get(157)?.since, "v0.19.0.1.knots20200104");
+  assert.equal(by.get(322)?.since, "v28.1.knots20250301");
+  // Bold closed with one star in the file is still the version, and no star is left in the words.
+  assert.deepEqual(by.get(67), {
+    bips: [67],
+    text: "Sorting multisig keys according to BIP 67 was merged in v0.13.2.knots20161221 (PR #8751).",
+    since: "v0.13.2.knots20161221",
+    prs: [8751],
+    line: 6,
+  });
+  // A pull request in Knots' own repository is named as such; one in bitcoin/bitcoin is a number.
+  assert.deepEqual(by.get(110)?.prs, [
+    { repo: KNOTS, n: 238 },
+    { repo: KNOTS, n: 358 },
+  ]);
+  assert.deepEqual(by.get(141)?.prs, [8149, 8937, 16060]);
+  // Bold that is not a version names none: no since is made up.
+  assert.equal(by.get(20)?.since, undefined);
+  assert.equal(by.get(110)?.since, undefined);
+  assert.match(by.get(110)?.text ?? "", /^ReducedData Temporary Softfork \(RDTS\) consensus rules/);
+  // An entry without a version or a pull request keeps its words alone.
+  assert.deepEqual(by.get(125)?.prs, []);
+  assert.equal(by.get(125)?.since, undefined);
+  assert.match(by.get(125)?.text ?? "", /^Opt-in full replace-by-fee partially implemented/);
+  // The first version named, as Core's reader does: 65 names v0.12.0 before its backports.
+  assert.equal(by.get(65)?.since, "v0.12.0");
+  assert.deepEqual(by.get(65)?.prs, [6351, 6124]);
+  // Lines where each bullet starts, continuations and all; every entry fits the stored schema.
+  assert.deepEqual(
+    e.map((x) => x.line),
+    KNOTS_MD.split("\n").flatMap((l, k) => (l.startsWith("* ") ? [k + 1] : [])),
+  );
+  const at = { time: "2026-11-30T00:00:00Z", height: 978200 };
+  assert.ok(
+    ImplBips.safeParse({ commit: "b".repeat(40), read: at, entries: e, changes: [] }).success,
+  );
+  // No markup is left in any entry's words.
+  for (const x of e) assert.doesNotMatch(x.text, /[*`[\]]|\]\(/, `BIP ${x.bips[0]}'s words`);
+});
+
+test("a pull request link outside bitcoin/bitcoin and the list's own repository is not taken", () => {
+  // Core's reader does not take Knots' pull requests, so its list stays as Core wrote it.
+  const asCore = parseBipList(KNOTS_MD, "bitcoin/bitcoin");
+  assert.deepEqual(asCore.find((x) => x.bips[0] === 110)?.prs, []);
+  assert.deepEqual(
+    asCore.find((x) => x.bips[0] === 141)?.prs,
+    parseBipList(KNOTS_MD, KNOTS).find((x) => x.bips[0] === 141)?.prs,
+  );
+});
+
+test("changes to Knots' list are kept per BIP the same way as Core's", () => {
+  const before = parseBipList(KNOTS_MD, KNOTS);
+  const after = parseBipList(
+    KNOTS_MD.replace("**FIXME: update version**", "**v29.3.knots20261201**"),
+    KNOTS,
+  );
+  assert.equal(after.find((x) => x.bips[0] === 110)?.since, "v29.3.knots20261201");
+  const at = { time: "2026-12-01T00:00:00Z", height: 978300 };
+  const c = diffBipList(before, after, "c".repeat(40), at);
+  assert.deepEqual(
+    c.map((x) => [x.n, x.field]),
+    [[110, "text"]],
+  );
+  assert.match(c[0]?.before ?? "", /as of FIXME: update version/);
+  assert.match(c[0]?.after ?? "", /as of v29\.3\.knots20261201/);
 });

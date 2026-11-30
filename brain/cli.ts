@@ -6,8 +6,9 @@
 //   pnpm brain publish <run id> [--no-commit] [--push]
 //   pnpm brain debates settle [--no-commit] [--push]   waiting debate maps tried again (framing.ts)
 //   pnpm brain ingest [--force] [--only <source>]
-//   pnpm brain bips [--no-commit] [--push]      the BIP index, Bitcoin Core's doc/bips.md and its
-//                                               newest release's mainnet deployments
+//   pnpm brain bips [--no-commit] [--push]      the BIP index, Bitcoin Core's and Bitcoin Knots'
+//                                               doc/bips.md and Core's newest release's mainnet
+//                                               deployments
 //   pnpm brain bolts [--no-commit] [--push]     the Lightning specification's index (BOLT #0)
 //   pnpm brain snapshot [--upgrade] [--no-commit] [--push]
 //   pnpm brain bench [--limit N] [--only kind,kind] [--ids g001,g002] [--publish [--commit]]
@@ -38,7 +39,7 @@ import { adminLink } from "./src/adminlink.ts";
 import { usageLedger } from "./src/agent.ts";
 import { readAtHead } from "./src/athead.ts";
 import { bench } from "./src/bench.ts";
-import { refreshBips, refreshCoreBips } from "./src/bips.ts";
+import { refreshBipList, refreshBips } from "./src/bips.ts";
 import { refreshBolts } from "./src/bolts.ts";
 import { chainSource } from "./src/chain.ts";
 import { refreshChainparams } from "./src/chainparams.ts";
@@ -122,8 +123,9 @@ const commands: Record<string, () => Promise<number>> = {
   bips: async () => {
     const o = { commit: !has("--no-commit"), push: has("--push") };
     const index = await refreshBips(o);
-    const core = await refreshCoreBips(o);
-    return (await refreshChainparams(o)) || core || index;
+    const core = await refreshBipList("core", o);
+    const knots = await refreshBipList("knots", o);
+    return (await refreshChainparams(o)) || knots || core || index;
   },
   bolts: () => refreshBolts({ commit: !has("--no-commit"), push: has("--push") }),
   "at-head": async () => {

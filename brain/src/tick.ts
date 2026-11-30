@@ -30,7 +30,7 @@ import type { Activity } from "@blocklore/core/feed";
 import { loadStore } from "@blocklore/core/node";
 import { readAtHead } from "./athead.ts";
 import { bench } from "./bench.ts";
-import { refreshBips, refreshCoreBips } from "./bips.ts";
+import { refreshBipList, refreshBips } from "./bips.ts";
 import { refreshBolts } from "./bolts.ts";
 import { refreshChainparams } from "./chainparams.ts";
 import { readSettings } from "./control.ts";
@@ -182,6 +182,7 @@ const STEP_FEED: Record<string, { kind: Activity; now: string }> = {
   ingest: { kind: "ingest", now: "Reading the upstream feeds: code, mailing lists, forums, BIPs" },
   bips: { kind: "ingest", now: "Reading the BIP index for status changes" },
   "core bips": { kind: "ingest", now: "Reading which BIPs Bitcoin Core says it implements" },
+  "knots bips": { kind: "ingest", now: "Reading which BIPs Bitcoin Knots says it implements" },
   chainparams: {
     kind: "ingest",
     now: "Reading the soft fork deployments in Bitcoin Core's newest release",
@@ -283,7 +284,14 @@ function steps(tick: Tick): Step[] {
       return [
         ["ingest", async () => quiet(await ingest({ force: false }))],
         ["bips", async () => quiet(await refreshBips({ commit: true, push: false }))],
-        ["core bips", async () => quiet(await refreshCoreBips({ commit: true, push: false }))],
+        [
+          "core bips",
+          async () => quiet(await refreshBipList("core", { commit: true, push: false })),
+        ],
+        [
+          "knots bips",
+          async () => quiet(await refreshBipList("knots", { commit: true, push: false })),
+        ],
         ["chainparams", async () => quiet(await refreshChainparams({ commit: true, push: false }))],
         ["bolts", async () => quiet(await refreshBolts({ commit: true, push: false }))],
         [

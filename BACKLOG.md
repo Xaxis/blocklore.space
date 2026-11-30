@@ -92,6 +92,19 @@ refers to ARCHITECTURE.md), `[-]` removed by the owner's decision, kept here as 
     `/proposals` say since which version; `bitcoin_core` in `GET /api/v1/bips/<n>` and `get_bip`.
     First reading: 64 entries naming 74 BIPs at `dbe9eacd17`. Other implementations (btcd, LND,
     libsecp256k1) still appear only where a claim cites their code.
+    Done 2026-11-30: Bitcoin Knots beside Core, in Knots' own words. Of the other implementations
+    only Knots publishes a list of the BIPs it implements (btcd, LND, libsecp256k1, BDK,
+    rust-bitcoin and Floresta publish none), `doc/bips.md` in bitcoinknots/bitcoin, in Core's format.
+    One reader and one view for both (core's `BIP_LISTS`; `parseBipList`, `refreshBipList`,
+    `bipInList`): the hourly `knots bips` step (after `core bips`, and in `pnpm brain bips`) reads it
+    at the head of the default branch the remote names (not a hard-coded one) and writes
+    `knowledge/knots-bips.json` only when an entry changed, with the same entries and change
+    history. Knots' release names (`v28.1.knots20250301`) are its versions as written; its pull
+    requests in bitcoinknots/bitcoin are kept with their repository. A BIP Knots lists shows "In
+    Bitcoin Knots" on its page after "In Bitcoin Core", each its own project's statement, quoted,
+    never compared; `/bips` and `/proposals` have an "In Bitcoin Knots" column beside Core's;
+    `bitcoin_knots` in `GET /api/v1/bips/<n>` and `get_bip`. First reading: 65 entries naming 74
+    BIPs at `b4c8f9f4aa` (`29.x-knots`). The same reader read Core's list unchanged.
     Done 2026-11-24: no pin to keep by hand. The hourly `chainparams` step reads `CMainParams` in
     `chainparams.cpp` at Bitcoin Core's newest release (the tag's commit, from git) whenever that
     release changes, with each deployment's bit, start time, lines and the BIPs its comment names,

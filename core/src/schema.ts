@@ -396,46 +396,86 @@ export const BipIndex = z.strictObject({
 export type BipIndex = z.infer<typeof BipIndex>;
 
 /**
- * One entry of Bitcoin Core's own list of the BIPs it implements (doc/bips.md in bitcoin/bitcoin):
- * the BIPs it names and Core's sentence about them, as Core wrote it. Not a claim: Core's words,
- * shown as Core's, at the commit they were read at.
+ * The implementations whose own list of the BIPs they implement the brain reads: `doc/bips.md` in
+ * each repository at its default branch's head, into its own file under knowledge/. Each list is
+ * that project's statement in its words, shown as its own beside the others, never compared.
  */
-export const CoreBipEntry = z.strictObject({
+export const BIP_LISTS = {
+  core: {
+    name: "Bitcoin Core",
+    possessive: "Bitcoin Core's",
+    repo: "bitcoin/bitcoin",
+    file: "core-bips.json",
+    anchor: "bitcoin-core",
+  },
+  knots: {
+    name: "Bitcoin Knots",
+    possessive: "Bitcoin Knots'",
+    repo: "bitcoinknots/bitcoin",
+    file: "knots-bips.json",
+    anchor: "bitcoin-knots",
+  },
+} as const;
+export type BipListId = keyof typeof BIP_LISTS;
+export const BIP_LIST_IDS = Object.keys(BIP_LISTS) as BipListId[];
+
+/**
+ * A pull request an entry links: a number is bitcoin/bitcoin's; one in the implementation's own
+ * repository, when that is another (Knots' bitcoinknots/bitcoin), names it.
+ */
+export const ListedPr = z.union([
+  z.number().int().positive(),
+  z.strictObject({
+    repo: z.string().regex(/^[\w.-]+\/[\w.-]+$/),
+    n: z.number().int().positive(),
+  }),
+]);
+export type ListedPr = z.infer<typeof ListedPr>;
+
+/**
+ * One entry of an implementation's own list of the BIPs it implements (doc/bips.md in its
+ * repository): the BIPs it names and the project's sentence about them, as the project wrote it.
+ * Not a claim: the project's words, shown as its own, at the commit they were read at.
+ */
+export const ImplBipEntry = z.strictObject({
   bips: z.array(z.number().int().nonnegative()).min(1),
-  /** Core's words, with links and emphasis taken out and dashes undone. */
+  /** The project's words, with links and emphasis taken out and dashes undone. */
   text: z.string().min(1).max(2000),
-  /** The first version the entry names, as Core writes it ("v0.12.1", "0.13.0", "v28.0"). */
+  /**
+   * The first version the entry names, as the project writes it ("v0.12.1", "0.13.0", "v28.0",
+   * Knots' "v28.1.knots20250301").
+   */
   since: z
     .string()
-    .regex(/^v?\d+(\.\d+)*(rc\d+)?$/)
+    .regex(/^v?\d+(\.\d+)*(rc\d+)?(\.knots\d{8})?$/)
     .optional(),
-  /** Every bitcoin/bitcoin pull request the entry links, in its order. */
-  prs: z.array(z.number().int().positive()),
+  /** Every pull request the entry links in bitcoin/bitcoin or the project's own repository, in order. */
+  prs: z.array(ListedPr),
   /** The entry's first line in doc/bips.md at the commit. */
   line: z.number().int().positive(),
 });
-export type CoreBipEntry = z.infer<typeof CoreBipEntry>;
+export type ImplBipEntry = z.infer<typeof ImplBipEntry>;
 
-export const CoreBipChange = z.strictObject({
+export const ImplBipChange = z.strictObject({
   n: z.number().int().nonnegative(),
-  /** added: Core's list now names the BIP; removed: it no longer does; text: its words changed. */
+  /** added: the list now names the BIP; removed: it no longer does; text: its words changed. */
   field: z.enum(["added", "removed", "text"]),
   before: z.string().optional(),
   after: z.string().optional(),
   commit: hex40,
   at: Stamp,
 });
-export type CoreBipChange = z.infer<typeof CoreBipChange>;
+export type ImplBipChange = z.infer<typeof ImplBipChange>;
 
-/** Bitcoin Core's doc/bips.md as the brain last read it, and every change it has seen to it. */
-export const CoreBips = z.strictObject({
-  /** The bitcoin/bitcoin commit the entries were read at: the first one with these words. */
+/** An implementation's doc/bips.md as the brain last read it, and every change it has seen to it. */
+export const ImplBips = z.strictObject({
+  /** The repository's commit the entries were read at: the first one with these words. */
   commit: hex40,
   read: Stamp,
-  entries: z.array(CoreBipEntry),
-  changes: z.array(CoreBipChange),
+  entries: z.array(ImplBipEntry),
+  changes: z.array(ImplBipChange),
 });
-export type CoreBips = z.infer<typeof CoreBips>;
+export type ImplBips = z.infer<typeof ImplBips>;
 
 /**
  * One BOLT as lightning/bolts' own index lists it (BOLT #0, "Introduction and Index"): its number,

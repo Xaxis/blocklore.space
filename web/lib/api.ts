@@ -2,6 +2,7 @@ import "server-only";
 import {
   type AsOf,
   asOfPath,
+  type BipInList,
   type BundleClaim,
   type BundleTopic,
   bipSignaling,
@@ -258,12 +259,28 @@ export function signalingJson() {
   };
 }
 
+/** An implementation's own entry for a BIP as the API gives it, or null where its list has none. */
+function listedJson(e: BipInList | null) {
+  return (
+    e && {
+      text: e.text,
+      also_covers: e.with,
+      since: e.since,
+      pull_requests: e.prs,
+      source: e.url,
+      commit: e.commit,
+      read: e.read,
+      changes: e.history,
+    }
+  );
+}
+
 /**
  * One BIP as its page shows it: the index entry at the commit it was read at, with its text there;
  * every change seen to the entry; the claims citing it in brief, each with its marks (contested,
  * stance, argument) and who it is attributed to; how they group by topic and depth; and the code
- * those claims cite; and Bitcoin Core's own entry for it in doc/bips.md, in Core's words, or null.
- * Null when the index does not list it.
+ * those claims cite; and each implementation's own entry for it in its doc/bips.md (Bitcoin Core's,
+ * Bitcoin Knots'), in that project's words, or null. Null when the index does not list it.
  */
 export function bipJson(n: number) {
   const v = getBip(n);
@@ -296,16 +313,8 @@ export function bipJson(n: number) {
       depths: t.depths,
     })),
     implementations: v.implementations,
-    bitcoin_core: v.core && {
-      text: v.core.text,
-      also_covers: v.core.with,
-      since: v.core.since,
-      pull_requests: v.core.prs,
-      source: v.core.url,
-      commit: v.core.commit,
-      read: v.core.read,
-      changes: v.core.history,
-    },
+    bitcoin_core: listedJson(v.lists.core),
+    bitcoin_knots: listedJson(v.lists.knots),
     signaling: signalingOfBip(n),
   };
 }
