@@ -3,8 +3,8 @@ title: "Fake wallet apps and fake updates"
 layer: supply-chain
 status: open
 topic: software-supply-chain
-claims: []
-mitigations: []
+claims: [software-supply-chain.fake-wallet-apps, software-supply-chain.electrum-lookalike-domains]
+mitigations: [software-supply-chain.fake-wallet-defense]
 history:
   - ref: "Electrum phishing messages"
     url: https://github.com/spesmilo/electrum/issues/4968

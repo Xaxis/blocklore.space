@@ -4,7 +4,7 @@ layer: supply-chain
 status: watching
 topic: software-supply-chain
 claims: [software-supply-chain.event-stream-incident, software-supply-chain.xz-backdoor, software-supply-chain.xz-tarball-not-git]
-mitigations: []
+mitigations: [software-supply-chain.event-stream-response, software-supply-chain.xz-cisa-downgrade]
 history:
   - ref: "event-stream (Copay)"
     url: https://github.com/dominictarr/event-stream/issues/116
