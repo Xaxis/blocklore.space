@@ -32,6 +32,7 @@ sections:
     title: The language
     depth: builder
     claims:
+      - script.stack-machine
       - script.opcodes-enum
       - script.op-checksig
       - script.nulldummy
@@ -40,6 +41,7 @@ sections:
     depth: builder
     claims:
       - script.p2pk
+      - script.p2pkh
       - script.p2sh
       - script.segwit-v0-programs
       - script.p2tr
@@ -55,6 +57,7 @@ sections:
     depth: builder
     claims:
       - script.block-sigops
+      - script.policy-script-sizes
       - script.policy-sigops
   - id: tapscript
     title: What Tapscript changed

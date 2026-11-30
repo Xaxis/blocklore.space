@@ -1,0 +1,26 @@
+id: 2026-11-30-evaluate-7613125b1a
+kind: review
+started:
+  time: 2026-11-30T01:39:10Z
+  height: 978138
+finished:
+  time: 2026-11-30T01:42:10Z
+  height: 978138
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 5 waiting claim(s): 3 published, 1 rejected, 1 held."
+read: []
+published:
+  - script.p2pkh
+  - script.stack-machine
+  - script.policy-script-sizes
+revised: []
+rejected:
+  - statement: "(script: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise
+gated:
+  - topic: bitcoin-core-development
+    count: 1
+    reasons:
+      - held at first verifier (opus)
+open: []
+injections: []
