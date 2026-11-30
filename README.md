@@ -46,7 +46,9 @@ Anyone can check it with their own clone and their own node.
   with OrangeCheck, so anyone can prove what Blocklore said and when.
 - **Evenhanded.** Facts and values are kept apart. A contested position is attributed, dated and
   quoted in its proponents' own words, and Blocklore never declares a winner on a question of
-  values.
+  values. A debate map, which lays one contested question out side by side, publishes only once two
+  verifiers on different models have found its question, labels and sides fair, and each has
+  caught a test copy with one stance moved to the other side.
 
 ## It runs itself
 
@@ -90,7 +92,8 @@ undisclosed vulnerability out of public view.
   [/connect](https://blocklore.space/connect) shows the setup for Claude, Cursor and VS Code.
 - **Look up a BIP.** Every BIP in the index has a page, such as
   [/proposals/341](https://blocklore.space/proposals/341): its status at a pinned commit of the
-  BIPs repository, the claims that cite it, and the code those claims cite.
+  BIPs repository, what Bitcoin Core's and Bitcoin Knots' own lists of the BIPs they implement say
+  of it, the claims that cite it, and the code those claims cite.
 - **Build on it.** The [API](API.md) needs no key. Every claim is in one file,
   `https://blocklore.space/exports/claims.jsonl`, and `/llms.txt` indexes the store for language models.
 - **Follow it** with RSS (`/rss.xml`) or Atom (`/changes.xml`), or one topic's Atom feed
