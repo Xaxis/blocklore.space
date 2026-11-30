@@ -1,0 +1,112 @@
+id: 2026-11-30-reverify
+kind: reverify
+started:
+  time: 2026-11-30T04:21:29Z
+  height: 978150
+finished:
+  time: 2026-11-30T04:21:54Z
+  height: 978150
+agent: "Deterministic recheck (no model): the same checks a claim passed to publish"
+summary: Checked the 30 least recently verified claims again against their sources and the chain.
+  All still hold as cited.
+read:
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/kernel/chainparams.cpp
+    why: recheck of proof-of-work.genesis-bits
+  - url: https://mempool.space/block/000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f
+    why: recheck of proof-of-work.genesis-bits
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/pow.cpp#L161-L171
+    why: recheck of proof-of-work.hash-below-target
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/pow.cpp#L146-L158
+    why: recheck of proof-of-work.hash-below-target
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/primitives/block.h#L30-L42
+    why: recheck of proof-of-work.header-80-bytes
+  - url: https://bitcoin.org/bitcoin.pdf
+    why: recheck of proof-of-work.header-80-bytes
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/chain.h#L230-L244
+    why: recheck of proof-of-work.median-time-past
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/validation.cpp
+    why: recheck of proof-of-work.median-time-past
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/node/miner.cpp#L50-L68
+    why: recheck of proof-of-work.miner-template-rules
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/node/miner.cpp#L60-L66
+    why: recheck of proof-of-work.miner-template-rules
+  - url: https://github.com/bitcoin/bitcoin/pull/35949
+    why: recheck of proof-of-work.miner-template-rules
+  - url: https://bitcoinops.org/en/newsletters/2026/09/11/#bitcoin-core-35949
+    why: recheck of proof-of-work.miner-template-rules
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/consensus/params.h#L130
+    why: recheck of proof-of-work.minimum-chain-work
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/node/blockstorage.cpp
+    why: recheck of proof-of-work.most-work-chain
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/chain.h#L117-L118
+    why: recheck of proof-of-work.most-work-chain
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/arith_uint256.h#L237-L256
+    why: recheck of proof-of-work.nbits-compact
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/pow.cpp#L50-L85
+    why: recheck of proof-of-work.retarget-formula
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/pow.cpp#L78-L82
+    why: recheck of proof-of-work.retarget-formula
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/pow.cpp#L55-L60
+    why: recheck of proof-of-work.retarget-formula
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/consensus/params.h#L129
+    why: recheck of proof-of-work.retarget-interval
+  - url: https://arxiv.org/abs/1801.07447
+    why: recheck of proof-of-work.retarget-interval
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/pow.cpp#L41-L47
+    why: recheck of proof-of-work.retarget-window-off-by-one
+  - url: https://delvingbitcoin.org/t/great-consensus-cleanup-revival/710/1
+    why: recheck of proof-of-work.retarget-window-off-by-one
+  - url: https://bitcoinops.org/en/newsletters/2024/04/24/#where-exactly-is-the-off-by-one-difficulty-bug
+    why: recheck of proof-of-work.retarget-window-off-by-one
+  - url: https://github.com/bitcoin/bips/blob/a7f91321f25b5be8d93e901775621c21519e80b7/bip-0054.md
+    why: recheck of proof-of-work.timewarp-attack
+  - url: https://bitcoinops.org/en/topics/time-warp/
+    why: recheck of proof-of-work.timewarp-attack
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/primitives/block.h#L19-L24
+    why: recheck of proof-of-work.what-mining-is
+  - url: https://bitcoinops.org/en/topics/soft-fork-activation/
+    why: recheck of segwit.activation-causes-debated
+  - url: https://mempool.space/block/0000000000000000001c8018d9cb3b742ef25114f27563e3fc4a1902167f9893
+    why: recheck of segwit.activation-height
+  - url: https://github.com/bitcoin/bips/blob/a7f91321f25b5be8d93e901775621c21519e80b7/bip-0173.mediawiki
+    why: recheck of segwit.bech32-error-detection
+  - url: https://github.com/bitcoin/bips/blob/a7f91321f25b5be8d93e901775621c21519e80b7/bip-0350.mediawiki
+    why: recheck of segwit.bech32-error-detection
+  - url: https://bitcoinops.org/en/topics/bech32/
+    why: recheck of segwit.bech32-error-detection
+  - url: https://github.com/bitcoin/bips/blob/a7f91321f25b5be8d93e901775621c21519e80b7/bip-0143.mediawiki
+    why: recheck of segwit.bip143-sighash
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/script/interpreter.cpp
+    why: recheck of segwit.bip143-sighash
+  - url: https://github.com/bitcoin/bips/blob/a7f91321f25b5be8d93e901775621c21519e80b7/bip-0144.mediawiki
+    why: recheck of segwit.bip144-p2p
+  - url: https://github.com/bitcoin/bips/blob/a7f91321f25b5be8d93e901775621c21519e80b7/bip-0145.mediawiki
+    why: recheck of segwit.bip145-gbt
+  - url: https://github.com/bitcoin/bips/blob/a7f91321f25b5be8d93e901775621c21519e80b7/bip-0141.mediawiki
+    why: recheck of segwit.bip9-deployment
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/doc/release-notes/release-notes-0.13.1.md
+    why: recheck of segwit.bip9-deployment
+  - url: https://github.com/bitcoin/bips/blob/a7f91321f25b5be8d93e901775621c21519e80b7/bip-0148.mediawiki
+    why: recheck of segwit.bip91-outcome
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/consensus/consensus.h
+    why: recheck of segwit.block-weight
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/consensus/validation.h
+    why: recheck of segwit.block-weight
+  - url: https://github.com/bitcoin/bitcoin/pull/16060
+    why: recheck of segwit.buried-deployment
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/doc/release-notes/release-notes-0.20.0.md
+    why: recheck of segwit.core-default-bech32
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/wallet/wallet.h
+    why: recheck of segwit.core-default-bech32
+  - url: https://github.com/bitcoin/bitcoin/pull/8149
+    why: recheck of segwit.core-implementation-pr
+  - url: https://bitcoinops.org/en/newsletters/2020/06/10/
+    why: recheck of segwit.input-value-signed
+  - url: https://github.com/lightning/bolts/blob/191462825ae341f0a27098765c075f01ca9bc6c2/03-transactions.md
+    why: recheck of segwit.lightning-funding-p2wsh
+published: []
+revised: []
+rejected: []
+gated: []
+open: []
+injections: []
