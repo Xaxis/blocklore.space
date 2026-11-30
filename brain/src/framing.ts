@@ -20,12 +20,11 @@ import {
   testCopy,
 } from "@blocklore/core";
 import type { WaitingMap } from "@blocklore/core/control";
-import { parse } from "yaml";
 import { z } from "zod";
 import { prepareContext, type RunResult } from "./agent.ts";
 import type { WaitingDebate } from "./debates.ts";
 import { EVALUATOR_DIR } from "./env.ts";
-import { runDir } from "./staging.ts";
+import { parseModelYaml, runDir } from "./staging.ts";
 import { claimYaml, toYaml } from "./store.ts";
 
 export const FRAMING_TASK =
@@ -125,7 +124,7 @@ function readVerdict(dir: string, label: string): FramingVerdict | null {
   const f = path.join(dir, "verdicts", `${label}.yaml`);
   if (!existsSync(f)) return null;
   try {
-    const v = FramingVerdict.safeParse(parse(readFileSync(f, "utf8")));
+    const v = FramingVerdict.safeParse(parseModelYaml(readFileSync(f, "utf8")));
     return v.success && v.data.map === label ? v.data : null;
   } catch {
     return null;

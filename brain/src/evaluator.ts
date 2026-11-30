@@ -93,7 +93,7 @@ import {
 
 /** The same task the research pipeline gives its verifier, word for word. */
 export const VERIFY_TASK =
-  "Verify every candidate in claims/ as your instructions describe, using checks.json for what code already confirmed. Write one verdict per candidate to verdicts/<id>.yaml.";
+  "Verify every candidate in claims/ as your instructions describe, using checks.json for what code already confirmed. Write one verdict per candidate to verdicts/<id>.yaml, each reason under 1,200 characters.";
 
 export const WAITING =
   "waiting for the subscription token: the evaluator runs its verifiers on the owner's Claude subscription, and CLAUDE_CODE_OAUTH_TOKEN is not in .env yet (claude setup-token makes one)";

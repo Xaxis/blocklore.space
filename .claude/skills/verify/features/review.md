@@ -69,7 +69,10 @@ check keeps a claim out; a claim code fails never counts against the batch size,
 beyond it waits for the next batch; a claim only asked to revise goes back once in the verifier's
 words and publishes on two fresh accepts with a record of whose words, while a reject from either
 verifier, a test claim or a second revise sends nothing back; no token or owner mode runs nothing;
-owner approval; revocation).
+owner approval; revocation) and `brain/test/modelyaml.test.ts` (a verdict whose unquoted value
+breaks YAML on ": " or " #" reads as the verifier wrote it, through `loadRun`; valid YAML is
+untouched; a duplicate key still fails; candidates are never repaired; `brain/src/framing.ts` reads
+framing verdicts with the same function).
 
 Runtime (read-only): `pnpm -s brain evaluate` prints the state (waiting for the token, calibrating,
 paused or ready), the backlog, the catch rate and recent decisions.
@@ -100,5 +103,9 @@ lessons, and the public scorecard, claim pages, API, topic and search agree. Loo
 - Never run approve, reject or revoke, nor `brain evaluate run`, on the real queue: those are the
   owner's and the evaluator's (CLAUDE.md).
 - Held text never enters the public repo; only per-topic counts and published ids do.
+- A verdict that fails to load is a hold, tried again each night: before `parseModelYaml`
+  (2026-11-30), `bitcoin-core-development.latest-version` was held three nights because both
+  verifiers quoted its "Latest version: 32.1" unquoted in a `why:`. To see which verdicts of a batch
+  load, read them with `loadRun("<batch>-a").verdicts` (`errors` per file).
 - `ship()` refuses on any branch but main, so a job run from a worktree or a scratch clone commits
   there and never pushes.
