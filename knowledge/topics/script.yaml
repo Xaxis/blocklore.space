@@ -14,11 +14,15 @@ sections:
     depth: curious
     claims:
       - script.what-it-is
+      - script.all-must-succeed
   - id: addresses
     title: What addresses lock with
     depth: user
     claims:
+      - script.address-1-p2pkh
       - script.address-3-p2sh
+      - script.address-bc1q
+      - script.address-bc1p
   - id: holder-uses
     title: Shared keys and time locks
     depth: holder
@@ -72,3 +76,5 @@ sections:
     depth: researcher
     claims:
       - script.bip347-op-cat
+      - script.bip348-csfs
+      - script.bip119-ctv

@@ -1,0 +1,79 @@
+id: script.bip119-ctv
+statement: "BIP 119 specifies OP_CHECKTEMPLATEVERIFY as a soft fork redefining OP_NOP4: when the
+  stack element is 32 bytes long, the script fails unless a hash of the spending transaction (its
+  DefaultCheckTemplateVerifyHash at the current input) equals it, and other lengths act as a NOP. As
+  of 29 November 2026 its status is Draft."
+kind: fact
+topics:
+  - script
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 119, CHECKTEMPLATEVERIFY
+    url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0119.mediawiki
+    locator: Abstract
+    quote: This BIP proposes a new opcode, OP_CHECKTEMPLATEVERIFY, to be activated as a change to the
+      semantics of OP_NOP4.
+    accessed: 2026-11-30
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 119, CHECKTEMPLATEVERIFY
+    url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0119.mediawiki
+    locator: Summary, element length
+    quote: The element on the stack is 32 bytes long, NOP otherwise
+    accessed: 2026-11-30
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 119, CHECKTEMPLATEVERIFY
+    url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0119.mediawiki
+    locator: Specification
+    quote: The DefaultCheckTemplateVerifyHash of the transaction at the current input index is equal to
+      the element on the stack
+    accessed: 2026-11-30
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 119
+    field: Status
+    expect: Draft
+first_seen:
+  time: 2026-11-30T01:39:07Z
+  height: 978138
+last_verified:
+  time: 2026-11-30T01:39:07Z
+  height: 978138
+  run: 2026-11-30-daily-script
+  method: quotes 3/3, code 1/1
+run: 2026-11-30-daily-script
+related:
+  - script.bip348-csfs
+  - script.bip347-op-cat
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2026-11-30T01:35:01Z
+  batch: 2026-11-30-evaluate-0c4ab9386e
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-11-30-evaluate-64aea56d1a, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-11-30T01:39:07Z
+      height: 978138
+    run: 2026-11-30-daily-script
+    change: created

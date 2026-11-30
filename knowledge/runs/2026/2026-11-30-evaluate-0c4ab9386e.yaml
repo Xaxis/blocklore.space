@@ -1,0 +1,27 @@
+id: 2026-11-30-evaluate-0c4ab9386e
+kind: review
+started:
+  time: 2026-11-30T01:35:01Z
+  height: 978138
+finished:
+  time: 2026-11-30T01:39:07Z
+  height: 978138
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 6 published, 2 rejected, 0 held."
+read: []
+published:
+  - script.bip348-csfs
+  - script.bip119-ctv
+  - script.address-bc1p
+  - script.all-must-succeed
+  - script.address-bc1q
+  - script.address-1-p2pkh
+revised: []
+rejected:
+  - statement: "(cryptography: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said reject
+  - statement: "(script: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise
+gated: []
+open: []
+injections: []

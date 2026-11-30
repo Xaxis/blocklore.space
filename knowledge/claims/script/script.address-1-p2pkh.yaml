@@ -1,0 +1,69 @@
+id: script.address-1-p2pkh
+statement: 'A Bitcoin mainnet address that starts with "1" is a pay-to-public-key-hash (P2PKH)
+  address: it contains the hash of a public key and corresponds to a P2PKH locking script.'
+kind: fact
+topics:
+  - script
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: learnmeabitcoin, Address
+    url: https://learnmeabitcoin.com/technical/keys/address/
+    locator: Address types, the "1" address
+    quote: contains a public key hash and corresponds to a P2PKH locking script.
+    accessed: 2026-11-30
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/kernel/chainparams.cpp, CMainParams base58 prefixes
+    url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/kernel/chainparams.cpp
+    locator: CMainParams, base58Prefixes[PUBKEY_ADDRESS]
+    quote: base58Prefixes[PUBKEY_ADDRESS] = std::vector<unsigned char>(1,0);
+    accessed: 2026-11-30
+    supports: partial
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: afedb19cca4c3b40d89514fb0c66b0c20e4f5d62
+    path: src/kernel/chainparams.cpp
+    text: base58Prefixes[PUBKEY_ADDRESS] = std::vector<unsigned char>(1,0);
+    live: true
+first_seen:
+  time: 2026-11-30T01:39:07Z
+  height: 978138
+last_verified:
+  time: 2026-11-30T01:39:07Z
+  height: 978138
+  run: 2026-11-30-daily-script
+  method: quotes 2/2, code 1/1
+run: 2026-11-30-daily-script
+related:
+  - script.p2pkh
+  - script.address-3-p2sh
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2026-11-30T01:35:01Z
+  batch: 2026-11-30-evaluate-0c4ab9386e
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-11-30-evaluate-64aea56d1a, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-11-30T01:39:07Z
+      height: 978138
+    run: 2026-11-30-daily-script
+    change: created
