@@ -1,0 +1,28 @@
+id: 2026-11-30-evaluate-054f7f9b97
+kind: review
+started:
+  time: 2026-11-30T01:27:18Z
+  height: 978137
+finished:
+  time: 2026-11-30T01:30:50Z
+  height: 978137
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 5 published, 3 rejected, 0 held."
+read: []
+published:
+  - script.tapscript-limits
+  - script.tapscript-checksigadd
+  - script.tapscript-sigops-budget
+  - script.what-it-is
+  - cryptography.p2wsh-32-byte-hash
+revised: []
+rejected:
+  - statement: "(script: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said reject
+  - statement: "(fees-and-mempool: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise
+  - statement: "(script: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

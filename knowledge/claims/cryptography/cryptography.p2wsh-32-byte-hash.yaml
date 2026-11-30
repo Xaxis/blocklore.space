@@ -1,0 +1,55 @@
+id: cryptography.p2wsh-32-byte-hash
+statement: BIP 141 specifies that a pay-to-witness-script-hash (P2WSH) output commits to a 32-byte
+  SHA-256 hash of its script, where BIP 16 P2SH uses a 20-byte hash, and says the increased size
+  improves security against possible collision attacks because 2^80 work is not infeasible anymore.
+kind: fact
+topics:
+  - cryptography
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 141, Segregated Witness (Consensus layer)
+    url: https://github.com/bitcoin/bips/blob/0d99ffd39fdaf75209c43b1f8ec3fbbc23f10814/bip-0141.mediawiki
+    locator: Examples, P2WSH
+    quote: The increased size improves security against possible collision attacks
+    accessed: 2026-11-25
+    supports: direct
+first_seen:
+  time: 2026-11-30T01:30:50Z
+  height: 978137
+last_verified:
+  time: 2026-11-30T01:30:50Z
+  height: 978137
+  run: 2026-11-25-daily-cryptography
+  method: quotes 1/1
+run: 2026-11-25-daily-cryptography
+related:
+  - cryptography.bitcoin-hash-functions
+  - cryptography.grover-weakens-hashes
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: cryptography"
+  at: 2026-11-30T01:27:18Z
+  batch: 2026-11-30-evaluate-054f7f9b97
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-11-30-evaluate-c09c5bf330, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-11-30T01:30:50Z
+      height: 978137
+    run: 2026-11-25-daily-cryptography
+    change: created

@@ -1,6 +1,6 @@
 slug: script
 title: Bitcoin Script
-lede: script.address-3-p2sh
+lede: script.what-it-is
 group: protocol
 contested: true
 safety: false
@@ -9,6 +9,11 @@ related:
   - taproot
   - covenants
 sections:
+  - id: what-it-is
+    title: What it is
+    depth: curious
+    claims:
+      - script.what-it-is
   - id: addresses
     title: What addresses lock with
     depth: user
@@ -51,6 +56,9 @@ sections:
     title: What Tapscript changed
     depth: builder
     claims:
+      - script.tapscript-checksigadd
+      - script.tapscript-sigops-budget
+      - script.tapscript-limits
       - script.op-success
       - script.op-success-policy
   - id: history
