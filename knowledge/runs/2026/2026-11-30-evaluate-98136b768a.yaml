@@ -1,0 +1,26 @@
+id: 2026-11-30-evaluate-98136b768a
+kind: review
+started:
+  time: 2026-11-30T01:18:49Z
+  height: 978136
+finished:
+  time: 2026-11-30T01:22:54Z
+  height: 978137
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 7 published, 1 rejected, 0 held."
+read: []
+published:
+  - script.holder-timelock
+  - script.op-checksig
+  - script.nulldummy
+  - script.opcodes-enum
+  - script.op-success-policy
+  - script.op-success
+  - script.p2pk
+revised: []
+rejected:
+  - statement: "(script: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

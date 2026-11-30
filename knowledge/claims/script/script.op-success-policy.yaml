@@ -1,0 +1,75 @@
+id: script.op-success-policy
+statement: "As relay policy, Bitcoin Core treats spends of tapscripts that contain an OP_SUCCESS
+  opcode as non-standard: its standard verification flags include
+  SCRIPT_VERIFY_DISCOURAGE_OP_SUCCESS, which makes such scripts fail with
+  SCRIPT_ERR_DISCOURAGE_OP_SUCCESS, although consensus would accept them (as of commit afedb19c)."
+kind: fact
+topics:
+  - script
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/policy/policy.h, standard script verification flags
+    url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/policy/policy.h
+    locator: STANDARD_SCRIPT_VERIFY_FLAGS
+    quote: SCRIPT_VERIFY_DISCOURAGE_OP_SUCCESS |
+    accessed: 2026-11-30
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.cpp, OP_SUCCESS handling
+    url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/interpreter.cpp
+    locator: Tapscript OP_SUCCESS scan before execution, IsOpSuccess branch
+    quote: return set_error(serror, SCRIPT_ERR_DISCOURAGE_OP_SUCCESS);
+    accessed: 2026-11-30
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: afedb19cca4c3b40d89514fb0c66b0c20e4f5d62
+    path: src/policy/policy.h
+    text: SCRIPT_VERIFY_DISCOURAGE_OP_SUCCESS
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: afedb19cca4c3b40d89514fb0c66b0c20e4f5d62
+    path: src/script/interpreter.cpp
+    text: return set_error(serror, SCRIPT_ERR_DISCOURAGE_OP_SUCCESS);
+    live: true
+first_seen:
+  time: 2026-11-30T01:22:54Z
+  height: 978137
+last_verified:
+  time: 2026-11-30T01:22:54Z
+  height: 978137
+  run: 2026-11-30-daily-script
+  method: quotes 2/2, code 2/2
+run: 2026-11-30-daily-script
+related:
+  - script.op-success
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2026-11-30T01:18:49Z
+  batch: 2026-11-30-evaluate-98136b768a
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-11-30T01:22:54Z
+      height: 978137
+    run: 2026-11-30-daily-script
+    change: created

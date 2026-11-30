@@ -1,0 +1,81 @@
+id: script.opcodes-enum
+statement: Bitcoin Core names Script opcodes and their byte values in the opcodetype enum of
+  src/script/script.h; for example OP_CHECKSIG is 0xac, OP_CHECKMULTISIG is 0xae, and
+  OP_CHECKSIGADD, added by BIP 342, is 0xba (as of commit afedb19c, November 2026).
+kind: trace
+topics:
+  - script
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/script.h, enum opcodetype
+    url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/script.h
+    locator: enum opcodetype, crypto section
+    quote: OP_CHECKSIG = 0xac,
+    accessed: 2026-11-30
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/script.h, enum opcodetype
+    url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/script.h
+    locator: enum opcodetype, opcode added by BIP 342
+    quote: OP_CHECKSIGADD = 0xba,
+    accessed: 2026-11-30
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: afedb19cca4c3b40d89514fb0c66b0c20e4f5d62
+    path: src/script/script.h
+    text: OP_CHECKSIG = 0xac,
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: afedb19cca4c3b40d89514fb0c66b0c20e4f5d62
+    path: src/script/script.h
+    text: OP_CHECKMULTISIG = 0xae,
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: afedb19cca4c3b40d89514fb0c66b0c20e4f5d62
+    path: src/script/script.h
+    text: OP_CHECKSIGADD = 0xba,
+    live: true
+first_seen:
+  time: 2026-11-30T01:22:54Z
+  height: 978137
+last_verified:
+  time: 2026-11-30T01:22:54Z
+  height: 978137
+  run: 2026-11-30-daily-script
+  method: quotes 2/2, code 3/3
+run: 2026-11-30-daily-script
+related:
+  - script.stack-machine
+  - script.op-checksig
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2026-11-30T01:18:49Z
+  batch: 2026-11-30-evaluate-98136b768a
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-11-30T01:22:54Z
+      height: 978137
+    run: 2026-11-30-daily-script
+    change: created

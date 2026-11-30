@@ -1,0 +1,70 @@
+id: script.op-checksig
+statement: 'OP_CHECKSIG takes a signature and a public key from the top of the stack and checks the
+  signature against that key and the spending transaction; Bitcoin Core documents its stack effect
+  as "(sig pubkey -- bool)": when the script does not fail outright, the opcode leaves true or false
+  on the stack.'
+kind: mechanism
+topics:
+  - script
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.cpp, EvalScript, case OP_CHECKSIG
+    url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/interpreter.cpp
+    locator: EvalScript, case OP_CHECKSIG and OP_CHECKSIGVERIFY
+    quote: // (sig pubkey -- bool)
+    accessed: 2026-11-30
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.cpp, EvalScript, case OP_CHECKSIG
+    url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/interpreter.cpp
+    locator: EvalScript, case OP_CHECKSIG, result push
+    quote: "stack.push_back(fSuccess ? vchTrue : vchFalse);"
+    accessed: 2026-11-30
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: afedb19cca4c3b40d89514fb0c66b0c20e4f5d62
+    path: src/script/interpreter.cpp
+    text: // (sig pubkey -- bool)
+    live: true
+first_seen:
+  time: 2026-11-30T01:22:54Z
+  height: 978137
+last_verified:
+  time: 2026-11-30T01:22:54Z
+  height: 978137
+  run: 2026-11-30-daily-script
+  method: quotes 2/2, code 1/1
+run: 2026-11-30-daily-script
+related:
+  - script.p2pkh
+  - script.checkmultisig-dummy
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2026-11-30T01:18:49Z
+  batch: 2026-11-30-evaluate-98136b768a
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-11-30T01:22:54Z
+      height: 978137
+    run: 2026-11-30-daily-script
+    change: created

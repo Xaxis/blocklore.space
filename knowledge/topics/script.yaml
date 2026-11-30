@@ -14,6 +14,23 @@ sections:
     depth: user
     claims:
       - script.address-3-p2sh
+  - id: holder-uses
+    title: Shared keys and time locks
+    depth: holder
+    claims:
+      - script.holder-timelock
+  - id: language
+    title: The language
+    depth: builder
+    claims:
+      - script.opcodes-enum
+      - script.op-checksig
+      - script.nulldummy
+  - id: output-types
+    title: Standard output types
+    depth: builder
+    claims:
+      - script.p2pk
   - id: timelocks
     title: Timelock opcodes
     depth: builder
@@ -25,6 +42,12 @@ sections:
     depth: builder
     claims:
       - script.block-sigops
+  - id: tapscript
+    title: What Tapscript changed
+    depth: builder
+    claims:
+      - script.op-success
+      - script.op-success-policy
   - id: history
     title: History
     depth: researcher
