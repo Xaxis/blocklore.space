@@ -1,0 +1,35 @@
+id: 2026-11-30-daily-software-supply-chain
+kind: daily
+started:
+  time: 2026-11-30T02:35:12Z
+  height: 978141
+finished:
+  time: 2026-11-30T02:49:40Z
+  height: 978141
+agent: Claude Code headless, research role and verifier role (opus)
+summary: The notes of this run are withheld while the owner reviews part of it.
+read: []
+published: []
+revised: []
+rejected:
+  - statement: Andrew Chow and fanquake's Stack Exchange answer on the purpose of Guix within Gitian
+    reason: "research: bitcoin.stackexchange.com and its API could not be fetched in this run, so the
+      answer could not be quoted"
+  - statement: A mailing-list announcement of static Bitcoin Core binaries by its author
+    reason: "research: Optech linked only a Google Groups URL; without the message id the primary could
+      not be cited, so the claim rests on Optech alone"
+  - statement: CISA's 2021 list of common supply chain techniques (hijacking updates, undermining code
+      signing, compromising open-source code)
+    reason: "research: the PDF could not be read as text, so the wording could not be quoted from the
+      source"
+  - statement: The bitcoincore.org gpg output line "gpg Good signature" as the pass condition
+    reason: "research: the page renders the text in code formatting and the exact quotable string was
+      uncertain; signature-step already covers the gpg check"
+gated:
+  - topic: software-supply-chain
+    count: 15
+    reasons:
+      - contested topic
+      - names Carl Dong
+open: []
+injections: []

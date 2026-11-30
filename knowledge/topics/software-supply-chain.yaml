@@ -22,7 +22,7 @@ sections:
       - software-supply-chain.signature-step
       - software-supply-chain.choose-signers
   - id: fake-software
-    title: Fake wallets and fake updates
+    title: Fake wallets, fake updates and tampered binaries
     depth: holder
     claims:
       - software-supply-chain.electrum-fake-update
