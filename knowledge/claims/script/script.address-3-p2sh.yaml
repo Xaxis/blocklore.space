@@ -1,0 +1,73 @@
+id: script.address-3-p2sh
+statement: 'A Bitcoin mainnet address that starts with "3" is a pay-to-script-hash (P2SH) address:
+  it encodes the hash of a script, and BIP 13 specifies its version byte 5, which makes the encoded
+  address begin with the character "3".'
+kind: fact
+topics:
+  - script
+depth: user
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 13, Address Format for pay-to-script-hash
+    url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0013.mediawiki
+    locator: Specification
+    quote: for the main network, byte 5 becomes the character '3'.
+    accessed: 2026-11-30
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: learnmeabitcoin, Address
+    url: https://learnmeabitcoin.com/technical/keys/address/
+    locator: Address types, the "3" address
+    quote: contains a script hash and corresponds to a P2SH locking script.
+    accessed: 2026-11-30
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: afedb19cca4c3b40d89514fb0c66b0c20e4f5d62
+    path: src/kernel/chainparams.cpp
+    text: base58Prefixes[SCRIPT_ADDRESS] = std::vector<unsigned char>(1,5);
+    live: true
+  - type: bip.field
+    bip: 13
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-11-30T01:13:26Z
+  height: 978136
+last_verified:
+  time: 2026-11-30T01:13:26Z
+  height: 978136
+  run: 2026-11-30-daily-script
+  method: quotes 2/2, code 2/2
+run: 2026-11-30-daily-script
+related:
+  - script.p2sh
+  - script.address-1-p2pkh
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2026-11-30T01:08:22Z
+  batch: 2026-11-30-evaluate-64aea56d1a
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-11-30T01:13:26Z
+      height: 978136
+    run: 2026-11-30-daily-script
+    change: created
