@@ -22,6 +22,7 @@ sections:
       - software-supply-chain.checksum-step
       - software-supply-chain.signature-step
       - software-supply-chain.choose-signers
+      - software-supply-chain.verified-reproduction
   - id: fake-software
     title: Fake wallets, fake updates and tampered binaries
     depth: holder
@@ -52,13 +53,18 @@ sections:
       - software-supply-chain.event-stream-incident
       - software-supply-chain.event-stream-response
       - software-supply-chain.xz-backdoor
+      - software-supply-chain.xz-cisa-downgrade
   - id: history-and-research
     title: Review history and research
     depth: researcher
     claims:
       - software-supply-chain.guix-linux-2019
+      - software-supply-chain.build-system-talk
+      - software-supply-chain.guix-substitutes
       - software-supply-chain.verify-commits
       - software-supply-chain.miniupnpc-rationale
       - software-supply-chain.miniupnpc-rce
+      - software-supply-chain.xz-discovery
       - software-supply-chain.xz-tarball-not-git
       - software-supply-chain.nix-reproduction
+      - software-supply-chain.static-binaries-test

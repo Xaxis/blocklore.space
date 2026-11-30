@@ -1,0 +1,74 @@
+id: software-supply-chain.static-binaries-test
+statement: "Bitcoin Optech Newsletter #418 (14 August 2026) reported that test builds of static
+  Bitcoin Core binaries, for bitcoind and the other command-line utilities on x86_64 and aarch64
+  Linux, had been produced using the project's existing Guix infrastructure, with the bitcoin-qt GUI
+  binary unchanged."
+kind: event
+topics:
+  - software-supply-chain
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter
+    url: https://bitcoinops.org/en/newsletters/2026/08/14/#static-bitcoin-core-binaries-available-for-testing
+    locator: News, Static Bitcoin Core binaries available for testing
+    quote: using the project’s existing Guix infrastructure
+    published: 2026-08-14
+    accessed: 2026-11-30
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter
+    url: https://bitcoinops.org/en/newsletters/2026/08/14/#static-bitcoin-core-binaries-available-for-testing
+    locator: News, Static Bitcoin Core binaries available for testing
+    quote: The bitcoin-qt GUI binary is unchanged.
+    published: 2026-08-14
+    accessed: 2026-11-30
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter
+    url: https://bitcoinops.org/en/newsletters/2026/08/14/#static-bitcoin-core-binaries-available-for-testing
+    locator: News, Static Bitcoin Core binaries available for testing
+    quote: and the other command-line utilities on x86_64 and aarch64 Linux
+    published: 2026-08-14
+    accessed: 2026-11-30
+    supports: direct
+first_seen:
+  time: 2026-11-30T03:43:09Z
+  height: 978148
+last_verified:
+  time: 2026-11-30T03:43:09Z
+  height: 978148
+  run: 2026-11-30-daily-software-supply-chain
+  method: quotes 3/3
+run: 2026-11-30-daily-software-supply-chain
+related:
+  - software-supply-chain.guix-builds
+  - software-supply-chain.few-dependencies
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: software-supply-chain"
+  at: 2026-11-30T03:39:17Z
+  batch: 2026-11-30-evaluate-523771b803
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-11-30T03:43:09Z
+      height: 978148
+    run: 2026-11-30-daily-software-supply-chain
+    change: created

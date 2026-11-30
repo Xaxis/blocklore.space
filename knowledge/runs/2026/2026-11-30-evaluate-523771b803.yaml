@@ -1,0 +1,27 @@
+id: 2026-11-30-evaluate-523771b803
+kind: review
+started:
+  time: 2026-11-30T03:39:17Z
+  height: 978148
+finished:
+  time: 2026-11-30T03:43:09Z
+  height: 978148
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 6 published, 2 rejected, 0 held."
+read: []
+published:
+  - software-supply-chain.xz-discovery
+  - software-supply-chain.verified-reproduction
+  - software-supply-chain.static-binaries-test
+  - software-supply-chain.guix-substitutes
+  - software-supply-chain.build-system-talk
+  - software-supply-chain.xz-cisa-downgrade
+revised: []
+rejected:
+  - statement: "(software-supply-chain: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said reject
+  - statement: "(software-supply-chain: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

@@ -1,0 +1,69 @@
+id: software-supply-chain.guix-substitutes
+statement: "As of commit afedb19 (November 2026), Bitcoin Core's contrib/guix README says Guix's
+  approach of building everything from scratch does not remove user choice: a builder can decide
+  whether or not to use substitutes, which are pre-built packages, instead of compiling every
+  package locally."
+kind: trace
+topics:
+  - software-supply-chain
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core contrib/guix/README.md
+    url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/contrib/guix/README.md
+    locator: Section on substitutes and bootstrappability
+    quote: However, it doesn't sacrifice user choice in pursuit of
+    accessed: 2026-11-30
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core contrib/guix/README.md
+    url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/contrib/guix/README.md
+    locator: Section on substitutes and bootstrappability
+    quote: users can decide whether or not to use
+    accessed: 2026-11-30
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: afedb19cca4c3b40d89514fb0c66b0c20e4f5d62
+    path: contrib/guix/README.md
+    text: users can decide whether or not to use
+first_seen:
+  time: 2026-11-30T03:43:09Z
+  height: 978148
+last_verified:
+  time: 2026-11-30T03:43:09Z
+  height: 978148
+  run: 2026-11-30-daily-software-supply-chain
+  method: quotes 2/2, code 1/1
+run: 2026-11-30-daily-software-supply-chain
+related:
+  - software-supply-chain.guix-builds
+  - software-supply-chain.build-system-talk
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: software-supply-chain"
+  at: 2026-11-30T03:39:17Z
+  batch: 2026-11-30-evaluate-523771b803
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-11-30T03:43:09Z
+      height: 978148
+    run: 2026-11-30-daily-software-supply-chain
+    change: created
