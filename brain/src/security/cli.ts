@@ -23,7 +23,7 @@ import path from "node:path";
 import { LAB_PROJECTS, type LabProject } from "@blocklore/core";
 import { ROOT } from "../env.ts";
 import { commitAsOwner } from "../git.ts";
-import { recordStep } from "../looplog.ts";
+import { recordStep, recordStops } from "../looplog.ts";
 import { advisoriesCommand, NVD_PER_RUN } from "./advisorylog.ts";
 import { type Decision, decide, listEmbargo, readItem } from "./embargo.ts";
 // Each kind registers how a release works when its module loads.
@@ -92,6 +92,7 @@ export function securityCommands(
       }
       // In its own unit, which the weekly tick started: the weekly row shows how it went.
       const started = Date.now();
+      recordStops("weekly", () => ({ step: "lab finished", since: started }));
       try {
         const note = await lab(opts);
         recordStep("weekly", "lab finished", true, Date.now() - started, note);

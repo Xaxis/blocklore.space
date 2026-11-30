@@ -39,7 +39,7 @@ import { feedDone, feedEvent, feedNow } from "./feed.ts";
 import { commitAsOwner, takeInOrigin } from "./git.ts";
 import { ingest } from "./ingest.ts";
 import { lockHeld } from "./lock.ts";
-import { LOOP, recordStep } from "./looplog.ts";
+import { LOOP, recordStep, recordStops } from "./looplog.ts";
 import { weeklyReview } from "./loopreview.ts";
 import { nostrChannelStep } from "./nostr.ts";
 import { nostrStep } from "./orangecheck.ts";
@@ -441,8 +441,11 @@ export async function tick(kind: string | undefined, force = false): Promise<num
     return 0;
   }
   let failed = 0;
+  let current = { step: "start", since: Date.now() };
+  const unstop = recordStops(t, () => current);
   for (const [name, run] of steps(t)) {
     const started = Date.now();
+    current = { step: name, since: started };
     const step = STEP_FEED[name];
     if (step) feedNow(step.kind, step.now);
     const before = latestSnapshot();
@@ -455,6 +458,7 @@ export async function tick(kind: string | undefined, force = false): Promise<num
       record(t, name, false, Date.now() - started, e instanceof Error ? e.message : String(e));
     }
   }
+  unstop();
   feedDone();
   return failed ? 1 : 0;
 }
