@@ -329,7 +329,7 @@ const runCounts = (r: RunLine) => {
  * Research sessions and evaluator batches, each once: the daemon's log, and the public run logs
  * for sessions run by hand or before the daemon kept one. A run log's counts win.
  */
-function sessionsOf(i: LoopReviewInput, research: boolean): Session[] {
+function sessionsOf(i: Pick<LoopReviewInput, "runs" | "sessions">, research: boolean): Session[] {
   const by = new Map<string, Session>();
   for (const s of i.sessions) {
     if ((s.kind === "evaluate") === research) continue;
@@ -364,6 +364,17 @@ function sessionsOf(i: LoopReviewInput, research: boolean): Session[] {
     });
   }
   return [...by.values()].filter((s) => !Number.isNaN(s.start));
+}
+
+/**
+ * When research last started on each topic, from the run logs and the session ledger the review
+ * reads: the planner takes a topic untouched for STALE_TOPIC_DAYS before the gap ranking.
+ */
+export function lastResearch(i: Pick<LoopReviewInput, "runs" | "sessions">): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const s of sessionsOf(i, true))
+    if (s.start > (out.get(s.topic) ?? Number.NEGATIVE_INFINITY)) out.set(s.topic, s.start);
+  return out;
 }
 
 const QUOTE_FAILED = /source (\d+): quote not found/g;

@@ -10,6 +10,7 @@ import {
   type Topic,
   Topic as TopicSchema,
 } from "@blocklore/core";
+import type { RunLine } from "@blocklore/core/loopreview";
 import { parse, stringify } from "yaml";
 import { z } from "zod";
 import type { ChainSource } from "./chain.ts";
@@ -174,4 +175,34 @@ export function publicTopic(
 /** The report for one candidate from a run's checks.json. */
 export function reportFor(reports: ClaimReport[], id: string): ClaimReport | undefined {
   return reports.find((r) => r.id === id);
+}
+
+/** Every public run log, as much of each as the review reads; a malformed one is skipped. */
+export function runLogs(dir = path.join(KNOWLEDGE, "runs")): RunLine[] {
+  if (!existsSync(dir)) return [];
+  const out: RunLine[] = [];
+  for (const year of readdirSync(dir).sort())
+    for (const f of readdirSync(path.join(dir, year))
+      .filter((x) => x.endsWith(".yaml"))
+      .sort()) {
+      try {
+        const r = parse(readFileSync(path.join(dir, year, f), "utf8")) as RunLine;
+        if (r?.id && r.kind && r.started?.time && r.finished?.time)
+          out.push({
+            id: r.id,
+            kind: r.kind,
+            started: { time: String(r.started.time) },
+            finished: { time: String(r.finished.time) },
+            published: r.published ?? [],
+            revised: r.revised ?? [],
+            rejected: r.rejected ?? [],
+            gated: r.gated ?? [],
+            open: r.open ?? [],
+            read: r.read ?? [],
+          });
+      } catch {
+        // a run log lint would reject; the review counts what it can read
+      }
+    }
+  return out;
 }

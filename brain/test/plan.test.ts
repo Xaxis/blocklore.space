@@ -238,6 +238,39 @@ test("a topic with accepted reader questions comes after reported claims and bef
   assert.deepEqual(planResearch(map, agenda, new Set(["covenants"]))?.asked, []);
 });
 
+test("an agenda topic no session started on in 14 days, or ever, goes before the gap ranking", () => {
+  const now = Date.parse("2026-11-30T22:00:00Z");
+  const ago = (days: number) => now - days * 86_400_000;
+  const recent: [string, number][] = [
+    ["covenants", ago(1)],
+    ["lightning", ago(2)],
+    ["segwit", ago(3)],
+    ["taproot", ago(14)],
+    ["ark", ago(1)],
+  ];
+  const plan = (
+    last: [string, number][],
+    pending = ["covenants"],
+    questions: AskedQuestion[] = [],
+  ) => planResearch(map, agenda, new Set(pending), [], questions, { last: new Map(last), now });
+  // Every topic started within 14 days (taproot exactly 14): the gap map decides, as with no history.
+  assert.deepEqual([plan(recent)?.slug, plan(recent)?.why], ["lightning", "gaps"]);
+  assert.equal(planResearch(map, agenda, new Set(["covenants"]))?.why, "gaps");
+  // taproot a minute past 14 days goes first, though it has no gap at all.
+  const stale: [string, number][] = [...recent, ["taproot", ago(14) - 60_000]];
+  const p = plan(stale);
+  assert.deepEqual([p?.slug, p?.why, p?.score], ["taproot", "stale", 0]);
+  assert.match(p?.task ?? "", /The taproot scope\./);
+  // A topic research never started on is stale; of two, the one the gap map ranks first.
+  const never = stale.filter(([slug]) => slug !== "ark");
+  assert.deepEqual([plan(never)?.slug, plan(never)?.why], ["ark", "stale"]);
+  // A stale topic with claims waiting for the owner is left alone.
+  assert.equal(plan(stale, ["covenants", "taproot"])?.slug, "lightning");
+  // Reader questions still come first.
+  const asked = plan(stale, ["covenants"], [aq("s1", "segwit")]);
+  assert.deepEqual([asked?.slug, asked?.why], ["segwit", "asked"]);
+});
+
 test("a reader question reaches research escaped and labeled as data", () => {
   const task = researchTask(
     "The segwit scope.",

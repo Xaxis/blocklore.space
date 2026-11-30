@@ -16,54 +16,22 @@ import {
   type Evidence,
   findingText,
   type LoopReview,
-  type RunLine,
   weekOf,
 } from "@blocklore/core/loopreview";
 import { loadStore } from "@blocklore/core/node";
-import { parse } from "yaml";
 import { controlStore, writeJsonAtomic } from "./control.ts";
-import { KNOWLEDGE, VAR } from "./env.ts";
+import { VAR } from "./env.ts";
 import { evaluatorFiles, modelReady } from "./evaluator.ts";
 import { currentGaps } from "./plan.ts";
 import { readRechecks } from "./recheck.ts";
 import { readReports } from "./reports.ts";
 import { agenda } from "./research.ts";
-import { readPending } from "./store.ts";
+import { readPending, runLogs } from "./store.ts";
 import { readEnvToken } from "./subscription.ts";
 
 export const REVIEWS = path.join(VAR, "loop", "reviews");
 /** Enough of decisions.jsonl for any week (its reader keeps the newest 512 KB by default). */
 const DECISION_BYTES = 64 * 1024 * 1024;
-
-/** Every public run log, as much of each as the review reads; a malformed one is skipped. */
-export function runLogs(dir = path.join(KNOWLEDGE, "runs")): RunLine[] {
-  if (!existsSync(dir)) return [];
-  const out: RunLine[] = [];
-  for (const year of readdirSync(dir).sort())
-    for (const f of readdirSync(path.join(dir, year))
-      .filter((x) => x.endsWith(".yaml"))
-      .sort()) {
-      try {
-        const r = parse(readFileSync(path.join(dir, year, f), "utf8")) as RunLine;
-        if (r?.id && r.kind && r.started?.time && r.finished?.time)
-          out.push({
-            id: r.id,
-            kind: r.kind,
-            started: { time: String(r.started.time) },
-            finished: { time: String(r.finished.time) },
-            published: r.published ?? [],
-            revised: r.revised ?? [],
-            rejected: r.rejected ?? [],
-            gated: r.gated ?? [],
-            open: r.open ?? [],
-            read: r.read ?? [],
-          });
-      } catch {
-        // a run log lint would reject; the review counts what it can read
-      }
-    }
-  return out;
-}
 
 /** The review of the week starting `week` (a Monday), counted up to `at` or the week's end. */
 export function loopReview(week: string, at: Date): LoopReview {

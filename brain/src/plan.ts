@@ -19,12 +19,13 @@ import {
   type TopicGap,
 } from "@blocklore/core";
 import type { Lesson, Settings } from "@blocklore/core/control";
+import { DAY_MS, lastResearch, STALE_TOPIC_DAYS } from "@blocklore/core/loopreview";
 import { loadStore, storeMoment } from "@blocklore/core/node";
-import { readSettings } from "./control.ts";
+import { controlStore, readSettings } from "./control.ts";
 import { acceptedQuestions, readTaken } from "./queue.ts";
 import { currentTargets, type ReportTarget, reportSection } from "./reports.ts";
 import { agenda } from "./research.ts";
-import { readPending } from "./store.ts";
+import { readPending, runLogs } from "./store.ts";
 import { stripInvisible, suspectedInjections } from "./text.ts";
 
 interface AgendaTopic {
@@ -172,13 +173,22 @@ export const UNSTARTED = gapScore({
   thin: DEPTHS.map((depth) => ({ depth, claims: 0 })),
 });
 
+/** When research last started on each agenda topic, and the time to measure from. */
+export interface ResearchHistory {
+  last: ReadonlyMap<string, number>;
+  now: number;
+}
+
 /**
  * The next research run. Claims readers reported as wrong or outdated that still held come first:
  * the agenda topic with the most such reports (then the oldest). Then the agenda topic with the
- * most asks of accepted reader questions (then the oldest). Otherwise the agenda topic
- * with the most open gaps; ties go to the thinner. A topic with claims waiting for the owner is
- * left alone either way, and its targets and questions wait until it is free. Whichever topic it
- * takes, the task carries the accepted questions placed on it, and `asked` lists them.
+ * most asks of accepted reader questions (then the oldest). Then, given the history, an agenda
+ * topic no research session has started on in STALE_TOPIC_DAYS, or ever: a topic whose gaps score
+ * low would otherwise wait behind topics whose gaps keep coming back, as transactions and
+ * wallet-standards did until 2026-11-30. Otherwise the agenda topic with the most open gaps. Ties
+ * go to the thinner, then the slug. A topic with claims waiting for the owner is left alone either
+ * way, and its targets and questions wait until it is free. Whichever topic it takes, the task
+ * carries the accepted questions placed on it, and `asked` lists them; `why` says which rule.
  */
 export function planResearch(
   gaps: GapMap,
@@ -186,12 +196,14 @@ export function planResearch(
   pending: Set<string>,
   targets: ReportTarget[] = [],
   questions: readonly AskedQuestion[] = [],
+  history?: ResearchHistory,
 ): {
   slug: string;
   task: string;
   score: number;
   targets: ReportTarget[];
   asked: AskedQuestion[];
+  why: "reported" | "asked" | "stale" | "gaps";
 } | null {
   const bySlug = new Map(gaps.topics.map((t) => [t.slug, t]));
   const open = topics.filter((t) => !pending.has(t.slug));
@@ -216,6 +228,7 @@ export function planResearch(
       score: g?.score ?? 0,
       targets: reported.mine,
       asked,
+      why: "reported",
     };
   }
   const questioned = open
@@ -237,6 +250,7 @@ export function planResearch(
       score: g?.score ?? UNSTARTED,
       targets: [],
       asked: questioned.mine,
+      why: "asked",
     };
   }
   const ranked = open
@@ -247,7 +261,11 @@ export function planResearch(
         (a.g?.claims ?? 0) - (b.g?.claims ?? 0) ||
         a.t.slug.localeCompare(b.t.slug),
     );
-  const top = ranked[0];
+  const since = history ? history.now - STALE_TOPIC_DAYS * DAY_MS : Number.NEGATIVE_INFINITY;
+  const stale = ranked.find(
+    (x) => (history?.last.get(x.t.slug) ?? Number.NEGATIVE_INFINITY) < since,
+  );
+  const top = stale ?? ranked[0];
   return top
     ? {
         slug: top.t.slug,
@@ -255,6 +273,7 @@ export function planResearch(
         score: top.g?.score ?? UNSTARTED,
         targets: [],
         asked: [],
+        why: stale ? "stale" : "gaps",
       }
     : null;
 }
@@ -290,10 +309,18 @@ export function currentAsked(bundle: Pick<Bundle, "claims"> = currentBundle()): 
   }
 }
 
-/** What the planner reads, from one compile of the store. */
-export function currentPlanInput(): { gaps: GapMap; asked: AskedQuestion[] } {
+/** What the planner reads: one compile of the store, and when research last took each topic. */
+export function currentPlanInput(now = Date.now()): {
+  gaps: GapMap;
+  asked: AskedQuestion[];
+  history: ResearchHistory;
+} {
   const bundle = currentBundle();
-  return { gaps: bundle.gaps, asked: currentAsked(bundle) };
+  return {
+    gaps: bundle.gaps,
+    asked: currentAsked(bundle),
+    history: { last: lastResearch({ runs: runLogs(), sessions: controlStore().sessions() }), now },
+  };
 }
 
 export function pendingTopics(): Set<string> {
@@ -342,7 +369,7 @@ export function ownerNotes(lessons: Lesson[], focus: string, sessionFocus = ""):
 }
 
 export async function gaps(): Promise<number> {
-  const { gaps: map, asked } = currentPlanInput();
+  const { gaps: map, asked, history } = currentPlanInput();
   const pending = pendingTopics();
   const skipped = skippedTopics();
   for (const t of map.topics)
@@ -363,10 +390,10 @@ export async function gaps(): Promise<number> {
         `  ${a.id}  ${a.held ? "held: reads as instructions to a model" : (a.topic ?? "near no agenda topic: research cannot take it up")}  x${a.asks}  ${a.q}`,
       );
   }
-  const plan = planResearch(map, agenda(), skipped, targets, asked);
+  const plan = planResearch(map, agenda(), skipped, targets, asked, history);
   console.log(
     plan
-      ? `\nnext research run: ${plan.slug} (score ${plan.score}${plan.targets.length ? `, ${plan.targets.length} reported claim(s)` : ""}${plan.asked.length ? `, ${plan.asked.length} reader question(s)` : ""})\n\n${plan.task}`
+      ? `\nnext research run: ${plan.slug} (score ${plan.score}${plan.why === "stale" ? `, no session in ${STALE_TOPIC_DAYS} days` : ""}${plan.targets.length ? `, ${plan.targets.length} reported claim(s)` : ""}${plan.asked.length ? `, ${plan.asked.length} reader question(s)` : ""})\n\n${plan.task}`
       : "\nno agenda topic is open: every one has claims waiting for the owner",
   );
   return 0;

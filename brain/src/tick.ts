@@ -27,6 +27,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import path from "node:path";
 import type { Settings } from "@blocklore/core/control";
 import type { Activity } from "@blocklore/core/feed";
+import { STALE_TOPIC_DAYS } from "@blocklore/core/loopreview";
 import { loadStore } from "@blocklore/core/node";
 import { readAtHead } from "./athead.ts";
 import { bench } from "./bench.ts";
@@ -365,8 +366,15 @@ function steps(tick: Tick): Step[] {
         [
           "research",
           async () => {
-            const { gaps, asked } = currentPlanInput();
-            const plan = planResearch(gaps, agenda(), skippedTopics(), researchTargets(), asked);
+            const { gaps, asked, history } = currentPlanInput();
+            const plan = planResearch(
+              gaps,
+              agenda(),
+              skippedTopics(),
+              researchTargets(),
+              asked,
+              history,
+            );
             if (!plan) return "every agenda topic has claims waiting for the owner";
             const ids = plan.asked.map((a) => a.id);
             const r = await researchRun(plan.slug, {
@@ -385,7 +393,8 @@ function steps(tick: Tick): Step[] {
                   pending: pendingClaims(),
                 })}`
               : "";
-            return `${plan.slug} (gap score ${plan.score}): ${quiet(r.code) ?? "done"}${said}`;
+            const why = plan.why === "stale" ? `, no session in ${STALE_TOPIC_DAYS} days` : "";
+            return `${plan.slug} (gap score ${plan.score}${why}): ${quiet(r.code) ?? "done"}${said}`;
           },
         ],
         ["ship", ship],

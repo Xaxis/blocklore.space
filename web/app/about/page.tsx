@@ -122,7 +122,8 @@ export default function About() {
           <p>
             Code, not a model, picks each run&apos;s topic, in this order: claims readers reported
             as wrong or out of date; questions readers suggested, each placed on the agenda topic it
-            is nearest; then the topic with the most open gaps on the{" "}
+            is nearest; then any agenda topic no research session has started on in 14 days, so a
+            topic with few gaps still gets its turn; then the topic with the most open gaps on the{" "}
             <Link href="/gaps">gap map</Link>. A gap is a question search cannot answer from what is
             published, a depth with too few claims, a failed recheck, a quoted passage that has
             since changed at its repository&apos;s head, a security threat nothing explains yet, or

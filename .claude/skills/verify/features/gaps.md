@@ -13,7 +13,7 @@ What the published store does not cover yet, computed at bundle time from data a
 - moved (`#moved`, "Sources that moved on"): every passage a published claim quotes that is no longer at its repository's head, from each claim's `at_head`, with GitHub's comparison, whether research has had it ("Waiting for research on its topic." or "Research had it in its task on <date>; the claim stands as cited."), and the "sources moved on" count; see [athead](athead.md).
 - mcp: the `gaps` tool answers the same map (`topic` optional), see [mcp](mcp.md).
 - api (`GET /api/v1/gaps`): `{edition, page, gaps: {topics, unplaced, misses, scored, advisories}}`.
-- plan (`brain/src/plan.ts`): `planResearch` (the agenda topic with the highest score and nothing in `var/review`, ties to fewer claims), `researchTask` (the agenda scope, then the questions, thin depths, failed rechecks and moved passages (each with its repository, path, cited commit and head, and what to do: re-cite a claim about now at head or correct it, leave a claim about then) as deterministic text, never reader text). `pnpm brain gaps` prints `moved N` per topic. `brain tick research` and the daemon's sessions use it; `pnpm brain gaps` prints the map and the run it would start, with no model call.
+- plan (`brain/src/plan.ts`): `planResearch` (reported claims, then reader questions, then an agenda topic no research session started on in 14 days or ever (`lastResearch` in `core/src/loopreview.ts`, from the run logs and the session ledger), then the agenda topic with the highest score; never one with something in `var/review`, ties to fewer claims; `pnpm brain gaps` ends with the next run and, for a stale pick, "no session in 14 days"), `researchTask` (the agenda scope, then the questions, thin depths, failed rechecks and moved passages (each with its repository, path, cited commit and head, and what to do: re-cite a claim about now at head or correct it, leave a claim about then) as deterministic text, never reader text). `pnpm brain gaps` prints `moved N` per topic. `brain tick research` and the daemon's sessions use it; `pnpm brain gaps` prints the map and the run it would start, with no model call.
 
 ## How to reach it
 
@@ -21,7 +21,7 @@ What the published store does not cover yet, computed at bundle time from data a
 
 ## How to check it
 
-Static: `pnpm test` (core/test/gaps.test.ts: placement, thin depths, recheck and review counts, ranking, unplaced; brain/test/plan.test.ts: the pick skips pending topics and falls back to the thinnest, the task text; brain/test/bench.test.ts: the stats and the keep-or-replace rule; core/test/scorecard.test.ts: the loader; core/test/ask.test.ts and core/test/search.test.ts: the answer check and retrieval the bench measures).
+Static: `pnpm test` (core/test/gaps.test.ts: placement, thin depths, recheck and review counts, ranking, unplaced; brain/test/plan.test.ts: the pick skips pending topics and falls back to the thinnest, a topic untouched past 14 days (exactly 14 is not) or never goes before the gaps but after reader questions, the task text; core/test/loopreview.test.ts: `lastResearch` keeps each topic's newest start from runs and failed sessions, never the evaluator's; brain/test/bench.test.ts: the stats and the keep-or-replace rule; core/test/scorecard.test.ts: the loader; core/test/ask.test.ts and core/test/search.test.ts: the answer check and retrieval the bench measures).
 
 ```sh
 pnpm -s brain gaps | grep '^next research run'

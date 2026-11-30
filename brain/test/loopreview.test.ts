@@ -9,9 +9,9 @@ import {
   latestLoopReview,
   loopReviewStamp,
   reviewText,
-  runLogs,
   writeLoopReview,
 } from "../src/loopreview.ts";
+import { runLogs } from "../src/store.ts";
 
 const review = (week: string, at: string) =>
   compileLoopReview({

@@ -53,7 +53,8 @@ Anyone can check it with their own clone and their own node.
 ## It runs itself
 
 Code, not a person, decides what research works on next: claims readers reported first, then
-questions readers suggested, then the topic with the most open gaps. The brain places each
+questions readers suggested, then any agenda topic no session has started on in 14 days, then the
+topic with the most open gaps. The brain places each
 suggested question on a topic or declines it with a reason, marks it answered once the claims
 written for it publish, links new claims to the security threats they explain, and files the
 projects' advisories under those threats. Each research run is told which drafts failed and why,

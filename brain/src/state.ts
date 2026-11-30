@@ -265,7 +265,7 @@ export function runs(control: ControlStore, limit = 30): RunSummary[] {
 
 /** The agenda with each topic's gap score and counts, and the topic research would take next. */
 export function agendaStatus(s: Settings): { agenda: Agenda[]; next: string | null } {
-  const { gaps, asked } = currentPlanInput();
+  const { gaps, asked, history } = currentPlanInput();
   const pending = new Map<string, number>();
   for (const p of readPending()) {
     const t = p.candidate.topics[0] as string;
@@ -286,6 +286,6 @@ export function agendaStatus(s: Settings): { agenda: Agenda[]; next: string | nu
   });
   return {
     agenda: list,
-    next: planResearch(gaps, topics, skippedTopics(s), [], asked)?.slug ?? null,
+    next: planResearch(gaps, topics, skippedTopics(s), [], asked, history)?.slug ?? null,
   };
 }

@@ -8,6 +8,7 @@ import {
   type Finding,
   findingText,
   type LoopReviewInput,
+  lastResearch,
   proposalDone,
   quoteFailures,
   type RunLine,
@@ -594,6 +595,35 @@ test("weeks are Mondays in UTC, and a review of a week not begun is refused", ()
     () => compileLoopReview(quiet({ week: "2026-11-23", at: "2026-11-22T00:00:00Z" })),
     /not begun/,
   );
+});
+
+test("when research last started on each topic, from run logs and the session ledger", () => {
+  const daily = (id: string, topic: string, start: string): SessionLine => ({
+    ...evaluatorSession(id, start),
+    kind: "daily",
+    topic,
+  });
+  const last = lastResearch({
+    runs: [
+      research("2026-11-19-daily-segwit", "2026-11-19T06:00:00Z", "2026-11-19T07:00:00Z"),
+      research("2026-11-21-daily-segwit", "2026-11-21T06:00:00Z", "2026-11-21T07:00:00Z"),
+      research("2026-11-01-seed-utxo-model", "2026-11-01T06:00:00Z", "2026-11-01T07:00:00Z"),
+      // The evaluator's runs are not research.
+      research("2026-11-22-evaluate-aaaa", "2026-11-22T06:00:00Z", "2026-11-22T07:00:00Z", {
+        kind: "review",
+      }),
+    ],
+    sessions: [
+      // A session that failed before it left a run log still started on its topic.
+      { ...daily("2026-11-22-daily-taproot", "taproot", "2026-11-22T10:00:00Z"), status: "failed" },
+      evaluatorSession("2026-11-23-evaluate-bbbb", "2026-11-23T10:00:00Z"),
+    ],
+  });
+  assert.deepEqual(Object.fromEntries(last), {
+    segwit: Date.parse("2026-11-21T06:00:00Z"),
+    "utxo-model": Date.parse("2026-11-01T06:00:00Z"),
+    taproot: Date.parse("2026-11-22T10:00:00Z"),
+  });
 });
 
 test("every finding reads without a dash, and a done proposal is told from an open one", () => {

@@ -87,7 +87,7 @@ export async function session(opts: { topic: string | null; focus?: string }): P
   const control = controlStore();
   const settings = readSettings();
   const topics = agenda();
-  const { gaps, asked: questions } = currentPlanInput();
+  const { gaps, asked: questions, history } = currentPlanInput();
   let slug = opts.topic;
   let task: string | undefined;
   let targets: ReportTarget[] = [];
@@ -104,7 +104,14 @@ export async function session(opts: { topic: string | null; focus?: string }): P
       asked,
     );
   } else {
-    const plan = planResearch(gaps, topics, skippedTopics(settings), researchTargets(), questions);
+    const plan = planResearch(
+      gaps,
+      topics,
+      skippedTopics(settings),
+      researchTargets(),
+      questions,
+      history,
+    );
     if (!plan) {
       console.log(
         "RESULT: nothing to research: every agenda topic has claims waiting for review (approve or reject them, or let research work on them in settings)",
