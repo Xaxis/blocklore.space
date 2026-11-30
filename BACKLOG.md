@@ -267,6 +267,19 @@ refers to ARCHITECTURE.md), `[-]` removed by the owner's decision, kept here as 
     pressed, and `pnpm brain review-loop` prints any week. Left: proposed changes to the role
     prompts as owner-reviewed pull requests, which this does not do; findings on research quality
     beyond counts (claims the verifier keeps sending back for the same reason).
+    Done 2026-11-30: the commonest reason a verifier rejected a draft outright was that it restated
+    a published claim: 10 of the 15 outright rejections from 27 to 30 November, each after a full
+    verifier session, 6 of them a claim on another topic (BIP 30's rule drafted under
+    consensus-security, already published as `utxo-model.bip30`). Research saw only its own topic's
+    claims. Now
+    its context also has `elsewhere.tsv`, every current claim on other topics nearest the topic's
+    scope first (`byNearness` in `core/src/search.ts`, `elsewhereFile` in `brain/src/research.ts`),
+    and its task says to search it before drafting and to place a claim already said in the layout
+    rather than draft it again. The drafts waiting for the evaluator come with their statements
+    too (`waiting.tsv`): research had only their ids, so it could not tell that a claim it was
+    about to draft already waited. Word overlap alone was measured as a check on the 586 past
+    decisions and rejected: at any threshold it flagged about as many published claims as
+    restatements.
     Done 2026-11-24: a claim the verifiers only asked to revise is no longer lost. In the 24
     November batch 6 of the 8 real claims the verifiers read failed only on "revise", and every
     such verdict came with the verifier's own rewording, which the evaluator threw away. Now the first

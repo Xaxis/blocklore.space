@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { BundleClaim } from "../src/bundle.ts";
-import { buildIndex, expandQuery, searchClaims } from "../src/search.ts";
+import { buildIndex, byNearness, expandQuery, searchClaims } from "../src/search.ts";
 import { claim } from "./fixtures.ts";
 
 const bc = (over: Partial<BundleClaim>): BundleClaim => ({
@@ -113,4 +113,30 @@ test("a what-is question puts the definition ahead of claims that only mention t
   const local = Object.fromEntries([def, ...many].map((c) => [c.id, c]));
   const ix = buildIndex(Object.values(local));
   assert.equal(searchClaims(ix, local, "What is a UTXO?")[0]?.id, def.id);
+});
+
+test("byNearness puts the claims nearest a scope first and keeps every claim", () => {
+  const list = [
+    {
+      id: "utxo-model.bip30",
+      statement: "BIP 30 forbids a transaction with the txid of an unspent one.",
+    },
+    { id: "lightning.htlc", statement: "An HTLC pays on a preimage before a timeout." },
+    {
+      id: "utxo-model.bip34-limit",
+      statement: "BIP 34 puts the height in the coinbase until block 1,983,702.",
+    },
+    { id: "cryptography.hash", statement: "A hash is a fixed-length fingerprint of data." },
+  ];
+  const scope =
+    "Consensus bugs and their fixes: duplicate transactions under BIP 30 and BIP 34, the coinbase height.";
+  const ids = byNearness(list, scope).map((c) => c.id);
+  assert.deepEqual(ids.slice(0, 2).sort(), ["utxo-model.bip30", "utxo-model.bip34-limit"]);
+  assert.equal(ids.length, 4, "nothing is dropped");
+  // The ones sharing no word follow in id order, the same on every run.
+  assert.deepEqual(ids.slice(2), ["cryptography.hash", "lightning.htlc"]);
+  assert.deepEqual(
+    byNearness(list, "the of and").map((c) => c.id),
+    [...list.map((c) => c.id)].sort(),
+  );
 });

@@ -3,7 +3,7 @@
 // with fresh context tries to falsify what is left, and the publisher merges what survives.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { heldBack, namesPhrase, threatPhrases } from "@blocklore/core";
+import { byNearness, type Claim, heldBack, namesPhrase, threatPhrases } from "@blocklore/core";
 import { loadStore } from "@blocklore/core/node";
 import { parse } from "yaml";
 import { z } from "zod";
@@ -29,6 +29,29 @@ import {
   readPending,
   topicYaml,
 } from "./store.ts";
+
+/**
+ * context/elsewhere.tsv: every current claim published on another topic, one a line as id, tab,
+ * statement, those nearest the topic's scope first. Research saw only its own topic's claims, so it
+ * drafted again what another topic already said, and the verifiers then spent a session on each
+ * only to reject it as a duplicate (BIP 30's rule under consensus-security, already published as
+ * utxo-model.bip30). A layout may show a claim from another topic, so research can place it instead.
+ */
+export function elsewhereFile(
+  claims: readonly Claim[],
+  slug: string,
+  scope: string,
+): { count: number; text: string } {
+  const other = claims.filter(
+    (c) => !c.topics.includes(slug) && c.status !== "withdrawn" && c.status !== "superseded",
+  );
+  const lines = byNearness(other, scope).map(claimLine);
+  return { count: lines.length, text: lines.join("") };
+}
+
+/** A claim or draft as one line of a context file: its id, a tab, its statement. */
+export const claimLine = (c: { id: string; statement: string }): string =>
+  `${c.id}\t${c.statement.replace(/\s+/g, " ").trim()}\n`;
 
 const Agenda = z.object({
   topics: z.array(
@@ -264,13 +287,19 @@ export async function researchRun(
   const existing = store.claims.filter((c) => c.topics.includes(slug));
   for (const c of existing)
     writeFileSync(path.join(dir, "context", "existing", `${c.id}.yaml`), claimYaml(c));
+  const elsewhere = elsewhereFile(
+    store.claims,
+    slug,
+    `${entry?.title ?? ""} ${opts.task ?? entry?.scope ?? ""}`,
+  );
+  writeFileSync(path.join(dir, "context", "elsewhere.tsv"), elsewhere.text);
   const layout = readLayout(slug) ?? store.topics.find((t) => t.slug === slug) ?? null;
   if (layout) writeFileSync(path.join(dir, "context", "layout.yaml"), topicYaml(layout));
-  const pendingIds = existsSync(path.join(REVIEW, "claims"))
-    ? readPending()
-        .filter((p) => p.candidate.topics.includes(slug))
-        .map((p) => p.candidate.id)
-    : [];
+  // Drafts still waiting for the evaluator, with what they say: given only their ids, research
+  // could not tell that a claim it was about to draft already waited.
+  const waiting = readPending().map((p) => p.candidate);
+  writeFileSync(path.join(dir, "context", "waiting.tsv"), waiting.map(claimLine).join(""));
+  const pendingIds = waiting.filter((c) => c.topics.includes(slug)).map((c) => c.id);
 
   const decisions = evaluatorFiles().decisions();
   const task = [
@@ -297,8 +326,11 @@ export async function researchRun(
     existing.length
       ? `${existing.length} published claims on this topic are in context/existing/. Build on them; do not duplicate them.`
       : "Nothing is published on this topic yet.",
-    pendingIds.length
-      ? `These ids are already waiting for human review; do not reuse them: ${pendingIds.join(", ")}.`
+    elsewhere.count
+      ? `${elsewhere.count} claims published on other topics are in context/elsewhere.tsv, one a line as id, a tab and the statement, those nearest this topic's scope first. Before drafting a claim, search that file for its subject (the BIP or CVE number, the term, the constant). If a claim there already says it, do not draft it again: a verifier rejects a restatement. Put that claim's id in your layout where a reader needs it, and draft only what it leaves out.`
+      : "",
+    waiting.length
+      ? `${waiting.length} drafts are waiting for the evaluator (${pendingIds.length} on this topic), listed the same way in context/waiting.tsv. Do not draft them again or reuse their ids.`
       : "",
     layout
       ? "The current layout is context/layout.yaml; write the full updated layout to topics/."

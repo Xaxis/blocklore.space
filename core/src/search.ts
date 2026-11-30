@@ -185,3 +185,37 @@ export function nearestScope(
   const hit = ms.search(words)[0];
   return hit ? String(hit.id) : null;
 }
+
+/**
+ * Claims ordered by how near their statements are to a text such as a topic's scope: those sharing
+ * its specific words first, the best match first, then the rest by id. Pure.
+ */
+export function byNearness<T extends { id: string; statement: string }>(
+  claims: readonly T[],
+  text: string,
+): T[] {
+  const ms = new MiniSearch<{ id: string; statement: string; name: string }>({
+    fields: ["statement", "name"],
+    tokenize: (t) => t.split(/[^\p{L}\p{N}_]+/u).filter(Boolean),
+    processTerm: (t) => {
+      const term = t.toLowerCase();
+      return STOP.has(term) || GENERIC.has(term) ? null : term;
+    },
+    searchOptions: {
+      boost: { statement: 2, name: 1 },
+      prefix: (t) => t.length > 3,
+      combineWith: "OR",
+    },
+  });
+  ms.addAll(
+    claims.map((c) => ({
+      id: c.id,
+      statement: c.statement,
+      name: c.id.slice(c.id.indexOf(".") + 1).replaceAll("-", " "),
+    })),
+  );
+  const words = specificWords(text);
+  const score = new Map(words ? ms.search(words).map((r) => [String(r.id), r.score]) : []);
+  const s = (id: string) => score.get(id) ?? 0;
+  return [...claims].sort((a, b) => s(b.id) - s(a.id) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+}
