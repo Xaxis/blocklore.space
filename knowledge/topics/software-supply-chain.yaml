@@ -18,6 +18,7 @@ sections:
     title: Verifying a Bitcoin Core download
     depth: user
     claims:
+      - software-supply-chain.verification-optional
       - software-supply-chain.download-files
       - software-supply-chain.checksum-step
       - software-supply-chain.signature-step
@@ -36,6 +37,7 @@ sections:
     title: How Bitcoin Core releases are built and signed
     depth: builder
     claims:
+      - software-supply-chain.guix-builds
       - software-supply-chain.guix-first-release
       - software-supply-chain.guix-sigs
       - software-supply-chain.guix-attest-verify
