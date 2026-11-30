@@ -31,6 +31,10 @@ sections:
     depth: builder
     claims:
       - script.p2pk
+      - script.p2sh
+      - script.segwit-v0-programs
+      - script.p2tr
+      - script.p2tr-spend-paths
   - id: timelocks
     title: Timelock opcodes
     depth: builder
@@ -42,6 +46,7 @@ sections:
     depth: builder
     claims:
       - script.block-sigops
+      - script.policy-sigops
   - id: tapscript
     title: What Tapscript changed
     depth: builder
@@ -53,6 +58,7 @@ sections:
     depth: researcher
     claims:
       - script.disabled-opcodes-reason
+      - script.p2sh-activation
   - id: proposals
     title: Proposed new opcodes
     depth: researcher

@@ -1,0 +1,52 @@
+id: script.p2sh-activation
+statement: BIP 16 specifies that its pay-to-script-hash validation rules apply to blocks with
+  timestamps of at least 1333238400, which is 1 April 2012 at 00:00 UTC.
+kind: event
+topics:
+  - script
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 16, Pay to Script Hash
+    url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0016.mediawiki
+    locator: Switchover date for the new validation rules
+    quote: with timestamps >= 1333238400 (Apr 1 2012)
+    accessed: 2026-11-30
+    supports: direct
+first_seen:
+  time: 2026-11-30T01:27:15Z
+  height: 978137
+last_verified:
+  time: 2026-11-30T01:27:15Z
+  height: 978137
+  run: 2026-11-30-daily-script
+  method: quotes 1/1
+run: 2026-11-30-daily-script
+related:
+  - script.p2sh
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2026-11-30T01:22:57Z
+  batch: 2026-11-30-evaluate-ab6105de13
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-11-30T01:27:15Z
+      height: 978137
+    run: 2026-11-30-daily-script
+    change: created

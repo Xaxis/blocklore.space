@@ -1,0 +1,90 @@
+id: script.p2sh
+statement: "BIP 16 defines pay-to-script-hash (P2SH): the output locks to the template OP_HASH160, a
+  20-byte script hash, OP_EQUAL. The spender reveals the script (the redeem script); it must hash to
+  that value and then run successfully with the remaining input data."
+kind: mechanism
+topics:
+  - script
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 16, Pay to Script Hash
+    url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0016.mediawiki
+    locator: Specification
+    quote: OP_HASH160 [20-byte-hash-value] OP_EQUAL
+    accessed: 2026-11-30
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 16, Pay to Script Hash
+    url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0016.mediawiki
+    locator: Specification, validation of the serialized script
+    quote: is popped off the initial stack, and the transaction is validated again
+    accessed: 2026-11-30
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Developer Guide, Transactions
+    url: https://developer.bitcoin.org/devguide/transactions.html
+    locator: P2SH Scripts
+    quote: ensures the full redeem script hashes to the same value as the script hash Alice put in her
+      output
+    accessed: 2026-11-30
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/script.cpp, CScript::IsPayToScriptHash
+    url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/script.cpp
+    locator: CScript::IsPayToScriptHash
+    quote: (*this)[22] == OP_EQUAL);
+    accessed: 2026-11-30
+    supports: partial
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: afedb19cca4c3b40d89514fb0c66b0c20e4f5d62
+    path: src/script/script.cpp
+    text: (*this)[22] == OP_EQUAL);
+    live: true
+  - type: bip.field
+    bip: 16
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-11-30T01:27:15Z
+  height: 978137
+last_verified:
+  time: 2026-11-30T01:27:15Z
+  height: 978137
+  run: 2026-11-30-daily-script
+  method: quotes 4/4, code 2/2
+run: 2026-11-30-daily-script
+related:
+  - script.address-3-p2sh
+  - script.p2sh-activation
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2026-11-30T01:22:57Z
+  batch: 2026-11-30-evaluate-ab6105de13
+  checks:
+    - every quote and check confirmed again (quotes 4/4, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-11-30T01:27:15Z
+      height: 978137
+    run: 2026-11-30-daily-script
+    change: created

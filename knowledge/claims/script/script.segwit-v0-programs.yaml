@@ -1,0 +1,82 @@
+id: script.segwit-v0-programs
+statement: "BIP 141 defines SegWit version 0 outputs by the length of their witness program: a
+  20-byte program is pay-to-witness-public-key-hash (P2WPKH), and a 32-byte program is
+  pay-to-witness-script-hash (P2WSH), whose spender reveals a witness script that must hash with
+  SHA256 to the program."
+kind: mechanism
+topics:
+  - script
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 141, Segregated Witness (Consensus layer)
+    url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0141.mediawiki
+    locator: Witness program, P2WPKH
+    quote: It is interpreted as a pay-to-witness-public-key-hash (P2WPKH) program.
+    accessed: 2026-11-30
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 141, Segregated Witness (Consensus layer)
+    url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0141.mediawiki
+    locator: Witness program, P2WSH
+    quote: SHA256 of the <code>witnessScript</code> must match the 32-byte witness program.
+    accessed: 2026-11-30
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/solver.cpp, Solver
+    url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/solver.cpp
+    locator: Solver, witness version 0 key hash case
+    quote: if (witnessversion == 0 && witnessprogram.size() == WITNESS_V0_KEYHASH_SIZE) {
+    accessed: 2026-11-30
+    supports: partial
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: afedb19cca4c3b40d89514fb0c66b0c20e4f5d62
+    path: src/script/solver.cpp
+    text: if (witnessversion == 0 && witnessprogram.size() == WITNESS_V0_KEYHASH_SIZE) {
+    live: true
+  - type: bip.field
+    bip: 141
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-11-30T01:27:15Z
+  height: 978137
+last_verified:
+  time: 2026-11-30T01:27:15Z
+  height: 978137
+  run: 2026-11-30-daily-script
+  method: quotes 3/3, code 2/2
+run: 2026-11-30-daily-script
+related:
+  - script.address-bc1q
+  - script.p2tr
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2026-11-30T01:22:57Z
+  batch: 2026-11-30-evaluate-ab6105de13
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-11-30T01:27:15Z
+      height: 978137
+    run: 2026-11-30-daily-script
+    change: created

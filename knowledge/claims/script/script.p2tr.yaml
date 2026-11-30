@@ -1,0 +1,81 @@
+id: script.p2tr
+statement: A pay-to-Taproot (P2TR) output, defined by BIP 341, is a SegWit version 1 output whose
+  34-byte locking script is OP_1 followed by a push of a 32-byte witness program, the tweaked public
+  key.
+kind: fact
+topics:
+  - script
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.cpp, VerifyWitnessProgram
+    url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/interpreter.cpp
+    locator: VerifyWitnessProgram, Taproot branch
+    quote: "} else if (witversion == 1 && program.size() == WITNESS_V1_TAPROOT_SIZE && !is_p2sh) {"
+    accessed: 2026-11-30
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/script.cpp, CScript::IsPayToTaproot
+    url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/script.cpp
+    locator: CScript::IsPayToTaproot
+    quote: (*this)[0] == OP_1 &&
+    accessed: 2026-11-30
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: learnmeabitcoin, Address
+    url: https://learnmeabitcoin.com/technical/keys/address/
+    locator: Address types, the "bc1p" address
+    quote: contains a tweaked public key and corresponds to a P2TR locking script.
+    accessed: 2026-11-30
+    supports: partial
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: afedb19cca4c3b40d89514fb0c66b0c20e4f5d62
+    path: src/script/interpreter.cpp
+    text: "} else if (witversion == 1 && program.size() == WITNESS_V1_TAPROOT_SIZE && !is_p2sh) {"
+    live: true
+  - type: bip.field
+    bip: 341
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-11-30T01:27:15Z
+  height: 978137
+last_verified:
+  time: 2026-11-30T01:27:15Z
+  height: 978137
+  run: 2026-11-30-daily-script
+  method: quotes 3/3, code 2/2
+run: 2026-11-30-daily-script
+related:
+  - script.p2tr-spend-paths
+  - script.address-bc1p
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2026-11-30T01:22:57Z
+  batch: 2026-11-30-evaluate-ab6105de13
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-11-30T01:27:15Z
+      height: 978137
+    run: 2026-11-30-daily-script
+    change: created

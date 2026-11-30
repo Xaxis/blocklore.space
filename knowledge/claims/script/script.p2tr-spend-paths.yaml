@@ -1,0 +1,84 @@
+id: script.p2tr-spend-paths
+statement: "BIP 341 gives a Taproot output two ways to be spent, counted after an optional annex is
+  removed from the witness: with exactly one witness element left, that element is a signature for
+  the output key (key path); with two or more, the spender reveals a script and a control block
+  (script path), and BIP 342 rules apply to leaf version 0xc0."
+kind: mechanism
+topics:
+  - script
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: "BIP 341, Taproot: SegWit version 1 spending rules"
+    url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0341.mediawiki
+    locator: Specification, Script validation rules, key path
+    quote: "If there is exactly one element left in the witness stack, key path spending is used:"
+    accessed: 2026-11-30
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: "BIP 341, Taproot: SegWit version 1 spending rules"
+    url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0341.mediawiki
+    locator: Specification, Script validation rules, script path
+    quote: "If there are at least two witness elements left, script path spending is used:"
+    accessed: 2026-11-30
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: "BIP 341, Taproot: SegWit version 1 spending rules"
+    url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0341.mediawiki
+    locator: Specification, Script validation rules, annex
+    quote: and is removed from the witness stack.
+    accessed: 2026-11-30
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: "BIP 341, Taproot: SegWit version 1 spending rules"
+    url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0341.mediawiki
+    locator: Specification, Script validation rules, leaf versions
+    quote: specifies validity rules that apply for leaf version 0xc0
+    accessed: 2026-11-30
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 341
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-11-30T01:27:15Z
+  height: 978137
+last_verified:
+  time: 2026-11-30T01:27:15Z
+  height: 978137
+  run: 2026-11-30-daily-script
+  method: quotes 4/4, code 1/1
+run: 2026-11-30-daily-script
+related:
+  - script.p2tr
+  - script.tapscript-checksigadd
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2026-11-30T01:22:57Z
+  batch: 2026-11-30-evaluate-ab6105de13
+  checks:
+    - every quote and check confirmed again (quotes 4/4, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-11-30T01:27:15Z
+      height: 978137
+    run: 2026-11-30-daily-script
+    change: created
