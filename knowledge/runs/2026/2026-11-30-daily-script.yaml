@@ -1,0 +1,39 @@
+id: 2026-11-30-daily-script
+kind: daily
+started:
+  time: 2026-11-30T00:00:20Z
+  height: 978128
+finished:
+  time: 2026-11-30T00:27:11Z
+  height: 978128
+agent: Claude Code headless, research role and verifier role (opus)
+summary: The notes of this run are withheld while the owner reviews part of it.
+read: []
+published: []
+revised: []
+rejected:
+  - statement: Bitcoin Script has conditionals but no loops (the conditionals half of script.stack-machine).
+    reason: "research: The only source that said this was the arXiv PDF the checker cannot read; the
+      replacement sources support the no-loops part only, so the statement now omits conditionals."
+  - statement: Bitcoin Inquisition enforces OP_CAT, CSFS and CTV on signet as of block 978,128.
+    reason: "research: The deployments in the Inquisition 29.x chainparams.cpp sit behind the
+      INQ_DEPLOYMENTS_SIGNET macro, which I did not read; the Optech line about Inquisition 27.0 is
+      a 2024 headline and says nothing about the current state."
+  - statement: The 2010 opcode disabling commit was authored by Satoshi Nakamoto on a specific date.
+    reason: "research: Naming the author would need the commit itself as a primary source; secondary
+      sources disagree on the date (15 August versus 25 August 2010)."
+  - statement: Disabled opcodes fail a script even inside an unexecuted IF branch.
+    reason: "research: I believe the code works this way, but I did not get an exact quote of the order
+      of checks in EvalScript."
+  - statement: BIP 342 makes MINIMALIF a consensus rule in Tapscript.
+    reason: "research: Left out to keep the claim count down; a good candidate for the next run."
+  - statement: MAX_PUBKEYS_PER_MULTI_A of 999 keys for OP_CHECKSIGADD-based multisig.
+    reason: "research: Left out to keep the claim count down; script.h supports it."
+gated:
+  - topic: script
+    count: 36
+    reasons:
+      - contested topic
+      - contested subject
+open: []
+injections: []
