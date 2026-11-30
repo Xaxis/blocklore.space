@@ -396,6 +396,38 @@ export function tickSkip(t: Tick, s: Settings, force: boolean): string | null {
   return null;
 }
 
+/** The exit status flock gives when a tick waited its hour and never got the lock (the unit's -E). */
+export const LOCK_WAITED = "75";
+
+/**
+ * The line a tick could not write itself, from what systemd tells the unit's ExecStopPost
+ * (SERVICE_RESULT, EXIT_STATUS); null when the tick ran, or wrote its own (recordStops). On
+ * 2026-11-30 three hourly ticks waited out the lock behind the lab and left no trace.
+ */
+export function endedLine(env: {
+  SERVICE_RESULT?: string;
+  EXIT_STATUS?: string;
+}): { step: string; ms: number; note: string } | null {
+  if (env.EXIT_STATUS === LOCK_WAITED)
+    return {
+      step: "skip",
+      ms: 3_600_000,
+      note: "did not run: the tick lock stayed held for the hour it waited",
+    };
+  if (env.SERVICE_RESULT === "oom-kill")
+    return { step: "ended", ms: 0, note: "killed for memory before it could say in which step" };
+  return null;
+}
+
+/** `brain tick-ended <kind>`, the unit's ExecStopPost: records what the tick could not. */
+export function tickEnded(kind: string | undefined): number {
+  if (!TICKS.includes(kind as Tick))
+    throw new Error(`usage: brain tick-ended <${TICKS.join(" | ")}>`);
+  const line = endedLine(process.env);
+  if (line) record(kind as Tick, line.step, false, line.ms, line.note);
+  return 0;
+}
+
 export const LAB_UNIT = "blocklore-lab.service";
 
 /**

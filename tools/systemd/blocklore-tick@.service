@@ -1,6 +1,7 @@
 # One tick of the Blocklore brain (brain/src/tick.ts). Installed by tools/timers.sh, which fills in
 # @ROOT@ and @PATH@. Every tick takes the same lock, so ticks never overlap; a tick that finds the
-# lock held waits up to an hour.
+# lock held waits up to an hour, and exits 75 if it never got it. ExecStopPost then writes the line
+# a tick could not write itself (that wait, or a kill for memory) to the loop's log.
 [Unit]
 Description=Blocklore brain, %i tick
 After=network-online.target
@@ -10,6 +11,7 @@ Wants=network-online.target
 Type=oneshot
 WorkingDirectory=@ROOT@
 Environment=PATH=@PATH@
-ExecStart=/usr/bin/flock -w 3600 @ROOT@/var/loop/tick.lock pnpm -s brain tick %i
+ExecStart=/usr/bin/flock -w 3600 -E 75 @ROOT@/var/loop/tick.lock pnpm -s brain tick %i
+ExecStopPost=/usr/bin/env pnpm -s brain tick-ended %i
 TimeoutStartSec=4h
 Nice=10

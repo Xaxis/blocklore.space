@@ -17,6 +17,7 @@
 //   pnpm brain at-head [--no-commit] [--push]    every cited passage read again at its repository's head
 //   pnpm brain reports <pull [--all] | list | run [--limit N] [--no-commit] [--push]>   reader reports
 //   pnpm brain tick <hourly | daily | weekly | research> [--force]
+//   pnpm brain tick-ended <kind>          a tick unit's ExecStopPost: the line a tick could not write
 //   pnpm brain usage                      model sessions today on the owner's Claude subscription
 //   pnpm brain daemon [--cycles N]        the admin's devbox side (ADMIN.md); systemd runs it
 //   pnpm brain session [--topic <slug>] [--focus "..."]   one research session, publish under the lock
@@ -61,7 +62,7 @@ import { session } from "./src/session.ts";
 import { signalingCommand } from "./src/signaling.ts";
 import { snapshot } from "./src/snapshot.ts";
 import { Candidate } from "./src/staging.ts";
-import { ship, tick } from "./src/tick.ts";
+import { ship, tick, tickEnded } from "./src/tick.ts";
 
 const [cmd, ...args] = process.argv.slice(2);
 const has = (f: string) => args.includes(f);
@@ -125,6 +126,7 @@ const commands: Record<string, () => Promise<number>> = {
   queue: () => queue(args),
   reports: () => reports(args),
   tick: () => tick(args[0], has("--force")),
+  "tick-ended": async () => tickEnded(args[0]),
   // Exits outright when it returns (it reloads on new code by returning), so no open handle keeps
   // the old process alive and systemd starts the new one.
   daemon: async () =>
