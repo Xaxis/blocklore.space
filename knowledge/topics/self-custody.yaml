@@ -45,6 +45,7 @@ sections:
     depth: holder
     claims:
       - self-custody.hardware-signer
+      - self-custody.untrusted-host
       - self-custody.multisig
       - self-custody.multisig-costs
       - self-custody.descriptor-backup

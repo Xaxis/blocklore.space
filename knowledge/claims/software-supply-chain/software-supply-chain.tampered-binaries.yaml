@@ -1,0 +1,57 @@
+id: software-supply-chain.tampered-binaries
+statement: Malwarebytes Labs reported on 16 April 2019 that one variant of malicious Electrum
+  Bitcoin wallet software sent any balance in an infected wallet to one of several addresses
+  controlled by the attackers.
+kind: event
+topics:
+  - software-supply-chain
+depth: curious
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: paper
+    title: Malwarebytes Labs, Electrum Bitcoin wallets under siege (16 April 2019)
+    url: https://www.malwarebytes.com/blog/news/2019/04/electrum-bitcoin-wallets-under-siege
+    locator: Variant 1
+    quote: any balance present in the wallet is sent to one of several pre-programmed public addresses
+      under control of the attackers
+    published: 2019-04-16
+    accessed: 2026-11-25
+    supports: direct
+first_seen:
+  time: 2026-11-30T01:34:57Z
+  height: 978138
+last_verified:
+  time: 2026-11-30T01:34:57Z
+  height: 978138
+  run: 2026-11-25-daily-software-supply-chain
+  method: quotes 1/1
+run: 2026-11-25-daily-software-supply-chain
+related:
+  - software-supply-chain.why-verify
+  - software-supply-chain.electrum-fake-update
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: software-supply-chain"
+  at: 2026-11-30T01:31:01Z
+  batch: 2026-11-30-evaluate-4242c8834a
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-11-30-evaluate-390cf72807, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-11-30T01:34:57Z
+      height: 978138
+    run: 2026-11-25-daily-software-supply-chain
+    change: created

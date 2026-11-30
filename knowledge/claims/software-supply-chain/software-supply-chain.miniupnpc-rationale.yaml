@@ -1,0 +1,77 @@
+id: software-supply-chain.miniupnpc-rationale
+statement: 'The description of Bitcoin Core PR #31130 (October 2024), which dropped the miniupnpc
+  dependency, gave among its reasons that miniupnpc is a C library "(somewhat) maintained by a
+  single person" that had several vulnerabilities in the past.'
+kind: trace
+topics:
+  - software-supply-chain
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: pr
+    title: "Bitcoin Core PR #31130, Drop miniupnp dependency"
+    url: https://github.com/bitcoin/bitcoin/pull/31130
+    locator: PR description
+    quote: Miniupnpc is a C library (somewhat) maintained by a single person which had several
+      vulnerabilities in the past
+    published: 2024-10-22
+    accessed: 2026-11-25
+    supports: direct
+  - tier: T1
+    kind: pr
+    title: "Bitcoin Core PR #31130, Drop miniupnp dependency"
+    url: https://github.com/bitcoin/bitcoin/pull/31130
+    locator: PR description
+    quote: However, due to past vulnerabilities (and a worry about unknown future ones) in miniupnpc
+      this feature was disabled by default
+    published: 2024-10-22
+    accessed: 2026-11-25
+    supports: partial
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter of 1 November 2024, Bitcoin Core
+    url: https://bitcoinops.org/en/newsletters/2024/11/01/#bitcoin-core-31130
+    locator: Notable code and documentation changes, Bitcoin Core
+    quote: by dropping the miniupnp dependency, which had a history of security vulnerabilities and was
+      already disabled by default
+    published: 2024-11-01
+    accessed: 2026-11-25
+    supports: partial
+first_seen:
+  time: 2026-11-30T01:34:57Z
+  height: 978138
+last_verified:
+  time: 2026-11-30T01:34:57Z
+  height: 978138
+  run: 2026-11-25-daily-software-supply-chain
+  method: quotes 3/3
+run: 2026-11-25-daily-software-supply-chain
+related:
+  - software-supply-chain.drop-miniupnpc
+  - software-supply-chain.miniupnpc-rce
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: software-supply-chain"
+  at: 2026-11-30T01:31:01Z
+  batch: 2026-11-30-evaluate-4242c8834a
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-11-30-evaluate-c09c5bf330, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-11-30T01:34:57Z
+      height: 978138
+    run: 2026-11-25-daily-software-supply-chain
+    change: created

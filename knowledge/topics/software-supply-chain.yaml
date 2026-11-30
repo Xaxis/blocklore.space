@@ -12,6 +12,7 @@ sections:
     depth: curious
     claims:
       - software-supply-chain.why-verify
+      - software-supply-chain.tampered-binaries
   - id: verifying-a-download
     title: Verifying a Bitcoin Core download
     depth: user
@@ -51,6 +52,7 @@ sections:
     claims:
       - software-supply-chain.guix-linux-2019
       - software-supply-chain.verify-commits
+      - software-supply-chain.miniupnpc-rationale
       - software-supply-chain.miniupnpc-rce
       - software-supply-chain.xz-tarball-not-git
       - software-supply-chain.nix-reproduction

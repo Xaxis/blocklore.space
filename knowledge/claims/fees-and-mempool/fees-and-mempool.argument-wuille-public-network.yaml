@@ -1,0 +1,76 @@
+id: fees-and-mempool.argument-wuille-public-network
+statement: Pieter Wuille wrote on the bitcoindev mailing list on 26 April 2025 in support of
+  relaxing the OP_RETURN limits, including removing them entirely, arguing that when demand for such
+  transactions exists, "the alternative of pushing that demand to bypass the public network is far
+  more damaging".
+kind: argument
+topics:
+  - fees-and-mempool
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - Pieter Wuille
+attributed_to:
+  - name: Pieter Wuille
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/QMywWcEgJgWmiQzASR17Dt42oLGgG-t3bkf0vzGemDVNVnvVaD64eM34nOQHlBLv8nDmeBEyTXvBUkM2hZEfjwMTrzzoLl1_62MYPz8ZThs=@wuille.net/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: "Pieter Wuille, Re: [bitcoindev] Relax OP_RETURN standardness restrictions"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/QMywWcEgJgWmiQzASR17Dt42oLGgG-t3bkf0vzGemDVNVnvVaD64eM34nOQHlBLv8nDmeBEyTXvBUkM2hZEfjwMTrzzoLl1_62MYPz8ZThs=@wuille.net/
+    locator: Reply of 26 April 2025
+    quote: the alternative of pushing that demand to bypass the public network is far more damaging.
+    published: 2025-04-26
+    accessed: 2026-11-20
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: "Pieter Wuille, Re: [bitcoindev] Relax OP_RETURN standardness restrictions"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/QMywWcEgJgWmiQzASR17Dt42oLGgG-t3bkf0vzGemDVNVnvVaD64eM34nOQHlBLv8nDmeBEyTXvBUkM2hZEfjwMTrzzoLl1_62MYPz8ZThs=@wuille.net/
+    locator: Reply of 26 April 2025, conclusion
+    quote: Because of all these reasons, Concept ACK on relaxing the OP_RETURN limits, including
+      removing them entirely.
+    published: 2025-04-26
+    accessed: 2026-11-20
+    supports: direct
+first_seen:
+  time: 2026-11-30T01:34:57Z
+  height: 978138
+last_verified:
+  time: 2026-11-30T01:34:57Z
+  height: 978138
+  run: 2026-11-20-seed-fees-and-mempool
+  method: quotes 2/2
+run: 2026-11-20-seed-fees-and-mempool
+related:
+  - fees-and-mempool.argument-poinsot-limits-counterproductive
+  - fees-and-mempool.argument-relay-statement
+  - fees-and-mempool.argument-hughes-fundamental-change
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: OP_RETURN"
+    - contested status
+    - an argument
+    - names Pieter Wuille
+  at: 2026-11-30T01:31:01Z
+  batch: 2026-11-30-evaluate-4242c8834a
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-11-30-evaluate-c09c5bf330, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-11-30T01:34:57Z
+      height: 978138
+    run: 2026-11-20-seed-fees-and-mempool
+    change: created

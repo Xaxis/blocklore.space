@@ -1,0 +1,55 @@
+id: bitcoin-core-development.eol-disclosures-2024
+statement: Bitcoin Optech's newsletter of 5 July 2024 reported that a link to an announcement of 10
+  vulnerabilities affecting Bitcoin Core versions before 0.21.0, which had been past their End of
+  Life for almost two years, had been posted to the Bitcoin-Dev mailing list.
+kind: event
+topics:
+  - bitcoin-core-development
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 5 July 2024
+    url: https://bitcoinops.org/en/newsletters/2024/07/05/#disclosure-of-vulnerabilities-affecting-bitcoin-core-versions-before-0-21-0
+    locator: News, Disclosure of vulnerabilities affecting Bitcoin Core versions before 0.21.0
+    quote: posted to the Bitcoin-Dev mailing list a link to an announcement of 10 vulnerabilites
+    published: 2024-07-05
+    accessed: 2026-11-27
+    supports: direct
+first_seen:
+  time: 2026-11-30T01:34:57Z
+  height: 978138
+last_verified:
+  time: 2026-11-30T01:34:57Z
+  height: 978138
+  run: 2026-11-27-daily-bitcoin-core-development
+  method: quotes 1/1
+run: 2026-11-27-daily-bitcoin-core-development
+related:
+  - bitcoin-core-development.disclosure-medium-high
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: bitcoin-core-development"
+  at: 2026-11-30T01:31:01Z
+  batch: 2026-11-30-evaluate-4242c8834a
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-11-30-evaluate-390cf72807, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-11-30T01:34:57Z
+      height: 978138
+    run: 2026-11-27-daily-bitcoin-core-development
+    change: created
