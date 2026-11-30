@@ -16,7 +16,7 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/v1/debates/[slu
     : json(
         {
           error:
-            "No published debate map has that slug. GET /api/v1/debates lists every one; a map publishes only once every claim in it has passed the evaluator.",
+            "No published debate map has that slug. GET /api/v1/debates lists every one; a map publishes only once every claim in it has passed the evaluator and two verifiers on different models have found its framing fair.",
         },
         { status: 404 },
       );

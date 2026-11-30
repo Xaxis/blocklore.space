@@ -32,7 +32,9 @@ export default function Debates() {
           No debate map is published yet. A map publishes only once every claim in it has passed the
           evaluator and it keeps every rule: each position has at least one stance or argument in
           its holders&apos; words, attributed and dated, and each claim of fact or definition it
-          rests on is published. Until then the contested claims are on their topics.
+          rests on is published. Then two verifiers on different models read the whole map for
+          fairness: its question, its labels and whether each claim sits with the side that holds
+          it. Until then the contested claims are on their topics.
         </p>
       ) : (
         <>

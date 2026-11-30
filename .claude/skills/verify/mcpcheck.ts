@@ -239,7 +239,8 @@ check(
 );
 
 // Debate maps (BACKLOG 24): the list, each listed map in full, and an unknown slug as an error.
-// The list may be empty: a map publishes only once every claim in it has passed the evaluator.
+// The list may be empty: a map publishes only once every claim in it has passed the evaluator
+// and two verifiers have found its framing fair.
 const maps = await call("debates", {});
 const briefs = maps.data.debates as { slug: string; claims: number }[];
 check(!maps.error && Array.isArray(briefs), `debates lists ${briefs.length} maps`);

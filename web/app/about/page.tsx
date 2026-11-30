@@ -127,7 +127,9 @@ export default function About() {
             published, a depth with too few claims, a failed recheck, a quoted passage that has
             since changed at its repository&apos;s head, a security threat nothing explains yet, or
             an advisory filed under no threat. The task also carries the topic&apos;s drafts that
-            failed for a reason the sources can fix, so they are drafted again instead of lost.
+            failed for a reason the sources can fix, so they are drafted again instead of lost, and
+            every claim other topics have published and every draft still waiting, so research does
+            not draft again what is already said.
           </p>
           <p>
             The brain keeps its own books. It declines a suggested question that reads as
@@ -198,7 +200,11 @@ export default function About() {
             position, attributed to the people who hold it, dated, linked and in their own words,
             and Blocklore&apos;s own voice never declares a winner. Where the owner has an opinion,
             it is labeled as the owner&apos;s and kept off the claims.{" "}
-            <Link href="/about/editorial">The editorial rules</Link> say how.
+            <Link href="/about/editorial">The editorial rules</Link> say how. A{" "}
+            <Link href="/debates">debate map</Link> lays one contested question out side by side,
+            and publishes only once two verifiers on different models have found its question,
+            labels and sides fair, each also given a copy with one stance moved to the other side,
+            which it must catch.
           </p>
 
           <h2 id="never">What Blocklore never does</h2>

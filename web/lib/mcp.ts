@@ -464,7 +464,7 @@ const tools = [
       if (!d)
         return {
           ok: false,
-          error: `No published debate map has the slug ${slug}. Call debates without a slug for the list; a map publishes only once every claim in it has passed the evaluator.`,
+          error: `No published debate map has the slug ${slug}. Call debates without a slug for the list; a map publishes only once every claim in it has passed the evaluator and two verifiers on different models have found its framing fair.`,
         };
       return { ok: true, data: { edition: edition(), license: LICENSE, debate: debateJson(d) } };
     },
