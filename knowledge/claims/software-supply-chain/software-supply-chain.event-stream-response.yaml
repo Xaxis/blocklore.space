@@ -1,0 +1,65 @@
+id: software-supply-chain.event-stream-response
+statement: npm's response to the 2018 event-stream malicious dependency, as its blog post of 27
+  November 2018 describes, was to remove the flatmap-stream package and event-stream version 3.3.6
+  from the npm registry, and to tell users they could check whether a project contained the
+  dependency by running npm audit.
+kind: event
+topics:
+  - software-supply-chain
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: npm Blog, Details about the event-stream incident (27 November 2018)
+    url: https://blog.npmjs.org/post/180565383195/details-about-the-event-stream-incident
+    locator: npm's response
+    quote: After triaging the malware, npm Security responded by removing
+    published: 2018-11-27
+    accessed: 2026-11-30
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: npm Blog, Details about the event-stream incident (27 November 2018)
+    url: https://blog.npmjs.org/post/180565383195/details-about-the-event-stream-incident
+    locator: What users can do
+    quote: you can check if your project contains the vulnerable dependency by running
+    published: 2018-11-27
+    accessed: 2026-11-30
+    supports: direct
+first_seen:
+  time: 2026-11-30T03:39:11Z
+  height: 978148
+last_verified:
+  time: 2026-11-30T03:39:11Z
+  height: 978148
+  run: 2026-11-30-daily-software-supply-chain
+  method: quotes 2/2
+run: 2026-11-30-daily-software-supply-chain
+related:
+  - software-supply-chain.event-stream-incident
+  - software-supply-chain.malicious-dependency
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: software-supply-chain"
+  at: 2026-11-30T03:35:30Z
+  batch: 2026-11-30-evaluate-8358a63ab4
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-11-30T03:39:11Z
+      height: 978148
+    run: 2026-11-30-daily-software-supply-chain
+    change: created

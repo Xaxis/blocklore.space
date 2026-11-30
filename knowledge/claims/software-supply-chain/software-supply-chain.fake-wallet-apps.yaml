@@ -1,0 +1,89 @@
+id: software-supply-chain.fake-wallet-apps
+statement: "ESET Research reported on 24 March 2022 that it had found fake wallet software: tampered
+  copies of Android and iOS wallet apps, made by repackaging legitimate wallets with added code that
+  obtains the user's seed phrase, and spread through over 40 copycat websites of popular wallets."
+kind: event
+topics:
+  - software-supply-chain
+depth: curious
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: paper
+    title: ESET Research, Crypto malware in patched wallets targeting Android and iOS devices (24 March
+      2022)
+    url: https://www.eset.com/blog/en/research/crypto-malware-patched-wallets-targeting-android-ios-devices
+    locator: Opening summary
+    quote: We found trojanized Android and iOS apps distributed through websites mimicking legitimate
+      services
+    published: 2022-03-24
+    accessed: 2026-11-30
+    supports: direct
+  - tier: T2
+    kind: paper
+    title: ESET Research, Crypto malware in patched wallets targeting Android and iOS devices (24 March
+      2022)
+    url: https://www.eset.com/blog/en/research/crypto-malware-patched-wallets-targeting-android-ios-devices
+    locator: Distribution, copycat websites
+    quote: ESET Research identified over 40 copycat websites of popular cryptocurrency wallets.
+    published: 2022-03-24
+    accessed: 2026-11-30
+    supports: direct
+  - tier: T2
+    kind: paper
+    title: ESET Research, Crypto malware in patched wallets targeting Android and iOS devices (24 March
+      2022)
+    url: https://www.eset.com/blog/en/research/crypto-malware-patched-wallets-targeting-android-ios-devices
+    locator: Technical analysis, seed phrase theft
+    quote: the attackers inserted malicious code that is responsible for obtaining the seed phrase
+    published: 2022-03-24
+    accessed: 2026-11-30
+    supports: direct
+  - tier: T2
+    kind: paper
+    title: ESET Research, Crypto malware in patched wallets targeting Android and iOS devices (24 March
+      2022)
+    url: https://www.eset.com/blog/en/research/crypto-malware-patched-wallets-targeting-android-ios-devices
+    locator: Technical analysis, repackaging
+    quote: the attackers took the legitimate wallet apps and repackaged them with additional malicious
+      code.
+    published: 2022-03-24
+    accessed: 2026-11-30
+    supports: direct
+first_seen:
+  time: 2026-11-30T03:39:11Z
+  height: 978148
+last_verified:
+  time: 2026-11-30T03:39:11Z
+  height: 978148
+  run: 2026-11-30-daily-software-supply-chain
+  method: quotes 4/4
+run: 2026-11-30-daily-software-supply-chain
+related:
+  - software-supply-chain.electrum-lookalike-domains
+  - software-supply-chain.fake-wallet-defense
+  - software-supply-chain.tampered-binaries
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: software-supply-chain"
+  at: 2026-11-30T03:35:30Z
+  batch: 2026-11-30-evaluate-8358a63ab4
+  checks:
+    - every quote and check confirmed again (quotes 4/4)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-11-30T03:39:11Z
+      height: 978148
+    run: 2026-11-30-daily-software-supply-chain
+    change: created

@@ -1,0 +1,84 @@
+id: software-supply-chain.depends-hash-check
+statement: As of commit afedb19 (November 2026), each package in Bitcoin Core's depends system that
+  downloads an upstream source records that file's SHA-256 hash, such as the hash of the Boost
+  1.92.0 tarball, and the default fetch and extract steps verify the downloaded file against that
+  hash, so a tarball that differs from the pinned file fails the check.
+kind: mechanism
+topics:
+  - software-supply-chain
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core depends/packages.md
+    url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/depends/packages.md
+    locator: Identifiers, sha256_hash
+    quote: The sha256 hash of the upstream file
+    accessed: 2026-11-30
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core depends/packages.md
+    url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/depends/packages.md
+    locator: Build commands, extract_cmds
+    quote: Verify the source file against its hash and extract it.
+    accessed: 2026-11-30
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core depends/packages/boost.mk
+    url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/depends/packages/boost.mk#L1-L6
+    locator: Package definition
+    quote: $(package)_sha256_hash = f51707c27359a0df0cac1beada86de31bb5eed5e8285592dadec384df99c2984
+    accessed: 2026-11-30
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: afedb19cca4c3b40d89514fb0c66b0c20e4f5d62
+    path: depends/packages/boost.mk
+    text: $(package)_sha256_hash = f51707c27359a0df0cac1beada86de31bb5eed5e8285592dadec384df99c2984
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: afedb19cca4c3b40d89514fb0c66b0c20e4f5d62
+    path: depends/funcs.mk
+    text: $(build_SHA256SUM) -c $$($(1)_extract_dir)/.$$($(1)_file_name).hash
+    live: true
+first_seen:
+  time: 2026-11-30T03:39:11Z
+  height: 978148
+last_verified:
+  time: 2026-11-30T03:39:11Z
+  height: 978148
+  run: 2026-11-30-daily-software-supply-chain
+  method: quotes 3/3, code 2/2
+run: 2026-11-30-daily-software-supply-chain
+related:
+  - software-supply-chain.few-dependencies
+  - software-supply-chain.guix-builds
+  - software-supply-chain.xz-tarball-not-git
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: software-supply-chain"
+  at: 2026-11-30T03:35:30Z
+  batch: 2026-11-30-evaluate-8358a63ab4
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-11-30T03:39:11Z
+      height: 978148
+    run: 2026-11-30-daily-software-supply-chain
+    change: created

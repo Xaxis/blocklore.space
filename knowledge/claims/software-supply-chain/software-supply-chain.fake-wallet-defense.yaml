@@ -1,0 +1,77 @@
+id: software-supply-chain.fake-wallet-defense
+statement: "One defense against fake wallet software that Electrum's developers and ESET Research
+  both name is getting the wallet only from its official source: Electrum's documentation says to
+  download Electrum only from the official website and verify its GPG signatures, and ESET's 2022
+  report advises installing apps only from official sources such as Google Play or Apple's App
+  Store."
+kind: mechanism
+topics:
+  - software-supply-chain
+depth: holder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Electrum documentation, Malware (and other avenues of losing money)
+    url: https://electrum.readthedocs.io/en/latest/malware.html
+    locator: Attack scenarios, Malicious clone, Defense
+    quote: users should only download Electrum from the official website
+    accessed: 2026-11-30
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Electrum documentation, Malware (and other avenues of losing money)
+    url: https://electrum.readthedocs.io/en/latest/malware.html
+    locator: Defense, best practices
+    quote: verify GPG signatures (of the downloaded Electrum executable, before running it for the first
+      time)
+    accessed: 2026-11-30
+    supports: direct
+  - tier: T2
+    kind: paper
+    title: ESET Research, Crypto malware in patched wallets targeting Android and iOS devices (24 March
+      2022)
+    url: https://www.eset.com/blog/en/research/crypto-malware-patched-wallets-targeting-android-ios-devices
+    locator: Prevention and uninstallation
+    quote: download and install apps only from official sources, such as the Google Play store or
+      Apple's App Store
+    published: 2022-03-24
+    accessed: 2026-11-30
+    supports: direct
+first_seen:
+  time: 2026-11-30T03:39:11Z
+  height: 978148
+last_verified:
+  time: 2026-11-30T03:39:11Z
+  height: 978148
+  run: 2026-11-30-daily-software-supply-chain
+  method: quotes 3/3
+run: 2026-11-30-daily-software-supply-chain
+related:
+  - software-supply-chain.fake-wallet-apps
+  - software-supply-chain.electrum-lookalike-domains
+  - software-supply-chain.signature-step
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: software-supply-chain"
+  at: 2026-11-30T03:35:30Z
+  batch: 2026-11-30-evaluate-8358a63ab4
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-11-30T03:39:11Z
+      height: 978148
+    run: 2026-11-30-daily-software-supply-chain
+    change: created

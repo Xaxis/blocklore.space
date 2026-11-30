@@ -1,0 +1,68 @@
+id: software-supply-chain.binary-safety-2016
+statement: A bitcoin.org alert dated 17 August 2016, titled "0.13.0 Binary Safety Warning", said
+  bitcoin.org had reason to suspect that binaries of the upcoming Bitcoin Core release would likely
+  be targeted by state-sponsored attackers, a risk of tampered binaries, and recommended verifying a
+  download with signatures from multiple developers in the Gitian signatures repository.
+kind: event
+topics:
+  - software-supply-chain
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: bitcoin.org, 0.13.0 Binary Safety Warning (17 August 2016)
+    url: https://bitcoin.org/en/alert/2016-08-17-binary-safety
+    locator: Summary, first sentence
+    quote: has reason to suspect that the binaries for the upcoming Bitcoin Core release will likely be
+      targeted by state sponsored attackers
+    published: 2016-08-17
+    accessed: 2026-11-30
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: bitcoin.org, 0.13.0 Binary Safety Warning (17 August 2016)
+    url: https://bitcoin.org/en/alert/2016-08-17-binary-safety
+    locator: Mitigation
+    quote: we recommend verifying your download using signatures from multiple developers using the
+      gitian signatures repository.
+    published: 2016-08-17
+    accessed: 2026-11-30
+    supports: direct
+first_seen:
+  time: 2026-11-30T03:39:11Z
+  height: 978148
+last_verified:
+  time: 2026-11-30T03:39:11Z
+  height: 978148
+  run: 2026-11-30-daily-software-supply-chain
+  method: quotes 2/2
+run: 2026-11-30-daily-software-supply-chain
+related:
+  - software-supply-chain.why-verify
+  - software-supply-chain.signature-step
+  - software-supply-chain.choose-signers
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: software-supply-chain"
+  at: 2026-11-30T03:35:30Z
+  batch: 2026-11-30-evaluate-8358a63ab4
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-11-30T03:39:11Z
+      height: 978148
+    run: 2026-11-30-daily-software-supply-chain
+    change: created

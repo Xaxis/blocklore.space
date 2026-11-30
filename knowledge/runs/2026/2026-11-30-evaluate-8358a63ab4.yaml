@@ -1,0 +1,27 @@
+id: 2026-11-30-evaluate-8358a63ab4
+kind: review
+started:
+  time: 2026-11-30T03:35:30Z
+  height: 978147
+finished:
+  time: 2026-11-30T03:39:11Z
+  height: 978148
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 6 published, 2 rejected, 0 held."
+read: []
+published:
+  - software-supply-chain.event-stream-response
+  - software-supply-chain.depends-hash-check
+  - software-supply-chain.binary-safety-2016
+  - software-supply-chain.fake-wallet-apps
+  - software-supply-chain.fake-wallet-defense
+  - software-supply-chain.electrum-lookalike-domains
+revised: []
+rejected:
+  - statement: "(software-supply-chain: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(software-supply-chain: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []
