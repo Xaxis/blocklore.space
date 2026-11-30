@@ -1,8 +1,8 @@
 {
- "commit": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+ "commit": "cada162a0a5dbc0361e5924be26952ee1b2d16b9",
  "read": {
-  "time": "2026-11-25T15:05:00Z",
-  "height": 977527
+  "time": "2026-11-30T22:04:55Z",
+  "height": 978246
  },
  "bips": [
   {
@@ -1586,7 +1586,7 @@
    "layer": "Applications",
    "title": "Multipath Descriptor Key Expressions",
    "type": "Specification",
-   "status": "Draft",
+   "status": "Deployed",
    "file": "bip-0389.mediawiki"
   },
   {
@@ -1626,7 +1626,7 @@
    "layer": "Applications",
    "title": "rawtr() Output Script Descriptors",
    "type": "Specification",
-   "status": "Draft",
+   "status": "Deployed",
    "file": "bip-0394.mediawiki"
   },
   {
@@ -1642,7 +1642,7 @@
    "layer": "Applications",
    "title": "Pay to Anchor (P2A)",
    "type": "Informational",
-   "status": "Draft",
+   "status": "Deployed",
    "file": "bip-0433.mediawiki"
   },
   {
@@ -1780,6 +1780,42 @@
    "at": {
     "time": "2026-11-25T15:05:00Z",
     "height": 977527
+   }
+  },
+  {
+   "n": 389,
+   "title": "Multipath Descriptor Key Expressions",
+   "field": "status",
+   "before": "Draft",
+   "after": "Deployed",
+   "commit": "cada162a0a5dbc0361e5924be26952ee1b2d16b9",
+   "at": {
+    "time": "2026-11-30T22:04:55Z",
+    "height": 978246
+   }
+  },
+  {
+   "n": 394,
+   "title": "rawtr() Output Script Descriptors",
+   "field": "status",
+   "before": "Draft",
+   "after": "Deployed",
+   "commit": "cada162a0a5dbc0361e5924be26952ee1b2d16b9",
+   "at": {
+    "time": "2026-11-30T22:04:55Z",
+    "height": 978246
+   }
+  },
+  {
+   "n": 433,
+   "title": "Pay to Anchor (P2A)",
+   "field": "status",
+   "before": "Draft",
+   "after": "Deployed",
+   "commit": "cada162a0a5dbc0361e5924be26952ee1b2d16b9",
+   "at": {
+    "time": "2026-11-30T22:04:55Z",
+    "height": 978246
    }
   }
  ]
