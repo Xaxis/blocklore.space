@@ -1,0 +1,30 @@
+id: 2026-11-30-evaluate-390cf72807
+kind: review
+started:
+  time: 2026-11-30T01:02:23Z
+  height: 978135
+finished:
+  time: 2026-11-30T01:08:19Z
+  height: 978136
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 3 published, 5 rejected, 0 held."
+read: []
+published:
+  - proof-of-work.majority-attack-limits
+  - lightning.lnd-failback-theft
+  - cryptography.bip340-rand-unpredictable
+revised: []
+rejected:
+  - statement: "(software-supply-chain: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(bitcoin-core-development: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(cryptography: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(proof-of-work: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

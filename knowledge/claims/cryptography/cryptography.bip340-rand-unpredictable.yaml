@@ -1,0 +1,68 @@
+id: cryptography.bip340-rand-unpredictable
+statement: BIP 340 allows a Schnorr signer to produce its 32-byte rand value, the input from which
+  the signing nonce is derived, in other ways than its default algorithm, but requires that such a
+  value be fresh, uniformly random and not even partially predictable for an attacker.
+kind: fact
+topics:
+  - cryptography
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 340, Schnorr Signatures for secp256k1
+    url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0340.mediawiki
+    locator: Specification, Alternative Signing
+    quote: may be generated in other ways, producing a different but still valid signature
+    accessed: 2026-11-28
+    supports: partial
+  - tier: T1
+    kind: bip
+    title: BIP 340, Schnorr Signatures for secp256k1
+    url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0340.mediawiki
+    locator: Specification, Alternative Signing
+    quote: the value must be a fresh uniformly random 32-byte string which is not even partially
+      predictable for the attacker.
+    accessed: 2026-11-28
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 340
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-11-30T01:08:19Z
+  height: 978136
+last_verified:
+  time: 2026-11-30T01:08:19Z
+  height: 978136
+  run: 2026-11-28-daily-cryptography
+  method: quotes 2/2, code 1/1
+run: 2026-11-28-daily-cryptography
+related:
+  - cryptography.bip340-rfc6979-warning
+  - cryptography.bip340-aux-rand-supplemental
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: cryptography"
+  at: 2026-11-30T01:02:23Z
+  batch: 2026-11-30-evaluate-390cf72807
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-11-30T01:08:19Z
+      height: 978136
+    run: 2026-11-28-daily-cryptography
+    change: created

@@ -30,6 +30,7 @@ sections:
     claims:
       - proof-of-work.most-work-chain
       - proof-of-work.attacker-must-redo-work
+      - proof-of-work.majority-attack-limits
       - proof-of-work.minimum-chain-work
   - id: miner-threats
     title: Risks from miners

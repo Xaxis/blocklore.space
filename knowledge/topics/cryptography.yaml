@@ -61,6 +61,7 @@ sections:
       - cryptography.rfc6979-deterministic-nonces
       - cryptography.rfc6979-recommended-defense
       - cryptography.core-ecdsa-signs-with-rfc6979
+      - cryptography.bip340-rand-unpredictable
       - cryptography.bip340-rfc6979-warning
   - id: signature-library
     title: The signature library and strict DER
