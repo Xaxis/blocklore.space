@@ -173,9 +173,9 @@ refers to ARCHITECTURE.md), `[-]` removed by the owner's decision, kept here as 
     2026-11-24: `/safety` (a Security tab) groups the people-facing threats on the map by threat
     model (what you hold, who can learn that you hold it, where you live and travel) and the scam
     patterns (`core/src/desk.ts`), each with the published claims the threat map links to it; the
-    `safety_desk` MCP tool gives the same. Next: the claims themselves. 2 of its 12 threats are
-    explained; research is asked for the rest through the gap map and, since 2026-11-26, links what
-    it wrote itself once it publishes (42).
+    `safety_desk` MCP tool gives the same. Next: the claims themselves. On 2026-11-30, 11 of its 12
+    threats are explained by 35 published claims (2 on 2026-11-24), each linked by research itself
+    once it published (42); physical coercion is still being researched through the gap map.
 24. [~] Debate Maps: argument graphs with empirical and value nodes. Done: the rules a map keeps
     (`core/src/debateview.ts`, CLAIMS.md "Debate maps"): every node a published claim, value nodes
     attributed stances or arguments under a position, empirical nodes facts, mechanisms, events or
