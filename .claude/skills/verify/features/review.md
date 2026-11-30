@@ -72,7 +72,8 @@ verifier, a test claim or a second revise sends nothing back; no token or owner 
 owner approval; revocation) and `brain/test/modelyaml.test.ts` (a verdict whose unquoted value
 breaks YAML on ": " or " #" reads as the verifier wrote it, through `loadRun`; valid YAML is
 untouched; a duplicate key still fails; candidates are never repaired; `brain/src/framing.ts` reads
-framing verdicts with the same function).
+framing verdicts with the same function; `VERIFY_TASK`, which the evaluator and research's in-run
+verifier both send, states the `REASON_MAX` the loader enforces).
 
 Runtime (read-only): `pnpm -s brain evaluate` prints the state (waiting for the token, calibrating,
 paused or ready), the backlog, the catch rate and recent decisions.

@@ -9,7 +9,8 @@ import { parse } from "yaml";
 
 const ROOT = mkdtempSync(path.join(tmpdir(), "bl-modelyaml-"));
 process.env.BLOCKLORE_AGENT_ROOT = ROOT;
-const { loadRun, parseModelYaml } = await import("../src/staging.ts");
+const { loadRun, parseModelYaml, REASON_MAX } = await import("../src/staging.ts");
+const { VERIFY_TASK } = await import("../src/evaluator.ts");
 
 // The shape both verifiers wrote for bitcoin-core-development.latest-version, three nights running.
 const colon = `id: core.latest-version
@@ -104,4 +105,17 @@ test("a run's verdicts are read through the repair, its candidates are not", () 
     'The download page header reads "Latest version: 32.1".',
   );
   assert.match(r.candidates[0]?.errors[0] ?? "", /not parseable YAML/);
+});
+
+test("the verifier is told the longest reason a verdict may give, and a longer one is not read", () => {
+  assert.match(VERIFY_TASK, /each reason under 1,200 characters\.$/);
+  assert.equal(REASON_MAX, 1200);
+  const run = "2026-11-30-evaluate-0000000001-a";
+  const dir = path.join(ROOT, "staging", run, "verdicts");
+  mkdirSync(dir, { recursive: true });
+  const verdict = (reason: string) => `id: a.b\nverdict: reject\nreason: ${reason}\n`;
+  writeFileSync(path.join(dir, "a.b.yaml"), verdict("x".repeat(REASON_MAX)));
+  assert.deepEqual(loadRun(run).verdicts[0]?.errors, []);
+  writeFileSync(path.join(dir, "a.b.yaml"), verdict("x".repeat(REASON_MAX + 1)));
+  assert.match(loadRun(run).verdicts[0]?.errors[0] ?? "", /^reason: Too big/);
 });

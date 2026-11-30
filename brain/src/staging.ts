@@ -28,10 +28,13 @@ export type Candidate = z.infer<typeof Candidate>;
 export const TopicProposal = Topic;
 export type TopicProposal = z.infer<typeof TopicProposal>;
 
+/** The longest reason a verdict may give; the verifier's task says so (VERIFY_TASK). */
+export const REASON_MAX = 1200;
+
 export const Verdict = z.strictObject({
   id: z.string(),
   verdict: z.enum(["accept", "revise", "reject"]),
-  reason: z.string().min(3).max(1200),
+  reason: z.string().min(3).max(REASON_MAX),
   /** For revise: the corrected candidate the verifier stands behind. */
   revised: Candidate.optional(),
   /** Per source: whether the quote supports the statement as written. */

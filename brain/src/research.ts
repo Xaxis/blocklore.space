@@ -13,7 +13,7 @@ import { type ClaimReport, checkClaim, formatReport } from "./check.ts";
 import { type Current, controlStore, readSettings } from "./control.ts";
 import { checkDebates, isDebateReport } from "./debates.ts";
 import { KNOWLEDGE, REVIEW, ROOT, remoteHead } from "./env.ts";
-import { evaluatorFiles } from "./evaluator.ts";
+import { evaluatorFiles, VERIFY_TASK } from "./evaluator.ts";
 import { heldBackSection } from "./heldback.ts";
 import { ownerNotes } from "./plan.ts";
 import { publish } from "./publish.ts";
@@ -403,11 +403,7 @@ export async function researchRun(
     }
 
     phase("verify", "verifier starting: a fresh model tries to falsify each candidate");
-    const v = await runRole(
-      "verifier",
-      dir,
-      "Verify every candidate in claims/ as your instructions describe, using checks.json for what code already confirmed. Write one verdict per candidate to verdicts/<id>.yaml.",
-    );
+    const v = await runRole("verifier", dir, VERIFY_TASK);
     phase(null, `verifier: ${v.subtype}, ${v.turns} turns`);
     console.log(`[${runId}] ${v.result.slice(0, 300)}`);
     const verdicts = loadRun(runId).verdicts;

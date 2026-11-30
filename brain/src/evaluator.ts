@@ -80,7 +80,7 @@ import {
   updateClaim,
 } from "./publish.ts";
 import { disclosureContext, holdPending, RELEASED } from "./security/gate.ts";
-import { type Candidate, loadRun, runDir, type Verdict } from "./staging.ts";
+import { type Candidate, loadRun, REASON_MAX, runDir, type Verdict } from "./staging.ts";
 import {
   claimYaml,
   loadPolicy,
@@ -91,9 +91,8 @@ import {
   writePending,
 } from "./store.ts";
 
-/** The same task the research pipeline gives its verifier, word for word. */
-export const VERIFY_TASK =
-  "Verify every candidate in claims/ as your instructions describe, using checks.json for what code already confirmed. Write one verdict per candidate to verdicts/<id>.yaml, each reason under 1,200 characters.";
+/** Every verifier's task: the evaluator's two and the one inside a research run. */
+export const VERIFY_TASK = `Verify every candidate in claims/ as your instructions describe, using checks.json for what code already confirmed. Write one verdict per candidate to verdicts/<id>.yaml, each reason under ${REASON_MAX.toLocaleString("en-US")} characters.`;
 
 export const WAITING =
   "waiting for the subscription token: the evaluator runs its verifiers on the owner's Claude subscription, and CLAUDE_CODE_OAUTH_TOKEN is not in .env yet (claude setup-token makes one)";
