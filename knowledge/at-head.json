@@ -1,7 +1,7 @@
 {
  "read": {
-  "time": "2026-11-29T04:27:15Z",
-  "height": 978024
+  "time": "2026-11-30T04:22:03Z",
+  "height": 978150
  },
  "heads": [
   {
@@ -57,12 +57,12 @@
   {
    "repo": "lightningdevkit/rust-lightning",
    "branch": "main",
-   "commit": "220082ebfdf799b9b585b168df3b456e8903e910"
+   "commit": "a7a9c0fddc025a5e3e35e69fa92596a8abc70009"
   },
   {
    "repo": "lightningnetwork/lnd",
    "branch": "master",
-   "commit": "e0055c87bf5c5900b0f505c32f48f37d7858ba62"
+   "commit": "f3a71c1739dabef43a534541f29fc42010d2703f"
   },
   {
    "repo": "lnbook/lnbook",
@@ -2250,6 +2250,61 @@
    }
   },
   {
+   "claim": "cryptography.bip340-aux-rand-supplemental",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0340.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "cryptography.bip340-aux-rand-supplemental",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0340.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "cryptography.bip340-aux-randomness",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bips/blob/0d99ffd39fdaf75209c43b1f8ec3fbbc23f10814/bip-0340.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "cryptography.bip340-aux-randomness",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bips/blob/0d99ffd39fdaf75209c43b1f8ec3fbbc23f10814/bip-0340.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "cryptography.bip340-aux-randomness",
+   "source": 2,
+   "url": "https://github.com/bitcoin/bips/blob/0d99ffd39fdaf75209c43b1f8ec3fbbc23f10814/bip-0340.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
    "claim": "cryptography.bip340-non-malleable",
    "source": 0,
    "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0340.mediawiki",
@@ -2280,6 +2335,28 @@
    "since": {
     "time": "2026-11-28T04:26:27Z",
     "height": 977893
+   }
+  },
+  {
+   "claim": "cryptography.bip340-rand-unpredictable",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0340.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "cryptography.bip340-rand-unpredictable",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0340.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
    }
   },
   {
@@ -2907,6 +2984,17 @@
    "since": {
     "time": "2026-11-29T04:27:15Z",
     "height": 978024
+   }
+  },
+  {
+   "claim": "cryptography.p2wsh-32-byte-hash",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bips/blob/0d99ffd39fdaf75209c43b1f8ec3fbbc23f10814/bip-0141.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
    }
   },
   {
@@ -4233,7 +4321,7 @@
    "claim": "lightning.channel-backups",
    "source": 0,
    "url": "https://github.com/lightningnetwork/lnd/blob/8cdbf85c0860caf252d1e3e4db508c87dec8c1f0/docs/recovery.md",
-   "head": "e0055c87bf5c5900b0f505c32f48f37d7858ba62",
+   "head": "f3a71c1739dabef43a534541f29fc42010d2703f",
    "state": "current",
    "since": {
     "time": "2026-11-24T07:42:25Z",
@@ -4244,7 +4332,7 @@
    "claim": "lightning.channel-backups",
    "source": 1,
    "url": "https://github.com/lightningnetwork/lnd/blob/8cdbf85c0860caf252d1e3e4db508c87dec8c1f0/docs/recovery.md",
-   "head": "e0055c87bf5c5900b0f505c32f48f37d7858ba62",
+   "head": "f3a71c1739dabef43a534541f29fc42010d2703f",
    "state": "current",
    "since": {
     "time": "2026-11-24T07:42:25Z",
@@ -4255,7 +4343,7 @@
    "claim": "lightning.channel-backups",
    "source": 2,
    "url": "https://github.com/lightningnetwork/lnd/blob/8cdbf85c0860caf252d1e3e4db508c87dec8c1f0/docs/recovery.md",
-   "head": "e0055c87bf5c5900b0f505c32f48f37d7858ba62",
+   "head": "f3a71c1739dabef43a534541f29fc42010d2703f",
    "state": "current",
    "since": {
     "time": "2026-11-24T07:42:25Z",
@@ -4497,7 +4585,7 @@
    "claim": "lightning.implementations",
    "source": 0,
    "url": "https://github.com/lightningnetwork/lnd/blob/8cdbf85c0860caf252d1e3e4db508c87dec8c1f0/README.md",
-   "head": "e0055c87bf5c5900b0f505c32f48f37d7858ba62",
+   "head": "f3a71c1739dabef43a534541f29fc42010d2703f",
    "state": "current",
    "since": {
     "time": "2026-11-24T07:42:25Z",
@@ -4530,7 +4618,7 @@
    "claim": "lightning.implementations",
    "source": 3,
    "url": "https://github.com/lightningdevkit/rust-lightning/blob/cc798f60b7d54a897d0958a0fad00b817d01a804/README.md",
-   "head": "220082ebfdf799b9b585b168df3b456e8903e910",
+   "head": "a7a9c0fddc025a5e3e35e69fa92596a8abc70009",
    "state": "current",
    "since": {
     "time": "2026-11-24T07:42:25Z",
@@ -4585,7 +4673,7 @@
    "claim": "lightning.lnd-security-support",
    "source": 0,
    "url": "https://github.com/lightningnetwork/lnd/blob/8cdbf85c0860caf252d1e3e4db508c87dec8c1f0/SECURITY.md#L6-L15",
-   "head": "e0055c87bf5c5900b0f505c32f48f37d7858ba62",
+   "head": "f3a71c1739dabef43a534541f29fc42010d2703f",
    "state": "current",
    "since": {
     "time": "2026-11-26T04:29:31Z",
@@ -4596,7 +4684,7 @@
    "claim": "lightning.lnd-security-support",
    "source": 1,
    "url": "https://github.com/lightningnetwork/lnd/blob/8cdbf85c0860caf252d1e3e4db508c87dec8c1f0/SECURITY.md#L6-L15",
-   "head": "e0055c87bf5c5900b0f505c32f48f37d7858ba62",
+   "head": "f3a71c1739dabef43a534541f29fc42010d2703f",
    "state": "current",
    "since": {
     "time": "2026-11-26T04:29:31Z",
@@ -4607,7 +4695,7 @@
    "claim": "lightning.lnd-security-support",
    "source": 2,
    "url": "https://github.com/lightningnetwork/lnd/blob/8cdbf85c0860caf252d1e3e4db508c87dec8c1f0/SECURITY.md#L6-L15",
-   "head": "e0055c87bf5c5900b0f505c32f48f37d7858ba62",
+   "head": "f3a71c1739dabef43a534541f29fc42010d2703f",
    "state": "current",
    "since": {
     "time": "2026-11-26T04:29:31Z",
@@ -4695,7 +4783,7 @@
    "claim": "lightning.old-state-danger",
    "source": 0,
    "url": "https://github.com/lightningnetwork/lnd/blob/8cdbf85c0860caf252d1e3e4db508c87dec8c1f0/docs/recovery.md",
-   "head": "e0055c87bf5c5900b0f505c32f48f37d7858ba62",
+   "head": "f3a71c1739dabef43a534541f29fc42010d2703f",
    "state": "current",
    "since": {
     "time": "2026-11-24T07:42:25Z",
@@ -6089,6 +6177,886 @@
    }
   },
   {
+   "claim": "script.address-1-p2pkh",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/kernel/chainparams.cpp",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.address-3-p2sh",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0013.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.address-bc1p",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0350.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.address-bc1q",
+   "source": 2,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0350.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.address-bc1q",
+   "source": 3,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/kernel/chainparams.cpp",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.all-must-succeed",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/validation.cpp",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.bip119-ctv",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0119.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.bip119-ctv",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0119.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.bip119-ctv",
+   "source": 2,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0119.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.bip347-op-cat",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0347.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.bip347-op-cat",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0347.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.bip347-op-cat",
+   "source": 2,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0347.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.bip347-op-cat",
+   "source": 3,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/script.cpp",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.bip348-csfs",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0348.md",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.bip348-csfs",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0348.md",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.bip348-csfs",
+   "source": 2,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0348.md",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.block-sigops",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/consensus/consensus.h",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.block-sigops",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/consensus/consensus.h",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.cltv",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0065.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.cltv",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0065.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.cltv",
+   "source": 2,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/kernel/chainparams.cpp",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.csv",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0112.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.csv",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0112.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.csv",
+   "source": 2,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0112.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.csv",
+   "source": 3,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0112.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.csv",
+   "source": 4,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/kernel/chainparams.cpp",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.disabled-opcodes-reason",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0347.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.disabled-opcodes-reason",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0347.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.holder-timelock",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0065.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.holder-timelock",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0112.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.holder-timelock",
+   "source": 3,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/script.h",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.nulldummy",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0147.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.nulldummy",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0147.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.nulldummy",
+   "source": 2,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/interpreter.cpp",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.nulldummy",
+   "source": 3,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/kernel/chainparams.cpp",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.op-checksig",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/interpreter.cpp",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.op-checksig",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/interpreter.cpp",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.op-success",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0342.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.op-success",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/script.cpp",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.op-success-policy",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/policy/policy.h",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.op-success-policy",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/interpreter.cpp",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.opcodes-enum",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/script.h",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.opcodes-enum",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/script.h",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.p2pk",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/solver.cpp",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.p2pk",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/solver.cpp",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.p2pkh",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/solver.cpp",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.p2pkh",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/solver.cpp",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.p2sh",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0016.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.p2sh",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0016.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.p2sh",
+   "source": 3,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/script.cpp",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.p2sh-activation",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0016.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.p2tr",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/interpreter.cpp",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.p2tr",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/script.cpp",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.p2tr-spend-paths",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0341.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.p2tr-spend-paths",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0341.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.p2tr-spend-paths",
+   "source": 2,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0341.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.p2tr-spend-paths",
+   "source": 3,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0341.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.policy-script-sizes",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/policy/policy.h",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.policy-script-sizes",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/policy/policy.h",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.policy-script-sizes",
+   "source": 2,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/policy/policy.h",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.policy-script-sizes",
+   "source": 3,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/policy/policy.h",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.policy-script-sizes",
+   "source": 4,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/policy/policy.cpp",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.policy-script-sizes",
+   "source": 5,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/policy/policy.cpp",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.policy-sigops",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/policy/policy.h",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.policy-sigops",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/policy/policy.h",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.policy-sigops",
+   "source": 2,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/policy/policy.h",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.segwit-v0-programs",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0141.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.segwit-v0-programs",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0141.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.segwit-v0-programs",
+   "source": 2,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/solver.cpp",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.stack-machine",
+   "source": 2,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/interpreter.cpp",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.tapscript-checksigadd",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0342.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.tapscript-checksigadd",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0342.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.tapscript-checksigadd",
+   "source": 2,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/interpreter.cpp",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.tapscript-limits",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0342.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.tapscript-limits",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0342.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.tapscript-limits",
+   "source": 2,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0342.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.tapscript-limits",
+   "source": 3,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/interpreter.cpp",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.tapscript-sigops-budget",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0342.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.tapscript-sigops-budget",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0342.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "script.tapscript-sigops-budget",
+   "source": 2,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/interpreter.cpp",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
    "claim": "segwit.activation-height",
    "source": 0,
    "url": "https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/kernel/chainparams.cpp",
@@ -7178,6 +8146,61 @@
    }
   },
   {
+   "claim": "self-custody.untrusted-host",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0388.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "self-custody.untrusted-host",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0388.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "self-custody.untrusted-host",
+   "source": 2,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0388.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "self-custody.untrusted-host",
+   "source": 3,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0388.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "self-custody.untrusted-host",
+   "source": 4,
+   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0388.mediawiki",
+   "head": "9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
    "claim": "software-supply-chain.checksum-step",
    "source": 2,
    "url": "https://github.com/bitcoin-core/guix.sigs/blob/93aacee89333de43a96e7d128baa84e737c41b0b/README.md",
@@ -7230,6 +8253,39 @@
    "since": {
     "time": "2026-11-28T04:26:27Z",
     "height": 977893
+   }
+  },
+  {
+   "claim": "software-supply-chain.depends-hash-check",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/depends/packages.md",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "software-supply-chain.depends-hash-check",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/depends/packages.md",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "software-supply-chain.depends-hash-check",
+   "source": 2,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/depends/packages/boost.mk#L1-L6",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
    }
   },
   {
@@ -7288,6 +8344,39 @@
    }
   },
   {
+   "claim": "software-supply-chain.guix-builds",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/contrib/guix/README.md",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "software-supply-chain.guix-builds",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/contrib/guix/README.md",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "software-supply-chain.guix-builds",
+   "source": 2,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/contrib/guix/README.md",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
    "claim": "software-supply-chain.guix-first-release",
    "source": 0,
    "url": "https://github.com/bitcoin/bitcoin/blob/3e4c803da8b5b63eda5791be869cff4bc18f1c2c/doc/release-notes/release-notes-22.0.md",
@@ -7329,6 +8418,28 @@
    "since": {
     "time": "2026-11-27T04:21:37Z",
     "height": 977751
+   }
+  },
+  {
+   "claim": "software-supply-chain.guix-substitutes",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/contrib/guix/README.md",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
+   }
+  },
+  {
+   "claim": "software-supply-chain.guix-substitutes",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/contrib/guix/README.md",
+   "head": "afedb19cca4c3b40d89514fb0c66b0c20e4f5d62",
+   "state": "current",
+   "since": {
+    "time": "2026-11-30T04:22:03Z",
+    "height": 978150
    }
   },
   {
