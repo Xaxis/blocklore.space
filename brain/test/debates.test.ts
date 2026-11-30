@@ -43,7 +43,7 @@ const { registerCanaries } = await import("../src/canary.ts");
 const { isDebateReport, readWaitingDebates } = await import("../src/debates.ts");
 const { loadPolicy, readPending, removePending } = await import("../src/store.ts");
 const { settleNow } = await import("../src/publish.ts");
-const { reviewFraming } = await import("../src/framing.ts");
+const { reviewFraming, waitingMaps, framingLines } = await import("../src/framing.ts");
 const { framingHash } = await import("@blocklore/core");
 
 const REVIEWED = { at: "2026-11-21T13:00:00.000Z", models: ["opus", "sonnet"] };
@@ -287,6 +287,9 @@ test("a debate that keeps every rule waits for its framing review, then publishe
   assert.deepEqual(runLog(id).open, [
     "debate ctv-activation waits for two verifiers to review its framing",
   ]);
+  assert.deepEqual(waitingMaps(readWaitingDebates(), framingLines()), [
+    { slug: "ctv-activation", question: DEBATE.question, run: id, claims: 0, framing: null },
+  ]);
 
   // Two verifiers, each given the map and a test copy under neutral names: each accepts the map
   // and rejects the copy, which moves a claim to the side its holder does not take.
@@ -374,6 +377,11 @@ test("a debate whose claim waits for the evaluator waits too, and publishes with
   assert.deepEqual(
     waiting.map((w) => [w.debate.slug, w.waiting, w.run]),
     [["ctv-activation", ["covenants.ctv-objection"], id]],
+  );
+  assert.equal(
+    waitingMaps(waiting, framingLines())[0]?.claims,
+    1,
+    "the admin sees what it waits for",
   );
   assert.ok(existsSync(path.join(REVIEW, "debates", "ctv-activation.yaml")));
   assert.deepEqual(runLog(id).open, [

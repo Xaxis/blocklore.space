@@ -19,6 +19,7 @@ import {
   sha256Hex,
   testCopy,
 } from "@blocklore/core";
+import type { WaitingMap } from "@blocklore/core/control";
 import { parse } from "yaml";
 import { z } from "zod";
 import { prepareContext, type RunResult } from "./agent.ts";
@@ -70,6 +71,24 @@ export function framingFor(
   const decided = lines.filter((l) => l.slug === d.slug && l.hash === hash && l.outcome !== "hold");
   const last = decided[decided.length - 1];
   return last ? { ...last, outcome: last.outcome as "accept" | "reject" } : null;
+}
+
+/** The waiting maps as the admin shows them (WaitingMap): what each waits for, and its last review. */
+export function waitingMaps(
+  waiting: readonly WaitingDebate[],
+  lines: readonly FramingLine[],
+): WaitingMap[] {
+  return waiting.map((w) => {
+    const hash = framingHash(w.debate);
+    const last = lines.filter((l) => l.slug === w.debate.slug && l.hash === hash).pop();
+    return {
+      slug: w.debate.slug,
+      question: w.debate.question,
+      run: w.run,
+      claims: w.waiting.length,
+      framing: last ? { outcome: last.outcome, why: last.why, at: last.at } : null,
+    };
+  });
 }
 
 /**

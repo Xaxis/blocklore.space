@@ -510,6 +510,22 @@ export const AgendaStatus = AgendaTopic.extend({
   score: z.number(),
 });
 
+/**
+ * A debate map waiting in var/review/debates/ (brain/src/debates.ts), as the admin shows it: how
+ * many of its claims still wait for the evaluator, or, once none do, its framing review's last
+ * outcome for the map as it stands (brain/src/framing.ts; null while none has run).
+ */
+export const WaitingMap = z.object({
+  slug: z.string(),
+  question: z.string(),
+  run: z.string(),
+  claims: z.number(),
+  framing: z
+    .object({ outcome: z.enum(["accept", "reject", "hold"]), why: z.string(), at: z.string() })
+    .nullable(),
+});
+export type WaitingMap = z.infer<typeof WaitingMap>;
+
 export const DaemonState = z.object({
   at: iso,
   started: iso,
@@ -552,6 +568,8 @@ export const DaemonState = z.object({
   }),
   /** The publisher key's address and Nostr key (public values only); absent from older daemons. */
   orangecheck: OcDaemonState.optional(),
+  /** The debate maps waiting to publish; absent from older daemons. */
+  debates: z.array(WaitingMap).optional(),
   results: z.array(CommandResult),
 });
 export type DaemonState = z.infer<typeof DaemonState>;

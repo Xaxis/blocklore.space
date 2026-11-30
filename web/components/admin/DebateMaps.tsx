@@ -25,6 +25,7 @@ export function DebateMaps({
   withdrawn: Gone[];
 }) {
   const b = useBrain({ initial: { state: initial, online } });
+  const waiting = b.state?.debates ?? [];
   const [open, setOpen] = useState<string | null>(null);
   const [reason, setReason] = useState("");
   const ok = reason.trim().length >= 3;
@@ -34,14 +35,15 @@ export function DebateMaps({
       <header className="page-header">
         <h1>Debate maps</h1>
         <p className="lede">
-          Maps of contested questions, built by research from published claims and kept to the
-          debate rules by code. Withdraw one that frames a question unfairly: its claims stay
-          published on their own pages, the map leaves every list, its page says when and why, and
-          no map publishes under its address again.
+          Maps of contested questions, built by research from published claims, kept to the debate
+          rules by code and published only once two verifiers accept their framing. Withdraw one
+          that frames a question unfairly: its claims stay published on their own pages, the map
+          leaves every list, its page says when and why, and no map publishes under its address
+          again.
         </p>
         <div className="meta">
           <span>
-            {shown.length} published, {withdrawn.length} withdrawn
+            {shown.length} published, {waiting.length} waiting, {withdrawn.length} withdrawn
           </span>
           {!b.online && (
             <span className="badge badge-warn">The brain is offline: changes wait for it</span>
@@ -125,6 +127,36 @@ export function DebateMaps({
           </ul>
         )}
       </section>
+
+      {waiting.length > 0 && (
+        <section className="block" aria-labelledby="wait-h">
+          <div className="block-head">
+            <h2 id="wait-h">Waiting</h2>
+          </div>
+          <ul className="rows">
+            {waiting.map((d) => (
+              <li key={d.slug} className="row-item">
+                <div className="stack-sm">
+                  <span>{d.question}</span>
+                  <span className="small muted">
+                    {d.claims > 0
+                      ? `Waits for ${d.claims} of its claims to pass the evaluator.`
+                      : d.framing?.outcome === "hold"
+                        ? `Its framing review was held: ${d.framing.why}. It is tried again within a day.`
+                        : "Waits for two verifiers to review its framing."}{" "}
+                    From <Link href={`/log/${d.run}`}>{d.run}</Link>
+                    {d.framing ? (
+                      <>
+                        , reviewed <Ago iso={d.framing.at} />
+                      </>
+                    ) : null}
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {withdrawn.length > 0 && (
         <section className="block" aria-labelledby="gone-h">

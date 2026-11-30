@@ -7,6 +7,7 @@
 // Quick commands (ping, settings, lessons, stopping a session) apply in this process. Long ones run
 // one at a time as `brain job <id>` children, so the sync and the live feed keep going during an
 // hour-long research session.
+
 import { type ChildProcess, execFileSync, spawn } from "node:child_process";
 import { mkdirSync, rmSync } from "node:fs";
 import { hostname } from "node:os";
@@ -44,9 +45,11 @@ import {
   newId,
   removeLesson,
 } from "./control.ts";
+import { readWaitingDebates } from "./debates.ts";
 import { LAB_LOCK, ROOT, SITE, SITE_HEADERS, TICK_LOCK } from "./env.ts";
 import { evaluatorSignature, evaluatorView, evaluatorWanted } from "./evaluator.ts";
 import { buildFeed } from "./feed.ts";
+import { framingLines, waitingMaps } from "./framing.ts";
 import { LONG, needsLock } from "./jobs.ts";
 import { lockHeld } from "./lock.ts";
 import { latestLoopReview, loopReviewStamp } from "./loopreview.ts";
@@ -769,6 +772,7 @@ export async function daemon(opts: { cycles?: number } = {}): Promise<number> {
       },
       subscription: subscriptionState(control, now),
       orangecheck: publisherState(),
+      debates: waitingMaps(readWaitingDebates(), framingLines()),
       results: control.results(30),
     };
     return state;
