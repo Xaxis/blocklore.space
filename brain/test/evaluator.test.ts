@@ -952,6 +952,7 @@ test("a session runs batch after batch until nothing is due, as one session, and
       return { code: a.code, out: `RESULT: ${a.message}` };
     },
     decisions: async () => undefined,
+    framing: async () => ({ decided: 0, note: "" }),
   });
   assert.equal(r.code, 0, r.message);
   const applies = locked.filter((a) => a[0] === "evaluate");

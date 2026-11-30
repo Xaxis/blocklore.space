@@ -193,9 +193,13 @@ refers to ARCHITECTURE.md), `[-]` removed by the owner's decision, kept here as 
     gains a `withdrawn` record, its claims stay published, every list drops it, its page and the API
     say when and why, and no map publishes under its slug again. Left: the research prompt that lets
     research write a map (`brain/prompts/research.md` and the role's `./debates/**` write
-    permission) waits on the owner's review on the `debate-prompt` branch; the evaluator does not
-    yet review a map's framing (its question, labels and which side a claim sits on are checked only
-    by the rules as code). Covenants, the topic `brain/policy/topics.yaml` marks contested, now has
+    permission) waits on the owner's review on the `debate-prompt` branch. Done 2026-11-30: the
+    evaluator reviews a map's framing (`brain/src/framing.ts`, `core/src/framing.ts`): once every
+    node is published, two verifiers on different models must accept its question, labels and sides
+    and reject a test copy with one value claim moved to the other side; a fooled, failed or silent
+    verifier holds it, a rejection drops it with the reasons, and the map's file and page record
+    the review. The framing role's prompt (`brain/prompts/framing.md`) waits on the owner's review
+    on the `framing-prompt` branch (PR #2); until it is on main, a map due for review holds there. Covenants, the topic `brain/policy/topics.yaml` marks contested, now has
     13 published claims, so a map on it can publish as soon as research may write one (a map on
     data carriers needs a topic for it marked contested).
 

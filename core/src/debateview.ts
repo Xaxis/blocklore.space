@@ -272,6 +272,8 @@ export interface DebateView {
   edges: Debate["edges"];
   /** The newest revision among its claims. */
   updated: Stamp;
+  /** When two verifiers accepted its framing, and which models (core/src/framing.ts); else null. */
+  reviewed: { at: string; models: string[] } | null;
 }
 
 /** What the view reads of a claim. */
@@ -358,6 +360,7 @@ export function debateView(
       nodes,
       edges: kept.edges,
       updated: updated as Stamp,
+      reviewed: kept.reviewed ?? null,
     },
     problems: [],
   };

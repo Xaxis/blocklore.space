@@ -168,6 +168,13 @@ export default async function DebatePage({ params }: { params: Promise<{ slug: s
               Updated {date(d.updated.time)}, block{" "}
               <span className="mono">{height(d.updated.height)}</span>
             </span>
+            {d.reviewed ? (
+              <span>
+                Framing checked {date(d.reviewed.at)} by two verifiers (
+                {d.reviewed.models.join(" and ")}), each also given a copy with one claim moved to
+                the other side
+              </span>
+            ) : null}
           </>
         }
       />

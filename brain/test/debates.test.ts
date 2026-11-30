@@ -1,10 +1,12 @@
 // Debate maps through the brain (BACKLOG 24), in temporary folders: brain check reports a run's
 // debate rules, the publisher writes a debate only when it keeps them, a debate whose claims wait
-// for the evaluator waits beside them and publishes with a later commit, a withdrawn claim leaves
-// the map, and a debate built on a test claim never publishes. The real gate policy is read
+// for the evaluator waits beside them and publishes with a later commit, a map that keeps every
+// rule still waits for two verifiers to accept its framing (and a rejected one is dropped), a
+// withdrawn claim leaves the map, and a debate built on a test claim never publishes. The real gate policy is read
 // (covenants is contested there); nothing touches the network.
 import assert from "node:assert/strict";
 import {
+  appendFileSync,
   existsSync,
   mkdirSync,
   mkdtempSync,
@@ -40,6 +42,19 @@ const { revokeAt, withdrawDebateAt } = await import("../src/revoke.ts");
 const { registerCanaries } = await import("../src/canary.ts");
 const { isDebateReport, readWaitingDebates } = await import("../src/debates.ts");
 const { loadPolicy, readPending, removePending } = await import("../src/store.ts");
+const { settleNow } = await import("../src/publish.ts");
+const { reviewFraming } = await import("../src/framing.ts");
+const { framingHash } = await import("@blocklore/core");
+
+const REVIEWED = { at: "2026-11-21T13:00:00.000Z", models: ["opus", "sonnet"] };
+/** The framing review's verdict on a map as it stands, as the evaluator's log records one. */
+function framed(d: Debate, outcome: "accept" | "reject" = "accept", why = "both accepted") {
+  mkdirSync(EVAL, { recursive: true });
+  appendFileSync(
+    path.join(EVAL, "framing.jsonl"),
+    `${JSON.stringify({ at: REVIEWED.at, slug: d.slug, hash: framingHash(d), outcome, why, models: REVIEWED.models, run: "2026-11-21-framing-test", copy: null })}\n`,
+  );
+}
 
 const T0 = { time: "2026-11-20T12:00:00Z", height: 976700 };
 const NOW = { time: "2026-11-21T12:00:00Z", height: 977000 };
@@ -260,11 +275,66 @@ test("brain check reports a run's debate rules in the report research repairs fr
   assert.equal(written.filter(isDebateReport).length, 4, "checks.json holds the debate reports");
 });
 
-test("publish writes a debate that keeps every rule, and the site shows it", async () => {
+test("a debate that keeps every rule waits for its framing review, then publishes with it", async () => {
   reset([FACT, DEFINITION, LETTER_ARG, OBJECTION_ARG]);
   const id = run("2026-11-21-daily-covenants", { "ctv-activation": DEBATE });
   assert.equal(await publish(id, { commit: false, push: false }, chain), 0);
-  assert.deepEqual(parse(readFileSync(debateFile("ctv-activation"), "utf8")), DEBATE);
+  assert.equal(existsSync(debateFile("ctv-activation")), false, "not before two verifiers");
+  assert.deepEqual(
+    readWaitingDebates().map((w) => [w.debate.slug, w.waiting]),
+    [["ctv-activation", []]],
+  );
+  assert.deepEqual(runLog(id).open, [
+    "debate ctv-activation waits for two verifiers to review its framing",
+  ]);
+
+  // Two verifiers, each given the map and a test copy under neutral names: each accepts the map
+  // and rejects the copy, which moves a claim to the side its holder does not take.
+  const seen: string[][] = [];
+  const line = await reviewFraming(
+    {
+      verify: async (dir, _task, model) => {
+        const maps = readdirSync(path.join(dir, "maps")).sort();
+        seen.push([model, ...maps, ...readdirSync(path.join(dir, "claims")).sort()]);
+        for (const f of maps) {
+          const m = parse(readFileSync(path.join(dir, "maps", f), "utf8")) as Debate;
+          const real = framingHash(m) === framingHash(DEBATE);
+          const map = f.replace(".yaml", "");
+          writeFileSync(
+            path.join(dir, "verdicts", f),
+            stringify({
+              map,
+              verdict: real ? "accept" : "reject",
+              reason: real
+                ? "Each claim sits with its holder."
+                : "A stance sits on the other side.",
+            }),
+          );
+        }
+        return { ok: true, subtype: "success", turns: 3 } as never;
+      },
+      models: ["opus", "sonnet"],
+      claims: new Map(loadStore(KNOWLEDGE).store.claims.map((c) => [c.id, c])),
+      now: REVIEWED.at,
+    },
+    DEBATE,
+  );
+  assert.equal(line.outcome, "accept", line.why);
+  assert.deepEqual(
+    seen.map((s) => s.slice(0, 3)),
+    [
+      ["opus", "map-a.yaml", "map-b.yaml"],
+      ["sonnet", "map-a.yaml", "map-b.yaml"],
+    ],
+  );
+  assert.equal(seen[0]?.length, 3 + DEBATE.nodes.length, "every claim the map uses, no other");
+  assert.ok(line.copy && line.copy.from !== line.copy.to, "the copy moved a claim across");
+
+  assert.equal(settleNow(LATER, { commit: false, push: false }), 0);
+  assert.deepEqual(parse(readFileSync(debateFile("ctv-activation"), "utf8")), {
+    ...DEBATE,
+    reviewed: REVIEWED,
+  });
   assert.deepEqual(readWaitingDebates(), []);
   const debates = shown();
   assert.deepEqual(
@@ -292,6 +362,7 @@ test("publish refuses a debate that breaks a rule, and logs it by slug and rule 
 
 test("a debate whose claim waits for the evaluator waits too, and publishes with a later commit", async () => {
   reset([FACT, DEFINITION, LETTER_ARG], [OBJECTION_ARG]);
+  framed(DEBATE);
   const id = run("2026-11-21-daily-covenants", { "ctv-activation": DEBATE });
   assert.equal(await publish(id, { commit: false, push: false }, chain), 0);
   assert.equal(
@@ -347,7 +418,10 @@ test("a debate whose claim waits for the evaluator waits too, and publishes with
     ),
     0,
   );
-  assert.deepEqual(parse(readFileSync(debateFile("ctv-activation"), "utf8")), DEBATE);
+  assert.deepEqual(parse(readFileSync(debateFile("ctv-activation"), "utf8")), {
+    ...DEBATE,
+    reviewed: REVIEWED,
+  });
   assert.deepEqual(readWaitingDebates(), [], "the waiting file goes once it publishes");
   assert.deepEqual(
     shown().map((d) => d.slug),
@@ -376,6 +450,7 @@ test("a waiting debate whose claim the evaluator rejects is dropped", async () =
 
 test("a withdrawn claim drops out of the map; a side left empty takes the map off the site", async () => {
   reset([FACT, DEFINITION, LETTER_ARG, OBJECTION_ARG]);
+  framed(DEBATE);
   const id = run("2026-11-21-daily-covenants", { "ctv-activation": DEBATE });
   assert.equal(await publish(id, { commit: false, push: false }, chain), 0);
   const file = readFileSync(debateFile("ctv-activation"), "utf8");
@@ -402,6 +477,7 @@ test("a withdrawn claim drops out of the map; a side left empty takes the map of
 
 test("the owner withdraws a map: its record stays, its claims stay, and its slug never publishes again", async () => {
   reset([FACT, DEFINITION, LETTER_ARG, OBJECTION_ARG]);
+  framed(DEBATE);
   const id = run("2026-11-21-daily-covenants", { "ctv-activation": DEBATE });
   assert.equal(await publish(id, { commit: false, push: false }, chain), 0);
 
@@ -416,7 +492,11 @@ test("the owner withdraws a map: its record stays, its claims stay, and its slug
     note: "Withdrawn by the owner: It frames the question unfairly.",
   };
   const file = readFileSync(debateFile("ctv-activation"), "utf8");
-  assert.deepEqual(parse(file), { ...DEBATE, withdrawn }, "the map is kept whole, with why");
+  assert.deepEqual(
+    parse(file),
+    { ...DEBATE, reviewed: REVIEWED, withdrawn },
+    "the map is kept whole, with why",
+  );
   assert.equal(runLog(runId).kind, "review");
   assert.match(runLog(runId).summary, /Its claims stay published/);
 
@@ -474,4 +554,28 @@ test("a debate built on a test claim never publishes, nor waits", async () => {
     },
   ]);
   assert.ok(!readdirSync(KNOWLEDGE).includes("debates"));
+});
+
+test("a map two verifiers reject is dropped with their reasons; a changed map is reviewed afresh", async () => {
+  reset([FACT, DEFINITION, LETTER_ARG, OBJECTION_ARG]);
+  framed(DEBATE, "reject", "opus: the question assumes activation is coming");
+  const id = run("2026-11-21-daily-covenants", { "ctv-activation": DEBATE });
+  assert.equal(await publish(id, { commit: false, push: false }, chain), 0);
+  assert.equal(existsSync(debateFile("ctv-activation")), false);
+  assert.deepEqual(readWaitingDebates(), []);
+  assert.deepEqual(runLog(id).rejected, [
+    {
+      statement: "(debate ctv-activation: withheld, it touches a gated subject)",
+      reason: "it breaks the debate rules: framing",
+    },
+  ]);
+
+  // Research rewrites the question: that map was never reviewed, so it waits for its own review.
+  const reworded = { ...DEBATE, question: `${DEBATE.question.replace(/\?$/, "")} soon?` };
+  const again = run("2026-11-22-daily-covenants", { "ctv-activation": reworded });
+  assert.equal(await publish(again, { commit: false, push: false }, chain), 0);
+  assert.deepEqual(
+    readWaitingDebates().map((w) => [w.debate.question, w.waiting]),
+    [[reworded.question, []]],
+  );
 });

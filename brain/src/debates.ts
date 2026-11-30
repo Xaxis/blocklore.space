@@ -2,9 +2,10 @@
 // its run folder as debates/<slug>.yaml. `brain check` reports the rules it breaks
 // (core/src/debateview.ts) in the same report research repairs its claims from. The publisher
 // writes knowledge/debates/<slug>.yaml only when the debate breaks no rule against the claims as
-// they stand after that commit. A debate whose only fault is that some of its claims still wait
-// for the evaluator waits beside them, in var/review/debates/, and every later commit of the store
-// (a research run, an evaluator batch, an approval, a withdrawal) tries it again. A debate built on
+// they stand after that commit and two verifiers accepted its framing as it stands
+// (brain/src/framing.ts). A debate whose claims still wait for the evaluator, or that waits for its
+// framing review, waits in var/review/debates/, and every later commit of the store (a research
+// run, an evaluator batch, a framing review, an approval, a withdrawal) tries it again. A debate built on
 // a test claim, or on a claim that will never publish, is dropped. Deterministic: no model writes
 // knowledge/, and the debate's own words get the same style, name and loaded-word rules as any
 // sentence Blocklore writes.
@@ -18,6 +19,7 @@ import {
   type DebateClaim,
   type DebateProblem,
   debateProblems,
+  framingHash,
   type GateTopic,
   type Issue,
   Stamp,
@@ -29,6 +31,7 @@ import { z } from "zod";
 import { canaryClash } from "./canary.ts";
 import type { ClaimReport } from "./check.ts";
 import { KNOWLEDGE, REVIEW } from "./env.ts";
+import { framingFor, framingLines } from "./framing.ts";
 import type { Candidate, StagedFile } from "./staging.ts";
 import {
   loadPolicy,
@@ -46,8 +49,11 @@ export const WaitingDebate = z.strictObject({
   /** The research run that wrote it. */
   run: z.string().min(1),
   proposed: Stamp,
-  /** The claims it waited for at the last try. */
-  waiting: z.array(claimId).min(1),
+  /**
+   * The claims it waited for at the last try; none once every one is published and it waits for
+   * the evaluator's review of its framing.
+   */
+  waiting: z.array(claimId),
 });
 export type WaitingDebate = z.infer<typeof WaitingDebate>;
 
@@ -84,6 +90,7 @@ export function debateYaml(d: Debate): string {
     positions: d.positions,
     nodes: d.nodes,
     edges: d.edges,
+    ...(d.reviewed ? { reviewed: d.reviewed } : {}),
     ...(d.withdrawn ? { withdrawn: d.withdrawn } : {}),
   });
 }
@@ -225,7 +232,9 @@ export const NO_DEBATES: Settlement = { publish: [], wait: [], drop: [], settled
  *  - at a slug the owner withdrew a map from: dropped;
  *  - built on a test claim: dropped, whatever else holds;
  *  - breaks a rule even once every waiting claim publishes as it stands: dropped, with the rules;
- *  - breaks no rule against the claims as they stand: published (unless the same is published);
+ *  - breaks no rule against the claims as they stand: unchanged from the published map, settled;
+ *    its framing accepted as it stands, published with that review; its framing rejected,
+ *    dropped with the verifiers' reasons; else it waits for the review;
  *  - otherwise, while some of its claims wait in the review queue: waits for them;
  *  - otherwise: dropped, with the rules it breaks.
  *
@@ -239,6 +248,8 @@ export function settleDebates(input: {
   offered: readonly DebateOffer[];
   waiting: readonly WaitingDebate[];
   canaries: (claims: ReadonlyArray<{ id: string; statement: string }>) => string[];
+  /** The review that decided a map's framing as it stands (framing.ts's framingFor), or null. */
+  framing: (d: Debate) => ReturnType<typeof framingFor>;
 }): Settlement {
   const out: Settlement = { publish: [], wait: [], drop: [], settled: [] };
   const now = new Map(input.store.claims.map((c) => [c.id, c]));
@@ -290,8 +301,17 @@ export function settleDebates(input: {
     const today = debateProblems(d, now, nowFlags);
     if (today.length === 0) {
       const same = published.get(d.slug);
-      if (!same || canonicalJson(same) !== canonicalJson(d)) out.publish.push(d);
-      if (wasWaiting.has(d.slug)) out.settled.push(d.slug);
+      if (same && framingHash(same) === framingHash(d)) {
+        if (wasWaiting.has(d.slug)) out.settled.push(d.slug);
+        continue;
+      }
+      const f = input.framing(d);
+      if (f?.outcome === "accept") {
+        out.publish.push({ ...d, reviewed: { at: f.at, models: f.models } });
+        if (wasWaiting.has(d.slug)) out.settled.push(d.slug);
+      } else if (f?.outcome === "reject")
+        drop(["framing"], `two verifiers did not accept its framing: ${f.why}`);
+      else out.wait.push({ debate: d, run: o.run, proposed: o.proposed, waiting: [] });
       continue;
     }
     const waiting = d.nodes
@@ -321,7 +341,13 @@ export function settleWaiting(store: Pick<Store, "claims" | "topics" | "debates"
     offered: [],
     waiting,
     canaries: (c) => canaryClash(c),
+    framing: framingWith(framingLines()),
   });
+}
+
+/** framingFor over one reading of the review log. */
+export function framingWith(lines: ReturnType<typeof framingLines>) {
+  return (d: Debate) => framingFor(d, lines);
 }
 
 /** The store's debates with these written over the ones of the same slug. */
@@ -335,9 +361,10 @@ export function withDebates(debates: readonly Debate[], publish: readonly Debate
 export function settlementLines(s: Settlement): string[] {
   return [
     ...s.publish.map((d) => `debate ${d.slug}: published`),
-    ...s.wait.map(
-      (w) =>
-        `debate ${w.debate.slug}: waits for ${w.waiting.length} claim(s) the evaluator has not decided (${w.waiting.join(", ")})`,
+    ...s.wait.map((w) =>
+      w.waiting.length
+        ? `debate ${w.debate.slug}: waits for ${w.waiting.length} claim(s) the evaluator has not decided (${w.waiting.join(", ")})`
+        : `debate ${w.debate.slug}: waits for two verifiers to review its framing`,
     ),
     ...s.drop.map((x) => `debate ${x.slug}: dropped, ${x.why}`),
   ];

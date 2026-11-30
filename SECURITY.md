@@ -60,9 +60,10 @@ Separation of roles, enforced by the runner (`brain/src/agent.ts`), not by conve
 |---|---|---|---|---|---|
 | research | `claude -p --restricted`, `brain/src/agent.ts` | copies the runner puts in its folder: rules, its task, published claims, inbox items | `<staging>/<run>/claims, topics, run.yaml` only | web fetch and search | none: started with a scrubbed environment |
 | verifier | `claude -p --restricted`, fresh session | the candidate, its fetched evidence, `knowledge/` | `<staging>/<run>/verdicts/` only | web fetch | none |
+| framing | as the verifier, its own prompt (`brain/prompts/framing.md`) | a debate map, its test copy and the claims they use | `<staging>/<run>/verdicts/` only | web fetch | none |
 | checks, ingest, chain | Node, no model | sources | `var/` | registered hosts (robots.txt obeyed) and the chain source | none required; `GITHUB_TOKEN` only if set |
 | publisher, snapshot, Nostr channel | Node, no model | `<staging>/`, `knowledge/` | `knowledge/`, `var/review/`, `var/nostr/`, git | GitHub push, OpenTimestamps calendars, Nostr relays | git credentials, the publisher key |
-| evaluator | Node, no model; verifiers as above | `var/review/`, `knowledge/`, both verifiers' verdicts | `<staging>/<batch>-a, -b`, `var/evaluator/`; publishes through the publisher | none of its own | the publisher key, through the publisher's code, to sign each decision |
+| evaluator | Node, no model; verifiers and framing as above | `var/review/`, `knowledge/`, both verifiers' verdicts | `<staging>/<batch>-a, -b`, `<staging>/<date>-framing-<id>-a, -b`, `var/evaluator/`; publishes through the publisher | none of its own | the publisher key, through the publisher's code, to sign each decision |
 | owner | the admin's signed commands, `pnpm review` | everything | withdrawals, the evaluator's settings, approvals when holding | none | none |
 
 The site runs no model. Since 2026-11-21 a reader who wants written answers connects their own

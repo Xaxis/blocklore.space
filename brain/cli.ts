@@ -4,6 +4,7 @@
 //   pnpm brain check <run id | file.yaml | claim id>
 //   pnpm brain research <topic> [--kind seed|daily|queue] [--task "..."] [--no-verify] [--no-publish]
 //   pnpm brain publish <run id> [--no-commit] [--push]
+//   pnpm brain debates settle [--no-commit] [--push]   waiting debate maps tried again (framing.ts)
 //   pnpm brain ingest [--force] [--only <source>]
 //   pnpm brain bips [--no-commit] [--push]      the BIP index, Bitcoin Core's doc/bips.md and its
 //                                               newest release's mainnet deployments
@@ -50,7 +51,7 @@ import { reviewLoop } from "./src/loopreview.ts";
 import { nostr } from "./src/nostr.ts";
 import { orangecheck } from "./src/orangecheck.ts";
 import { gaps } from "./src/plan.ts";
-import { publish } from "./src/publish.ts";
+import { publish, settleNow } from "./src/publish.ts";
 import { queue } from "./src/queue.ts";
 import { recheck } from "./src/recheck.ts";
 import { reports } from "./src/reports.ts";
@@ -62,6 +63,7 @@ import { session } from "./src/session.ts";
 import { signalingCommand } from "./src/signaling.ts";
 import { snapshot } from "./src/snapshot.ts";
 import { Candidate } from "./src/staging.ts";
+import { nowStamp } from "./src/store.ts";
 import { ship, tick, tickEnded } from "./src/tick.ts";
 
 const [cmd, ...args] = process.argv.slice(2);
@@ -100,6 +102,13 @@ const commands: Record<string, () => Promise<number>> = {
       publish: !has("--no-publish"),
     }),
   publish: () => publish(args[0] ?? "", { commit: !has("--no-commit"), push: has("--push") }),
+  debates: async () => {
+    if (args[0] !== "settle") throw new Error("usage: brain debates settle [--no-commit] [--push]");
+    return settleNow(await nowStamp(chainSource()), {
+      commit: !has("--no-commit"),
+      push: has("--push"),
+    });
+  },
   review: () => review(args),
   evaluate: () => evaluateCli(args),
   ingest: () => ingest({ force: has("--force"), only: opt("--only") }),

@@ -291,9 +291,22 @@ check` reports on it beside the claims, the run's own candidates counting as pub
 research repairs or deletes it. `brain publish` writes it to `knowledge/debates/` only when every
 rule holds against the claims as they stand after that publish. Value nodes are always gated, so a
 map usually waits for the evaluator: it is kept in `var/review/debates/` and retried each time the
-store commits (a publish, an evaluator batch, an owner approval, rejection or withdrawal), and it
-publishes in the commit that publishes its last node. A map that breaks a rule even with its waiting
-claims counted, or one built on an evaluator test claim, is dropped and the run log says why.
+store commits (a publish, an evaluator batch, an owner approval, rejection or withdrawal). A map that
+breaks a rule even with its waiting claims counted, or one built on an evaluator test claim, is
+dropped and the run log says why.
+
+The rules cannot tell whether the question assumes an answer, whether each label is one its holders
+would accept, or whether each stance and argument sits under the side its holder takes. So once
+every node is published, a map still waits for the evaluator's framing review
+(`brain/src/framing.ts`, `core/src/framing.ts`): two verifiers on different models, in separate
+folders, each read the map and every claim it uses with the framing role's instructions
+(`brain/prompts/framing.md`). Each also reads a test copy, the same map with one value claim moved
+to the other side, under a name that does not say which is which. The map publishes only when both
+accept it and both reject the copy, and its file then records when and which models
+(`reviewed`), which its page shows. A verifier that accepts the copy, a missing verdict or a
+session that could not run holds the map for a later review; a map the verifiers reject is dropped
+with their reasons. A changed map is a new review: the review covers the map exactly as it stood
+(`framingHash`).
 
 A map is recomputed from the published claims at every build. When the owner withdraws a node's
 claim, the node and its edges drop out; if the map then breaks a rule (a side left empty, say), the

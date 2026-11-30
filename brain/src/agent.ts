@@ -33,7 +33,8 @@ import type { LiveEvent, Settings } from "@blocklore/core/control";
 import { controlStore, readSettings } from "./control.ts";
 import { AGENT_HOME, ROOT, VAR } from "./env.ts";
 
-export type Role = "research" | "verifier";
+/** The roles, each with its prompt in brain/prompts/<role>.md; framing reviews debate maps. */
+export type Role = "research" | "verifier" | "framing";
 
 export interface RoleLimits {
   model: string;

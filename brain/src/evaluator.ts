@@ -66,8 +66,10 @@ import { loadStore } from "@blocklore/core/node";
 import { prepareContext, type RunResult, runRole } from "./agent.ts";
 import { canaryEntries, registerCanaries } from "./canary.ts";
 import type { ClaimReport } from "./check.ts";
+import { readWaitingDebates } from "./debates.ts";
 import { EVALUATOR_DIR, KNOWLEDGE } from "./env.ts";
 import { feedEvent } from "./feed.ts";
+import { framingDue, framingLines } from "./framing.ts";
 import { type Publisher, publisherFrom, publishPending, stampJson } from "./orangecheck.ts";
 import {
   commitStore,
@@ -1169,10 +1171,16 @@ export function evaluatorSignature(s: Settings, files: EvaluatorFiles = evaluato
   });
 }
 
-/** Whether a scheduled session slot should evaluate the backlog rather than research. */
+/**
+ * Whether a scheduled session slot should evaluate rather than research: claims are due, or a
+ * debate map is due for its framing review while the calibration lets the evaluator publish.
+ */
 export function evaluatorWanted(s: Settings, files: EvaluatorFiles = evaluatorFiles()): boolean {
   if (s.evaluator.decides !== "evaluator" || !modelReady()) return false;
-  return dueItems(readPending(), files.outcomes(), new Date()).length > 0;
+  const lines = files.outcomes();
+  if (dueItems(readPending(), lines, new Date()).length > 0) return true;
+  if (framingDue(readWaitingDebates(), framingLines(), Date.now()).length === 0) return false;
+  return batchPublishing(calibration(canaryResults(lines), s.evaluator), 0).allowed;
 }
 
 /** The default dependencies: the network check, the verifier role, the files as they are. */

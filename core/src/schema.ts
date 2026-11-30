@@ -283,6 +283,13 @@ export const Debate = z.strictObject({
       note: z.string().min(3).max(600),
     })
     .optional(),
+  /**
+   * The evaluator's review of the map's framing (core/src/framing.ts), written by the publisher:
+   * when two verifiers on different models accepted its question, labels and sides, and which.
+   */
+  reviewed: z
+    .strictObject({ at: isoTime, models: z.array(z.string().min(1).max(40)).length(2) })
+    .optional(),
 });
 export type Debate = z.infer<typeof Debate>;
 

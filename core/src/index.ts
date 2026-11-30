@@ -10,6 +10,7 @@ export * from "./debateview.ts";
 export * from "./digest.ts";
 export * from "./disclosure.ts";
 export * from "./evaluate.ts";
+export * from "./framing.ts";
 export * from "./gaps.ts";
 export * from "./gate.ts";
 export * from "./gatepolicy.ts";

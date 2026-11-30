@@ -15,22 +15,30 @@
 //   pnpm brain evaluate run           one session now (runs the verifier models)
 //   pnpm brain evaluate apply <batch> publish what a batch passed (the job runs it under the lock)
 
+import { batchPublishing, calibration } from "@blocklore/core";
 import type { Settings } from "@blocklore/core/control";
+import { loadStore } from "@blocklore/core/node";
+import { runRole } from "./agent.ts";
 import { chainSource } from "./chain.ts";
 import { checkClaim } from "./check.ts";
 import { type Current, controlStore, readSettings } from "./control.ts";
+import { readWaitingDebates } from "./debates.ts";
+import { KNOWLEDGE } from "./env.ts";
 import {
   applyBatch,
   type BatchOutcome,
+  canaryResults,
   defaultDeps,
   type EvaluatorDeps,
   evaluateBatch,
   evaluatorFiles,
   evaluatorView,
   publishDecisions,
+  verifierModels,
   WAITING,
 } from "./evaluator.ts";
 import { feedDone, feedNow } from "./feed.ts";
+import { type FramingDeps, framingDue, framingLines, reviewFraming } from "./framing.ts";
 import { underLock } from "./lock.ts";
 import { runMinutes } from "./session.ts";
 import { nowStamp } from "./store.ts";
@@ -73,6 +81,58 @@ export interface JobDeps {
   /** Runs a brain command under the tick lock (lock.ts's underLock). */
   lock: (args: string[]) => { code: number; out: string };
   decisions: () => Promise<string | undefined>;
+  /** Reviews the framing of the debate maps due for it (reviewDueMaps). */
+  framing: (
+    settings: Settings,
+    say: (text: string) => void,
+  ) => Promise<{ decided: number; note: string }>;
+}
+
+/** Debate maps a session reviews at most: each takes two verifier sessions. */
+export const FRAMING_PER_SESSION = 1;
+
+/**
+ * Reviews the framing of the debate maps due for it (framing.ts), at most FRAMING_PER_SESSION, and
+ * only while the calibration lets the evaluator publish: a verifier that misses test claims is not
+ * trusted with a map either. `decided` counts the maps accepted or rejected, for a settle commit.
+ */
+export async function reviewDueMaps(o: {
+  settings: Settings;
+  say: (text: string) => void;
+  verify: FramingDeps["verify"];
+  nowMs: number;
+  outcomes: () => ReturnType<ReturnType<typeof evaluatorFiles>["outcomes"]>;
+  claims: () => FramingDeps["claims"];
+  file?: string;
+}): Promise<{ decided: number; note: string }> {
+  const due = framingDue(readWaitingDebates(), framingLines(o.file), o.nowMs);
+  if (due.length === 0) return { decided: 0, note: "" };
+  const pub = batchPublishing(calibration(canaryResults(o.outcomes()), o.settings.evaluator), 0);
+  if (!pub.allowed)
+    return {
+      decided: 0,
+      note: `the framing review of ${due.length} debate map(s) waits: ${pub.why}`,
+    };
+  const claims = o.claims();
+  let decided = 0;
+  const notes: string[] = [];
+  for (const w of due.slice(0, FRAMING_PER_SESSION)) {
+    o.say(`framing: two verifiers review the debate map ${w.debate.slug}, each with a test copy`);
+    const l = await reviewFraming(
+      {
+        verify: o.verify,
+        models: verifierModels(o.settings),
+        claims,
+        now: new Date(o.nowMs).toISOString(),
+        file: o.file,
+      },
+      w.debate,
+    );
+    o.say(`framing ${w.debate.slug}: ${l.outcome}, ${l.why}`);
+    notes.push(`debate map ${w.debate.slug}: framing ${l.outcome}`);
+    if (l.outcome !== "hold") decided++;
+  }
+  return { decided, note: notes.join("; ") };
 }
 
 function jobDeps(): JobDeps {
@@ -87,6 +147,15 @@ function jobDeps(): JobDeps {
       ),
     lock: underLock,
     decisions: () => publishDecisions(),
+    framing: (settings, say) =>
+      reviewDueMaps({
+        settings,
+        say,
+        verify: (dir, task, model) => runRole("framing", dir, task, { model }),
+        nowMs: Date.now(),
+        outcomes: () => evaluatorFiles().outcomes(),
+        claims: () => new Map(loadStore(KNOWLEDGE).store.claims.map((c) => [c.id, c])),
+      }),
   };
 }
 
@@ -154,6 +223,17 @@ export async function evaluateJob(
         break;
       }
       say(`another batch: claims are still due and one fits in this session's minutes`);
+    }
+    const framed = await j.framing(readSettings(), say);
+    if (framed.note) notes.push(framed.note);
+    if (framed.decided > 0) {
+      control.saveCurrent({ ...current, phase: "publishing" });
+      const s = j.lock(["debates", "settle"]);
+      if (s.code === 0) applied++;
+      else {
+        code = s.code;
+        notes.push(`debate maps not settled: ${last(s.out)}`);
+      }
     }
     if (applied > 0) {
       control.saveCurrent({ ...current, phase: "publishing" });

@@ -29,6 +29,7 @@ import {
   type DebateOffer,
   debatePath,
   debateYaml,
+  framingWith,
   readWaitingDebates,
   removeWaitingDebate,
   type Settlement,
@@ -39,6 +40,7 @@ import {
   writeWaitingDebate,
 } from "./debates.ts";
 import { KNOWLEDGE, ROOT } from "./env.ts";
+import { framingLines } from "./framing.ts";
 import { commitAsOwner } from "./git.ts";
 import { disclosureContext, holdCandidate, publicNotes } from "./security/gate.ts";
 import { recordLinks, runLinks } from "./security/threatlinks.ts";
@@ -180,6 +182,25 @@ export interface Outcome {
   debates?: Settlement;
 }
 
+/**
+ * `brain debates settle`: the waiting debates tried again against the store as published, as every
+ * commit of the store does, for a framing review that decided a map with nothing else to commit.
+ */
+export function settleNow(now: Stamp, opts: { commit: boolean; push: boolean }): number {
+  const { store } = loadStore(KNOWLEDGE);
+  return commitStore(
+    {
+      store,
+      claims: new Map(store.claims.map((c) => [c.id, c])),
+      writeClaims: [],
+      extraFiles: [],
+      message: "Settle the debate maps whose framing two verifiers have now reviewed.",
+    },
+    now,
+    opts,
+  );
+}
+
 /** Compiles the would-be store; writes and commits only when it has no errors. */
 export function commitStore(
   o: Outcome,
@@ -235,7 +256,7 @@ export function commitStore(
   for (const line of settlementLines(debates)) console.log(line);
   const shown = debates.publish.map((d) => d.slug);
   const message = shown.length
-    ? `${o.message} It also publishes the debate map${shown.length > 1 ? "s" : ""} ${shown.join(", ")}: every claim in ${shown.length > 1 ? "each" : "it"} is published, and ${shown.length > 1 ? "each keeps" : "it keeps"} every debate rule.`
+    ? `${o.message} It also publishes the debate map${shown.length > 1 ? "s" : ""} ${shown.join(", ")}: every claim in ${shown.length > 1 ? "each" : "it"} is published, ${shown.length > 1 ? "each keeps" : "it keeps"} every debate rule, and two verifiers on different models accepted its framing.`
     : o.message;
   console.log(message);
   if (!opts.commit) return 0;
@@ -462,6 +483,7 @@ export async function publish(
     offered,
     waiting: readWaitingDebates(),
     canaries: (c) => canaryClash(c),
+    framing: framingWith(framingLines()),
   });
   for (const x of debates.drop.filter((x) => x.run === runId))
     rejected.push({
@@ -473,7 +495,9 @@ export async function publish(
     });
   for (const w of debates.wait.filter((w) => w.run === runId))
     open.push(
-      `debate ${w.debate.slug} waits for ${w.waiting.length} of its claims to pass the evaluator`,
+      w.waiting.length
+        ? `debate ${w.debate.slug} waits for ${w.waiting.length} of its claims to pass the evaluator`
+        : `debate ${w.debate.slug} waits for two verifiers to review its framing`,
     );
   if (run.notes.errors.length)
     console.warn(

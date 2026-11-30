@@ -105,8 +105,9 @@ events at build time, so every line is a published claim and there is no second 
 
 Claims waiting for the evaluator are not in the public repository. They live in `var/review/` on
 the devbox; the site shows only how many wait, per topic. A debate map waiting for its claims sits
-beside them in `var/review/debates/` (`brain/src/debates.ts`) and publishes in the commit that
-publishes its last claim.
+beside them in `var/review/debates/` (`brain/src/debates.ts`), then waits for the evaluator's
+review of its framing (`brain/src/framing.ts`, CLAIMS.md "Debate maps"), and publishes in the
+commit that follows its acceptance (`brain debates settle`, under the tick lock).
 
 ### `core/` (pure TypeScript, no I/O in the model)
 
@@ -273,9 +274,9 @@ interface Notary {
    back once in a verifier's own rewording, for two fresh verifiers. The rest are written to `knowledge/`, the
    revision log is appended, the bundle is compiled, the change is committed as the owner and
    pushed. A debate map from the run (`debates/<slug>.yaml`) is written to `knowledge/debates/`
-   only when it keeps every rule against the claims as they stand after the commit; one whose
-   claims still wait for the evaluator waits in `var/review/debates/` and is retried by every
-   later commit to the store.
+   only when it keeps every rule against the claims as they stand after the commit and two
+   verifiers accepted its framing; one whose claims or framing review still wait stays in
+   `var/review/debates/` and is retried by every later commit to the store.
 6. **Snapshot** hashes every claim canonically, builds a Merkle root, writes the manifest and stamps
    the root with OpenTimestamps. The site rebuilds and shows the change in the Pulse.
 
