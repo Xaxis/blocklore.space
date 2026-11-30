@@ -4,7 +4,7 @@ layer: supply-chain
 status: defended
 topic: software-supply-chain
 claims: []
-mitigations: []
+mitigations: [software-supply-chain.checksum-step, software-supply-chain.choose-signers, software-supply-chain.combined-signatures, software-supply-chain.download-files, software-supply-chain.guix-attest-verify, software-supply-chain.guix-first-release, software-supply-chain.guix-linux-2019, software-supply-chain.guix-sigs]
 history:
   - ref: "bitcoin.org binary safety alert"
     url: https://bitcoin.org/en/alert/2016-08-17-binary-safety

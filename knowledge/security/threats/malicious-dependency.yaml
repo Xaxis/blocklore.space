@@ -3,7 +3,7 @@ title: "Malicious code slipped into a library or dependency"
 layer: supply-chain
 status: watching
 topic: software-supply-chain
-claims: []
+claims: [software-supply-chain.event-stream-incident, software-supply-chain.xz-backdoor, software-supply-chain.xz-tarball-not-git]
 mitigations: []
 history:
   - ref: "event-stream (Copay)"
