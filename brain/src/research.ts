@@ -50,6 +50,31 @@ export function elsewhereFile(
 }
 
 /** A claim or draft as one line of a context file: its id, a tab, its statement. */
+/** The task's lines on what is already said: this topic's claims, other topics' and waiting drafts. */
+export function whatExists(n: {
+  existing: number;
+  elsewhere: number;
+  waiting: number;
+  onTopic: number;
+}): string[] {
+  const count = (k: number, one: string, many: string) => (k === 1 ? `1 ${one}` : `${k} ${many}`);
+  return [
+    n.existing
+      ? `${count(n.existing, "published claim on this topic is", "published claims on this topic are")} in context/existing/. Build on them; do not duplicate them.`
+      : "Nothing is published on this topic yet.",
+    ...(n.elsewhere
+      ? [
+          `${count(n.elsewhere, "claim published on another topic is", "claims published on other topics are")} in context/elsewhere.tsv, one a line as id, a tab and the statement, those nearest this topic's scope first. Before drafting a claim, search that file for its subject (the BIP or CVE number, the term, the constant). If a claim there already says it, do not draft it again: a verifier rejects a restatement. Put that claim's id in your layout where a reader needs it, and draft only what it leaves out.`,
+        ]
+      : []),
+    ...(n.waiting
+      ? [
+          `${count(n.waiting, "draft is", "drafts are")} waiting for the evaluator (${n.onTopic} on this topic), listed the same way in context/waiting.tsv. Do not draft them again or reuse their ids.`,
+        ]
+      : []),
+  ];
+}
+
 export const claimLine = (c: { id: string; statement: string }): string =>
   `${c.id}\t${c.statement.replace(/\s+/g, " ").trim()}\n`;
 
@@ -323,15 +348,12 @@ export async function researchRun(
     ),
     "## What already exists",
     "",
-    existing.length
-      ? `${existing.length} published claims on this topic are in context/existing/. Build on them; do not duplicate them.`
-      : "Nothing is published on this topic yet.",
-    elsewhere.count
-      ? `${elsewhere.count} claims published on other topics are in context/elsewhere.tsv, one a line as id, a tab and the statement, those nearest this topic's scope first. Before drafting a claim, search that file for its subject (the BIP or CVE number, the term, the constant). If a claim there already says it, do not draft it again: a verifier rejects a restatement. Put that claim's id in your layout where a reader needs it, and draft only what it leaves out.`
-      : "",
-    waiting.length
-      ? `${waiting.length} drafts are waiting for the evaluator (${pendingIds.length} on this topic), listed the same way in context/waiting.tsv. Do not draft them again or reuse their ids.`
-      : "",
+    ...whatExists({
+      existing: existing.length,
+      elsewhere: elsewhere.count,
+      waiting: waiting.length,
+      onTopic: pendingIds.length,
+    }),
     layout
       ? "The current layout is context/layout.yaml; write the full updated layout to topics/."
       : `Write the layout to topics/${slug}.yaml.`,

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { claim } from "../../core/test/fixtures.ts";
-import { elsewhereFile } from "../src/research.ts";
+import { elsewhereFile, whatExists } from "../src/research.ts";
 
 // Research's context/elsewhere.tsv: the claims other topics have published, nearest the topic's
 // scope first, so research finds a claim already said before drafting it again.
@@ -51,4 +51,18 @@ test("nothing elsewhere, an empty file", () => {
     count: 0,
     text: "",
   });
+});
+
+test("the task says how much is already said, in the right number", () => {
+  const one = whatExists({ existing: 1, elsewhere: 1, waiting: 1, onTopic: 0 });
+  assert.match(one[0] ?? "", /^1 published claim on this topic is in context\/existing\//);
+  assert.match(one[1] ?? "", /^1 claim published on another topic is in context\/elsewhere\.tsv/);
+  assert.match(one[2] ?? "", /^1 draft is waiting for the evaluator \(0 on this topic\)/);
+  const many = whatExists({ existing: 12, elsewhere: 573, waiting: 3, onTopic: 2 });
+  assert.match(many[0] ?? "", /^12 published claims on this topic are/);
+  assert.match(many[1] ?? "", /^573 claims published on other topics are/);
+  assert.match(many[2] ?? "", /^3 drafts are waiting for the evaluator \(2 on this topic\)/);
+  assert.deepEqual(whatExists({ existing: 0, elsewhere: 0, waiting: 0, onTopic: 0 }), [
+    "Nothing is published on this topic yet.",
+  ]);
 });
