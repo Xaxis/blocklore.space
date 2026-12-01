@@ -1,0 +1,62 @@
+id: wallet-standards.gap-limit
+statement: "BIP 44 sets an address gap limit of 20: when a restoring wallet finds 20 unused
+  addresses in a row, it expects no used addresses beyond them and stops searching that chain of
+  addresses."
+kind: mechanism
+topics:
+  - wallet-standards
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 44, Multi-Account Hierarchy for Deterministic Wallets
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0044.mediawiki
+    locator: Address gap limit
+    quote: Address gap limit is currently set to 20.
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 44, Multi-Account Hierarchy for Deterministic Wallets
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0044.mediawiki
+    locator: Address gap limit
+    quote: If the software hits 20 unused addresses in a row, it expects there are no used addresses
+      beyond this point
+    accessed: 2026-12-01
+    supports: direct
+first_seen:
+  time: 2026-12-01T03:43:40Z
+  height: 978274
+last_verified:
+  time: 2026-12-01T03:43:40Z
+  height: 978274
+  run: 2026-12-01-daily-wallet-standards
+  method: quotes 2/2
+run: 2026-12-01-daily-wallet-standards
+related:
+  - wallet-standards.bip44-levels
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-01T03:40:22Z
+  batch: 2026-12-01-evaluate-a3fea7d824
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-01T03:43:40Z
+      height: 978274
+    run: 2026-12-01-daily-wallet-standards
+    change: created

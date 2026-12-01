@@ -1,0 +1,64 @@
+id: wallet-standards.key-origin
+statement: 'A key in a BIP 380 descriptor can carry its origin in square brackets: exactly 8 hex
+  characters for the fingerprint of the key where derivation starts, followed by the derivation
+  path, with hardened steps marked "h" or, alternatively, an apostrophe.'
+kind: definition
+topics:
+  - wallet-standards
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 380, Output Script Descriptors General Operation
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0380.mediawiki
+    locator: Key Expressions, key origin
+    quote: Exactly 8 hex characters for the fingerprint of the key where the derivation starts (see BIP
+      32 for details)
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 380, Output Script Descriptors General Operation
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0380.mediawiki
+    locator: Key Expressions, hardened indicator
+    quote: In the above specification, the hardened indicator <tt>h</tt> may be replaced with
+      alternative hardened indicator of
+    accessed: 2026-12-01
+    supports: direct
+first_seen:
+  time: 2026-12-01T03:43:40Z
+  height: 978274
+last_verified:
+  time: 2026-12-01T03:43:40Z
+  height: 978274
+  run: 2026-12-01-daily-wallet-standards
+  method: quotes 2/2
+run: 2026-12-01-daily-wallet-standards
+related:
+  - wallet-standards.descriptor-checksum
+  - wallet-standards.extended-key
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-01T03:40:22Z
+  batch: 2026-12-01-evaluate-a3fea7d824
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-01T03:43:40Z
+      height: 978274
+    run: 2026-12-01-daily-wallet-standards
+    change: created

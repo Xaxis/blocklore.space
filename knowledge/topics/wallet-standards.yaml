@@ -22,6 +22,7 @@ sections:
     claims:
       - self-custody.seed-phrase
       - wallet-standards.bip39-english-wordlist
+      - wallet-standards.gap-limit
       - self-custody.descriptors
       - bip-process.check-your-software
   - id: holding
@@ -37,13 +38,18 @@ sections:
     depth: builder
     claims:
       - wallet-standards.bip32-master-key
+      - wallet-standards.extended-key
+      - wallet-standards.hardened-derivation
       - wallet-standards.bip39-checksum
       - self-custody.bip39-seed-derivation
   - id: descriptors
     title: Descriptors and miniscript
     depth: builder
     claims:
+      - wallet-standards.descriptor-checksum
+      - wallet-standards.key-origin
       - self-custody.musig-descriptor
+      - wallet-standards.miniscript
       - self-custody.decaying-multisig-example
       - wallet-standards.core-legacy-removed
   - id: psbt

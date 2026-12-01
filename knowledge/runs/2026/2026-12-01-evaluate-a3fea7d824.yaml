@@ -1,0 +1,27 @@
+id: 2026-12-01-evaluate-a3fea7d824
+kind: review
+started:
+  time: 2026-12-01T03:40:22Z
+  height: 978274
+finished:
+  time: 2026-12-01T03:43:40Z
+  height: 978274
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 6 published, 2 rejected, 0 held."
+read: []
+published:
+  - wallet-standards.gap-limit
+  - wallet-standards.extended-key
+  - wallet-standards.miniscript
+  - wallet-standards.key-origin
+  - wallet-standards.descriptor-checksum
+  - wallet-standards.hardened-derivation
+revised: []
+rejected:
+  - statement: "(wallet-standards: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(wallet-standards: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise
+gated: []
+open: []
+injections: []

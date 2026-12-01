@@ -1,0 +1,71 @@
+id: wallet-standards.hardened-derivation
+statement: Every BIP 32 extended key has 2^31 normal child keys (indices 0 to 2^31 minus 1) and 2^31
+  hardened child keys (indices 2^31 to 2^32 minus 1). Deriving child public keys from a parent
+  public key alone works only for normal children; a hardened child needs the parent private key.
+kind: mechanism
+topics:
+  - wallet-standards
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 32, Hierarchical Deterministic Wallets
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0032.mediawiki
+    locator: Child key derivation (CKD) functions
+    quote: Each extended key has 2<sup>31</sup> normal child keys, and 2<sup>31</sup> hardened child keys.
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 32, Hierarchical Deterministic Wallets
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0032.mediawiki
+    locator: Public parent key to public child key
+    quote: It is only defined for non-hardened child keys.
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin developer guide, Wallets, Hardened Keys
+    url: https://developer.bitcoin.org/devguide/wallets.html
+    locator: Hardened Keys
+    quote: This formula makes it impossible to create child public keys without knowing the parent
+      private key.
+    accessed: 2026-12-01
+    supports: direct
+first_seen:
+  time: 2026-12-01T03:43:40Z
+  height: 978274
+last_verified:
+  time: 2026-12-01T03:43:40Z
+  height: 978274
+  run: 2026-12-01-daily-wallet-standards
+  method: quotes 3/3
+run: 2026-12-01-daily-wallet-standards
+related:
+  - wallet-standards.xpub-plus-child-key
+  - wallet-standards.extended-key
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-01T03:40:22Z
+  batch: 2026-12-01-evaluate-a3fea7d824
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-01T03:43:40Z
+      height: 978274
+    run: 2026-12-01-daily-wallet-standards
+    change: created
