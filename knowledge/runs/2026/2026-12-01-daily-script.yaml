@@ -1,0 +1,33 @@
+id: 2026-12-01-daily-script
+kind: daily
+started:
+  time: 2026-12-01T19:51:31Z
+  height: 978372
+finished:
+  time: 2026-12-01T20:22:17Z
+  height: 978377
+agent: Claude Code headless, research role and verifier role (opus)
+summary: The notes of this run are withheld while the owner reviews part of it.
+read: []
+published: []
+revised: []
+rejected:
+  - statement: Combined consensus-limits draft listing all four script limits in one claim
+    reason: "research: split into script.legacy-size-and-op-limits and script.element-and-stack-limits,
+      since the size and op-count checks apply only to legacy and SegWit v0 while the other two do
+      not depend on version"
+  - statement: In 2010 a single commit disabled OP_CAT along with 15 other opcodes
+    reason: "research: BIP 347's count (\"another 15\") conflicts with the 15 opcodes listed in commit
+      4bd188c, including OP_CAT; drafted from the commit and BIP 441 instead"
+  - statement: Disabled opcodes fail even inside unexecuted IF branches
+    reason: "research: true from the code's order of checks, but no short quote states it directly"
+  - statement: learnmeabitcoin explanations for the curious claims
+    reason: "research: learnmeabitcoin.com returned HTTP 403; used the Bitcoin Developer Guide instead"
+gated:
+  - topic: script
+    count: 16
+    reasons:
+      - contested topic
+      - contested subject
+open: []
+injections: []

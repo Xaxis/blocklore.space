@@ -27,6 +27,7 @@ sections:
     title: Shared keys and time locks
     depth: holder
     claims:
+      - taproot.multisig-looks-single
       - script.holder-timelock
   - id: language
     title: The language
@@ -75,9 +76,12 @@ sections:
       - script.disabled-opcodes-reason
       - script.p2sh-activation
   - id: proposals
-    title: Proposed new opcodes
+    title: Proposed changes
     depth: researcher
     claims:
       - script.bip347-op-cat
       - script.bip348-csfs
       - script.bip119-ctv
+      - covenants.internalkey-what-it-does
+      - covenants.txhash-what-it-does
+      - covenants.apo-what-it-does
