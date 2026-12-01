@@ -1,0 +1,69 @@
+id: transactions.empty-witness-old-format
+statement: BIP 144 encodes each input's witness as a count of stack items followed by each item as a
+  length and its bytes, and requires a transaction whose witness is empty to be serialized in the
+  old format, without the marker and flag bytes.
+kind: mechanism
+topics:
+  - transactions
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 144, Segregated Witness (Peer Services)
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0144.mediawiki
+    locator: Specification, Serialization
+    quote: If the witness is empty, the old serialization format must be used.
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 144, Segregated Witness (Peer Services)
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0144.mediawiki
+    locator: Specification, Serialization, witness encoding
+    quote: It is encoded as a var_int item count followed by each item encoded as a var_int length
+      followed by a string of bytes.
+    accessed: 2026-12-01
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 144
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-12-01T01:14:24Z
+  height: 978266
+last_verified:
+  time: 2026-12-01T01:14:24Z
+  height: 978266
+  run: 2026-12-01-daily-transactions
+  method: quotes 2/2, code 1/1
+run: 2026-12-01-daily-transactions
+related:
+  - segwit.bip144-p2p
+  - transactions.serialization-extended
+  - transactions.wtxid-equals-txid
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-01T01:11:02Z
+  batch: 2026-12-01-evaluate-a0c8e42ba7
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-01T01:14:24Z
+      height: 978266
+    run: 2026-12-01-daily-transactions
+    change: created

@@ -31,22 +31,28 @@ sections:
     claims:
       - utxo-model.input-linking
       - fees-and-mempool.rbf-definition
+      - transactions.rbf-sender-only
       - fees-and-mempool.bumpfee-rpc
       - fees-and-mempool.cpfp-definition
+      - transactions.cpfp-sender-change
   - id: serialization
     title: Byte by byte
     depth: builder
     claims:
+      - transactions.input-fields
       - utxo-model.outpoint
       - segwit.bip144-p2p
+      - transactions.empty-witness-old-format
       - segwit.txid-and-wtxid
   - id: timelocks
     title: Lock time and sequence
     depth: builder
     claims:
+      - transactions.locktime-threshold
       - transactions.bip113-mtp
       - transactions.bip68-encoding
       - script.csv
+      - transactions.non-final-mempool
   - id: signatures
     title: What a signature covers
     depth: builder
@@ -67,6 +73,7 @@ sections:
     title: Malleability
     depth: researcher
     claims:
+      - transactions.malleability-definition
       - cryptography.bip146-ecdsa-malleability
       - segwit.malleability-fix
   - id: edge-cases
@@ -74,5 +81,6 @@ sections:
     depth: researcher
     claims:
       - transactions.bip68-time-start
+      - transactions.legacy-sighash-single
       - transactions.bip341-scriptpubkeys
       - self-custody.fee-overpayment-taproot

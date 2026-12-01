@@ -1,0 +1,25 @@
+id: 2026-12-01-evaluate-a0c8e42ba7
+kind: review
+started:
+  time: 2026-12-01T01:11:02Z
+  height: 978266
+finished:
+  time: 2026-12-01T01:14:24Z
+  height: 978266
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 8 published, 0 rejected, 0 held."
+read: []
+published:
+  - transactions.locktime-threshold
+  - transactions.legacy-sighash-single
+  - transactions.input-fields
+  - transactions.rbf-sender-only
+  - transactions.non-final-mempool
+  - transactions.cpfp-sender-change
+  - transactions.empty-witness-old-format
+  - transactions.malleability-definition
+revised: []
+rejected: []
+gated: []
+open: []
+injections: []

@@ -1,0 +1,73 @@
+id: transactions.malleability-definition
+statement: Transaction malleability, as BIP 62 described the situation as of February 2014, is the
+  possibility of modifying a valid Bitcoin transaction in flight, without access to the private keys
+  and without invalidating it; BIP 62 notes that later transactions spending change from the
+  original become invalid if the modified version is mined.
+kind: definition
+topics:
+  - transactions
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 62, Dealing with malleability
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0062.mediawiki
+    locator: Motivation
+    quote: This means a (valid) transaction can be modified in-flight, without invalidating it, but
+      without access to the relevant private keys.
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 62, Dealing with malleability
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0062.mediawiki
+    locator: Motivation, list of problems
+    quote: The sender may create transactions that spend change created by the original transaction.
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 62, Dealing with malleability
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0062.mediawiki
+    locator: Motivation, list of problems
+    quote: In case the modified transaction gets mined, this becomes invalid.
+    accessed: 2026-12-01
+    supports: direct
+first_seen:
+  time: 2026-12-01T01:14:24Z
+  height: 978266
+last_verified:
+  time: 2026-12-01T01:14:24Z
+  height: 978266
+  run: 2026-12-01-daily-transactions
+  method: quotes 3/3
+run: 2026-12-01-daily-transactions
+related:
+  - transactions.bip62-sources
+  - segwit.malleability-fix
+  - transactions.witness-malleated-check
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-01T01:11:02Z
+  batch: 2026-12-01-evaluate-a0c8e42ba7
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-01T01:14:24Z
+      height: 978266
+    run: 2026-12-01-daily-transactions
+    change: created

@@ -1,0 +1,64 @@
+id: transactions.rbf-sender-only
+statement: Mastering Bitcoin notes that a replace-by-fee bump can normally be made only by the
+  creator of the transaction, the person or people who had to provide its signatures, so the
+  receiver of an unconfirmed payment in general cannot speed it up with replace-by-fee and needs
+  another method.
+kind: mechanism
+topics:
+  - transactions
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Mastering Bitcoin, chapter "Transaction Fees" (ch09_fees.adoc)
+    url: https://github.com/bitcoinbook/bitcoinbook/blob/275c4eb8eab8800c6adc39f8def8e8f8fa356a57/ch09_fees.adoc
+    locator: Replace By Fee (RBF) Fee Bumping
+    quote: it can normally only be performed by the creator of the transaction
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Mastering Bitcoin, chapter "Transaction Fees" (ch09_fees.adoc)
+    url: https://github.com/bitcoinbook/bitcoinbook/blob/275c4eb8eab8800c6adc39f8def8e8f8fa356a57/ch09_fees.adoc
+    locator: Replace By Fee (RBF) Fee Bumping, receivers
+    quote: you can't use an RBF fee bump; you need some other method.
+    accessed: 2026-12-01
+    supports: direct
+first_seen:
+  time: 2026-12-01T01:14:24Z
+  height: 978266
+last_verified:
+  time: 2026-12-01T01:14:24Z
+  height: 978266
+  run: 2026-12-01-daily-transactions
+  method: quotes 2/2
+run: 2026-12-01-daily-transactions
+related:
+  - fees-and-mempool.rbf-definition
+  - fees-and-mempool.bumpfee-rpc
+  - transactions.cpfp-sender-change
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-01T01:11:02Z
+  batch: 2026-12-01-evaluate-a0c8e42ba7
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-01T01:14:24Z
+      height: 978266
+    run: 2026-12-01-daily-transactions
+    change: created

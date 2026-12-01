@@ -1,0 +1,79 @@
+id: transactions.legacy-sighash-single
+statement: In the original signature hash algorithm, a SIGHASH_SINGLE signature on an input that has
+  no output at the same index commits to the constant 1 rather than to a transaction digest. Bitcoin
+  Core's legacy SignatureHash still returns uint256::ONE in that case, while BIP 143 commits to zero
+  for hashOutputs.
+kind: mechanism
+topics:
+  - transactions
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.cpp, SignatureHash
+    url: https://github.com/bitcoin/bitcoin/blob/1ea904d983f8841c28cb8240c576e46ac2efe529/src/script/interpreter.cpp
+    locator: SignatureHash, legacy branch, invalid use of SIGHASH_SINGLE
+    quote: Check for invalid use of SIGHASH_SINGLE
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 143, Transaction Signature Verification for Version 0 Witness Program
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0143.mediawiki
+    locator: Specification, footnote on hashOutputs with SINGLE
+    quote: if the input index for a <code>SINGLE</code> signature is greater than or equal to the number
+      of outputs.
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 143, Transaction Signature Verification for Version 0 Witness Program
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0143.mediawiki
+    locator: Specification, hashOutputs
+    quote: Otherwise, <code>hashOutputs</code> is a <code>uint256</code> of <code>0x0000......0000</code>.
+    accessed: 2026-12-01
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 1ea904d983f8841c28cb8240c576e46ac2efe529
+    path: src/script/interpreter.cpp
+    text: return uint256::ONE;
+    live: true
+first_seen:
+  time: 2026-12-01T01:14:24Z
+  height: 978266
+last_verified:
+  time: 2026-12-01T01:14:24Z
+  height: 978266
+  run: 2026-12-01-daily-transactions
+  method: quotes 3/3, code 1/1
+run: 2026-12-01-daily-transactions
+related:
+  - transactions.sighash-types
+  - transactions.bip143-digest
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-01T01:11:02Z
+  batch: 2026-12-01-evaluate-a0c8e42ba7
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-01T01:14:24Z
+      height: 978266
+    run: 2026-12-01-daily-transactions
+    change: created

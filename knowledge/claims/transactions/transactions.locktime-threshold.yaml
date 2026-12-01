@@ -1,0 +1,79 @@
+id: transactions.locktime-threshold
+statement: A Bitcoin transaction's nLockTime is read as a block height when it is below 500,000,000
+  and as a Unix timestamp otherwise. Bitcoin Core's IsFinalTx treats a transaction as final when its
+  nLockTime is 0 or lower than the height or time it is checked against.
+kind: mechanism
+topics:
+  - transactions
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/script.h, LOCKTIME_THRESHOLD
+    url: https://github.com/bitcoin/bitcoin/blob/1ea904d983f8841c28cb8240c576e46ac2efe529/src/script/script.h
+    locator: LOCKTIME_THRESHOLD and its comment
+    quote: "Threshold for nLockTime: below this value it is interpreted as block number,"
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/consensus/tx_verify.cpp, IsFinalTx
+    url: https://github.com/bitcoin/bitcoin/blob/1ea904d983f8841c28cb8240c576e46ac2efe529/src/consensus/tx_verify.cpp
+    locator: IsFinalTx
+    quote: "if ((int64_t)tx.nLockTime < ((int64_t)tx.nLockTime < LOCKTIME_THRESHOLD ?
+      (int64_t)nBlockHeight : nBlockTime))"
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin developer documentation, Developer Guide, Transactions, Locktime
+    url: https://developer.bitcoin.org/devguide/transactions.html
+    locator: Locktime And Sequence Number
+    quote: If less than 500 million, locktime is parsed as a block height.
+    accessed: 2026-12-01
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 1ea904d983f8841c28cb8240c576e46ac2efe529
+    path: src/script/script.h
+    text: inline constexpr unsigned int LOCKTIME_THRESHOLD{500'000'000};
+    live: true
+first_seen:
+  time: 2026-12-01T01:14:24Z
+  height: 978266
+last_verified:
+  time: 2026-12-01T01:14:24Z
+  height: 978266
+  run: 2026-12-01-daily-transactions
+  method: quotes 3/3, code 1/1
+run: 2026-12-01-daily-transactions
+related:
+  - transactions.sequence-final
+  - transactions.bip113-mtp
+  - script.cltv
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-01T01:11:02Z
+  batch: 2026-12-01-evaluate-a0c8e42ba7
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-01T01:14:24Z
+      height: 978266
+    run: 2026-12-01-daily-transactions
+    change: created

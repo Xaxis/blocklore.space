@@ -1,0 +1,77 @@
+id: transactions.non-final-mempool
+statement: "Bitcoin Core accepts into its mempool only time-locked transactions that could be mined
+  in the next block: it rejects one whose nLockTime is not yet reached with the reason non-final,
+  and one whose BIP 68 relative lock is not yet reached with non-BIP68-final, as of commit
+  1ea904d9."
+kind: mechanism
+topics:
+  - transactions
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/validation.cpp, MemPoolAccept::PreChecks
+    url: https://github.com/bitcoin/bitcoin/blob/1ea904d983f8841c28cb8240c576e46ac2efe529/src/validation.cpp
+    locator: MemPoolAccept::PreChecks, nLockTime check
+    quote: Only accept nLockTime-using transactions that can be mined in the next
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/validation.cpp, MemPoolAccept::PreChecks
+    url: https://github.com/bitcoin/bitcoin/blob/1ea904d983f8841c28cb8240c576e46ac2efe529/src/validation.cpp
+    locator: MemPoolAccept::PreChecks, BIP 68 sequence lock check
+    quote: Only accept BIP68 sequence locked transactions that can be mined in the next
+    accessed: 2026-12-01
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 1ea904d983f8841c28cb8240c576e46ac2efe529
+    path: src/validation.cpp
+    text: return state.Invalid(TxValidationResult::TX_PREMATURE_SPEND, "non-final");
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 1ea904d983f8841c28cb8240c576e46ac2efe529
+    path: src/validation.cpp
+    text: return state.Invalid(TxValidationResult::TX_PREMATURE_SPEND, "non-BIP68-final");
+    live: true
+first_seen:
+  time: 2026-12-01T01:14:24Z
+  height: 978266
+last_verified:
+  time: 2026-12-01T01:14:24Z
+  height: 978266
+  run: 2026-12-01-daily-transactions
+  method: quotes 2/2, code 2/2
+run: 2026-12-01-daily-transactions
+related:
+  - transactions.locktime-threshold
+  - transactions.bip68-encoding
+  - fees-and-mempool.mempool-definition
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-01T01:11:02Z
+  batch: 2026-12-01-evaluate-a0c8e42ba7
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-01T01:14:24Z
+      height: 978266
+    run: 2026-12-01-daily-transactions
+    change: created

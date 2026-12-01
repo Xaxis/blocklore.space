@@ -1,0 +1,65 @@
+id: transactions.cpfp-sender-change
+statement: "Child pays for parent can be used by anyone who receives an output of the unconfirmed
+  transaction: according to Mastering Bitcoin, that includes the payment's receivers and also the
+  sender, when the sender's transaction has a change output the sender can spend in a high-fee child
+  transaction."
+kind: mechanism
+topics:
+  - transactions
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Mastering Bitcoin, chapter "Transaction Fees" (ch09_fees.adoc)
+    url: https://github.com/bitcoinbook/bitcoinbook/blob/275c4eb8eab8800c6adc39f8def8e8f8fa356a57/ch09_fees.adoc
+    locator: Child Pays for Parent (CPFP) Fee Bumping
+    quote: that includes both the receivers of payments and the spender (if the spender included a
+      change output).
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech, Child pays for parent (CPFP) topic
+    url: https://bitcoinops.org/en/topics/cpfp/
+    locator: Topic description, first paragraph
+    quote: is a fee bumping technique where a user spends an output from a low-feerate unconfirmed
+    accessed: 2026-12-01
+    supports: background
+first_seen:
+  time: 2026-12-01T01:14:24Z
+  height: 978266
+last_verified:
+  time: 2026-12-01T01:14:24Z
+  height: 978266
+  run: 2026-12-01-daily-transactions
+  method: quotes 2/2
+run: 2026-12-01-daily-transactions
+related:
+  - fees-and-mempool.cpfp-definition
+  - transactions.change-output
+  - transactions.rbf-sender-only
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-01T01:11:02Z
+  batch: 2026-12-01-evaluate-a0c8e42ba7
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-01T01:14:24Z
+      height: 978266
+    run: 2026-12-01-daily-transactions
+    change: created
