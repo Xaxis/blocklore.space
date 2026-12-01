@@ -1,0 +1,53 @@
+id: bitcoin-core-development.latest-version
+statement: As of 27 November 2026, the download page of bitcoincore.org lists Bitcoin Core 32.1 as
+  the latest version.
+kind: fact
+topics:
+  - bitcoin-core-development
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: bitcoincore.org, Download
+    url: https://bitcoincore.org/en/download/
+    locator: Page header
+    quote: "Latest version: 32.1"
+    accessed: 2026-11-27
+    supports: direct
+first_seen:
+  time: 2026-12-01T01:23:37Z
+  height: 978266
+last_verified:
+  time: 2026-12-01T01:23:37Z
+  height: 978266
+  run: 2026-11-27-daily-bitcoin-core-development
+  method: quotes 1/1
+run: 2026-11-27-daily-bitcoin-core-development
+related:
+  - bitcoin-core-development.verify-download
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: bitcoin-core-development"
+  at: 2026-12-01T01:21:39Z
+  batch: 2026-12-01-evaluate-7650121ac3
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-01-evaluate-2437fe969f, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-01T01:23:37Z
+      height: 978266
+    run: 2026-11-27-daily-bitcoin-core-development
+    change: created
