@@ -1,0 +1,57 @@
+slug: wallet-standards
+title: "Wallet standards: keys, descriptors and PSBT"
+lede: utxo-model.wallet-balance
+group: custody
+contested: true
+safety: false
+related:
+  - self-custody
+  - segwit
+  - taproot
+  - utxo-model
+sections:
+  - id: what-it-is
+    title: What it is
+    depth: curious
+    claims:
+      - utxo-model.wallet-balance
+      - self-custody.bip32-tree
+  - id: restoring
+    title: Restoring in another wallet
+    depth: user
+    claims:
+      - self-custody.seed-phrase
+      - self-custody.descriptors
+      - bip-process.check-your-software
+  - id: holding
+    title: Passphrases, multisig and watch-only
+    depth: holder
+    claims:
+      - self-custody.passphrase
+      - self-custody.passphrase-tradeoff
+      - self-custody.multisig
+      - self-custody.descriptor-backup
+  - id: keys
+    title: HD keys and seed phrases
+    depth: builder
+    claims:
+      - self-custody.bip39-seed-derivation
+  - id: descriptors
+    title: Descriptors and miniscript
+    depth: builder
+    claims:
+      - self-custody.musig-descriptor
+      - self-custody.decaying-multisig-example
+  - id: psbt
+    title: PSBT
+    depth: builder
+    claims:
+      - self-custody.psbt
+      - self-custody.psbt-v2
+      - self-custody.untrusted-host
+  - id: addresses
+    title: Bech32 and Bech32m
+    depth: builder
+    claims:
+      - segwit.bech32-error-detection
+      - segwit.bech32m-for-v1

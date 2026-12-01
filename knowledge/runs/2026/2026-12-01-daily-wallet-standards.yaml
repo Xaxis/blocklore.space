@@ -1,0 +1,98 @@
+id: 2026-12-01-daily-wallet-standards
+kind: daily
+started:
+  time: 2026-12-01T02:28:15Z
+  height: 978270
+finished:
+  time: 2026-12-01T02:49:08Z
+  height: 978271
+agent: Claude Code headless, research role and verifier role (opus)
+summary: "Read BIPs 32, 39, 44, 49, 84, 86, 174, 350, 352, 370, 371, 379, 380, 383 and 386 at bips
+  commit 8455d73d, Bitcoin Core source and docs at commit 1ea904d9, the Bitcoin Core 30.0 release
+  notes, the bitcoin.org developer guide and three Optech topic pages plus one newsletter. Many
+  basics (BIP 32 tree, BIP 39 words and PBKDF2, passphrase, PSBT roles, PSBTv2, BIP 380 motivation,
+  bech32m for v1) were already published under self-custody and segwit, so this run drafted 32
+  claims on what they leave out and linked the existing ones in the layout. BIP 352 is Complete as
+  of block 978,270, and Bitcoin Core PR #35301 started its implementation without wallet RPC
+  support."
+read:
+  - url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0032.mediawiki
+    why: master key generation, extended keys, hardened derivation, serialization, security note, audit
+      use case
+  - url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0039.mediawiki
+    why: checksum, 11-bit word groups, checksum warning, English wordlist advice
+  - url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0044.mediawiki
+    why: path levels, purpose, change chain, gap limit
+  - url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0049.mediawiki
+    why: purpose 49' and P2WPKH nested in P2SH
+  - url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0084.mediawiki
+    why: purpose 84' and P2WPKH
+  - url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0086.mediawiki
+    why: purpose 86' and the motivation about seed backups lacking path and script information
+  - url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0174.mediawiki
+    why: magic bytes, Signer rule, BIP 32 derivation field
+  - url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0370.mediawiki
+    why: status and Constructor role (already covered by self-custody.psbt-v2, no new claim)
+  - url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0371.mediawiki
+    why: Taproot PSBT fields
+  - url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0350.mediawiki
+    why: Bech32m constant
+  - url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0352.mediawiki
+    why: silent payments abstract, status, address prefix, scanning cost
+  - url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0379.md
+    why: Miniscript definition, analysis goals, malleability, signature requirement
+  - url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0380.mediawiki
+    why: descriptor checksum, key origin, hardened indicator
+  - url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0383.mediawiki
+    why: multi() and sortedmulti()
+  - url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0386.mediawiki
+    why: tr() descriptors
+  - url: https://github.com/bitcoin/bitcoin/blob/1ea904d983f8841c28cb8240c576e46ac2efe529/src/bech32.cpp
+    why: EncodingConstant
+  - url: https://github.com/bitcoin/bitcoin/blob/1ea904d983f8841c28cb8240c576e46ac2efe529/src/psbt.h
+    why: PSBT magic bytes, highest version, Taproot field constants
+  - url: https://github.com/bitcoin/bitcoin/blob/1ea904d983f8841c28cb8240c576e46ac2efe529/src/script/descriptor.cpp
+    why: DescriptorChecksum
+  - url: https://github.com/bitcoin/bitcoin/blob/1ea904d983f8841c28cb8240c576e46ac2efe529/src/script/miniscript.h
+    why: IsSane and NeedsSignature
+  - url: https://github.com/bitcoin/bitcoin/blob/1ea904d983f8841c28cb8240c576e46ac2efe529/src/wallet/scriptpubkeyman.h
+    why: DescriptorScriptPubKeyMan and LegacyDataSPKM
+  - url: https://github.com/bitcoin/bitcoin/blob/1ea904d983f8841c28cb8240c576e46ac2efe529/doc/descriptors.md
+    why: watch-only multisig and PSBT RPC flow
+  - url: https://github.com/bitcoin/bitcoin/blob/1ea904d983f8841c28cb8240c576e46ac2efe529/doc/release-notes/release-notes-30.0.md
+    why: legacy wallet removal in 30.0
+  - url: https://developer.bitcoin.org/devguide/wallets.html
+    why: wallets as collections of keys, loose-key backups, public key distribution, hardened keys
+  - url: https://bitcoinops.org/en/topics/silent-payments/
+    why: definition, Core PRs, light client work
+  - url: https://bitcoinops.org/en/newsletters/2026/10/02/
+    why: Bitcoin Core
+  - url: https://bitcoinops.org/en/topics/output-script-descriptors/
+    why: descriptor wallet history in Core
+  - url: https://bitcoinops.org/en/topics/miniscript/
+    why: Miniscript history in Core and BIP 379
+published: []
+revised: []
+rejected:
+  - statement: PSBT roles, PSBTv2, BIP 39 PBKDF2 step, passphrase behavior, BIP 32 tree, BIP 380
+      motivation, Bech32m for v1+
+    reason: "research: already published under self-custody and segwit; linked in the layout instead"
+  - statement: Descriptor multipath <0;1> notation for receive and change in one descriptor
+    reason: "research: only Core documentation fetched, BIP 389 not read this run; left for a later run"
+  - statement: BIPs 381, 382, 384 and 385 (pk, pkh, sh, wpkh, wsh, combo, raw, addr)
+    reason: "research: not fetched this run; tr() and multi() chosen as the most used by multisig and
+      Taproot wallets"
+  - statement: Bitcoin Core has merged silent payments wallet support
+    reason: "research: Optech says PR"
+  - statement: A wallet holds keys, not coins, as stated by Coldcard and other vendor pages
+    reason: "research: vendor and media pages found in search not fetched; developer guide used instead"
+gated:
+  - topic: wallet-standards
+    count: 32
+    reasons:
+      - contested topic
+open:
+  - Whether Bitcoin Core has merged silent payments sending or receiving in the wallet after PR
+  - The exact BIP 39 table row values were taken from a summary of the table; a raw read of the
+    table would let a future claim quote them.
+injections: []
