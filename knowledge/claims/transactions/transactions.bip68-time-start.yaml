@@ -1,0 +1,70 @@
+id: transactions.bip68-time-start
+statement: A time-based BIP 68 relative lock is measured from the median time past of the block
+  before the one that confirmed the output being spent; Bitcoin Core's CalculateSequenceLocks
+  comments that this is the smallest allowed timestamp of the block containing that output, as of
+  commit 1ea904d9.
+kind: mechanism
+topics:
+  - transactions
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 68, Relative lock-time using consensus-enforced sequence numbers
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0068.mediawiki
+    locator: Specification, time-based relative lock-time
+    quote: The timespan starts from the median-time-past of the output’s previous block,
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/consensus/tx_verify.cpp, CalculateSequenceLocks
+    url: https://github.com/bitcoin/bitcoin/blob/1ea904d983f8841c28cb8240c576e46ac2efe529/src/consensus/tx_verify.cpp
+    locator: CalculateSequenceLocks, SEQUENCE_LOCKTIME_TYPE_FLAG branch
+    quote: smallest allowed timestamp of the block containing the
+    accessed: 2026-12-01
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 1ea904d983f8841c28cb8240c576e46ac2efe529
+    path: src/consensus/tx_verify.cpp
+    text: smallest allowed timestamp of the block containing the
+    live: true
+first_seen:
+  time: 2026-12-01T01:10:59Z
+  height: 978266
+last_verified:
+  time: 2026-12-01T01:10:59Z
+  height: 978266
+  run: 2026-12-01-daily-transactions
+  method: quotes 2/2, code 1/1
+run: 2026-12-01-daily-transactions
+related:
+  - transactions.bip68-encoding
+  - transactions.bip113-mtp
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-01T01:07:03Z
+  batch: 2026-12-01-evaluate-a336a44272
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-01T01:10:59Z
+      height: 978266
+    run: 2026-12-01-daily-transactions
+    change: created

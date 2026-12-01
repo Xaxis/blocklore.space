@@ -44,18 +44,22 @@ sections:
     title: Lock time and sequence
     depth: builder
     claims:
+      - transactions.bip113-mtp
+      - transactions.bip68-encoding
       - script.csv
   - id: signatures
     title: What a signature covers
     depth: builder
     claims:
       - segwit.bip143-sighash
+      - transactions.bip143-digest
   - id: size-and-limits
     title: Size, weight and limits
     depth: builder
     claims:
       - segwit.witness-discount
       - segwit.virtual-size
+      - transactions.consensus-basic-checks
       - fees-and-mempool.consensus-versus-policy
       - utxo-model.dust-threshold
       - consensus-security.min-relay-size-65
@@ -69,4 +73,6 @@ sections:
     title: Edge cases in the specifications
     depth: researcher
     claims:
+      - transactions.bip68-time-start
+      - transactions.bip341-scriptpubkeys
       - self-custody.fee-overpayment-taproot

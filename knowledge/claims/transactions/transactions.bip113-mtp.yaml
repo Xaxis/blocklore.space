@@ -1,0 +1,69 @@
+id: transactions.bip113-mtp
+statement: Under BIP 113, a time-based nLockTime is checked against the median timestamp of the last
+  11 blocks instead of the timestamp of the block being validated, a value that BIP 113 says
+  increases monotonically with each block.
+kind: mechanism
+topics:
+  - transactions
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 113, Median time-past as endpoint for lock-time calculations
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0113.mediawiki
+    locator: Abstract
+    quote: The median of the last 11 blocks is used instead of the block's timestamp, ensuring that it
+      increases monotonically with each block.
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 113, Median time-past as endpoint for lock-time calculations
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0113.mediawiki
+    locator: Specification
+    quote: Lock-time constraints are checked by the consensus method IsFinalTx().
+    accessed: 2026-12-01
+    supports: partial
+checks:
+  - type: bip.field
+    bip: 113
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-12-01T01:10:59Z
+  height: 978266
+last_verified:
+  time: 2026-12-01T01:10:59Z
+  height: 978266
+  run: 2026-12-01-daily-transactions
+  method: quotes 2/2, code 1/1
+run: 2026-12-01-daily-transactions
+related:
+  - proof-of-work.median-time-past
+  - bip-process.csv-activation
+  - transactions.locktime-threshold
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-01T01:07:03Z
+  batch: 2026-12-01-evaluate-a336a44272
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-01T01:10:59Z
+      height: 978266
+    run: 2026-12-01-daily-transactions
+    change: created

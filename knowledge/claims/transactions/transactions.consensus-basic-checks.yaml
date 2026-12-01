@@ -1,0 +1,77 @@
+id: transactions.consensus-basic-checks
+statement: Bitcoin Core's consensus function CheckTransaction rejects a transaction with no inputs
+  (bad-txns-vin-empty) or no outputs (bad-txns-vout-empty), and one whose size without witness data,
+  multiplied by WITNESS_SCALE_FACTOR, exceeds the maximum block weight (bad-txns-oversize), as of
+  commit 1ea904d9.
+kind: fact
+topics:
+  - transactions
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/consensus/tx_check.cpp, CheckTransaction
+    url: https://github.com/bitcoin/bitcoin/blob/1ea904d983f8841c28cb8240c576e46ac2efe529/src/consensus/tx_check.cpp
+    locator: CheckTransaction, size limit
+    quote: if (::GetSerializeSize(TX_NO_WITNESS(tx)) * WITNESS_SCALE_FACTOR > MAX_BLOCK_WEIGHT) {
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/consensus/tx_check.cpp, CheckTransaction
+    url: https://github.com/bitcoin/bitcoin/blob/1ea904d983f8841c28cb8240c576e46ac2efe529/src/consensus/tx_check.cpp
+    locator: CheckTransaction, empty inputs
+    quote: return state.Invalid(TxValidationResult::TX_CONSENSUS, "bad-txns-vin-empty");
+    accessed: 2026-12-01
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 1ea904d983f8841c28cb8240c576e46ac2efe529
+    path: src/consensus/tx_check.cpp
+    text: return state.Invalid(TxValidationResult::TX_CONSENSUS, "bad-txns-vout-empty");
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 1ea904d983f8841c28cb8240c576e46ac2efe529
+    path: src/consensus/tx_check.cpp
+    text: return state.Invalid(TxValidationResult::TX_CONSENSUS, "bad-txns-oversize");
+    live: true
+first_seen:
+  time: 2026-12-01T01:10:59Z
+  height: 978266
+last_verified:
+  time: 2026-12-01T01:10:59Z
+  height: 978266
+  run: 2026-12-01-daily-transactions
+  method: quotes 2/2, code 2/2
+run: 2026-12-01-daily-transactions
+related:
+  - segwit.block-weight
+  - transactions.max-standard-weight
+  - consensus-security.cve-2018-17144-code
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-01T01:07:03Z
+  batch: 2026-12-01-evaluate-a336a44272
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-01T01:10:59Z
+      height: 978266
+    run: 2026-12-01-daily-transactions
+    change: created

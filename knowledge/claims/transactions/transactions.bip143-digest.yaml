@@ -1,0 +1,69 @@
+id: transactions.bip143-digest
+statement: "BIP 143's signature hash for SegWit version 0 inputs is the double SHA-256 of ten items:
+  the transaction version, hashPrevouts, hashSequence, the outpoint being spent, the input's
+  scriptCode, the value of the output being spent, the input's nSequence, hashOutputs, the nLocktime
+  and the sighash type."
+kind: mechanism
+topics:
+  - transactions
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 143, Transaction Signature Verification for Version 0 Witness Program
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0143.mediawiki
+    locator: Specification, list of serialized items
+    quote: value of the output spent by this input (8-byte little endian)
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 143, Transaction Signature Verification for Version 0 Witness Program
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0143.mediawiki
+    locator: Specification, list of serialized items, item 10
+    quote: sighash type of the signature (4-byte little endian)
+    accessed: 2026-12-01
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 143
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-12-01T01:10:59Z
+  height: 978266
+last_verified:
+  time: 2026-12-01T01:10:59Z
+  height: 978266
+  run: 2026-12-01-daily-transactions
+  method: quotes 2/2, code 1/1
+run: 2026-12-01-daily-transactions
+related:
+  - segwit.bip143-sighash
+  - segwit.input-value-signed
+  - transactions.bip341-scriptpubkeys
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-01T01:07:03Z
+  batch: 2026-12-01-evaluate-a336a44272
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-01T01:10:59Z
+      height: 978266
+    run: 2026-12-01-daily-transactions
+    change: created

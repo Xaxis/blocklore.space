@@ -1,0 +1,27 @@
+id: 2026-12-01-evaluate-a336a44272
+kind: review
+started:
+  time: 2026-12-01T01:07:03Z
+  height: 978264
+finished:
+  time: 2026-12-01T01:10:59Z
+  height: 978266
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 6 published, 2 rejected, 0 held."
+read: []
+published:
+  - transactions.consensus-basic-checks
+  - transactions.bip68-time-start
+  - transactions.bip143-digest
+  - transactions.bip68-encoding
+  - transactions.bip341-scriptpubkeys
+  - transactions.bip113-mtp
+revised: []
+rejected:
+  - statement: "(transactions: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(transactions: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

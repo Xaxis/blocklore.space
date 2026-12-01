@@ -1,0 +1,64 @@
+id: transactions.bip341-scriptpubkeys
+statement: Unless SIGHASH_ANYONECANPAY is set, the BIP 341 signature message for a Taproot input
+  commits to the scriptPubKeys of all outputs the transaction spends, which BIP 341 says helps
+  offline signing devices determine which of the inputs belong to their own wallet.
+kind: mechanism
+topics:
+  - transactions
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 341, Taproot, signature message rationale
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0341.mediawiki
+    locator: Specification, Common signature message, rationale footnote
+    quote: helps offline signing devices to determine the subset that belong to its own wallet.
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 341, Taproot, signature message
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0341.mediawiki
+    locator: Specification, Common signature message, list of differences from the legacy signature message
+    quote: if the <code>SIGHASH_ANYONECANPAY</code> flag is not set, the message commits to the
+      ''scriptPubKey''s of ''all'' outputs spent by the transaction.
+    accessed: 2026-12-01
+    supports: direct
+first_seen:
+  time: 2026-12-01T01:10:59Z
+  height: 978266
+last_verified:
+  time: 2026-12-01T01:10:59Z
+  height: 978266
+  run: 2026-12-01-daily-transactions
+  method: quotes 2/2
+run: 2026-12-01-daily-transactions
+related:
+  - self-custody.fee-overpayment-taproot
+  - taproot.sighash-trace
+  - transactions.bip143-digest
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-01T01:07:03Z
+  batch: 2026-12-01-evaluate-a336a44272
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-01T01:10:59Z
+      height: 978266
+    run: 2026-12-01-daily-transactions
+    change: created
