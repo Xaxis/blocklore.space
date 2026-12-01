@@ -1,0 +1,104 @@
+id: 2026-12-01-reverify
+kind: reverify
+started:
+  time: 2026-12-01T04:37:11Z
+  height: 978278
+finished:
+  time: 2026-12-01T04:37:27Z
+  height: 978278
+agent: "Deterministic recheck (no model): the same checks a claim passed to publish"
+summary: Checked the 30 least recently verified claims again against their sources and the chain.
+  All still hold as cited.
+read:
+  - url: https://github.com/bitcoin/bips/blob/a7f91321f25b5be8d93e901775621c21519e80b7/bip-0141.mediawiki
+    why: recheck of segwit.malleability-fix
+  - url: https://github.com/bitcoin/bips/blob/a7f91321f25b5be8d93e901775621c21519e80b7/bip-0173.mediawiki
+    why: recheck of segwit.native-address-prefix
+  - url: https://bitcoinops.org/en/topics/bech32/
+    why: recheck of segwit.native-address-prefix
+  - url: https://bitcoinops.org/en/newsletters/2019/04/16/
+    why: recheck of segwit.spend-size-comparison
+  - url: https://github.com/bitcoin/bips/blob/a7f91321f25b5be8d93e901775621c21519e80b7/bip-0341.mediawiki
+    why: recheck of segwit.taproot-is-v1
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/script/interpreter.cpp
+    why: recheck of segwit.taproot-is-v1
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/doc/release-notes/release-notes-0.13.1.md
+    why: recheck of segwit.what-it-is
+  - url: https://bitcoinops.org/en/topics/segregated-witness/
+    why: recheck of segwit.what-it-is
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/validation.cpp
+    why: recheck of segwit.witness-commitment
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/consensus/validation.h
+    why: recheck of segwit.witness-discount
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/consensus/consensus.h
+    why: recheck of segwit.witness-discount
+  - url: https://bitcoinops.org/en/newsletters/2021/11/17/#taproot-activated
+    why: recheck of taproot.activation-height
+  - url: https://github.com/bitcoin/bitcoin/blob/a0988140b71485ad12c3c3a4a9573f7c21b1eff8/src/chainparams.cpp
+    why: recheck of taproot.activation-height
+  - url: https://mempool.space/block/0000000000000000000687bca986194dc2c1f949318629b44bb54ec0a94d8244
+    why: recheck of taproot.activation-height
+  - url: https://learnmeabitcoin.com/technical/script/p2tr/
+    why: recheck of taproot.bc1p-addresses
+  - url: https://github.com/bitcoin/bips/blob/a7f91321f25b5be8d93e901775621c21519e80b7/bip-0350.mediawiki
+    why: recheck of taproot.bc1p-addresses
+  - url: https://github.com/bitcoin/bips/blob/a7f91321f25b5be8d93e901775621c21519e80b7/bip-0340.mediawiki
+    why: recheck of taproot.bip340-schnorr
+  - url: https://github.com/bitcoin/bitcoin/pull/23536
+    why: recheck of taproot.buried-deployment
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/kernel/chainparams.cpp
+    why: recheck of taproot.buried-deployment
+  - url: https://github.com/bitcoin/bips/blob/a7f91321f25b5be8d93e901775621c21519e80b7/bip-0342.mediawiki
+    why: recheck of taproot.checksigadd
+  - url: https://delvingbitcoin.org/t/is-it-time-to-increase-the-blocksize-cap/941/7
+    why: recheck of halvings-and-supply.argument-unknown-budget-haddad
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/rpc/blockchain.cpp
+    why: recheck of halvings-and-supply.unspendable-amounts
+  - url: https://bitcoincore.org/en/2025/06/06/relay-statement/
+    why: recheck of fees-and-mempool.argument-relay-statement
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/doc/release-notes/release-notes-30.0.md
+    why: recheck of fees-and-mempool.core30-datacarrier-default
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/policy/policy.h
+    why: recheck of fees-and-mempool.core30-datacarrier-default
+  - url: https://bitcoincore.org/en/releases/30.0/
+    why: recheck of fees-and-mempool.core30-datacarrier-default
+  - url: https://github.com/bitcoin/bitcoin/pull/32406
+    why: recheck of fees-and-mempool.core30-datacarrier-default
+  - url: https://github.com/bitcoinknots/bitcoin/blob/5811235e3f5da687de1ac8ca731331a2fc24a350/src/policy/policy.h
+    why: recheck of fees-and-mempool.knots-datacarrier-default
+  - url: https://github.com/bitcoinknots/bitcoin/blob/5811235e3f5da687de1ac8ca731331a2fc24a350/src/node/mempool_args.cpp
+    why: recheck of fees-and-mempool.knots-datacarrier-default
+  - url: https://github.com/bitcoinknots/bitcoin/blob/5811235e3f5da687de1ac8ca731331a2fc24a350/src/init.cpp
+    why: recheck of fees-and-mempool.knots-reject-filters
+  - url: https://github.com/bitcoin/bips/blob/a7f91321f25b5be8d93e901775621c21519e80b7/bip-0380.mediawiki
+    why: recheck of self-custody.descriptors
+  - url: https://bitcoinops.org/en/topics/output-script-descriptors/
+    why: recheck of self-custody.descriptors
+  - url: https://github.com/bitcoin/bips/blob/a7f91321f25b5be8d93e901775621c21519e80b7/bip-0118.mediawiki
+    why: recheck of covenants.apo-what-it-does
+  - url: https://bitcoinops.org/en/topics/sighash_anyprevout/
+    why: recheck of covenants.apo-what-it-does
+  - url: https://github.com/bitcoin/bips/blob/a7f91321f25b5be8d93e901775621c21519e80b7/bip-0039.mediawiki
+    why: recheck of self-custody.passphrase
+  - url: https://help.blockstream.com/education/glossary/passphrase.md
+    why: recheck of self-custody.passphrase
+  - url: https://github.com/bitcoin/bips/blob/a7f91321f25b5be8d93e901775621c21519e80b7/bip-0174.mediawiki
+    why: recheck of self-custody.psbt
+  - url: https://bitcoinops.org/en/topics/psbt/
+    why: recheck of self-custody.psbt
+  - url: https://github.com/bitcoin/bips/blob/a7f91321f25b5be8d93e901775621c21519e80b7/bip-0370.mediawiki
+    why: recheck of self-custody.psbt-v2
+  - url: https://bitcoinops.org/en/newsletters/2026/05/08/#bitcoin-core-21283
+    why: recheck of self-custody.psbt-v2
+  - url: https://github.com/bitcoin/bitcoin/blob/a690300ee0d523de0b91e59b00a16fe47297cb85/src/psbt.h
+    why: recheck of self-custody.psbt-v2
+  - url: https://github.com/lightning/bolts/blob/191462825ae341f0a27098765c075f01ca9bc6c2/03-transactions.md
+    why: recheck of lightning.anchor-outputs
+  - url: https://github.com/lightning/bolts/blob/191462825ae341f0a27098765c075f01ca9bc6c2/09-features.md
+    why: recheck of lightning.anchor-outputs
+published: []
+revised: []
+rejected: []
+gated: []
+open: []
+injections: []
