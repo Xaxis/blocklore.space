@@ -1,0 +1,58 @@
+id: 2026-12-01-daily-transactions
+kind: daily
+started:
+  time: 2026-12-01T00:00:06Z
+  height: 978255
+finished:
+  time: 2026-12-01T00:20:50Z
+  height: 978256
+agent: Claude Code headless, research role and verifier role (opus)
+summary: The notes of this run are withheld while the owner reviews part of it.
+read: []
+published: []
+revised: []
+rejected:
+  - statement: "(transactions.change-output: withheld, it touches a gated subject)"
+    reason: 'verifier: Both quotes were found and both support what change is. But the published claim
+      utxo-model.change already says that a payment spending more than the amount paid usually
+      creates a second output, called change, that returns the remainder to the sender. This
+      candidate restates that. Its added parts are weak. "Most Bitcoin transactions include a change
+      output" is a count with no method, taken from a years-old developer guide (the same page still
+      says the minimum fee is "currently 1,000 satoshis"), and EDITORIAL.md forbids uncounted "most"
+      claims. The point about the surplus otherwise going to the miner is already covered by
+      fees-and-mempool.fee-definition and utxo-model.fee-is-difference. The topic layout should link
+      utxo-model.change instead.'
+  - statement: "(transactions.txid: withheld, it touches a gated subject)"
+    reason: "verifier: Both quotes were found, but the claim fails on duplication and precision. The
+      published segwit.txid-and-wtxid already defines the txid as the double SHA-256 of the
+      serialization without witness data, which is what this candidate's own code source
+      (ComputeHash over TX_NO_WITNESS) shows. The candidate is a vaguer restatement. \"A fingerprint
+      of the transaction's data\" and \"the sha256d hash of the transaction\" both suggest the whole
+      transaction is hashed, when since SegWit the witness is left out. The glossary's \"uniquely
+      identify\" also conflicts with published claims on duplicate txids (utxo-model.bip30,
+      utxo-model.bip30-exceptions), and the candidate neither qualifies it nor mentions the
+      conflict. The topic should link segwit.txid-and-wtxid for the definition."
+  - statement: Bitcoin Core's relay policy allows at most one ephemeral dust output per transaction
+      (MAX_DUST_OUTPUTS_PER_TX).
+    reason: "research: The code line was found, but no fetched source states the zero-fee and
+      same-package conditions of ephemeral dust exactly; drafting it would have needed more
+      sources."
+  - statement: The Bitcoin developer guide recommends sending change outputs to a new address.
+    reason: "research: Only a clause of the sentence could be quoted and the guide's reason was not
+      captured; utxo-model.new-key-per-transaction covers the idea."
+  - statement: GetTransactionWeight in src/consensus/validation.h computes weight as stripped size times
+      3 plus total size.
+    reason: "research: Restates segwit.block-weight and segwit.witness-discount."
+  - statement: BIP 341 makes signatures with undefined hash types invalid (anything but 0x00, 0x01 to
+      0x03, 0x81 to 0x83).
+    reason: "research: The only exact passage is heavy with wiki markup; deferred to avoid a quote
+      mismatch."
+  - statement: The 2014 Mt. Gox malleability episode.
+    reason: "research: Would need T3 media and named parties; out of scope for this run."
+gated:
+  - topic: transactions
+    count: 26
+    reasons:
+      - contested topic
+open: []
+injections: []

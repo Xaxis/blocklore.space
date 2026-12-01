@@ -1,0 +1,72 @@
+slug: transactions
+title: Transactions
+lede: utxo-model.spending-consumes-outputs
+group: protocol
+contested: true
+safety: false
+related:
+  - utxo-model
+  - segwit
+  - fees-and-mempool
+  - taproot
+sections:
+  - id: what-it-is
+    title: What it is
+    depth: curious
+    claims:
+      - utxo-model.spending-consumes-outputs
+      - utxo-model.output-structure
+      - fees-and-mempool.fee-definition
+  - id: sending-and-waiting
+    title: Sending and waiting
+    depth: user
+    claims:
+      - utxo-model.confirmations
+      - fees-and-mempool.stuck-transaction
+      - fees-and-mempool.mempool-full-eviction
+      - fees-and-mempool.mempool-expiry
+  - id: change-and-fee-bumping
+    title: Change and fee bumping
+    depth: holder
+    claims:
+      - utxo-model.input-linking
+      - fees-and-mempool.rbf-definition
+      - fees-and-mempool.bumpfee-rpc
+      - fees-and-mempool.cpfp-definition
+  - id: serialization
+    title: Byte by byte
+    depth: builder
+    claims:
+      - utxo-model.outpoint
+      - segwit.bip144-p2p
+      - segwit.txid-and-wtxid
+  - id: timelocks
+    title: Lock time and sequence
+    depth: builder
+    claims:
+      - script.csv
+  - id: signatures
+    title: What a signature covers
+    depth: builder
+    claims:
+      - segwit.bip143-sighash
+  - id: size-and-limits
+    title: Size, weight and limits
+    depth: builder
+    claims:
+      - segwit.witness-discount
+      - segwit.virtual-size
+      - fees-and-mempool.consensus-versus-policy
+      - utxo-model.dust-threshold
+      - consensus-security.min-relay-size-65
+  - id: malleability
+    title: Malleability
+    depth: researcher
+    claims:
+      - cryptography.bip146-ecdsa-malleability
+      - segwit.malleability-fix
+  - id: edge-cases
+    title: Edge cases in the specifications
+    depth: researcher
+    claims:
+      - self-custody.fee-overpayment-taproot
