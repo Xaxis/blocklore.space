@@ -32,6 +32,7 @@ sections:
       - self-custody.passphrase
       - self-custody.passphrase-tradeoff
       - self-custody.multisig
+      - wallet-standards.multisig-descriptor
       - self-custody.descriptor-backup
   - id: keys
     title: HD keys and seed phrases
@@ -42,6 +43,11 @@ sections:
       - wallet-standards.hardened-derivation
       - wallet-standards.bip39-checksum
       - self-custody.bip39-seed-derivation
+  - id: paths
+    title: Derivation paths
+    depth: builder
+    claims:
+      - wallet-standards.bip44-levels
   - id: descriptors
     title: Descriptors and miniscript
     depth: builder
@@ -54,12 +60,15 @@ sections:
       - wallet-standards.miniscript-sane
       - self-custody.decaying-multisig-example
       - wallet-standards.core-legacy-removed
+      - wallet-standards.core-watch-only-multisig
   - id: psbt
     title: PSBT
     depth: builder
     claims:
       - self-custody.psbt
+      - wallet-standards.psbt-magic
       - self-custody.psbt-v2
+      - wallet-standards.core-psbt-flow
       - self-custody.untrusted-host
   - id: addresses
     title: Bech32 and Bech32m

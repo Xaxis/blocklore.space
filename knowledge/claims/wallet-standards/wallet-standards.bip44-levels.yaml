@@ -1,0 +1,78 @@
+id: wallet-standards.bip44-levels
+statement: "BIP 44 fixes five levels below the BIP 32 master key: m / purpose' / coin_type' /
+  account' / change / address_index, where the apostrophe marks hardened derivation, purpose is 44',
+  and the change level is 0 for the external chain (receiving addresses) and 1 for the internal
+  chain (change addresses)."
+kind: definition
+topics:
+  - wallet-standards
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 44, Multi-Account Hierarchy for Deterministic Wallets
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0044.mediawiki
+    locator: Path levels
+    quote: m / purpose' / coin_type' / account' / change / address_index
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 44, Multi-Account Hierarchy for Deterministic Wallets
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0044.mediawiki
+    locator: Change
+    quote: Constant 0 is used for external chain and constant 1 for internal chain (also known as change
+      addresses).
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 44, Multi-Account Hierarchy for Deterministic Wallets
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0044.mediawiki
+    locator: Purpose
+    quote: Purpose is a constant set to 44' (or 0x8000002C) following the BIP43 recommendation.
+    accessed: 2026-12-01
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 44
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-12-01T03:57:32Z
+  height: 978274
+last_verified:
+  time: 2026-12-01T03:57:32Z
+  height: 978274
+  run: 2026-12-01-daily-wallet-standards
+  method: quotes 3/3, code 1/1
+run: 2026-12-01-daily-wallet-standards
+related:
+  - wallet-standards.purpose-paths
+  - wallet-standards.gap-limit
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-01T03:53:24Z
+  batch: 2026-12-01-evaluate-917cd03281
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-01-evaluate-5e51d733ee, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-01T03:57:32Z
+      height: 978274
+    run: 2026-12-01-daily-wallet-standards
+    change: created

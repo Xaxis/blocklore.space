@@ -1,0 +1,57 @@
+id: wallet-standards.core-watch-only-multisig
+statement: In the multisig guide in Bitcoin Core's doc/descriptors.md (as of commit 1ea904d9), the
+  private keys stay in each participant's separate signer wallet, and the multisig itself is a
+  watch-only descriptor wallet, created blank with private keys disabled, into which the multisig
+  descriptor is imported.
+kind: trace
+topics:
+  - wallet-standards
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core doc/descriptors.md, multisig example
+    url: https://github.com/bitcoin/bitcoin/blob/1ea904d983f8841c28cb8240c576e46ac2efe529/doc/descriptors.md
+    locator: Basic multisig example
+    quote: Create a watch-only descriptor wallet (blank, private keys disabled).
+    accessed: 2026-12-01
+    supports: direct
+first_seen:
+  time: 2026-12-01T03:57:32Z
+  height: 978274
+last_verified:
+  time: 2026-12-01T03:57:32Z
+  height: 978274
+  run: 2026-12-01-daily-wallet-standards
+  method: quotes 1/1
+run: 2026-12-01-daily-wallet-standards
+related:
+  - self-custody.multisig-costs
+  - wallet-standards.core-psbt-flow
+  - wallet-standards.watch-only
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-01T03:53:24Z
+  batch: 2026-12-01-evaluate-917cd03281
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-01-evaluate-a3fea7d824, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-01T03:57:32Z
+      height: 978274
+    run: 2026-12-01-daily-wallet-standards
+    change: created

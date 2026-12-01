@@ -1,0 +1,73 @@
+id: wallet-standards.psbt-magic
+statement: A PSBT (BIP 174) begins with the magic bytes for the ASCII text "psbt" followed by the
+  separator byte 0xFF, which Bitcoin Core defines as PSBT_MAGIC_BYTES in src/psbt.h as of commit
+  1ea904d9.
+kind: trace
+topics:
+  - wallet-standards
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 174, Partially Signed Bitcoin Transaction Format
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0174.mediawiki
+    locator: Specification, magic bytes
+    quote: Magic bytes which are ASCII for psbt
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/psbt.h
+    url: https://github.com/bitcoin/bitcoin/blob/1ea904d983f8841c28cb8240c576e46ac2efe529/src/psbt.h
+    locator: PSBT_MAGIC_BYTES
+    quote: inline constexpr uint8_t PSBT_MAGIC_BYTES[5] = {'p', 's', 'b', 't', 0xff};
+    accessed: 2026-12-01
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 1ea904d983f8841c28cb8240c576e46ac2efe529
+    path: src/psbt.h
+    text: inline constexpr uint8_t PSBT_MAGIC_BYTES[5] = {'p', 's', 'b', 't', 0xff};
+  - type: bip.field
+    bip: 174
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-12-01T03:57:32Z
+  height: 978274
+last_verified:
+  time: 2026-12-01T03:57:32Z
+  height: 978274
+  run: 2026-12-01-daily-wallet-standards
+  method: quotes 2/2, code 2/2
+run: 2026-12-01-daily-wallet-standards
+related:
+  - self-custody.psbt
+  - self-custody.psbt-v2
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-01T03:53:24Z
+  batch: 2026-12-01-evaluate-917cd03281
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-01-evaluate-c27080df3c, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-01T03:57:32Z
+      height: 978274
+    run: 2026-12-01-daily-wallet-standards
+    change: created
