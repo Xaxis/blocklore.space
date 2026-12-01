@@ -1,0 +1,65 @@
+id: wallet-standards.wallet-holds-keys
+statement: The Bitcoin developer guide at developer.bitcoin.org describes Bitcoin wallets at their
+  core as a collection of private keys, stored digitally in a file or physically on pieces of paper.
+kind: definition
+topics:
+  - wallet-standards
+depth: curious
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Bitcoin developer guide, Wallets
+    url: https://developer.bitcoin.org/devguide/wallets.html
+    locator: Wallets, Wallet Files
+    quote: Bitcoin wallets at their core are a collection of private keys. These collections are stored
+      digitally in a file, or can even be physically stored on pieces of paper.
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin developer guide, Wallets
+    url: https://developer.bitcoin.org/devguide/wallets.html
+    locator: Wallets, introduction
+    quote: Wallet files store private keys and (optionally) other information related to transactions
+      for the wallet program.
+    accessed: 2026-12-01
+    supports: partial
+first_seen:
+  time: 2026-12-01T04:00:28Z
+  height: 978274
+last_verified:
+  time: 2026-12-01T04:00:28Z
+  height: 978274
+  run: 2026-12-01-daily-wallet-standards
+  method: quotes 2/2
+run: 2026-12-01-daily-wallet-standards
+related:
+  - utxo-model.wallet-balance
+  - utxo-model.what-it-is
+  - self-custody.what-it-is
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-01T03:57:37Z
+  batch: 2026-12-01-evaluate-8f7821cc2e
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-01-evaluate-6f709bff25, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-01T04:00:28Z
+      height: 978274
+    run: 2026-12-01-daily-wallet-standards
+    change: created

@@ -1,0 +1,82 @@
+id: wallet-standards.psbt-taproot-fields
+statement: "BIP 371 adds Taproot fields to both PSBT versions (BIP 174 version 0 and BIP 370 version
+  2): per-input fields for key-path and script-path signatures, leaf scripts, the internal key, the
+  Merkle root and BIP 32 derivations, and per-output fields for the internal key, the script tree
+  and derivations."
+kind: definition
+topics:
+  - wallet-standards
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 371, Taproot Fields for PSBT
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0371.mediawiki
+    locator: Abstract
+    quote: This document proposes additional fields for BIP 174 PSBTv0 and BIP 370 PSBTv2
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 371, Taproot Fields for PSBT
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0371.mediawiki
+    locator: Specification, output types
+    quote: PSBT_OUT_TAP_TREE = 0x06
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/psbt.h
+    url: https://github.com/bitcoin/bitcoin/blob/1ea904d983f8841c28cb8240c576e46ac2efe529/src/psbt.h
+    locator: PSBT_IN_TAP_KEY_SIG
+    quote: inline constexpr uint8_t PSBT_IN_TAP_KEY_SIG = 0x13;
+    accessed: 2026-12-01
+    supports: partial
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 1ea904d983f8841c28cb8240c576e46ac2efe529
+    path: src/psbt.h
+    text: inline constexpr uint8_t PSBT_IN_TAP_KEY_SIG = 0x13;
+  - type: bip.field
+    bip: 371
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-12-01T04:00:28Z
+  height: 978274
+last_verified:
+  time: 2026-12-01T04:00:28Z
+  height: 978274
+  run: 2026-12-01-daily-wallet-standards
+  method: quotes 3/3, code 2/2
+run: 2026-12-01-daily-wallet-standards
+related:
+  - self-custody.psbt-v2
+  - wallet-standards.psbt-magic
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-01T03:57:37Z
+  batch: 2026-12-01-evaluate-8f7821cc2e
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-01-evaluate-c27080df3c, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-01T04:00:28Z
+      height: 978274
+    run: 2026-12-01-daily-wallet-standards
+    change: created

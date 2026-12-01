@@ -1,6 +1,6 @@
 slug: wallet-standards
 title: "Wallet standards: keys, descriptors and PSBT"
-lede: utxo-model.wallet-balance
+lede: wallet-standards.wallet-holds-keys
 group: custody
 contested: true
 safety: false
@@ -14,6 +14,7 @@ sections:
     title: What it is
     depth: curious
     claims:
+      - wallet-standards.wallet-holds-keys
       - utxo-model.wallet-balance
       - self-custody.bip32-tree
   - id: restoring
@@ -21,6 +22,7 @@ sections:
     depth: user
     claims:
       - self-custody.seed-phrase
+      - wallet-standards.restore-needs-path
       - wallet-standards.bip39-english-wordlist
       - wallet-standards.gap-limit
       - self-custody.descriptors
@@ -48,6 +50,7 @@ sections:
     depth: builder
     claims:
       - wallet-standards.bip44-levels
+      - wallet-standards.purpose-paths
   - id: descriptors
     title: Descriptors and miniscript
     depth: builder
@@ -68,6 +71,7 @@ sections:
       - self-custody.psbt
       - wallet-standards.psbt-magic
       - self-custody.psbt-v2
+      - wallet-standards.psbt-taproot-fields
       - wallet-standards.core-psbt-flow
       - self-custody.untrusted-host
   - id: addresses
@@ -77,3 +81,9 @@ sections:
       - segwit.bech32-error-detection
       - segwit.bech32m-for-v1
       - wallet-standards.bech32m-constant
+  - id: silent-payments
+    title: Silent payments
+    depth: researcher
+    claims:
+      - wallet-standards.silent-payments-scanning
+      - wallet-standards.silent-payments-core
