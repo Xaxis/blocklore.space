@@ -1,0 +1,20 @@
+id: 2026-12-01-evaluate-6d1ec1e0dd
+kind: review
+started:
+  time: 2026-12-01T04:00:31Z
+  height: 978274
+finished:
+  time: 2026-12-01T04:20:33Z
+  height: 978276
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 2 waiting claim(s): 1 published, 1 rejected, 0 held."
+read: []
+published:
+  - wallet-standards.xpub-plus-child-key
+revised: []
+rejected:
+  - statement: "(wallet-standards: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise
+gated: []
+open: []
+injections: []
