@@ -1,8 +1,8 @@
 {
- "commit": "cada162a0a5dbc0361e5924be26952ee1b2d16b9",
+ "commit": "8455d73ddfd763c1057e176d4919b0b061c786f6",
  "read": {
-  "time": "2026-11-30T22:04:55Z",
-  "height": 978246
+  "time": "2026-12-01T00:00:46Z",
+  "height": 978255
  },
  "bips": [
   {
@@ -1754,7 +1754,7 @@
    "layer": "Applications",
    "title": "Deterministic ECDSA Signatures",
    "type": "Specification",
-   "status": "Draft",
+   "status": "Complete",
    "file": "bip-0461.md"
   }
  ],
@@ -1816,6 +1816,18 @@
    "at": {
     "time": "2026-11-30T22:04:55Z",
     "height": 978246
+   }
+  },
+  {
+   "n": 461,
+   "title": "Deterministic ECDSA Signatures",
+   "field": "status",
+   "before": "Draft",
+   "after": "Complete",
+   "commit": "8455d73ddfd763c1057e176d4919b0b061c786f6",
+   "at": {
+    "time": "2026-12-01T00:00:46Z",
+    "height": 978255
    }
   }
  ]
