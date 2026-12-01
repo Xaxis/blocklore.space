@@ -1,0 +1,72 @@
+id: wallet-standards.bip32-master-key
+statement: BIP 32 starts from a seed of 128 to 512 bits (256 bits advised) and computes HMAC-SHA512
+  over it with the key "Bitcoin seed"; the 512-bit result is split into the master private key and
+  the master chain code, from which every other key in the wallet's tree is derived.
+kind: mechanism
+topics:
+  - wallet-standards
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 32, Hierarchical Deterministic Wallets
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0032.mediawiki
+    locator: Master key generation
+    quote: Generate a seed byte sequence S of a chosen length (between 128 and 512 bits; 256 bits is
+      advised) from a (P)RNG.
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 32, Hierarchical Deterministic Wallets
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0032.mediawiki
+    locator: Master key generation
+    quote: Calculate I = HMAC-SHA512(Key = "Bitcoin seed", Data = S)
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 32, Hierarchical Deterministic Wallets
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0032.mediawiki
+    locator: Master key generation
+    quote: Use parse<sub>256</sub>(I<sub>L</sub>) as master secret key, and I<sub>R</sub> as master
+      chain code.
+    accessed: 2026-12-01
+    supports: direct
+first_seen:
+  time: 2026-12-01T03:40:19Z
+  height: 978274
+last_verified:
+  time: 2026-12-01T03:40:19Z
+  height: 978274
+  run: 2026-12-01-daily-wallet-standards
+  method: quotes 3/3
+run: 2026-12-01-daily-wallet-standards
+related:
+  - self-custody.bip39-seed-derivation
+  - self-custody.bip32-tree
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-01T03:35:50Z
+  batch: 2026-12-01-evaluate-5e51d733ee
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-01T03:40:19Z
+      height: 978274
+    run: 2026-12-01-daily-wallet-standards
+    change: created

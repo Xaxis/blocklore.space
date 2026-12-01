@@ -21,6 +21,7 @@ sections:
     depth: user
     claims:
       - self-custody.seed-phrase
+      - wallet-standards.bip39-english-wordlist
       - self-custody.descriptors
       - bip-process.check-your-software
   - id: holding
@@ -35,6 +36,8 @@ sections:
     title: HD keys and seed phrases
     depth: builder
     claims:
+      - wallet-standards.bip32-master-key
+      - wallet-standards.bip39-checksum
       - self-custody.bip39-seed-derivation
   - id: descriptors
     title: Descriptors and miniscript
@@ -42,6 +45,7 @@ sections:
     claims:
       - self-custody.musig-descriptor
       - self-custody.decaying-multisig-example
+      - wallet-standards.core-legacy-removed
   - id: psbt
     title: PSBT
     depth: builder
@@ -55,3 +59,4 @@ sections:
     claims:
       - segwit.bech32-error-detection
       - segwit.bech32m-for-v1
+      - wallet-standards.bech32m-constant

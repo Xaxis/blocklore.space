@@ -1,0 +1,28 @@
+id: 2026-12-01-evaluate-5e51d733ee
+kind: review
+started:
+  time: 2026-12-01T03:35:50Z
+  height: 978274
+finished:
+  time: 2026-12-01T03:40:19Z
+  height: 978274
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 5 published, 3 rejected, 0 held."
+read: []
+published:
+  - wallet-standards.bip39-english-wordlist
+  - wallet-standards.bip32-master-key
+  - wallet-standards.core-legacy-removed
+  - wallet-standards.bech32m-constant
+  - wallet-standards.bip39-checksum
+revised: []
+rejected:
+  - statement: "(wallet-standards: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(wallet-standards: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(wallet-standards: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

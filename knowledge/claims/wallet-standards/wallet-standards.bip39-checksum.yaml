@@ -1,0 +1,73 @@
+id: wallet-standards.bip39-checksum
+statement: "A BIP 39 seed phrase carries its own checksum: the first ENT/32 bits of the SHA-256 hash
+  of the entropy (4 bits for 128 bits of entropy, 8 bits for 256) are appended to it, and the result
+  is split into 11-bit groups, each picking one of 2,048 words. Software must warn when a phrase's
+  checksum is invalid."
+kind: mechanism
+topics:
+  - wallet-standards
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 39, Mnemonic code for generating deterministic keys
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0039.mediawiki
+    locator: Generating the mnemonic
+    quote: taking the first <code>ENT / 32</code> bits of its SHA256 hash. This checksum is appended to
+      the end of the initial entropy.
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 39, Mnemonic code for generating deterministic keys
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0039.mediawiki
+    locator: Generating the mnemonic
+    quote: are split into groups of 11 bits, each encoding a number from 0-2047, serving
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 39, Mnemonic code for generating deterministic keys
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0039.mediawiki
+    locator: From mnemonic to seed
+    quote: software must compute a checksum for the mnemonic sentence using a wordlist and issue a
+      warning if
+    accessed: 2026-12-01
+    supports: direct
+first_seen:
+  time: 2026-12-01T03:40:19Z
+  height: 978274
+last_verified:
+  time: 2026-12-01T03:40:19Z
+  height: 978274
+  run: 2026-12-01-daily-wallet-standards
+  method: quotes 3/3
+run: 2026-12-01-daily-wallet-standards
+related:
+  - self-custody.seed-phrase
+  - self-custody.bip39-seed-derivation
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-01T03:35:50Z
+  batch: 2026-12-01-evaluate-5e51d733ee
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-01T03:40:19Z
+      height: 978274
+    run: 2026-12-01-daily-wallet-standards
+    change: created

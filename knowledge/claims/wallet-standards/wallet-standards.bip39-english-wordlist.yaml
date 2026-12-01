@@ -1,0 +1,60 @@
+id: wallet-standards.bip39-english-wordlist
+statement: BIP 39 publishes wordlists in several languages but strongly discourages using
+  non-English wordlists to generate seed phrases, because, in its words, the vast majority of BIP 39
+  wallets support only the English wordlist.
+kind: fact
+topics:
+  - wallet-standards
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 39, Mnemonic code for generating deterministic keys
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0039.mediawiki
+    locator: Wordlists
+    quote: Since the vast majority of BIP39 wallets supports only the English wordlist, it is
+      '''strongly discouraged''' to use non-English wordlists for generating the mnemonic sentences.
+    accessed: 2026-12-01
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 39
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-12-01T03:40:19Z
+  height: 978274
+last_verified:
+  time: 2026-12-01T03:40:19Z
+  height: 978274
+  run: 2026-12-01-daily-wallet-standards
+  method: quotes 1/1, code 1/1
+run: 2026-12-01-daily-wallet-standards
+related:
+  - self-custody.seed-phrase
+  - bip-process.check-your-software
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-01T03:35:50Z
+  batch: 2026-12-01-evaluate-5e51d733ee
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-01T03:40:19Z
+      height: 978274
+    run: 2026-12-01-daily-wallet-standards
+    change: created
