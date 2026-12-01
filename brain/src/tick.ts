@@ -167,14 +167,34 @@ export async function ship(): Promise<string> {
   const r = spawnSync(path.join(ROOT, "tools", "deploy.sh"), [], {
     cwd: ROOT,
     encoding: "utf8",
-    timeout: 20 * 60_000,
+    timeout: DEPLOY_LIMIT_MIN * 60_000,
   });
-  if (r.status !== 0)
-    throw new Error(
-      `deploy failed: ${(r.stderr || r.stdout).trim().split("\n").slice(-3).join(" | ")}`,
-    );
+  const err = deployError(r);
+  if (err) throw new Error(err);
   writeState({ ...state, deployedAt: new Date().toISOString() });
   return `pushed ${ahead}; deployed ${head.slice(0, 7)} (${d.why})`;
+}
+
+/** How long a tick lets tools/deploy.sh run; its checks took 3.5 minutes on 2026-12-01. */
+export const DEPLOY_LIMIT_MIN = 20;
+
+/**
+ * Why a deploy did not succeed, or null when it did. A deploy the limit stopped says so: on
+ * 2026-12-01 one was stopped while its checks were still passing, and "deploy failed" over a tail
+ * of "ok" lines hid what had happened.
+ */
+export function deployError(r: {
+  status: number | null;
+  signal?: NodeJS.Signals | null;
+  error?: Error;
+  stdout?: string | null;
+  stderr?: string | null;
+}): string | null {
+  if (r.status === 0) return null;
+  const tail = (r.stderr || r.stdout || "").trim().split("\n").slice(-3).join(" | ");
+  if (r.status === null)
+    return `deploy stopped after ${DEPLOY_LIMIT_MIN} minutes without finishing (${r.signal ?? r.error?.message ?? "no exit status"}); it had printed: ${tail}`;
+  return `deploy failed: ${tail}`;
 }
 
 type Step = [name: string, run: () => Promise<number | string | undefined>];

@@ -204,14 +204,20 @@ for domain in "${live[@]}"; do
     checks=$((checks + 1))
   fi
 
-  # Every page the sitemap lists answers 200 on this domain.
+  # Every page the sitemap lists answers 200 on this domain, 8 at a time. The sitemap grows with
+  # the store: one at a time, its 1,075 pages on two domains took 19 minutes on 2026-12-01, and the
+  # tick stopped the deploy at its 20-minute limit. Each answer is written down, so a page that
+  # never answered is caught as surely as one that answered wrong.
   curl -sS --max-time 20 "$url/sitemap.xml" | grep -oE "<loc>[^<]+</loc>" | sed -E "s#<loc>https://$apex([^<]*)</loc>#\1#" >"$work/paths"
-  pages=0
-  while read -r path; do
-    code="$(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' "$url${path:-/}")"
-    [[ "$code" == 200 ]] || fail "$url${path:-/} returned $code"
-    pages=$((pages + 1))
-  done <"$work/paths"
+  pages="$(wc -l <"$work/paths")"
+  [[ "$pages" -gt 0 ]] || fail "$url/sitemap.xml lists no pages"
+  sed -E 's#^$#/#' "$work/paths" | xargs -P 8 -I{} sh -c \
+    'echo "$(curl -sS --max-time 20 -H "X-Blocklore-Check: 1" -o /dev/null -w "%{http_code}" "$1" 2>/dev/null) $1"' \
+    _ "$url{}" >"$work/codes"
+  answered="$(wc -l <"$work/codes")"
+  [[ "$answered" == "$pages" ]] || fail "only $answered of the $pages pages in the sitemap were asked"
+  bad="$(grep -v '^200 ' "$work/codes" | sort | head -n 1 || true)"
+  [[ -z "$bad" ]] || fail "${bad#* } returned ${bad%% *} ($(grep -vc '^200 ' "$work/codes") pages in all)"
   echo "  ok  all $pages pages in the sitemap answer 200"
   checks=$((checks + 1))
 

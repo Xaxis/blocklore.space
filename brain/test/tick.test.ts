@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { deployDecision, endedLine } from "../src/tick.ts";
+import { DEPLOY_LIMIT_MIN, deployDecision, deployError, endedLine } from "../src/tick.ts";
 
 const now = new Date("2026-11-21T12:00:00Z");
 const head = "677879c0123456789abcdef0123456789abcdef0";
@@ -27,4 +27,22 @@ test("a tick that waited out the lock, or was killed for memory, gets the line i
   assert.equal(endedLine({ SERVICE_RESULT: "exit-code", EXIT_STATUS: "1" }), null);
   assert.equal(endedLine({ SERVICE_RESULT: "timeout", EXIT_STATUS: "TERM" }), null);
   assert.equal(endedLine({}), null);
+});
+
+test("a deploy the limit stopped says so, not that it failed", () => {
+  assert.equal(deployError({ status: 0, stdout: "site ok" }), null);
+  assert.equal(
+    deployError({ status: 1, stdout: "  ok  a", stderr: "deploy FAILED: https://x/ returned 500" }),
+    "deploy failed: deploy FAILED: https://x/ returned 500",
+  );
+  const stopped = deployError({
+    status: null,
+    signal: "SIGTERM",
+    stdout: "checking https://blocklore.space\n  ok  https://blocklore.space/rss.xml (200)",
+    stderr: "",
+  });
+  assert.equal(
+    stopped,
+    `deploy stopped after ${DEPLOY_LIMIT_MIN} minutes without finishing (SIGTERM); it had printed: checking https://blocklore.space |   ok  https://blocklore.space/rss.xml (200)`,
+  );
 });
