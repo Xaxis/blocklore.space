@@ -1,0 +1,64 @@
+id: transactions.cpfp-more-block-space
+statement: "Mastering Bitcoin compares two fee-bumping methods: a replace-by-fee replacement is
+  often the same size as the transaction it replaces, while a child pays for parent bump adds a
+  whole separate transaction, so CPFP typically uses more block space and the extra space costs
+  extra fees."
+kind: mechanism
+topics:
+  - transactions
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Mastering Bitcoin, chapter "Transaction Fees" (ch09_fees.adoc)
+    url: https://github.com/bitcoinbook/bitcoinbook/blob/275c4eb8eab8800c6adc39f8def8e8f8fa356a57/ch09_fees.adoc
+    locator: Child Pays for Parent (CPFP) Fee Bumping
+    quote: The primary disadvantage of CPFP compared to RBF is that CPFP typically uses more block space.
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Mastering Bitcoin, chapter "Transaction Fees" (ch09_fees.adoc)
+    url: https://github.com/bitcoinbook/bitcoinbook/blob/275c4eb8eab8800c6adc39f8def8e8f8fa356a57/ch09_fees.adoc
+    locator: Child Pays for Parent (CPFP) Fee Bumping, comparison with RBF
+    quote: In CPFP, a fee bump adds a whole separate transaction.
+    accessed: 2026-12-01
+    supports: direct
+first_seen:
+  time: 2026-12-01T01:21:36Z
+  height: 978266
+last_verified:
+  time: 2026-12-01T01:21:36Z
+  height: 978266
+  run: 2026-12-01-daily-transactions
+  method: quotes 2/2
+run: 2026-12-01-daily-transactions
+related:
+  - transactions.rbf-sender-only
+  - transactions.cpfp-sender-change
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-01T01:17:41Z
+  batch: 2026-12-01-evaluate-2437fe969f
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-01-evaluate-a336a44272, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-01T01:21:36Z
+      height: 978266
+    run: 2026-12-01-daily-transactions
+    change: created

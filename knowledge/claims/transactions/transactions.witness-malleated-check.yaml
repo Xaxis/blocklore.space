@@ -1,0 +1,77 @@
+id: transactions.witness-malleated-check
+statement: Bitcoin Core's VerifyScript requires the scriptSig of a native witness spend to be
+  exactly empty, and that of a P2SH-wrapped witness spend to be exactly one push of the redeem
+  script; a code comment says anything else would reintroduce malleability, as of commit 1ea904d9.
+kind: trace
+topics:
+  - transactions
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.cpp, VerifyScript
+    url: https://github.com/bitcoin/bitcoin/blob/1ea904d983f8841c28cb8240c576e46ac2efe529/src/script/interpreter.cpp
+    locator: VerifyScript, native witness program branch
+    quote: The scriptSig must be _exactly_ CScript(), otherwise we reintroduce malleability.
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.cpp, VerifyScript
+    url: https://github.com/bitcoin/bitcoin/blob/1ea904d983f8841c28cb8240c576e46ac2efe529/src/script/interpreter.cpp
+    locator: VerifyScript, P2SH witness program branch
+    quote: The scriptSig must be _exactly_ a single push of the redeemScript. Otherwise we
+    accessed: 2026-12-01
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 1ea904d983f8841c28cb8240c576e46ac2efe529
+    path: src/script/interpreter.cpp
+    text: return set_error(serror, SCRIPT_ERR_WITNESS_MALLEATED);
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 1ea904d983f8841c28cb8240c576e46ac2efe529
+    path: src/script/interpreter.cpp
+    text: return set_error(serror, SCRIPT_ERR_WITNESS_MALLEATED_P2SH);
+    live: true
+first_seen:
+  time: 2026-12-01T01:21:36Z
+  height: 978266
+last_verified:
+  time: 2026-12-01T01:21:36Z
+  height: 978266
+  run: 2026-12-01-daily-transactions
+  method: quotes 2/2, code 2/2
+run: 2026-12-01-daily-transactions
+related:
+  - segwit.malleability-fix
+  - transactions.witness-unexpected
+  - transactions.malleability-definition
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-01T01:17:41Z
+  batch: 2026-12-01-evaluate-2437fe969f
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-01-evaluate-95e4d36933, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-01T01:21:36Z
+      height: 978266
+    run: 2026-12-01-daily-transactions
+    change: created

@@ -35,6 +35,7 @@ sections:
       - fees-and-mempool.bumpfee-rpc
       - fees-and-mempool.cpfp-definition
       - transactions.cpfp-sender-change
+      - transactions.cpfp-more-block-space
   - id: serialization
     title: Byte by byte
     depth: builder
@@ -46,6 +47,7 @@ sections:
       - segwit.bip144-p2p
       - transactions.empty-witness-old-format
       - segwit.txid-and-wtxid
+      - transactions.wtxid-equals-txid
       - transactions.version-policy
   - id: timelocks
     title: Lock time and sequence
@@ -82,6 +84,8 @@ sections:
       - transactions.malleability-definition
       - cryptography.bip146-ecdsa-malleability
       - segwit.malleability-fix
+      - transactions.witness-malleated-check
+      - transactions.witness-unexpected
   - id: edge-cases
     title: Edge cases in the specifications
     depth: researcher

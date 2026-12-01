@@ -1,0 +1,27 @@
+id: 2026-12-01-evaluate-2437fe969f
+kind: review
+started:
+  time: 2026-12-01T01:17:41Z
+  height: 978266
+finished:
+  time: 2026-12-01T01:21:36Z
+  height: 978266
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 7 waiting claim(s): 4 published, 3 rejected, 0 held."
+read: []
+published:
+  - transactions.witness-malleated-check
+  - transactions.cpfp-more-block-space
+  - transactions.witness-unexpected
+  - transactions.wtxid-equals-txid
+revised: []
+rejected:
+  - statement: "(bitcoin-core-development: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(transactions: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise
+  - statement: "(transactions: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise
+gated: []
+open: []
+injections: []

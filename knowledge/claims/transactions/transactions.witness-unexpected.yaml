@@ -1,0 +1,61 @@
+id: transactions.witness-unexpected
+statement: When SegWit rules apply, Bitcoin Core's VerifyScript fails an input that carries witness
+  data but does not spend a witness program, with the error SCRIPT_ERR_WITNESS_UNEXPECTED, so
+  witness data cannot be attached to a legacy input, as of commit 1ea904d9.
+kind: trace
+topics:
+  - transactions
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.cpp, VerifyScript
+    url: https://github.com/bitcoin/bitcoin/blob/1ea904d983f8841c28cb8240c576e46ac2efe529/src/script/interpreter.cpp
+    locator: VerifyScript, end of the SCRIPT_VERIFY_WITNESS block
+    quote: if (!hadWitness && !witness->empty()) {
+    accessed: 2026-12-01
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 1ea904d983f8841c28cb8240c576e46ac2efe529
+    path: src/script/interpreter.cpp
+    text: return set_error(serror, SCRIPT_ERR_WITNESS_UNEXPECTED);
+    live: true
+first_seen:
+  time: 2026-12-01T01:21:36Z
+  height: 978266
+last_verified:
+  time: 2026-12-01T01:21:36Z
+  height: 978266
+  run: 2026-12-01-daily-transactions
+  method: quotes 1/1, code 1/1
+run: 2026-12-01-daily-transactions
+related:
+  - transactions.witness-malleated-check
+  - segwit.malleability-fix
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-01T01:17:41Z
+  batch: 2026-12-01-evaluate-2437fe969f
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-01T01:21:36Z
+      height: 978266
+    run: 2026-12-01-daily-transactions
+    change: created
