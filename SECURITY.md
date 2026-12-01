@@ -151,7 +151,7 @@ Gated claims publish without a person in the loop, so the evaluator fails closed
   and run the detector on every string argument. What the reader's model writes happens on the
   reader's side, under their model's terms.
 - **Minimal analytics.** Overlook's counter: no cookies, nothing stored in the browser, localhost
-  and automated browsers never counted.
+  and automated browsers never counted, and the owner's `/admin` left out.
 - **Reach counts, numbers only.** Use of the API, the MCP server, the export, `llms.txt`, the feeds
   and the proof files is counted per UTC day in one Redis hash (`core/src/reach.ts`,
   `web/proxy.ts`): the route family or the MCP tool's name, and a count. No address, user agent,
@@ -204,6 +204,11 @@ Gated claims publish without a person in the loop, so the evaluator fails closed
   signatures.
 - Secrets live in `.env` on the devbox (mode 600, gitignored) and as sensitive variables on Vercel.
   They are never printed, never passed on a command line, never committed.
+- The heartbeat URLs to the owner's Overlook (`OVERLOOK_BEAT_*`, devbox only) are secrets too:
+  holding one is enough to report that job healthy. No model role sees them (agent.ts passes only
+  PATH, HOME, LANG and the subscription token). A beat sends only that a job ran, or which steps
+  failed with the first error, one line of at most 200 characters with every secret value in the
+  environment cut out, withheld whole if `detectSecrets` still finds anything (`brain/src/beat.ts`).
 - The site's write endpoints (chain push, the queue's and the reports' pull and status, both under
   `QUEUE_PULL_TOKEN`) need bearer tokens compared
   in constant time (`sameSecret` in `web/lib/kv.ts`, over SHA-256 digests so lengths do not leak).

@@ -30,6 +30,7 @@ import type { Activity } from "@blocklore/core/feed";
 import { STALE_TOPIC_DAYS } from "@blocklore/core/loopreview";
 import { loadStore } from "@blocklore/core/node";
 import { readAtHead } from "./athead.ts";
+import { heartbeat } from "./beat.ts";
 import { bench } from "./bench.ts";
 import { refreshBipList, refreshBips } from "./bips.ts";
 import { refreshBolts } from "./bolts.ts";
@@ -436,12 +437,26 @@ export function endedLine(env: {
   return null;
 }
 
-/** `brain tick-ended <kind>`, the unit's ExecStopPost: records what the tick could not. */
-export function tickEnded(kind: string | undefined): number {
+/**
+ * Why a tick's unit ended without the tick telling Overlook itself, or null when it did: a tick
+ * that exits on its own always has (tick), so only one that never ran or that systemd stopped.
+ */
+export function unbeatenEnd(env: { SERVICE_RESULT?: string; EXIT_STATUS?: string }): string | null {
+  const line = endedLine(env);
+  if (line) return line.note;
+  const r = env.SERVICE_RESULT;
+  if (!r || r === "success" || r === "exit-code") return null;
+  return `stopped by systemd: ${r}${env.EXIT_STATUS ? ` (${env.EXIT_STATUS})` : ""}`;
+}
+
+/** `brain tick-ended <kind>`, the unit's ExecStopPost: records and reports what the tick could not. */
+export async function tickEnded(kind: string | undefined): Promise<number> {
   if (!TICKS.includes(kind as Tick))
     throw new Error(`usage: brain tick-ended <${TICKS.join(" | ")}>`);
   const line = endedLine(process.env);
   if (line) record(kind as Tick, line.step, false, line.ms, line.note);
+  const unbeaten = unbeatenEnd(process.env);
+  if (unbeaten) await heartbeat(kind as Tick, unbeaten);
   return 0;
 }
 
@@ -478,18 +493,37 @@ async function weeklyLab(): Promise<string> {
 export async function tick(kind: string | undefined, force = false): Promise<number> {
   if (!TICKS.includes(kind as Tick)) throw new Error(`usage: brain tick <${TICKS.join(" | ")}>`);
   const t = kind as Tick;
+  // However it ends, the tick tells the owner's Overlook how it went (beat.ts). One that never ran
+  // or that systemd stopped cannot, and tickEnded says so instead.
+  let failure: string | null = null;
+  try {
+    const r = await runTick(t, force);
+    failure = r.failure;
+    return r.code;
+  } catch (e) {
+    failure = `the tick stopped: ${e instanceof Error ? e.message : String(e)}`;
+    throw e;
+  } finally {
+    await heartbeat(t, failure);
+  }
+}
+
+/** One tick's steps, and why it failed (null when it did not). */
+async function runTick(t: Tick, force: boolean): Promise<{ code: number; failure: string | null }> {
   const skip = tickSkip(t, readSettings(), force);
   if (skip) {
     record(t, "skip", true, 0, skip);
-    return 0;
+    return { code: 0, failure: null };
   }
   // The steps commit and push main. A checkout on another branch (a session at work) is left alone.
   const branch = git("rev-parse", "--abbrev-ref", "HEAD");
   if (branch !== "main") {
-    record(t, "skip", true, 0, `the checkout is on ${branch}, not main`);
-    return 0;
+    const note = `the checkout is on ${branch}, not main`;
+    record(t, "skip", true, 0, note);
+    // Nothing ships while it stays so, which Overlook says until a tick runs on main again.
+    return { code: 0, failure: `skipped: ${note}` };
   }
-  let failed = 0;
+  const failed: { step: string; note: string }[] = [];
   let current = { step: "start", since: Date.now() };
   const unstop = recordStops(t, () => current);
   for (const [name, run] of steps(t)) {
@@ -503,11 +537,20 @@ export async function tick(kind: string | undefined, force = false): Promise<num
       record(t, name, true, Date.now() - started, typeof note === "string" ? note : "");
       stepEvent(name, typeof note === "string" ? note : "", before);
     } catch (e) {
-      failed++;
-      record(t, name, false, Date.now() - started, e instanceof Error ? e.message : String(e));
+      const note = e instanceof Error ? e.message : String(e);
+      failed.push({ step: name, note });
+      record(t, name, false, Date.now() - started, note);
     }
   }
   unstop();
   feedDone();
-  return failed ? 1 : 0;
+  return { code: failed.length ? 1 : 0, failure: stepFailure(failed) };
+}
+
+/** What a tick whose steps failed tells Overlook: how many, which, and the first one's error. */
+export function stepFailure(failed: readonly { step: string; note: string }[]): string | null {
+  const [first] = failed;
+  if (!first) return null;
+  const n = failed.length === 1 ? "1 step" : `${failed.length} steps`;
+  return `${n} failed (${failed.map((f) => f.step).join(", ")}): ${first.note}`;
 }

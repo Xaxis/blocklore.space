@@ -21,6 +21,7 @@
 //                                         the threats, and the threat map's CVE ids against NVD
 import path from "node:path";
 import { LAB_PROJECTS, type LabProject } from "@blocklore/core";
+import { heartbeat } from "../beat.ts";
 import { ROOT } from "../env.ts";
 import { commitAsOwner } from "../git.ts";
 import { recordStep, recordStops } from "../looplog.ts";
@@ -96,9 +97,11 @@ export function securityCommands(
       try {
         const note = await lab(opts);
         recordStep("weekly", "lab finished", true, Date.now() - started, note);
+        await heartbeat("lab", null);
         return 0;
       } catch (e) {
         recordStep("weekly", "lab finished", false, Date.now() - started, (e as Error).message);
+        await heartbeat("lab", `the lab failed: ${(e as Error).message}`);
         throw e;
       }
     },

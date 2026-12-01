@@ -19,7 +19,8 @@
 //   pnpm brain at-head [--no-commit] [--push]    every cited passage read again at its repository's head
 //   pnpm brain reports <pull [--all] | list | run [--limit N] [--no-commit] [--push]>   reader reports
 //   pnpm brain tick <hourly | daily | weekly | research> [--force]
-//   pnpm brain tick-ended <kind>          a tick unit's ExecStopPost: the line a tick could not write
+//   pnpm brain tick-ended <kind>          a tick unit's ExecStopPost: the line and the heartbeat a
+//                                         tick could not send itself (brain/src/beat.ts)
 //   pnpm brain usage                      model sessions today on the owner's Claude subscription
 //   pnpm brain daemon [--cycles N]        the admin's devbox side (ADMIN.md); systemd runs it
 //   pnpm brain session [--topic <slug>] [--focus "..."]   one research session, publish under the lock

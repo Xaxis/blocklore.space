@@ -152,7 +152,11 @@ core reads the clock or randomness; time comes in as an argument.
 The owner runs all of this from `/admin` on the site (ADMIN.md). The devbox takes no inbound
 connection: the daemon calls the site's `/api/control/sync` every few seconds with its state and
 takes back the owner's commands, each signed by the site under `CONTROL_KEY` and checked on the
-devbox. The owner's settings (`var/control/settings.json`) set the research schedule, model,
+devbox. The owner's Overlook watches the brain the same way, from outside: it reads the site's
+`/api/v1/brain`, whose `online` goes false once the daemon's copy is 5 minutes old, and each tick
+and the weekly lab call their own heartbeat URL when they end, saying they ran or which steps
+failed (`brain/src/beat.ts`; the tick unit's `tick-ended` reports a tick that never ran or that
+systemd stopped). Overlook alerts when a beat says failed or the beats stop. The owner's settings (`var/control/settings.json`) set the research schedule, model,
 per-session limits (every session runs on the owner's Claude subscription), focus and standing lessons; the research
 role's task carries the owner's notes in a section of their own, and its turns stream to the
 admin as they happen. The task also carries what the evaluator's code held back lately, rule by

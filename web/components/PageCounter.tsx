@@ -15,6 +15,8 @@ export function PageCounter({ site, host }: { site: string; host: string }) {
     s.src = "https://overlook.technology/s.js";
     s.async = true;
     s.dataset.site = site;
+    // The owner's console is not reading: its visits stay out of the counts.
+    s.dataset.exclude = "/admin,/admin/**";
     s.dataset.pageCounter = "";
     document.body.appendChild(s);
   }, [site, host]);
