@@ -1,0 +1,83 @@
+id: transactions.sighash-types
+statement: As of commit 1ea904d9, Bitcoin Core defines, besides the Taproot-only SIGHASH_DEFAULT
+  (0), three signature hash types, SIGHASH_ALL (1), SIGHASH_NONE (2) and SIGHASH_SINGLE (3), and a
+  separate SIGHASH_ANYONECANPAY flag (0x80), each kept in its own part of the hash type value
+  (SIGHASH_OUTPUT_MASK 3 and SIGHASH_INPUT_MASK 0x80).
+kind: definition
+topics:
+  - transactions
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.h, signature hash types
+    url: https://github.com/bitcoin/bitcoin/blob/1ea904d983f8841c28cb8240c576e46ac2efe529/src/script/interpreter.h
+    locator: enum "Signature hash types/flags", SIGHASH_ANYONECANPAY
+    quote: SIGHASH_ANYONECANPAY = 0x80,
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.h, signature hash masks
+    url: https://github.com/bitcoin/bitcoin/blob/1ea904d983f8841c28cb8240c576e46ac2efe529/src/script/interpreter.h
+    locator: enum "Signature hash types/flags", SIGHASH_INPUT_MASK
+    quote: SIGHASH_INPUT_MASK = 0x80,
+    accessed: 2026-12-01
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 1ea904d983f8841c28cb8240c576e46ac2efe529
+    path: src/script/interpreter.h
+    text: SIGHASH_SINGLE = 3,
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 1ea904d983f8841c28cb8240c576e46ac2efe529
+    path: src/script/interpreter.h
+    text: SIGHASH_ANYONECANPAY = 0x80,
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 1ea904d983f8841c28cb8240c576e46ac2efe529
+    path: src/script/interpreter.h
+    text: SIGHASH_OUTPUT_MASK = 3,
+    live: true
+first_seen:
+  time: 2026-12-01T01:17:38Z
+  height: 978266
+last_verified:
+  time: 2026-12-01T01:17:38Z
+  height: 978266
+  run: 2026-12-01-daily-transactions
+  method: quotes 2/2, code 3/3
+run: 2026-12-01-daily-transactions
+related:
+  - transactions.taproot-sighash-default
+  - transactions.bip143-digest
+  - script.op-checksig
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-01T01:14:26Z
+  batch: 2026-12-01-evaluate-95e4d36933
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-01T01:17:38Z
+      height: 978266
+    run: 2026-12-01-daily-transactions
+    change: created

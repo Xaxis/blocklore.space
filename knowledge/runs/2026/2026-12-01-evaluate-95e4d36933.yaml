@@ -1,0 +1,27 @@
+id: 2026-12-01-evaluate-95e4d36933
+kind: review
+started:
+  time: 2026-12-01T01:14:26Z
+  height: 978266
+finished:
+  time: 2026-12-01T01:17:38Z
+  height: 978266
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 6 published, 2 rejected, 0 held."
+read: []
+published:
+  - transactions.serialization-basic
+  - transactions.sequence-final
+  - transactions.version-policy
+  - transactions.sighash-types
+  - transactions.serialization-extended
+  - transactions.taproot-sighash-default
+revised: []
+rejected:
+  - statement: "(transactions: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(transactions: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

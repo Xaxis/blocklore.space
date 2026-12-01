@@ -1,0 +1,73 @@
+id: transactions.serialization-extended
+statement: In the extended transaction serialization documented in Bitcoin Core's
+  src/primitives/transaction.h, a zero dummy byte and a nonzero flags byte follow the version, and
+  when the lowest bit of the flags byte (value 1) is set the witness of every input is written after
+  the outputs and before nLockTime, as of commit 1ea904d9.
+kind: trace
+topics:
+  - transactions
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/primitives/transaction.h, serialization format comment
+    url: https://github.com/bitcoin/bitcoin/blob/1ea904d983f8841c28cb8240c576e46ac2efe529/src/primitives/transaction.h
+    locator: Comment above UnserializeTransaction, "Extended transaction serialization format"
+    quote: "Extended transaction serialization format: * - uint32_t version * - unsigned char dummy =
+      0x00 * - unsigned char flags (!= 0)"
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/primitives/transaction.h, serialization format comment
+    url: https://github.com/bitcoin/bitcoin/blob/1ea904d983f8841c28cb8240c576e46ac2efe529/src/primitives/transaction.h
+    locator: Comment above UnserializeTransaction, witness position
+    quote: "if (flags & 1): * - CScriptWitness scriptWitness; (deserialized into CTxIn) * - uint32_t
+      nLockTime"
+    accessed: 2026-12-01
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 1ea904d983f8841c28cb8240c576e46ac2efe529
+    path: src/primitives/transaction.h
+    text: unsigned char dummy = 0x00
+    live: true
+first_seen:
+  time: 2026-12-01T01:17:38Z
+  height: 978266
+last_verified:
+  time: 2026-12-01T01:17:38Z
+  height: 978266
+  run: 2026-12-01-daily-transactions
+  method: quotes 2/2, code 1/1
+run: 2026-12-01-daily-transactions
+related:
+  - segwit.bip144-p2p
+  - transactions.empty-witness-old-format
+  - transactions.serialization-basic
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-01T01:14:26Z
+  batch: 2026-12-01-evaluate-95e4d36933
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-01T01:17:38Z
+      height: 978266
+    run: 2026-12-01-daily-transactions
+    change: created

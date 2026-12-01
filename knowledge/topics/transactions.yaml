@@ -39,16 +39,20 @@ sections:
     title: Byte by byte
     depth: builder
     claims:
+      - transactions.serialization-basic
       - transactions.input-fields
       - utxo-model.outpoint
+      - transactions.serialization-extended
       - segwit.bip144-p2p
       - transactions.empty-witness-old-format
       - segwit.txid-and-wtxid
+      - transactions.version-policy
   - id: timelocks
     title: Lock time and sequence
     depth: builder
     claims:
       - transactions.locktime-threshold
+      - transactions.sequence-final
       - transactions.bip113-mtp
       - transactions.bip68-encoding
       - script.csv
@@ -57,6 +61,8 @@ sections:
     title: What a signature covers
     depth: builder
     claims:
+      - transactions.sighash-types
+      - transactions.taproot-sighash-default
       - segwit.bip143-sighash
       - transactions.bip143-digest
   - id: size-and-limits

@@ -1,0 +1,76 @@
+id: transactions.taproot-sighash-default
+statement: Under BIP 341, a Taproot signature that leaves out the hash type byte is 64 bytes long
+  and implies SIGHASH_DEFAULT (value 0x00). Bitcoin Core defines SIGHASH_DEFAULT for Taproot only,
+  and its code comment calls it equivalent to SIGHASH_ALL.
+kind: mechanism
+topics:
+  - transactions
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 341, Taproot, signature validation
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0341.mediawiki
+    locator: Specification, Taproot key path spending signature validation
+    quote: If omitted, the resulting signatures are 64 bytes, and a SIGHASH_DEFAULT mode is implied.
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.h, SIGHASH_DEFAULT
+    url: https://github.com/bitcoin/bitcoin/blob/1ea904d983f8841c28cb8240c576e46ac2efe529/src/script/interpreter.h
+    locator: enum "Signature hash types/flags", SIGHASH_DEFAULT
+    quote: SIGHASH_DEFAULT = 0, //!< Taproot only; implied when sighash byte is missing, and equivalent
+      to SIGHASH_ALL
+    accessed: 2026-12-01
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 1ea904d983f8841c28cb8240c576e46ac2efe529
+    path: src/script/interpreter.h
+    text: SIGHASH_DEFAULT = 0, //!< Taproot only; implied when sighash byte is missing, and equivalent
+      to SIGHASH_ALL
+    live: true
+  - type: bip.field
+    bip: 341
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-12-01T01:17:38Z
+  height: 978266
+last_verified:
+  time: 2026-12-01T01:17:38Z
+  height: 978266
+  run: 2026-12-01-daily-transactions
+  method: quotes 2/2, code 2/2
+run: 2026-12-01-daily-transactions
+related:
+  - transactions.sighash-types
+  - taproot.sighash-trace
+  - taproot.key-path-witness
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-01T01:14:26Z
+  batch: 2026-12-01-evaluate-95e4d36933
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-01T01:17:38Z
+      height: 978266
+    run: 2026-12-01-daily-transactions
+    change: created
