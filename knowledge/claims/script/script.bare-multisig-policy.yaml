@@ -1,0 +1,95 @@
+id: script.bare-multisig-policy
+statement: As relay policy, Bitcoin Core treats a bare multisig output (OP_CHECKMULTISIG directly in
+  the output script, not behind P2SH) as standard only with 1 to 3 public keys, and rejects such
+  outputs with reason "bare-multisig" when -permitbaremultisig is off; its default is on (as of
+  commit 5c4e837).
+kind: fact
+topics:
+  - script
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/policy/policy.cpp, IsStandard
+    url: https://github.com/bitcoin/bitcoin/blob/5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f/src/policy/policy.cpp
+    locator: IsStandard, TxoutType::MULTISIG
+    quote: // Support up to x-of-3 multisig txns as standard if (n < 1 || n > 3) return false;
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/policy/policy.cpp, IsStandardTx
+    url: https://github.com/bitcoin/bitcoin/blob/5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f/src/policy/policy.cpp
+    locator: IsStandardTx, output loop
+    quote: '} else if ((whichType == TxoutType::MULTISIG) && (!permit_bare_multisig)) { reason =
+      "bare-multisig";'
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/policy/policy.h, DEFAULT_PERMIT_BAREMULTISIG
+    url: https://github.com/bitcoin/bitcoin/blob/5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f/src/policy/policy.h
+    locator: DEFAULT_PERMIT_BAREMULTISIG
+    quote: inline constexpr bool DEFAULT_PERMIT_BAREMULTISIG{true};
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Developer Guide, Transactions
+    url: https://developer.bitcoin.org/devguide/transactions.html
+    locator: Non-Standard Transactions
+    quote: Bare (non-P2SH) multisig transactions which require more than 3 public keys are currently
+      non-standard.
+    accessed: 2026-12-01
+    supports: partial
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f
+    path: src/policy/policy.h
+    text: inline constexpr bool DEFAULT_PERMIT_BAREMULTISIG{true};
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f
+    path: src/policy/policy.cpp
+    text: reason = "bare-multisig";
+    live: true
+first_seen:
+  time: 2026-12-02T00:04:18Z
+  height: 978395
+last_verified:
+  time: 2026-12-02T00:04:18Z
+  height: 978395
+  run: 2026-12-01-daily-script
+  method: quotes 4/4, code 2/2
+run: 2026-12-01-daily-script
+related:
+  - script.holder-multisig
+  - script.multisig-max-keys
+  - script.standard-output-types
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2026-12-02T00:00:12Z
+  batch: 2026-12-02-evaluate-a73d7aac9e
+  checks:
+    - every quote and check confirmed again (quotes 4/4, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-02T00:04:18Z
+      height: 978395
+    run: 2026-12-01-daily-script
+    change: created

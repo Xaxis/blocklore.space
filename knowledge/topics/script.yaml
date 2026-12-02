@@ -14,6 +14,7 @@ sections:
     depth: curious
     claims:
       - script.what-it-is
+      - script.curious-conditions
       - script.all-must-succeed
   - id: addresses
     title: What addresses lock with
@@ -27,6 +28,8 @@ sections:
     title: Shared keys and time locks
     depth: holder
     claims:
+      - script.holder-multisig
+      - script.holder-p2sh-redeemer
       - taproot.multisig-looks-single
       - script.holder-timelock
   - id: language
@@ -47,6 +50,7 @@ sections:
       - script.segwit-v0-programs
       - script.p2tr
       - script.p2tr-spend-paths
+      - script.bare-multisig-policy
   - id: timelocks
     title: Timelock opcodes
     depth: builder
@@ -57,6 +61,8 @@ sections:
     title: Resource limits
     depth: builder
     claims:
+      - script.legacy-size-and-op-limits
+      - script.element-and-stack-limits
       - script.block-sigops
       - script.policy-script-sizes
       - script.policy-sigops
@@ -73,6 +79,7 @@ sections:
     title: History
     depth: researcher
     claims:
+      - script.disabled-opcodes-2010
       - script.disabled-opcodes-reason
       - script.p2sh-activation
   - id: proposals

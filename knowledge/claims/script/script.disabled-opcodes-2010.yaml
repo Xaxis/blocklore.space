@@ -1,0 +1,79 @@
+id: script.disabled-opcodes-2010
+statement: A commit to Bitcoin's source dated 15 August 2010, titled "misc changes", made scripts
+  fail when they contain any of 15 listed opcodes, among them OP_CAT, OP_SUBSTR, OP_MUL and
+  OP_LSHIFT.
+kind: event
+topics:
+  - script
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin script.cpp at commit 4bd188c ("misc changes"), EvalScript
+    url: https://github.com/bitcoin/bitcoin/blob/4bd188c4383d6e614e18f79dc337fbabe8464c82/script.cpp
+    locator: EvalScript, disabled opcodes check
+    quote: if (opcode == OP_CAT || opcode == OP_SUBSTR || opcode == OP_LEFT ||
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: commit
+    title: Bitcoin commit 4bd188c, "misc changes"
+    url: https://github.com/bitcoin/bitcoin/commit/4bd188c4383d6e614e18f79dc337fbabe8464c82
+    locator: Commit message and author date (2010-08-15T21:05:16Z)
+    quote: misc changes
+    published: 2010-08-15
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 10 April 2026, BIPs
+    url: https://bitcoinops.org/en/newsletters/2026/04/10/#bips-2118
+    locator: Notable code and documentation changes, BIPs
+    quote: BIP441 describes a new tapscript version that restores opcodes disabled in 2010 such as OP_CAT
+    accessed: 2026-12-01
+    supports: partial
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 4bd188c4383d6e614e18f79dc337fbabe8464c82
+    path: script.cpp
+    text: opcode == OP_LSHIFT ||
+first_seen:
+  time: 2026-12-02T00:04:18Z
+  height: 978395
+last_verified:
+  time: 2026-12-02T00:04:18Z
+  height: 978395
+  run: 2026-12-01-daily-script
+  method: quotes 3/3, code 1/1
+run: 2026-12-01-daily-script
+related:
+  - script.disabled-opcodes-core
+  - script.disabled-opcodes-reason
+  - covenants.cat-history
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: OP_CAT"
+    - "contested topic: script"
+  at: 2026-12-02T00:00:12Z
+  batch: 2026-12-02-evaluate-a73d7aac9e
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-02T00:04:18Z
+      height: 978395
+    run: 2026-12-01-daily-script
+    change: created

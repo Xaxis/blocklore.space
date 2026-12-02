@@ -1,0 +1,64 @@
+id: script.holder-p2sh-redeemer
+statement: BIP 16 pay-to-script-hash (P2SH) lets a sender pay to a fixed-length 20-byte hash of a
+  script, so the receiver, not the sender, supplies the conditions for spending; BIP 16 states this
+  lets a sender fund any arbitrary transaction, however complicated.
+kind: mechanism
+topics:
+  - script
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 16, Pay to Script Hash
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0016.mediawiki
+    locator: Motivation
+    quote: The purpose of pay-to-script-hash is to move the responsibility for supplying the conditions
+      to redeem a transaction from the sender of the funds to the redeemer.
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 16, Pay to Script Hash
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0016.mediawiki
+    locator: Motivation
+    quote: allowing a sender to fund any arbitrary transaction, no matter how complicated, using a
+      fixed-length 20-byte hash
+    accessed: 2026-12-01
+    supports: direct
+first_seen:
+  time: 2026-12-02T00:04:18Z
+  height: 978395
+last_verified:
+  time: 2026-12-02T00:04:18Z
+  height: 978395
+  run: 2026-12-01-daily-script
+  method: quotes 2/2
+run: 2026-12-01-daily-script
+related:
+  - script.p2sh
+  - script.address-3-p2sh
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2026-12-02T00:00:12Z
+  batch: 2026-12-02-evaluate-a73d7aac9e
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-02T00:04:18Z
+      height: 978395
+    run: 2026-12-01-daily-script
+    change: created

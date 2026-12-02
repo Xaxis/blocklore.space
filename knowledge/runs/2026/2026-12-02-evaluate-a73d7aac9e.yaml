@@ -1,0 +1,26 @@
+id: 2026-12-02-evaluate-a73d7aac9e
+kind: review
+started:
+  time: 2026-12-02T00:00:12Z
+  height: 978395
+finished:
+  time: 2026-12-02T00:04:18Z
+  height: 978395
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 7 published, 1 rejected, 0 held."
+read: []
+published:
+  - script.holder-p2sh-redeemer
+  - script.element-and-stack-limits
+  - script.curious-conditions
+  - script.disabled-opcodes-2010
+  - script.bare-multisig-policy
+  - script.legacy-size-and-op-limits
+  - script.holder-multisig
+revised: []
+rejected:
+  - statement: "(script: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

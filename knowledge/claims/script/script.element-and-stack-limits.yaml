@@ -1,0 +1,104 @@
+id: script.element-and-stack-limits
+statement: Under consensus, Bitcoin Core's EvalScript fails a script that pushes a value larger than
+  520 bytes (MAX_SCRIPT_ELEMENT_SIZE, error SCRIPT_ERR_PUSH_SIZE) or whose main stack and altstack
+  together hold more than 1,000 values (MAX_STACK_SIZE, error SCRIPT_ERR_STACK_SIZE), as of commit
+  5c4e837.
+kind: fact
+topics:
+  - script
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.cpp, EvalScript, push size check
+    url: https://github.com/bitcoin/bitcoin/blob/5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f/src/script/interpreter.cpp
+    locator: EvalScript, main loop, after reading each instruction
+    quote: if (vchPushValue.size() > MAX_SCRIPT_ELEMENT_SIZE) return set_error(serror,
+      SCRIPT_ERR_PUSH_SIZE);
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.cpp, EvalScript, stack size check
+    url: https://github.com/bitcoin/bitcoin/blob/5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f/src/script/interpreter.cpp
+    locator: EvalScript, main loop, size limits
+    quote: if (stack.size() + altstack.size() > MAX_STACK_SIZE) return set_error(serror,
+      SCRIPT_ERR_STACK_SIZE);
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/script.h, MAX_SCRIPT_ELEMENT_SIZE
+    url: https://github.com/bitcoin/bitcoin/blob/5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f/src/script/script.h
+    locator: MAX_SCRIPT_ELEMENT_SIZE
+    quote: inline constexpr unsigned int MAX_SCRIPT_ELEMENT_SIZE = 520;
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/script.h, MAX_STACK_SIZE
+    url: https://github.com/bitcoin/bitcoin/blob/5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f/src/script/script.h
+    locator: MAX_STACK_SIZE
+    quote: inline constexpr int MAX_STACK_SIZE = 1000;
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 342, Validation of Taproot Scripts
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0342.mediawiki
+    locator: Specification, Resource limits
+    quote: The existing limit of maximum 520 bytes per stack element remains, both in the initial stack
+      and in push opcodes.
+    accessed: 2026-12-01
+    supports: partial
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f
+    path: src/script/script.h
+    text: inline constexpr unsigned int MAX_SCRIPT_ELEMENT_SIZE = 520;
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f
+    path: src/script/script.h
+    text: inline constexpr int MAX_STACK_SIZE = 1000;
+    live: true
+first_seen:
+  time: 2026-12-02T00:04:18Z
+  height: 978395
+last_verified:
+  time: 2026-12-02T00:04:18Z
+  height: 978395
+  run: 2026-12-01-daily-script
+  method: quotes 5/5, code 2/2
+run: 2026-12-01-daily-script
+related:
+  - script.legacy-size-and-op-limits
+  - script.tapscript-limits
+  - script.p2sh-520-p2wsh-10000
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2026-12-02T00:00:12Z
+  batch: 2026-12-02-evaluate-a73d7aac9e
+  checks:
+    - every quote and check confirmed again (quotes 5/5, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-02T00:04:18Z
+      height: 978395
+    run: 2026-12-01-daily-script
+    change: created

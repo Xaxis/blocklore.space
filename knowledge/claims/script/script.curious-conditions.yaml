@@ -1,0 +1,63 @@
+id: script.curious-conditions
+statement: "Bitcoin's locking programs can set conditions beyond a single signature: a
+  multisignature program needs a minimum number of signatures from a list of keys, and a timelock
+  program keeps the coins unspendable until a chosen point in the future."
+kind: mechanism
+topics:
+  - script
+depth: curious
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Bitcoin Developer Guide, Transactions
+    url: https://developer.bitcoin.org/devguide/transactions.html
+    locator: Standard Transactions, Multisig
+    quote: In multisig pubkey scripts, called m-of-n, m is the minimum number of signatures which must
+      match a public key
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 65, OP_CHECKLOCKTIMEVERIFY
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0065.mediawiki
+    locator: Abstract
+    quote: allows a transaction output to be made unspendable until some point in the future.
+    accessed: 2026-12-01
+    supports: direct
+first_seen:
+  time: 2026-12-02T00:04:18Z
+  height: 978395
+last_verified:
+  time: 2026-12-02T00:04:18Z
+  height: 978395
+  run: 2026-12-01-daily-script
+  method: quotes 2/2
+run: 2026-12-01-daily-script
+related:
+  - script.holder-multisig
+  - script.holder-timelock
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2026-12-02T00:00:12Z
+  batch: 2026-12-02-evaluate-a73d7aac9e
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-02T00:04:18Z
+      height: 978395
+    run: 2026-12-01-daily-script
+    change: created
