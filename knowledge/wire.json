@@ -1,6 +1,20 @@
 {
- "updated": "2026-12-02T16:04:51Z",
+ "updated": "2026-12-02T17:03:51Z",
  "items": [
+  {
+   "source": "core",
+   "title": "Merge bitcoin/bitcoin#36996: fuzz: fix timelock range in miniscript_smart",
+   "url": "https://github.com/bitcoin/bitcoin/commit/8e5a5a25dad4744219c579589231feff3f0b6d47",
+   "published": "2026-12-02T16:51:48Z",
+   "tier": "T1"
+  },
+  {
+   "source": "delving",
+   "title": "Stratum Local: A Binary Local Mining Protocol for Home Miners and LANs",
+   "url": "https://delvingbitcoin.org/t/stratum-local-a-binary-local-mining-protocol-for-home-miners-and-lans/3146/2",
+   "published": "2026-12-02T16:20:10Z",
+   "tier": "T1"
+  },
   {
    "source": "delving",
    "title": "Exnode: a Bitcoin Full Node in Elixir/OTP",
@@ -118,13 +132,6 @@
    "title": "guix: backport oscrypto PBKDF2 timing fix",
    "url": "https://github.com/bitcoin/bitcoin/commit/1575462b22b8584a49103eee7ad5a7ccf3289c4b",
    "published": "2026-12-01T15:55:31Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "Stratum Local: A Binary Local Mining Protocol for Home Miners and LANs",
-   "url": "https://delvingbitcoin.org/t/stratum-local-a-binary-local-mining-protocol-for-home-miners-and-lans/3146/1",
-   "published": "2026-12-01T15:29:16Z",
    "tier": "T1"
   },
   {
@@ -552,13 +559,6 @@
    "title": "A STARK proof of Bitcoin's UTXO set at block 972,500, with circuits proven in Lean",
    "url": "https://delvingbitcoin.org/t/a-stark-proof-of-bitcoins-utxo-set-at-block-972-500-with-circuits-proven-in-lean/3070/7",
    "published": "2026-11-24T04:19:47Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "Checking transaction inclusion against an untrusted explorer API: how much proof of work is enough?",
-   "url": "https://delvingbitcoin.org/t/checking-transaction-inclusion-against-an-untrusted-explorer-api-how-much-proof-of-work-is-enough/3113/1",
-   "published": "2026-11-24T02:04:40Z",
    "tier": "T1"
   }
  ]
