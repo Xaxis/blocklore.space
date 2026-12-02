@@ -3,7 +3,8 @@
 blocklore.space: the current, cited, verifiable state of Bitcoin knowledge. The store is
 `knowledge/` (YAML claims in git), the brain is `brain/` (deterministic machinery plus Claude Code
 roles on the devbox), the site is `web/` (Next.js on Vercel). Read ARCHITECTURE.md first, then
-CLAIMS.md, EDITORIAL.md and SECURITY.md before touching their areas. BACKLOG.md says what is next.
+CLAIMS.md, EDITORIAL.md and SECURITY.md before touching their areas. BACKLOG.md says what is next,
+HANDOFF.md where things stand.
 
 ## Rules that shape every change
 
