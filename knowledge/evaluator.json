@@ -1,7 +1,7 @@
 {
  "updated": {
-  "time": "2026-12-02T01:18:43Z",
-  "height": 978403
+  "time": "2026-12-03T00:00:23Z",
+  "height": 978541
  },
  "threshold": 0.9,
  "window": 20,
@@ -119,12 +119,20 @@
    "rejected": 1,
    "canaries": 2,
    "caught": 2
+  },
+  {
+   "day": "2026-12-03",
+   "published": 0,
+   "held": 8,
+   "rejected": 0,
+   "canaries": 0,
+   "caught": 0
   }
  ],
  "stopped": [
   {
    "check": "first verifier",
-   "n": 178
+   "n": 186
   },
   {
    "check": "second verifier",

@@ -1,0 +1,21 @@
+id: 2026-12-03-evaluate-60ae92ddaa
+kind: review
+started:
+  time: 2026-12-03T00:00:14Z
+  height: 978541
+finished:
+  time: 2026-12-03T00:00:23Z
+  height: 978541
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 0 published, 0 rejected, 8 held."
+read: []
+published: []
+revised: []
+rejected: []
+gated:
+  - topic: script
+    count: 8
+    reasons:
+      - held at first verifier (opus)
+open: []
+injections: []
