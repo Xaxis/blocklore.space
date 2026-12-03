@@ -1,0 +1,21 @@
+id: 2026-12-03-evaluate-df18a7dbc0
+kind: review
+started:
+  time: 2026-12-03T01:01:41Z
+  height: 978550
+finished:
+  time: 2026-12-03T01:01:49Z
+  height: 978550
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 1 waiting claim(s): 0 published, 0 rejected, 1 held."
+read: []
+published: []
+revised: []
+rejected: []
+gated:
+  - topic: script
+    count: 1
+    reasons:
+      - held at first verifier (opus)
+open: []
+injections: []
