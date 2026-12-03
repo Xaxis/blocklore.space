@@ -1,6 +1,13 @@
 {
- "updated": "2026-12-03T18:01:14Z",
+ "updated": "2026-12-03T19:00:21Z",
  "items": [
+  {
+   "source": "bips",
+   "title": "Merge pull request #2232 from jeanpablojp/bip360-spend-vectors",
+   "url": "https://github.com/bitcoin/bips/commit/78255e0eb44953ad8d2541b87e0e492a10b63e09",
+   "published": "2026-12-03T18:45:06Z",
+   "tier": "T1"
+  },
   {
    "source": "delving",
    "title": "Node Attestation Protocol",
@@ -13,6 +20,13 @@
    "title": "Merge bitcoin/bitcoin#37045: lint: Fix check-doc.py with spaces in paths",
    "url": "https://github.com/bitcoin/bitcoin/commit/2f3f6397bb92beccaccce16742f0574d1617fb3e",
    "published": "2026-12-03T15:58:21Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bips",
+   "title": "bip360: add spend-path test vectors",
+   "url": "https://github.com/bitcoin/bips/commit/acd33b48908c6f9795e17de026acc1dd1690c4d4",
+   "published": "2026-12-03T14:44:43Z",
    "tier": "T1"
   },
   {
@@ -545,20 +559,6 @@
    "title": "Merge bitcoin/bitcoin#34193: wallet: make migration more robust against failures",
    "url": "https://github.com/bitcoin/bitcoin/commit/0e8f70a86314bc73539b110d947c41d40c4886fc",
    "published": "2026-11-25T20:38:26Z",
-   "tier": "T1"
-  },
-  {
-   "source": "core",
-   "title": "Merge bitcoin/bitcoin#35765: depends: keep local source archives in WORK_PATH",
-   "url": "https://github.com/bitcoin/bitcoin/commit/98687dd5ba7f4e556fe80dc9d98c685e8ea7d0c4",
-   "published": "2026-11-25T20:29:50Z",
-   "tier": "T1"
-  },
-  {
-   "source": "core",
-   "title": "Merge bitcoin/bitcoin#36958: test: drop `jinja2` dependency from `combine_logs.py`",
-   "url": "https://github.com/bitcoin/bitcoin/commit/b19f0dafe61a67f0dc6ac00614297847b095e4e0",
-   "published": "2026-11-25T20:07:47Z",
    "tier": "T1"
   }
  ]
