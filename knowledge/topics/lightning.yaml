@@ -4,7 +4,9 @@ lede: lightning.what-it-is
 group: layers
 contested: false
 safety: false
-related: []
+related:
+  - segwit
+  - fees-and-mempool
 sections:
   - id: what-it-is
     title: What it is
@@ -46,12 +48,17 @@ sections:
     depth: builder
     claims:
       - lightning.bolts-specification
+      - segwit.enables-lightning
+      - lightning.transport-encryption
       - lightning.funding-output
+      - segwit.lightning-funding-p2wsh
+      - lightning.dual-funding
       - lightning.commitment-revocation
       - lightning.to-self-delay
       - lightning.htlc
       - lightning.cltv-expiry-delta
       - lightning.onion-routing
+      - lightning.route-blinding
       - lightning.gossip
       - lightning.anchor-outputs
       - lightning.offers
@@ -61,6 +68,7 @@ sections:
     depth: builder
     claims:
       - lightning.replacement-cycling
+      - fees-and-mempool.pinning
       - lightning.replacement-cycling-forwarding-only
       - lightning.replacement-cycling-loss
       - lightning.replacement-cycling-disclosure
@@ -76,17 +84,30 @@ sections:
       - lightning.channel-jamming
       - lightning.htlc-slot-limit
       - lightning.jamming-eclair-lowest-capacity
+      - lightning.jamming-unconditional-fees-reputation
       - lightning.jamming-htlc-endorsement
+      - lightning.jamming-hybrid-bidirectional
       - lightning.jamming-eclair-reputation
+      - lightning.jamming-hybrid-good-enough
       - lightning.jamming-eclair-max-cltv
       - lightning.jamming-lnd-local-reputation
       - lightning.jamming-open-problem
+  - id: liquidity
+    title: Liquidity
+    depth: researcher
+    claims:
+      - lightning.liquidity-ads
   - id: recent-spec-work
     title: Recent spec work
     depth: researcher
     claims:
+      - lightning.route-blinding-merged
+      - lightning.dual-funding-merged
+      - lightning.quiescence-merged
       - lightning.bolt12-merged
       - lightning.splicing
       - lightning.splicing-merged
+      - lightning.attribution-data-merged
       - lightning.zero-fee-commitments
+      - fees-and-mempool.truc-rules
       - lightning.simple-taproot-channels

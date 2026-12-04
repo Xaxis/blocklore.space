@@ -1,0 +1,51 @@
+id: lightning.jamming-hybrid-bidirectional
+statement: "In attack testing of the hybrid channel jamming mitigation (HTLC endorsement plus a
+  small upfront fee), reported by Bitcoin Optech on 27 September 2024, one attack succeeded: a sink
+  attack that lowers the reputation of a target node's peers. Bidirectional reputation was added to
+  the mitigation in response."
+kind: event
+topics:
+  - lightning
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter of 27 September 2024
+    url: https://bitcoinops.org/en/newsletters/2024/09/27/#hybrid-jamming-mitigation-testing-and-changes
+    locator: News, Hybrid jamming mitigation testing and changes
+    quote: To address the attack, Kirk-Cohen and Shikhelman introduced bidirectional reputation to the
+      way HTLC endorsement is
+    published: 2024-09-27
+    accessed: 2026-12-04
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter of 27 September 2024
+    url: https://bitcoinops.org/en/newsletters/2024/09/27/#hybrid-jamming-mitigation-testing-and-changes
+    locator: News, Hybrid jamming mitigation testing and changes
+    quote: "One attack was successful: a sink attack that"
+    published: 2024-09-27
+    accessed: 2026-12-04
+    supports: direct
+first_seen:
+  time: 2026-12-04T02:19:04Z
+  height: 978693
+last_verified:
+  time: 2026-12-04T02:19:04Z
+  height: 978693
+  run: 2026-12-04-daily-lightning
+  method: quotes 2/2
+run: 2026-12-04-daily-lightning
+related:
+  - lightning.jamming-unconditional-fees-reputation
+  - lightning.jamming-hybrid-good-enough
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-04T02:19:04Z
+      height: 978693
+    run: 2026-12-04-daily-lightning
+    change: created

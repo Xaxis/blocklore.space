@@ -1,0 +1,51 @@
+id: lightning.dual-funding-merged
+statement: "Dual funding and the interactive transaction construction protocol were added to the
+  Lightning specification when BOLTs pull request #851 (feature 28/29) was merged on 13 February
+  2024. Bitcoin Optech reported the change in its newsletter of 21 February 2024."
+kind: event
+topics:
+  - lightning
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: pr
+    title: "BOLTs PR #851: interactive-tx: Add dual-funding flow, using the interactive tx protocol
+      (feature 28/29)"
+    url: https://github.com/lightning/bolts/pull/851
+    locator: Pull request description; merged 2024-02-13T17:55:23Z
+    quote: This commit adds the interactive transaction construction protocol, as well as the first
+      practical example of using it
+    published: 2024-02-13
+    accessed: 2026-12-04
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter of 21 February 2024
+    url: https://bitcoinops.org/en/newsletters/2024/02/21/#bolts-851
+    locator: Notable code and documentation changes, BOLTs
+    quote: adds support for dual funding to the LN specification
+    published: 2024-02-21
+    accessed: 2026-12-04
+    supports: direct
+first_seen:
+  time: 2026-12-04T02:19:04Z
+  height: 978693
+last_verified:
+  time: 2026-12-04T02:19:04Z
+  height: 978693
+  run: 2026-12-04-daily-lightning
+  method: quotes 2/2
+run: 2026-12-04-daily-lightning
+related:
+  - lightning.dual-funding
+  - lightning.splicing-merged
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-04T02:19:04Z
+      height: 978693
+    run: 2026-12-04-daily-lightning
+    change: created

@@ -1,0 +1,50 @@
+id: lightning.jamming-hybrid-good-enough
+statement: A Delving Bitcoin post of 17 October 2025, reporting simulation results for an updated
+  reputation algorithm against Lightning channel jamming, said its authors think the mitigation "has
+  reached the stage where it is good enough". Bitcoin Optech reported that, in the updated design,
+  reputation is tracked for outgoing channels and resources are limited on incoming channels.
+kind: event
+topics:
+  - lightning
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: delving
+    title: "Delving Bitcoin: Outgoing reputation simulation results and updates, post #1"
+    url: https://delvingbitcoin.org/t/outgoing-reputation-simulation-results-and-updates/2069/1
+    locator: Post
+    quote: We think that this mitigation has reached the stage where it is good enough
+    published: 2025-10-17
+    accessed: 2026-12-04
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter of 24 October 2025
+    url: https://bitcoinops.org/en/newsletters/2025/10/24/#channel-jamming-mitigation-simulation-results-and-updates
+    locator: News, Channel jamming mitigation simulation results and updates
+    quote: reputation is tracked for outgoing channels, and resources are limited on incoming channels
+    published: 2025-10-24
+    accessed: 2026-12-04
+    supports: direct
+first_seen:
+  time: 2026-12-04T02:19:04Z
+  height: 978693
+last_verified:
+  time: 2026-12-04T02:19:04Z
+  height: 978693
+  run: 2026-12-04-daily-lightning
+  method: quotes 2/2
+run: 2026-12-04-daily-lightning
+related:
+  - lightning.jamming-hybrid-bidirectional
+  - lightning.jamming-open-problem
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-04T02:19:04Z
+      height: 978693
+    run: 2026-12-04-daily-lightning
+    change: created

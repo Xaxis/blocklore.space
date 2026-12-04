@@ -1,0 +1,44 @@
+id: 2026-12-04-daily-lightning
+kind: daily
+started:
+  time: 2026-12-04T02:08:13Z
+  height: 978691
+finished:
+  time: 2026-12-04T02:19:04Z
+  height: 978693
+agent: Claude Code headless, research role and verifier role (opus)
+summary: The notes of this run are withheld while the owner reviews part of it.
+read: []
+published:
+  - lightning.attribution-data-merged
+  - lightning.dual-funding-merged
+  - lightning.dual-funding
+  - lightning.jamming-hybrid-bidirectional
+  - lightning.jamming-hybrid-good-enough
+  - lightning.jamming-unconditional-fees-reputation
+  - lightning.liquidity-ads
+  - lightning.quiescence-merged
+  - lightning.route-blinding-merged
+  - lightning.route-blinding
+  - lightning.transport-encryption
+revised: []
+rejected:
+  - statement: Public Lightning network capacity and channel counts as of late 2026.
+    reason: "research: Only T3 and aggregator pages were found, their figures conflict (about 3,200 to
+      4,900 BTC in 2026), and the live explorer pages would not keep a quote stable."
+  - statement: CircuitBreaker partly mitigates channel jamming without protocol changes (Optech, 14
+      December 2022).
+    reason: "research: The old layout listed lightning.jamming-circuitbreaker but no published file
+      exists, which suggests it was withdrawn; not redrafted without knowing why."
+  - statement: Later Core Lightning 2026 fixes (26.06.6, 26.06.8) for funding-related bugs.
+    reason: "research: Found only in media and social sources this run; no primary advisory fetched."
+  - statement: Core Lightning's SECURITY.md implies fixes reach only the last two releases.
+    reason: "research: The policy does not say that; dropped the inference and kept the policy's own
+      words."
+gated:
+  - topic: lightning
+    count: 1
+    reasons:
+      - a security subject in its sources' own words
+open: []
+injections: []

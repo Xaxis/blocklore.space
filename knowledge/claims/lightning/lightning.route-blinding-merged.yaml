@@ -1,0 +1,50 @@
+id: lightning.route-blinding-merged
+statement: 'Route blinding was added to the Lightning specification when BOLTs pull request #765,
+  "Route Blinding (Feature 24/25)", was merged on 28 March 2023. Bitcoin Optech reported the merge
+  in its newsletter of 5 April 2023.'
+kind: event
+topics:
+  - lightning
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: pr
+    title: "BOLTs PR #765: Route Blinding (Feature 24/25)"
+    url: https://github.com/lightning/bolts/pull/765
+    locator: Pull request description; merged 2023-03-28T06:44:15Z
+    quote: Route blinding allows a recipient to provide a blinded route to potential payers.
+    published: 2023-03-28
+    accessed: 2026-12-04
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter of 5 April 2023
+    url: https://bitcoinops.org/en/newsletters/2023/04/05/#bolts-765
+    locator: Notable code and documentation changes, BOLTs
+    quote: allows a node to receive a payment or onion message without revealing its node identifier to
+      the spender or sender
+    published: 2023-04-05
+    accessed: 2026-12-04
+    supports: direct
+first_seen:
+  time: 2026-12-04T02:19:04Z
+  height: 978693
+last_verified:
+  time: 2026-12-04T02:19:04Z
+  height: 978693
+  run: 2026-12-04-daily-lightning
+  method: quotes 2/2
+run: 2026-12-04-daily-lightning
+related:
+  - lightning.route-blinding
+  - lightning.bolt12-merged
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-04T02:19:04Z
+      height: 978693
+    run: 2026-12-04-daily-lightning
+    change: created
