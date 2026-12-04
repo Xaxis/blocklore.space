@@ -4,7 +4,7 @@ layer: layers
 status: open
 topic: lightning
 claims: [lightning.channel-jamming, lightning.htlc-slot-limit, lightning.jamming-open-problem]
-mitigations: []
+mitigations: [lightning.jamming-eclair-lowest-capacity, lightning.jamming-eclair-max-cltv, lightning.jamming-htlc-endorsement, lightning.jamming-unconditional-fees-reputation, lightning.jamming-hybrid-bidirectional, lightning.jamming-hybrid-good-enough]
 history:
   - ref: "Optech: channel jamming"
     url: https://bitcoinops.org/en/topics/channel-jamming-attacks/

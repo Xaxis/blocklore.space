@@ -3,8 +3,8 @@ title: "Replacement cycling: pushing a channel's transaction out of mempools"
 layer: layers
 status: watching
 topic: lightning
-claims: []
-mitigations: []
+claims: [lightning.replacement-cycling, lightning.replacement-cycling-forwarding-only, lightning.replacement-cycling-loss, lightning.replacement-cycling-disclosure]
+mitigations: [lightning.replacement-cycling-fixed-releases, lightning.replacement-cycling-rebroadcast, lightning.replacement-cycling-mempool-monitoring, lightning.replacement-cycling-cltv-delta, lightning.replacement-cycling-lnd-sweeper]
 history:
   - ref: "bitcoin-dev disclosure"
     url: https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2023-October/022032.html
