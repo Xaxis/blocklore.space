@@ -1,0 +1,85 @@
+id: script.multisig-max-keys
+statement: Bitcoin Core's script interpreter fails an OP_CHECKMULTISIG whose key count is negative
+  or above 20 (MAX_PUBKEYS_PER_MULTISIG, error SCRIPT_ERR_PUBKEY_COUNT) and adds the key count to
+  the script's count of non-push operations, which may not exceed 201 (as of commit 5c4e837).
+kind: fact
+topics:
+  - script
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/script.h, MAX_PUBKEYS_PER_MULTISIG
+    url: https://github.com/bitcoin/bitcoin/blob/5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f/src/script/script.h
+    locator: MAX_PUBKEYS_PER_MULTISIG
+    quote: inline constexpr int MAX_PUBKEYS_PER_MULTISIG = 20;
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.cpp, EvalScript, case OP_CHECKMULTISIG
+    url: https://github.com/bitcoin/bitcoin/blob/5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f/src/script/interpreter.cpp
+    locator: EvalScript, case OP_CHECKMULTISIG, key count check
+    quote: if (nKeysCount < 0 || nKeysCount > MAX_PUBKEYS_PER_MULTISIG) return set_error(serror,
+      SCRIPT_ERR_PUBKEY_COUNT); nOpCount += nKeysCount; if (nOpCount > MAX_OPS_PER_SCRIPT)
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/script.h, MAX_OPS_PER_SCRIPT
+    url: https://github.com/bitcoin/bitcoin/blob/5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f/src/script/script.h
+    locator: MAX_OPS_PER_SCRIPT
+    quote: inline constexpr int MAX_OPS_PER_SCRIPT = 201;
+    accessed: 2026-12-01
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f
+    path: src/script/script.h
+    text: inline constexpr int MAX_PUBKEYS_PER_MULTISIG = 20;
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f
+    path: src/script/interpreter.cpp
+    text: nOpCount += nKeysCount;
+    live: true
+first_seen:
+  time: 2026-12-04T00:03:36Z
+  height: 978677
+last_verified:
+  time: 2026-12-04T00:03:36Z
+  height: 978677
+  run: 2026-12-01-daily-script
+  method: quotes 3/3, code 2/2
+run: 2026-12-01-daily-script
+related:
+  - script.holder-multisig
+  - script.legacy-size-and-op-limits
+  - script.multi-a-max-keys
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2026-12-04T00:00:04Z
+  batch: 2026-12-04-evaluate-42ec51c4e6
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-04T00:03:36Z
+      height: 978677
+    run: 2026-12-01-daily-script
+    change: created

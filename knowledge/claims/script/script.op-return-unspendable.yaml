@@ -1,0 +1,104 @@
+id: script.op-return-unspendable
+statement: "An output script that begins with OP_RETURN (0x6a) can never be spent: Bitcoin Core's
+  interpreter fails with SCRIPT_ERR_OP_RETURN when it executes that opcode, and
+  CScript::IsUnspendable treats such scripts as guaranteed to fail, which its comment says lets
+  these outputs be pruned (as of commit 5c4e837)."
+kind: mechanism
+topics:
+  - script
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/script.h, CScript::IsUnspendable
+    url: https://github.com/bitcoin/bitcoin/blob/5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f/src/script/script.h
+    locator: CScript::IsUnspendable, doc comment
+    quote: Returns whether the script is guaranteed to fail at execution,
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/script.h, CScript::IsUnspendable
+    url: https://github.com/bitcoin/bitcoin/blob/5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f/src/script/script.h
+    locator: CScript::IsUnspendable, doc comment, second line
+    quote: regardless of the initial stack. This allows outputs to be pruned
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/script.h, CScript::IsUnspendable
+    url: https://github.com/bitcoin/bitcoin/blob/5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f/src/script/script.h
+    locator: CScript::IsUnspendable, body
+    quote: return (size() > 0 && *begin() == OP_RETURN) || (size() > MAX_SCRIPT_SIZE);
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.cpp, EvalScript, case OP_RETURN
+    url: https://github.com/bitcoin/bitcoin/blob/5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f/src/script/interpreter.cpp
+    locator: EvalScript, case OP_RETURN
+    quote: "case OP_RETURN: return set_error(serror, SCRIPT_ERR_OP_RETURN);"
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/script.h, opcodetype
+    url: https://github.com/bitcoin/bitcoin/blob/5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f/src/script/script.h
+    locator: enum opcodetype, OP_RETURN
+    quote: OP_RETURN = 0x6a,
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Developer Guide, Transactions
+    url: https://developer.bitcoin.org/devguide/transactions.html
+    locator: Standard Transactions, Null Data
+    quote: adds arbitrary data to a provably unspendable pubkey script
+    accessed: 2026-12-01
+    supports: partial
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f
+    path: src/script/script.h
+    text: return (size() > 0 && *begin() == OP_RETURN) || (size() > MAX_SCRIPT_SIZE);
+    live: true
+first_seen:
+  time: 2026-12-04T00:03:36Z
+  height: 978677
+last_verified:
+  time: 2026-12-04T00:03:36Z
+  height: 978677
+  run: 2026-12-01-daily-script
+  method: quotes 6/6, code 1/1
+run: 2026-12-01-daily-script
+related:
+  - script.standard-output-types
+  - fees-and-mempool.core30-datacarrier-default
+  - halvings-and-supply.unspendable-amounts
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: OP_RETURN"
+    - "contested topic: script"
+  at: 2026-12-04T00:00:04Z
+  batch: 2026-12-04-evaluate-42ec51c4e6
+  checks:
+    - every quote and check confirmed again (quotes 6/6, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-04T00:03:36Z
+      height: 978677
+    run: 2026-12-01-daily-script
+    change: created

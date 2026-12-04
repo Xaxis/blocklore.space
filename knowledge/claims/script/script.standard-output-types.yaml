@@ -1,0 +1,76 @@
+id: script.standard-output-types
+statement: "Bitcoin Core's TxoutType enum in src/script/solver.h lists, under a comment reading
+  \"'standard' transaction types\", these output script types: ANCHOR, PUBKEY, PUBKEYHASH,
+  SCRIPTHASH, MULTISIG, NULL_DATA, WITNESS_V0_SCRIPTHASH, WITNESS_V0_KEYHASH, WITNESS_V1_TAPROOT and
+  WITNESS_UNKNOWN, beside NONSTANDARD for anything else (as of commit 5c4e837)."
+kind: trace
+topics:
+  - script
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/solver.h, TxoutType
+    url: https://github.com/bitcoin/bitcoin/blob/5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f/src/script/solver.h
+    locator: enum class TxoutType
+    quote: "enum class TxoutType { NONSTANDARD, // 'standard' transaction types: ANCHOR, //!< anyone can
+      spend script PUBKEY, PUBKEYHASH, SCRIPTHASH, MULTISIG,"
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/solver.h, TxoutType
+    url: https://github.com/bitcoin/bitcoin/blob/5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f/src/script/solver.h
+    locator: enum class TxoutType, witness types
+    quote: WITNESS_V0_SCRIPTHASH, WITNESS_V0_KEYHASH, WITNESS_V1_TAPROOT, WITNESS_UNKNOWN, //!< Only for
+      Witness versions not already defined above
+    accessed: 2026-12-01
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f
+    path: src/script/solver.h
+    text: NULL_DATA, //!< unspendable OP_RETURN script that carries data
+    live: true
+first_seen:
+  time: 2026-12-04T00:03:36Z
+  height: 978677
+last_verified:
+  time: 2026-12-04T00:03:36Z
+  height: 978677
+  run: 2026-12-01-daily-script
+  method: quotes 2/2, code 1/1
+run: 2026-12-01-daily-script
+related:
+  - script.p2pk
+  - script.p2pkh
+  - script.p2sh
+  - script.segwit-v0-programs
+  - script.p2tr
+  - script.p2a-anchor
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2026-12-04T00:00:04Z
+  batch: 2026-12-04-evaluate-42ec51c4e6
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-04T00:03:36Z
+      height: 978677
+    run: 2026-12-01-daily-script
+    change: created

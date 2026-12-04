@@ -1,0 +1,83 @@
+id: script.multi-a-max-keys
+statement: Bitcoin Core's descriptor parser accepts multi_a and sortedmulti_a descriptors, its
+  OP_CHECKSIGADD-based multisig, only with 1 to 999 keys (MAX_PUBKEYS_PER_MULTI_A), a limit a source
+  comment in script.h attributes to the stack limit in BIP 342 (as of commit 5c4e837).
+kind: fact
+topics:
+  - script
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/script.h, MAX_PUBKEYS_PER_MULTI_A
+    url: https://github.com/bitcoin/bitcoin/blob/5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f/src/script/script.h
+    locator: MAX_PUBKEYS_PER_MULTI_A
+    quote: /** The limit of keys in OP_CHECKSIGADD-based scripts. It is due to the stack limit in
+      BIP342. */
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/script.h, MAX_PUBKEYS_PER_MULTI_A
+    url: https://github.com/bitcoin/bitcoin/blob/5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f/src/script/script.h
+    locator: MAX_PUBKEYS_PER_MULTI_A
+    quote: inline constexpr unsigned int MAX_PUBKEYS_PER_MULTI_A = 999;
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/descriptor.cpp, ParseScript, multi_a key count
+    url: https://github.com/bitcoin/bitcoin/blob/5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f/src/script/descriptor.cpp
+    locator: ParseScript, multi_a and sortedmulti_a key-count check
+    quote: Cannot have %u keys in multi_a; must have between 1 and %d keys, inclusive
+    accessed: 2026-12-01
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f
+    path: src/script/script.h
+    text: inline constexpr unsigned int MAX_PUBKEYS_PER_MULTI_A = 999;
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f
+    path: src/script/descriptor.cpp
+    text: providers.size() > MAX_PUBKEYS_PER_MULTI_A
+first_seen:
+  time: 2026-12-04T00:03:36Z
+  height: 978677
+last_verified:
+  time: 2026-12-04T00:03:36Z
+  height: 978677
+  run: 2026-12-01-daily-script
+  method: quotes 3/3, code 2/2
+run: 2026-12-01-daily-script
+related:
+  - script.multisig-max-keys
+  - script.tapscript-checksigadd
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2026-12-04T00:00:04Z
+  batch: 2026-12-04-evaluate-42ec51c4e6
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-04T00:03:36Z
+      height: 978677
+    run: 2026-12-01-daily-script
+    change: created

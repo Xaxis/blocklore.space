@@ -40,16 +40,19 @@ sections:
       - script.opcodes-enum
       - script.op-checksig
       - script.nulldummy
+      - script.multisig-max-keys
   - id: output-types
     title: Standard output types
     depth: builder
     claims:
+      - script.standard-output-types
       - script.p2pk
       - script.p2pkh
       - script.p2sh
       - script.segwit-v0-programs
       - script.p2tr
       - script.p2tr-spend-paths
+      - script.op-return-unspendable
       - script.bare-multisig-policy
   - id: timelocks
     title: Timelock opcodes
@@ -71,10 +74,13 @@ sections:
     depth: builder
     claims:
       - script.tapscript-checksigadd
+      - script.multi-a-max-keys
       - script.tapscript-sigops-budget
       - script.tapscript-limits
       - script.op-success
       - script.op-success-policy
+      - script.tapscript-minimalif
+      - script.tapscript-pubkey-types
   - id: history
     title: History
     depth: researcher

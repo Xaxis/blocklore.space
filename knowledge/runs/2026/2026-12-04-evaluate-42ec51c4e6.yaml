@@ -1,0 +1,27 @@
+id: 2026-12-04-evaluate-42ec51c4e6
+kind: review
+started:
+  time: 2026-12-04T00:00:04Z
+  height: 978676
+finished:
+  time: 2026-12-04T00:03:36Z
+  height: 978677
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 6 published, 2 rejected, 0 held."
+read: []
+published:
+  - script.standard-output-types
+  - script.tapscript-minimalif
+  - script.multisig-max-keys
+  - script.multi-a-max-keys
+  - script.tapscript-pubkey-types
+  - script.op-return-unspendable
+revised: []
+rejected:
+  - statement: "(script: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(script: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []
