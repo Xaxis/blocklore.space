@@ -14,6 +14,7 @@ sections:
     depth: curious
     claims:
       - script.what-it-is
+      - script.signature-lock
       - script.curious-conditions
       - script.all-must-succeed
   - id: addresses
@@ -52,6 +53,7 @@ sections:
       - script.segwit-v0-programs
       - script.p2tr
       - script.p2tr-spend-paths
+      - script.p2a-anchor
       - script.op-return-unspendable
       - script.bare-multisig-policy
   - id: timelocks

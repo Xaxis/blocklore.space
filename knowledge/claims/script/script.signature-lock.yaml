@@ -1,0 +1,64 @@
+id: script.signature-lock
+statement: A Bitcoin locking program can require a digital signature. For example, one standard
+  kind, pay-to-public-key-hash (P2PKH), lets anyone spend the coins who can prove they control the
+  private key behind a particular hashed public key, by signing the spending transaction with it.
+kind: mechanism
+topics:
+  - script
+depth: curious
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Bitcoin Developer Guide, Transactions
+    url: https://developer.bitcoin.org/devguide/transactions.html
+    locator: Transactions, P2PKH example (Alice pays Bob)
+    quote: anyone to spend that output if they can prove they control the private key
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Developer Guide, Transactions
+    url: https://developer.bitcoin.org/devguide/transactions.html
+    locator: Transactions, P2PKH example, Bob's signature
+    quote: lets the pubkey script verify that Bob owns the private key which created the public key
+    accessed: 2026-12-01
+    supports: direct
+first_seen:
+  time: 2026-12-04T00:06:27Z
+  height: 978677
+last_verified:
+  time: 2026-12-04T00:06:27Z
+  height: 978677
+  run: 2026-12-01-daily-script
+  method: quotes 2/2
+run: 2026-12-01-daily-script
+related:
+  - script.what-it-is
+  - script.address-1-p2pkh
+  - script.p2pkh
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2026-12-04T00:03:38Z
+  batch: 2026-12-04-evaluate-9f7764c84a
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-04-evaluate-42ec51c4e6, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-04T00:06:27Z
+      height: 978677
+    run: 2026-12-01-daily-script
+    change: created

@@ -1,0 +1,21 @@
+id: 2026-12-04-evaluate-9f7764c84a
+kind: review
+started:
+  time: 2026-12-04T00:03:38Z
+  height: 978677
+finished:
+  time: 2026-12-04T00:06:27Z
+  height: 978677
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 3 waiting claim(s): 2 published, 1 rejected, 0 held."
+read: []
+published:
+  - script.signature-lock
+  - script.p2a-anchor
+revised: []
+rejected:
+  - statement: "(script: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise
+gated: []
+open: []
+injections: []

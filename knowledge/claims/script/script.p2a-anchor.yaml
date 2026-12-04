@@ -1,0 +1,79 @@
+id: script.p2a-anchor
+statement: Pay-To-Anchor (P2A) is an output type whose 4-byte output script is OP_1 followed by a
+  push of the two bytes 0x4e73, a SegWit version 1 program; Bitcoin Core lists it as ANCHOR among
+  its standard TxoutType values, commented as an "anyone can spend script" (as of commit 5c4e837).
+kind: fact
+topics:
+  - script
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/script.cpp, CScript::IsPayToAnchor
+    url: https://github.com/bitcoin/bitcoin/blob/5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f/src/script/script.cpp
+    locator: CScript::IsPayToAnchor() const
+    quote: return (this->size() == 4 && (*this)[0] == OP_1 && (*this)[1] == 0x02 && (*this)[2] == 0x4e
+      && (*this)[3] == 0x73);
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/script.cpp, CScript::IsPayToAnchor(version, program)
+    url: https://github.com/bitcoin/bitcoin/blob/5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f/src/script/script.cpp
+    locator: CScript::IsPayToAnchor(int version, const std::vector<unsigned char>& program)
+    quote: return version == 1 && program.size() == 2 && program[0] == 0x4e && program[1] == 0x73;
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/solver.h, TxoutType
+    url: https://github.com/bitcoin/bitcoin/blob/5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f/src/script/solver.h
+    locator: enum class TxoutType, ANCHOR
+    quote: ANCHOR, //!< anyone can spend script
+    accessed: 2026-12-01
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f
+    path: src/script/solver.h
+    text: ANCHOR, //!< anyone can spend script
+    live: true
+first_seen:
+  time: 2026-12-04T00:06:27Z
+  height: 978677
+last_verified:
+  time: 2026-12-04T00:06:27Z
+  height: 978677
+  run: 2026-12-01-daily-script
+  method: quotes 3/3, code 1/1
+run: 2026-12-01-daily-script
+related:
+  - script.standard-output-types
+  - lightning.anchor-outputs
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2026-12-04T00:03:38Z
+  batch: 2026-12-04-evaluate-9f7764c84a
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-04-evaluate-42ec51c4e6, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-04T00:06:27Z
+      height: 978677
+    run: 2026-12-01-daily-script
+    change: created
