@@ -3,8 +3,8 @@ title: "Selfish mining: holding back blocks to earn more than a fair share"
 layer: mining
 status: watching
 topic: proof-of-work
-claims: []
-mitigations: []
+claims: [proof-of-work.selfish-mining-eyal-sirer, proof-of-work.selfish-mining-optimal-strategies]
+mitigations: [proof-of-work.selfish-mining-random-tiebreak, proof-of-work.selfish-mining-threshold, proof-of-work.selfish-mining-countermeasure-weaker, proof-of-work.selfish-mining-no-practical-fix]
 history:
   - ref: "Majority is not Enough (2013)"
     url: https://arxiv.org/abs/1311.0243

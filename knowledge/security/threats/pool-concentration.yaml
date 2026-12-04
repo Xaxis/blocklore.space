@@ -4,7 +4,7 @@ layer: mining
 status: watching
 topic: proof-of-work
 claims: []
-mitigations: []
+mitigations: [proof-of-work.stratum-v2-transaction-selection, proof-of-work.core-ipc-mining-interface]
 history: []
 watches: [hashrate]
 lab: []

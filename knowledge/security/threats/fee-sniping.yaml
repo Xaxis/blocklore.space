@@ -3,8 +3,8 @@ title: "Fee sniping: miners re-mining a recent block to take its fees"
 layer: mining
 status: watching
 topic: proof-of-work
-claims: []
-mitigations: []
+claims: [proof-of-work.fee-sniping-what-it-is]
+mitigations: [proof-of-work.fee-sniping-nlocktime, proof-of-work.bip326-nsequence]
 history:
   - ref: "Optech: fee sniping"
     url: https://bitcoinops.org/en/topics/fee-sniping/
