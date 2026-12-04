@@ -1,0 +1,100 @@
+id: 2026-12-04-reverify
+kind: reverify
+started:
+  time: 2026-12-04T04:26:03Z
+  height: 978707
+finished:
+  time: 2026-12-04T04:26:24Z
+  height: 978707
+agent: "Deterministic recheck (no model): the same checks a claim passed to publish"
+summary: Checked the 30 least recently verified claims again against their sources and the chain.
+  All still hold as cited.
+read:
+  - url: https://github.com/lightning/bolts/blob/191462825ae341f0a27098765c075f01ca9bc6c2/bolt-simple-taproot.md
+    why: recheck of lightning.simple-taproot-channels
+  - url: https://github.com/lightning/bolts/blob/191462825ae341f0a27098765c075f01ca9bc6c2/02-peer-protocol.md#channel-splicing
+    why: recheck of lightning.splicing
+  - url: https://github.com/lightning/bolts/blob/191462825ae341f0a27098765c075f01ca9bc6c2/09-features.md
+    why: recheck of lightning.splicing
+  - url: https://bitcoinops.org/en/topics/splicing/
+    why: recheck of lightning.splicing
+  - url: https://github.com/lightning/bolts/pull/1160
+    why: recheck of lightning.splicing-merged
+  - url: https://bitcoinops.org/en/newsletters/2026/03/27/#bolts-1160
+    why: recheck of lightning.splicing-merged
+  - url: https://github.com/lightning/bolts/blob/191462825ae341f0a27098765c075f01ca9bc6c2/03-transactions.md
+    why: recheck of lightning.to-self-delay
+  - url: https://github.com/lightning/bolts/blob/191462825ae341f0a27098765c075f01ca9bc6c2/02-peer-protocol.md
+    why: recheck of lightning.to-self-delay
+  - url: https://github.com/lightning/bolts/blob/191462825ae341f0a27098765c075f01ca9bc6c2/05-onchain.md
+    why: recheck of lightning.watch-the-chain
+  - url: https://github.com/lnbook/lnbook/blob/54453c7b1cf82186614ab929b80876ba18bdc65d/07_payment_channels.asciidoc
+    why: recheck of lightning.watch-the-chain
+  - url: https://github.com/lnbook/lnbook/blob/54453c7b1cf82186614ab929b80876ba18bdc65d/05_node_operations.asciidoc
+    why: recheck of lightning.watch-the-chain
+  - url: https://bitcoinops.org/en/topics/watchtowers/
+    why: recheck of lightning.watchtowers
+  - url: https://github.com/lightning/bolts/blob/191462825ae341f0a27098765c075f01ca9bc6c2/00-introduction.md
+    why: recheck of lightning.what-it-is
+  - url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0326.mediawiki
+    why: recheck of proof-of-work.bip326-nsequence
+  - url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0054.md
+    why: recheck of proof-of-work.bip54-murch-zawy-rule
+  - url: https://bitcoincore.org/en/releases/30.0/
+    why: recheck of proof-of-work.core-ipc-mining-interface
+  - url: https://mempool.space/block/0000000000000000000123e2681e2f82acdcb9430a15eec24cc85b400691d479
+    why: recheck of proof-of-work.difficulty-drop-975744
+  - url: https://mempool.space/block/00000000000000000001d066b5480909335ca40adc4f9c0ac87c4526b2cad0d8
+    why: recheck of proof-of-work.difficulty-drop-975744
+  - url: https://github.com/bitcoin/bitcoin/blob/0e8f70a86314bc73539b110d947c41d40c4886fc/src/node/blockstorage.cpp#L165-L183
+    why: recheck of proof-of-work.equal-work-tie-break
+  - url: https://github.com/bitcoin/bitcoin/blob/0e8f70a86314bc73539b110d947c41d40c4886fc/src/wallet/spend.cpp
+    why: recheck of proof-of-work.fee-sniping-nlocktime
+  - url: https://bitcoinops.org/en/topics/fee-sniping/
+    why: recheck of proof-of-work.fee-sniping-nlocktime
+  - url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0022.mediawiki
+    why: recheck of proof-of-work.getblocktemplate-audit
+  - url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0023.mediawiki
+    why: recheck of proof-of-work.getblocktemplate-audit
+  - url: https://bitcoinops.org/en/topics/pooled-mining/
+    why: recheck of proof-of-work.mining-pools
+  - url: https://ar5iv.labs.arxiv.org/html/1311.0243
+    why: recheck of proof-of-work.mining-pools
+  - url: https://github.com/bitcoin/bitcoin/blob/0e8f70a86314bc73539b110d947c41d40c4886fc/src/pow.h
+    why: recheck of proof-of-work.permitted-difficulty-transition
+  - url: https://github.com/bitcoin/bitcoin/blob/0e8f70a86314bc73539b110d947c41d40c4886fc/src/pow.cpp#L87-L136
+    why: recheck of proof-of-work.permitted-difficulty-transition
+  - url: https://bitcoinops.org/en/topics/selfish-mining/
+    why: recheck of proof-of-work.selfish-mining-no-practical-fix
+  - url: https://bitcoin.org/bitcoin.pdf
+    why: recheck of proof-of-work.temporary-forks
+  - url: https://github.com/bitcoin/bitcoin/blob/0e8f70a86314bc73539b110d947c41d40c4886fc/src/pow.cpp#L24-L27
+    why: recheck of proof-of-work.testnet-min-difficulty
+  - url: https://github.com/bitcoin/bitcoin/blob/0e8f70a86314bc73539b110d947c41d40c4886fc/src/kernel/chainparams.cpp
+    why: recheck of proof-of-work.testnet-min-difficulty
+  - url: https://github.com/bitcoin/bips/blob/a7f91321f25b5be8d93e901775621c21519e80b7/bip-0346.md
+    why: recheck of covenants.txhash-what-it-does
+  - url: https://github.com/bitcoin/bips/blob/a7f91321f25b5be8d93e901775621c21519e80b7/bip-0345.mediawiki
+    why: recheck of covenants.vault-bip345-closed
+  - url: https://bitcoincore.org/en/security-advisories/
+    why: recheck of p2p-network.advisory-disclosure-policy
+  - url: https://github.com/lightning/bolts/blob/191462825ae341f0a27098765c075f01ca9bc6c2/07-routing-gossip.md
+    why: recheck of lightning.cltv-expiry-delta
+  - url: https://github.com/ACINQ/eclair/pull/1539
+    why: recheck of lightning.jamming-eclair-lowest-capacity
+  - url: https://bitcoinops.org/en/newsletters/2020/10/07/#eclair-1539
+    why: recheck of lightning.jamming-eclair-lowest-capacity
+  - url: https://github.com/ACINQ/eclair/pull/3323
+    why: recheck of lightning.jamming-eclair-max-cltv
+  - url: https://bitcoinops.org/en/newsletters/2026/07/10/#eclair-3323
+    why: recheck of lightning.jamming-eclair-max-cltv
+  - url: https://bitcoinops.org/en/topics/htlc-endorsement/
+    why: recheck of lightning.jamming-eclair-reputation
+  - url: https://bitcoinops.org/en/newsletters/2025/07/18/#eclair-2716
+    why: recheck of lightning.jamming-eclair-reputation
+published: []
+revised: []
+rejected: []
+gated: []
+open: []
+injections: []
