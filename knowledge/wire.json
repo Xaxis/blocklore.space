@@ -1,11 +1,60 @@
 {
- "updated": "2026-12-04T18:05:04Z",
+ "updated": "2026-12-04T19:03:50Z",
  "items": [
+  {
+   "source": "bips",
+   "title": "Merge pull request #2371 from pqhyl07/master",
+   "url": "https://github.com/bitcoin/bips/commit/7fe006f14ae9fc562fc30f61f7ff4f252e9ffb05",
+   "published": "2026-12-04T18:51:43Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bips",
+   "title": "Merge pull request #2380 from rioyu123/fix/bip360-vector-exit-status",
+   "url": "https://github.com/bitcoin/bips/commit/3042727b17535e6040792fbb480eae40fa0274d5",
+   "published": "2026-12-04T18:43:08Z",
+   "tier": "T1"
+  },
+  {
+   "source": "delving",
+   "title": "Introducing NAEST: Watch-Only Wallets and Stealth Addresses for Post-Quantum Bitcoin",
+   "url": "https://delvingbitcoin.org/t/introducing-naest-watch-only-wallets-and-stealth-addresses-for-post-quantum-bitcoin/3139/6",
+   "published": "2026-12-04T18:36:28Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bips",
+   "title": "Fix broken links in BIPs 20, 23, 36, 54, 60, 75, 327 and 350 (#2384)",
+   "url": "https://github.com/bitcoin/bips/commit/8d36efb3e056bce8ad90fa2e792645ac764e979e",
+   "published": "2026-12-04T18:33:48Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bips",
+   "title": "Merge pull request #2385 from devdavidejesus/bip458-render-footnotes",
+   "url": "https://github.com/bitcoin/bips/commit/bddfb99100ea6c3320d392f71d3102c33c2e997c",
+   "published": "2026-12-04T18:18:19Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bips",
+   "title": "Merge pull request #2386 from SomberNight/202612_bip87_fix_typo",
+   "url": "https://github.com/bitcoin/bips/commit/522de122b3c934039e19ff5936755b44a530d391",
+   "published": "2026-12-04T18:07:43Z",
+   "tier": "T1"
+  },
   {
    "source": "bitcoindev",
    "title": "[bitcoindev] [RFC] Is a native SHRINCS single-key output worth a separate witness version?",
    "url": "https://gnusha.org/pi/bitcoindev/0bdc0e18-8e1f-4081-82c6-3aca40387aeen@googlegroups.com/",
    "published": "2026-12-04T17:26:49Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bips",
+   "title": "bip-87: fix \"Assigned\" date",
+   "url": "https://github.com/bitcoin/bips/commit/270354bf9ac1e43e0a7d4d8db33150cd8aa1dbc4",
+   "published": "2026-12-04T17:24:51Z",
    "tier": "T1"
   },
   {
@@ -129,6 +178,13 @@
   },
   {
    "source": "bips",
+   "title": "bip458: render footnotes",
+   "url": "https://github.com/bitcoin/bips/commit/bd0998bc4d917135c341f96205804df3e4d8677b",
+   "published": "2026-12-04T07:57:21Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bips",
    "title": "Merge pull request #2383 from NicolasDorier/bip78-remove-btcpay-implementation",
    "url": "https://github.com/bitcoin/bips/commit/1c7f8c0385d6984efd52e6e05f9cc087f9608b54",
    "published": "2026-12-04T00:19:32Z",
@@ -167,13 +223,6 @@
    "title": "[bitcoindev] Joint statement on post-quantum signature prioritization",
    "url": "https://gnusha.org/pi/bitcoindev/c95c51cb-3826-40c8-9945-f6487ccfaeaf@murch.one/",
    "published": "2026-12-03T22:31:48Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "Introducing NAEST: Watch-Only Wallets and Stealth Addresses for Post-Quantum Bitcoin",
-   "url": "https://delvingbitcoin.org/t/introducing-naest-watch-only-wallets-and-stealth-addresses-for-post-quantum-bitcoin/3139/5",
-   "published": "2026-12-03T20:47:59Z",
    "tier": "T1"
   },
   {
@@ -510,55 +559,6 @@
    "title": "Merge pull request #2363 from jonatack/2026-11-update-BIP-394-status",
    "url": "https://github.com/bitcoin/bips/commit/cada162a0a5dbc0361e5924be26952ee1b2d16b9",
    "published": "2026-11-30T21:35:42Z",
-   "tier": "T1"
-  },
-  {
-   "source": "bips",
-   "title": "Merge pull request #2362 from jonatack/2026-11-update-BIP-389-status",
-   "url": "https://github.com/bitcoin/bips/commit/90ee142576127bb9b7eb184830d36459ff31e81a",
-   "published": "2026-11-30T21:28:39Z",
-   "tier": "T1"
-  },
-  {
-   "source": "bips",
-   "title": "Merge pull request #2366 from edilmedeiros/edil/progress-bip433",
-   "url": "https://github.com/bitcoin/bips/commit/a7de113e2c654b689d31b80c2cd5adeb8e665c9d",
-   "published": "2026-11-30T21:27:51Z",
-   "tier": "T1"
-  },
-  {
-   "source": "bitcoindev",
-   "title": "Re: [bitcoindev] Draft BIPs: anti-exfil signing for BIP340 and ECDSA, with PSBT fields",
-   "url": "https://gnusha.org/pi/bitcoindev/9D731279-6920-44D4-A823-40FDA7C6A338@sprovoost.nl/",
-   "published": "2026-11-30T19:15:55Z",
-   "tier": "T1"
-  },
-  {
-   "source": "core",
-   "title": "Merge bitcoin/bitcoin#37020: rpc: fix `getmempoolfeeratediagram` result description",
-   "url": "https://github.com/bitcoin/bitcoin/commit/1ea904d983f8841c28cb8240c576e46ac2efe529",
-   "published": "2026-11-30T16:42:10Z",
-   "tier": "T1"
-  },
-  {
-   "source": "core",
-   "title": "Merge bitcoin/bitcoin#36961: ci: enable `readability-redundant-access-specifiers`",
-   "url": "https://github.com/bitcoin/bitcoin/commit/376c0a02b40dbcfeb61c3a9ba1e6597fbb668c7f",
-   "published": "2026-11-30T15:29:01Z",
-   "tier": "T1"
-  },
-  {
-   "source": "core",
-   "title": "Merge bitcoin/bitcoin#37010: test: fix no-immediate-response check in p2p_orphan_handling.py",
-   "url": "https://github.com/bitcoin/bitcoin/commit/483ed3be8d13b50996bf0f81d4f55487b6b938dd",
-   "published": "2026-11-30T13:48:23Z",
-   "tier": "T1"
-  },
-  {
-   "source": "core",
-   "title": "Merge bitcoin/bitcoin#37007: refactor: Add missing explicit instantiations of function templates",
-   "url": "https://github.com/bitcoin/bitcoin/commit/8e09dc7bf97fc224f4f1d7777685e1994265db5e",
-   "published": "2026-11-30T12:42:38Z",
    "tier": "T1"
   }
  ]
