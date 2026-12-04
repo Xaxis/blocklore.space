@@ -1,0 +1,59 @@
+id: proof-of-work.bip54-grace-period-widened
+statement: In January 2025 the consensus cleanup proposal, later specified as BIP 54, widened its
+  timewarp grace period for the first block of a difficulty period from 600 seconds to 7,200 seconds
+  (2 hours); the Delving Bitcoin post announcing the change on 30 January 2025 estimated that it
+  raises the worst-case block rate increase from about 0.1 percent to about 0.65 percent.
+kind: event
+topics:
+  - proof-of-work
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: delving
+    title: Great Consensus Cleanup Revival, post 66 (Delving Bitcoin, 30 January 2025)
+    url: https://delvingbitcoin.org/t/great-consensus-cleanup-revival/710/66
+    locator: Post 66, on the timewarp grace period
+    quote: It would increase the worst case block rate increase from ~0.1% to ~0.65%.
+    published: 2025-01-30
+    accessed: 2026-12-04
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 7 February 2025
+    url: https://bitcoinops.org/en/newsletters/2025/02/07/#increase-timewarp-grace-period-to-2-hours
+    locator: News, increase timewarp grace period to 2 hours
+    quote: more than 600 seconds before the time of the previous block.
+    published: 2025-02-07
+    accessed: 2026-12-04
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 54, Consensus Cleanup
+    url: https://github.com/bitcoin/bips/blob/1c7f8c0385d6984efd52e6e05f9cc087f9608b54/bip-0054.md
+    locator: Rationale, timewarp
+    quote: a two-hour grace period is used here
+    accessed: 2026-12-04
+    supports: partial
+first_seen:
+  time: 2026-12-04T00:54:33Z
+  height: 978681
+last_verified:
+  time: 2026-12-04T00:54:33Z
+  height: 978681
+  run: 2026-12-04-daily-proof-of-work
+  method: quotes 3/3
+run: 2026-12-04-daily-proof-of-work
+related:
+  - proof-of-work.bip54-timewarp-rule
+  - proof-of-work.bip54-grace-period-rationale
+  - proof-of-work.bip94-testnet4
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-04T00:54:33Z
+      height: 978681
+    run: 2026-12-04-daily-proof-of-work
+    change: created

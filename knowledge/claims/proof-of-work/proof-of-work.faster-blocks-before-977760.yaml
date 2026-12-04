@@ -1,0 +1,87 @@
+id: proof-of-work.faster-blocks-before-977760
+statement: The Bitcoin blocks from block 975,744 (14 November 2026) to block 977,759 (27 November
+  2026) were timestamped about 9 minutes 18 seconds apart on average, faster than the 10-minute
+  target, and at the next retarget, at block 977,760, mining difficulty rose by about 7.6 percent.
+kind: event
+topics:
+  - proof-of-work
+depth: user
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: chain
+    title: Block 975,744 on mempool.space
+    url: https://mempool.space/block/0000000000000000000123e2681e2f82acdcb9430a15eec24cc85b400691d479
+    locator: Block 975,744 header, timestamp 1794632570 (14 November 2026, 05:02:50 UTC), difficulty
+      134823837323272.66
+    accessed: 2026-12-04
+    supports: direct
+  - tier: T1
+    kind: chain
+    title: Block 977,759 on mempool.space
+    url: https://mempool.space/block/000000000000000000014c898e899640328b6cfc5df246cda690e84cedb3ddbf
+    locator: Block 977,759 header, timestamp 1795756591 (27 November 2026, 05:16:31 UTC); 1,124,021
+      seconds after block 975,744, about 557.8 seconds per interval over 2,015 intervals
+    accessed: 2026-12-04
+    supports: direct
+  - tier: T1
+    kind: chain
+    title: Block 977,760 on mempool.space
+    url: https://mempool.space/block/0000000000000000000141189eb49e8b217f8e8dc9871358c4661d9f13f345cc
+    locator: Block 977,760 header, timestamp 1795756640, bits 386003107 (0x1701f0a3), difficulty
+      145088938867954.28, 1.0761 times the previous difficulty
+    accessed: 2026-12-04
+    supports: direct
+  - tier: T2
+    kind: paper
+    title: "Bitcoin: A Peer-to-Peer Electronic Cash System"
+    url: https://bitcoin.org/bitcoin.pdf
+    locator: Section 4, Proof-of-Work, last paragraph
+    quote: If they're generated too fast, the difficulty increases.
+    published: 2008-10-31
+    accessed: 2026-12-04
+    supports: background
+checks:
+  - type: chain.block-hash
+    height: 975744
+    expect: 0000000000000000000123e2681e2f82acdcb9430a15eec24cc85b400691d479
+  - type: chain.header
+    height: 975744
+    field: time
+    expect: 1794632570
+  - type: chain.block-hash
+    height: 977759
+    expect: 000000000000000000014c898e899640328b6cfc5df246cda690e84cedb3ddbf
+  - type: chain.header
+    height: 977759
+    field: time
+    expect: 1795756591
+  - type: chain.block-hash
+    height: 977760
+    expect: 0000000000000000000141189eb49e8b217f8e8dc9871358c4661d9f13f345cc
+  - type: chain.header
+    height: 977760
+    field: bits
+    expect: 1701f0a3
+first_seen:
+  time: 2026-12-04T00:54:33Z
+  height: 978681
+last_verified:
+  time: 2026-12-04T00:54:33Z
+  height: 978681
+  run: 2026-12-04-daily-proof-of-work
+  method: quotes 4/4, chain 6/6 (esplora pair agreed)
+run: 2026-12-04-daily-proof-of-work
+related:
+  - proof-of-work.difficulty-fixed-within-period
+  - proof-of-work.retarget-977760
+  - proof-of-work.difficulty-drop-975744
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-04T00:54:33Z
+      height: 978681
+    run: 2026-12-04-daily-proof-of-work
+    change: created

@@ -1,0 +1,53 @@
+id: proof-of-work.get-difficulty
+statement: "The difficulty figure Bitcoin Core reports is relative to nBits 0x1d00ffff: its
+  GetDifficulty function in src/rpc/blockchain.cpp, as of commit 2f3f6397, divides 0x0000ffff by the
+  low 24 bits of a block's nBits, then multiplies or divides by 256 for each step the nBits exponent
+  lies below or above 29 (0x1d), so 0x1d00ffff gives difficulty 1."
+kind: trace
+topics:
+  - proof-of-work
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/rpc/blockchain.cpp, GetDifficulty
+    url: https://github.com/bitcoin/bitcoin/blob/2f3f6397bb92beccaccce16742f0574d1617fb3e/src/rpc/blockchain.cpp
+    locator: GetDifficulty
+    quote: (double)0x0000ffff / (double)(blockindex.nBits & 0x00ffffff);
+    accessed: 2026-12-04
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 2f3f6397bb92beccaccce16742f0574d1617fb3e
+    path: src/rpc/blockchain.cpp
+    text: (double)0x0000ffff / (double)(blockindex.nBits & 0x00ffffff);
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 2f3f6397bb92beccaccce16742f0574d1617fb3e
+    path: src/rpc/blockchain.cpp
+    text: while (nShift < 29)
+    live: true
+first_seen:
+  time: 2026-12-04T00:54:33Z
+  height: 978681
+last_verified:
+  time: 2026-12-04T00:54:33Z
+  height: 978681
+  run: 2026-12-04-daily-proof-of-work
+  method: quotes 1/1, code 2/2
+run: 2026-12-04-daily-proof-of-work
+related:
+  - proof-of-work.nbits-compact
+  - proof-of-work.genesis-bits
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-04T00:54:33Z
+      height: 978681
+    run: 2026-12-04-daily-proof-of-work
+    change: created

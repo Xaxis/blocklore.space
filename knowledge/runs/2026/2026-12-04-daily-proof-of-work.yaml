@@ -1,0 +1,137 @@
+id: 2026-12-04-daily-proof-of-work
+kind: daily
+started:
+  time: 2026-12-04T00:41:09Z
+  height: 978679
+finished:
+  time: 2026-12-04T00:54:33Z
+  height: 978681
+agent: Claude Code headless, research role and verifier role (opus)
+summary: "Added 12 candidates to a topic that already had 47 published claims. They cover the
+  whitepaper's cheap-to-verify and one-CPU-one-vote points, the retarget at block 977,760 (chain
+  checks on bits and times, with the target arithmetic reproduced from src/pow.cpp), the 2-hour
+  future-timestamp limit and GetDifficulty at commit 2f3f6397, a definition of pool concentration,
+  and the timewarp grace period history, the BIP 54 rationale, the chain-length bound and the
+  forward blocks exchange. The layout dropped two ids that have no published claim:
+  proof-of-work.pool-concentration is replaced by a new id, and proof-of-work.bip54-status by
+  consensus-security.bip54-overview, which already gives BIP 54's status."
+read:
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/2f3f6397bb92beccaccce16742f0574d1617fb3e/src/chain.h
+    why: MAX_FUTURE_BLOCK_TIME constant and comment, median time past
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/2f3f6397bb92beccaccce16742f0574d1617fb3e/src/validation.cpp
+    why: time-too-new and time-too-old checks in ContextualCheckBlockHeader
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/2f3f6397bb92beccaccce16742f0574d1617fb3e/src/rpc/blockchain.cpp
+    why: GetDifficulty
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/2f3f6397bb92beccaccce16742f0574d1617fb3e/src/pow.cpp
+    why: CalculateNextWorkRequired, to reproduce the block 977,760 retarget
+  - url: https://raw.githubusercontent.com/bitcoin/bips/1c7f8c0385d6984efd52e6e05f9cc087f9608b54/bip-0054.md
+    why: grace period rationale (footnote 4), forward blocks (footnote 15), status
+  - url: https://raw.githubusercontent.com/bitcoin/bips/1c7f8c0385d6984efd52e6e05f9cc087f9608b54/bip-0023.mediawiki
+    why: motivation on pool centralization
+  - url: https://mempool.space/api/block-height/977760
+    why: hash of the retarget block
+  - url: https://mempool.space/api/block/0000000000000000000141189eb49e8b217f8e8dc9871358c4661d9f13f345cc
+    why: header of block 977,760 (bits 0x1701f0a3, time, difficulty)
+  - url: https://mempool.space/api/block/000000000000000000014c898e899640328b6cfc5df246cda690e84cedb3ddbf
+    why: header of block 977,759
+  - url: https://mempool.space/api/block/0000000000000000000123e2681e2f82acdcb9430a15eec24cc85b400691d479
+    why: timestamp of block 975,744, first block of the period
+  - url: https://bitcoin.org/bitcoin.pdf
+    why: section 4 on verification cost, one-CPU-one-vote, difficulty moving average
+  - url: https://arxiv.org/abs/1905.05999
+    why: pool concentration study abstract
+  - url: https://bitcoinops.org/en/topics/time-warp/
+    why: list of timewarp coverage, used to find the threads
+  - url: https://bitcoinops.org/en/topics/pooled-mining/
+    why: checked for wording on pool concentration (none in the opening)
+  - url: https://bitcoinops.org/en/newsletters/2025/02/07/
+    why: grace period change to 2 hours
+  - url: https://delvingbitcoin.org/t/great-consensus-cleanup-revival/710/66
+    why: primary post on the grace period change
+  - url: https://bitcoinops.org/en/newsletters/2026/10/02/
+    why: coverage of the chain-length bound
+  - url: https://delvingbitcoin.org/t/bounds-on-chain-length-with-bip-54-timewarp-fixes/2899/1
+    why: primary post with the bound and the note on the LLM-generated Lean proof
+  - url: https://bitcoinops.org/en/newsletters/2026/11/06/
+    why: coverage of the forward blocks argument
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CALZpt+EL_JwYP7iFFWCeVihVV5in7aBOVSc9WcEP6A+DYUALzQ@mail.gmail.com/
+    why: primary message of the forward blocks argument
+  - url: https://bitcoinops.org/en/newsletters/2026/01/02/
+    why: read for the 2106 timestamp discussion; not used
+  - url: https://arxiv.org/abs/1801.07447
+    why: checked the block arrival abstract against the existing claim
+  - url: https://blog.lopp.net/bitcoin-block-time-variance/
+    why: block interval statistics; not cited because expert blogs are added to the registry one by one
+      and this one is not listed
+published:
+  - proof-of-work.bip54-forward-blocks
+  - proof-of-work.bip54-grace-period-rationale
+  - proof-of-work.bip54-grace-period-widened
+  - proof-of-work.faster-blocks-before-977760
+  - proof-of-work.get-difficulty
+  - proof-of-work.max-future-block-time
+  - proof-of-work.one-cpu-one-vote
+  - proof-of-work.retarget-977760
+revised: []
+rejected:
+  - statement: "Bitcoin's proof of work is costly to produce but cheap to check: the Bitcoin whitepaper
+      says the average work needed grows exponentially with the number of zero bits a hash must
+      begin with, while anyone can verify the result by computing a single hash."
+    reason: "verifier: The quote was found in Section 4 of the whitepaper and it supports the statement.
+      The claim repeats a published claim, though. cryptography.whitepaper-sha256-proof-of-work
+      (elsewhere.tsv) already says the whitepaper's proof of work is scanning for a hash beginning
+      with a number of zero bits and that the result can be verified by computing a single hash.
+      That is the same sentence and the same point: cheap to check. The only new part is that the
+      average work grows exponentially with the number of zero bits. That is not enough to justify a
+      separate claim that restates the existing one. The layout should link
+      cryptography.whitepaper-sha256-proof-of-work for curious readers. If research wants the cost
+      side covered, it should draft a claim about the exponential work only, without repeating the
+      single-hash verification."
+  - statement: Pool concentration is a large share of Bitcoin's mining power gathered in a few mining
+      pools. A 2019 study of payouts in three of the four largest pools (arXiv:1905.05999) notes
+      that an attacker controlling more than half of the network's mining power could manipulate the
+      state of the system at will.
+    reason: "verifier: Both quotes were found, but neither supports the claim as written. The first
+      sentence, a definition of pool concentration, has no direct source. The arXiv abstract never
+      defines it, and BIP 23 only mentions concerns about mining being too centralized on pools (it
+      is marked partial). The second sentence quotes the abstract's background line (\"It is well
+      known that an attacker controlling more than half...\"). That is about any majority attacker,
+      not about pools, and it is not the study's finding. The study actually reports that pool
+      influence appears evenly split and that a small number of actors receive most payouts within
+      each pool. Its \"at will\" also conflicts with the published
+      proof-of-work.majority-attack-limits (a majority attacker cannot create coins or take others'
+      coins), and the claim does not say so. Joining a definition to an unrelated quote also breaks
+      one claim, one idea. A sourced definition, or a claim about what the study found, would need
+      new sources and words."
+  - statement: A user-level claim that the wait for the next block is memoryless, so the expected wait
+      stays about 10 minutes however long it has already been.
+    reason: "research: no Stack Exchange answer or registered source could be fetched; the sources found
+      were unregistered blogs and media"
+  - statement: BIP 54's timewarp rules and a possible soft fork fix for the 2106 nTime overflow (Josh
+      Doman's proposal, Greg Maxwell's reply).
+    reason: "research: tangential to this topic, and I did not fetch the primary posts that would be
+      needed to attribute the named people"
+  - statement: A 2019 study's finding that 20 or fewer actors receive over 50 percent of payouts within
+      each of three large pools.
+    reason: "research: the abstract renders the bound with a symbol whose exact text I could not confirm
+      for a quote; the claim used the paper's other abstract sentence instead"
+  - statement: A separate claim restating BIP 54's status (the layout's proof-of-work.bip54-status).
+    reason: "research: consensus-security.bip54-overview already states it; linked in the layout instead"
+  - statement: Linking proof-of-work.getblocktemplate-audit as a defence in the pool-concentration
+      threat entry.
+    reason: 'research: its published statement says "pool centralization", not pool concentration, so
+      the link check rejects it; left out of the link rather than rewording a published claim'
+gated:
+  - topic: proof-of-work
+    count: 2
+    reasons:
+      - contested status
+      - an argument
+      - names Antoine Riard
+      - names Pieter Wuille
+open:
+  - Whether the forward blocks variant Antoine Riard describes gets a reply or a BIP 54 footnote; a
+    later mailing-list message or a BIP 54 commit would settle it.
+  - Whether the Lean proof in Pieter Wuille's chain-length bound has since been reviewed; a later
+    post in Delving topic 2899 would settle it.
+injections: []

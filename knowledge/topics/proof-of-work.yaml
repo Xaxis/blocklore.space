@@ -21,6 +21,7 @@ sections:
     depth: user
     claims:
       - proof-of-work.difficulty-fixed-within-period
+      - proof-of-work.faster-blocks-before-977760
       - proof-of-work.difficulty-drop-975744
       - proof-of-work.temporary-forks
       - proof-of-work.block-times-vary
@@ -29,6 +30,7 @@ sections:
     depth: holder
     claims:
       - proof-of-work.most-work-chain
+      - proof-of-work.one-cpu-one-vote
       - proof-of-work.attacker-must-redo-work
       - proof-of-work.confirmations-exponential
       - proof-of-work.majority-attack-limits
@@ -47,6 +49,7 @@ sections:
       - proof-of-work.nbits-compact
       - proof-of-work.hash-below-target
       - proof-of-work.genesis-bits
+      - proof-of-work.get-difficulty
   - id: retargeting
     title: Difficulty adjustment
     depth: builder
@@ -58,11 +61,13 @@ sections:
       - proof-of-work.permitted-difficulty-transition
       - proof-of-work.testnet-min-difficulty
       - proof-of-work.block-32256-retarget
+      - proof-of-work.retarget-977760
   - id: time-and-work
     title: Timestamps and chainwork
     depth: builder
     claims:
       - proof-of-work.median-time-past
+      - proof-of-work.max-future-block-time
       - proof-of-work.chainwork-per-block
   - id: defenses
     title: Defenses against fee sniping and pool power
@@ -79,8 +84,12 @@ sections:
     claims:
       - proof-of-work.retarget-window-off-by-one
       - proof-of-work.timewarp-attack
+      - consensus-security.bip54-overview
       - proof-of-work.bip54-timewarp-rule
       - proof-of-work.bip54-murch-zawy-rule
+      - proof-of-work.bip54-grace-period-widened
+      - proof-of-work.bip54-grace-period-rationale
+      - proof-of-work.bip54-forward-blocks
       - proof-of-work.bip54-core-implementation-pr
       - proof-of-work.bip94-testnet4
       - proof-of-work.miner-template-rules
