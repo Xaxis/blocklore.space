@@ -1,0 +1,21 @@
+id: 2026-12-04-evaluate-1bbed21dec
+kind: review
+started:
+  time: 2026-12-04T01:28:25Z
+  height: 978686
+finished:
+  time: 2026-12-04T01:31:27Z
+  height: 978686
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 2 waiting claim(s): 0 published, 2 rejected, 0 held."
+read: []
+published: []
+revised: []
+rejected:
+  - statement: "(proof-of-work: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(proof-of-work: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []
