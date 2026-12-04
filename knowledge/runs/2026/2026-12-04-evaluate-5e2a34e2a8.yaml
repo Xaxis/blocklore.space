@@ -1,0 +1,20 @@
+id: 2026-12-04-evaluate-5e2a34e2a8
+kind: review
+started:
+  time: 2026-12-04T01:31:29Z
+  height: 978686
+finished:
+  time: 2026-12-04T01:34:02Z
+  height: 978687
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 2 waiting claim(s): 1 published, 1 rejected, 0 held."
+read: []
+published:
+  - proof-of-work.riard-forward-blocks-argument
+revised: []
+rejected:
+  - statement: "(proof-of-work: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise
+gated: []
+open: []
+injections: []
