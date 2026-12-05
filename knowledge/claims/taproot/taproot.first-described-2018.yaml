@@ -1,0 +1,77 @@
+id: taproot.first-described-2018
+statement: Gregory Maxwell proposed and named Taproot in a post to the bitcoin-dev mailing list on
+  23 January 2018, writing that when every party to a contract agrees to sign, the contract's
+  alternative conditions add no overhead and no one can tell they exist.
+kind: event
+topics:
+  - taproot
+depth: curious
+status: established
+confidence: medium
+people:
+  - Gregory Maxwell
+attributed_to:
+  - name: Gregory Maxwell
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAAS2fgTXg5kk6TyUM9dS=tf5N0_Z-GKVmzMLwTW1HxUgrqdo+Q@mail.gmail.com/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: "Gregory Maxwell, [bitcoin-dev] Taproot: Privacy preserving switchable scripting"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAAS2fgTXg5kk6TyUM9dS=tf5N0_Z-GKVmzMLwTW1HxUgrqdo+Q@mail.gmail.com/
+    locator: Message of 23 January 2018, 00:30 UTC, the all-sign case
+    quote: So in the all-sign case there is zero overhead; and no one can tell that the contract
+      alternative exists.
+    published: 2018-01-23
+    accessed: 2026-12-05
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: "Gregory Maxwell, [bitcoin-dev] Taproot: Privacy preserving switchable scripting"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAAS2fgTXg5kk6TyUM9dS=tf5N0_Z-GKVmzMLwTW1HxUgrqdo+Q@mail.gmail.com/
+    locator: Message of 23 January 2018, the name
+    quote: with a special delegating CHECKSIG which I call Taproot.
+    published: 2018-01-23
+    accessed: 2026-12-05
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 341, Taproot
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0341.mediawiki
+    locator: Acknowledgements
+    quote: earlier published proposals such as Taproot by Greg Maxwell
+    accessed: 2026-12-05
+    supports: partial
+first_seen:
+  time: 2026-12-05T01:30:46Z
+  height: 978817
+last_verified:
+  time: 2026-12-05T01:30:46Z
+  height: 978817
+  run: 2026-12-05-daily-taproot
+  method: quotes 3/3
+run: 2026-12-05-daily-taproot
+related:
+  - taproot.what-it-is
+  - taproot.key-path-hides-scripts
+review:
+  by: evaluator
+  reasons:
+    - names Gregory Maxwell
+  at: 2026-12-05T01:28:37Z
+  batch: 2026-12-05-evaluate-40129bc4bb
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, named as listed, person attributed, their words or a
+      primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-05T01:30:46Z
+      height: 978817
+    run: 2026-12-05-daily-taproot
+    change: created
