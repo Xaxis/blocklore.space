@@ -1,0 +1,134 @@
+id: 2026-12-05-daily-covenants
+kind: daily
+started:
+  time: 2026-12-05T02:06:02Z
+  height: 978820
+finished:
+  time: 2026-12-05T02:27:13Z
+  height: 978824
+agent: Claude Code headless, research role and verifier role (opus)
+summary: "Filled the covenant topic's gaps: Curious, User and Holder claims (what a covenant is, an
+  everyday example, where to try the proposals on signet, what vaults are for), a proponents claim
+  and BIP status check for each proposal, and new coverage of BIP 442 (OP_PAIRCOMMIT), BIP 443
+  (OP_CHECKCONTRACTVERIFY), BIP 446 (OP_TEMPLATEHASH, active on Inquisition signet since late July
+  2026) and the BIP 448 bundle. On the Researcher side I wrote attributed, dated arguments from the
+  June 2025 CTV and CSFS letter thread, the \"good stopping point\" thread and the TEMPLATEHASH
+  bundle thread, plus two open questions that separate the empirical part (demonstrated use, needed
+  introspection) from the positions. gnusha.org returned 403 to my fetcher, so mailing-list posts
+  are cited by message id at mailing-list.bitcoindevs.xyz, which CLAIMS.md also allows."
+read:
+  - url: https://bitcoinops.org/en/topics/covenants/
+    why: Definition of a covenant and the everyday example
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0119.mediawiki
+    why: BIP 119 preamble status and motivation
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0118.mediawiki
+    why: BIP 118 status and motivation
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0347.mediawiki
+    why: BIP 347 status and listed uses, vault description
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0348.md
+    why: BIP 348 status and motivation (LN Symmetry, delegation)
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0442.md
+    why: OP_PAIRCOMMIT specification and status
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0443.mediawiki
+    why: OP_CHECKCONTRACTVERIFY specification, status and motivation
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0446.md
+    why: OP_TEMPLATEHASH specification, status, motivation and comparison with CTV
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0448.md
+    why: The TEMPLATEHASH, CSFS and INTERNALKEY bundle
+  - url: https://raw.githubusercontent.com/bitcoin-inquisition/bitcoin/3db09a1b5821b049af295091055c39e0f80846c7/src/script/interpreter.cpp
+    why: Confirmed case OP_TEMPLATEHASH in Inquisition's EvalScript
+  - url: https://raw.githubusercontent.com/bitcoin-inquisition/bitcoin/3db09a1b5821b049af295091055c39e0f80846c7/src/kernel/chainparams.cpp
+    why: Looked for signet deployment parameters; they sit behind the INQ_DEPLOYMENTS_SIGNET macro, not
+      read
+  - url: https://delvingbitcoin.org/t/bitcoin-inqusition-29-2/2236/1
+    why: Earlier Inquisition release list, superseded by 29.4 for this run
+  - url: https://delvingbitcoin.org/t/bitcoin-inquisition-29-4/2739/1
+    why: Inquisition 29.4 supported proposals and activation heights
+  - url: https://delvingbitcoin.org/t/bitcoin-inquisition-29-4/2739/2
+    why: TEMPLATEHASH active on signet
+  - url: https://bitcoinops.org/en/newsletters/2026/07/24/
+    why: Optech description of Inquisition 29.4
+  - url: https://bitcoinops.org/en/newsletters/2026/11/20/
+    why: Checked for recent covenant news; only a passing mention of BIP 448 in a mining pool item
+  - url: https://github.com/bitcoin/bitcoin/pull/31989
+    why: CTV regtest PR state
+  - url: https://github.com/bitcoin/bitcoin/pull/32247
+    why: CSFS regtest PR state
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/a86c2737-db79-4f54-9c1d-51beeb765163n@googlegroups.com/
+    why: The CTV and CSFS letter
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/6f78b702-4bd0-4aa4-ac51-b881d8df9f01@mattcorallo.com/t
+    why: Thread index for the letter replies
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/n4MR-H83t3x3B5yI8tjdTXR21smp_Ur7fRpqk_4EOc_im_zu0-9GlqxC1wl-gEzS__TdJNrf6XsV4XXOzxWn4kpdUocR3Xp8d6Uwo1m4ILw=@protonmail.com/
+    why: Antoine Poinsot's reply to the letter
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAPfvXfKfAgVrFht8AUBOoyn28xwzHNr5BMg__OtRZfyBi1C1yw@mail.gmail.com/
+    why: James O'Beirne's reply to Michael Folkson
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAPfvXf+t33u1ghz39cqYn4k5ErmxTkUv0njF9Zwbz_2UkdTjAg@mail.gmail.com/
+    why: James O'Beirne's reply to Matt Corallo on TXHASH
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/6f78b702-4bd0-4aa4-ac51-b881d8df9f01@mattcorallo.com/
+    why: Matt Corallo's reply to the letter
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAFvNmHSQDkR9L7SAu95FmfASdrdjFPUmohEncjNcPHx2q4_9Fw@mail.gmail.com/
+    why: Michael Folkson on CTV and vaults
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/aEdoIvOgNNtT6L4s@mail.wpsoftware.net/
+    why: Andrew Poelstra on why he signed
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/195051b7c393b9a28727e87647ac002b@dtrt.org/
+    why: David A. Harding on open letters
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/F5vsDVNGXP_hmCvp4kFnptFLBCXOoRxWk9d05kSInq_kXj0ePqVAJGADkBFJxYIGkjk8Pw1gzBonTivH6WUUb4f6mwNCmJIwdXBMrjjQ0lI=@protonmail.com/
+    why: Antoine Poinsot's "good stopping point" post
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/8a9a2299-ab4b-45a4-8b9d-95798e6bb62a@mattcorallo.com/
+    why: Matt Corallo's reply on introspection
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/26b96fb1-d916-474a-bd23-920becc3412cn@googlegroups.com/
+    why: Greg Sanders's TEMPLATEHASH bundle proposal
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAPfvXf+E0YDzqY_jsGVoc4KKh_Kgsp-p20wNAD05tv_rMNG2sA@mail.gmail.com/
+    why: James O'Beirne's annex and witness v0 concerns
+  - url: https://groups.google.com/g/bitcoindev/c/KJF6A55DPJ8
+    why: Locating the letter thread (not cited)
+  - url: https://delvingbitcoin.org/t/ctv-csfs-can-we-reach-consensus-on-a-first-step-towards-covenants/1509/15
+    why: Tried to verify the TXHASH author's complexity quote that O'Beirne cites; post 15 did not
+      contain it
+published: []
+revised: []
+rejected:
+  - statement: The TXHASH author wrote that technical debt and bug potential are an order of magnitude
+      bigger for TXHASH than for CTV.
+    reason: "research: The quote appears only inside James O'Beirne's message; the Delving post it links
+      (1509/15) did not contain it when fetched, so I could not cite the primary."
+  - statement: James O'Beirne's February 2022 uncertainty about more featureful covenants.
+    reason: "research: The archive redirected to gnusha.org, which returned 403 to my fetcher."
+  - statement: A general argument on the risks of recursive covenants (MEV, unbounded encumbrance).
+    reason: "research: The primary threads Optech links sit on gnusha.org, which I could not fetch; the
+      existing Towns recursion claim covers part of it."
+  - statement: None of the covenant proposals is active on Bitcoin mainnet as of block 978,820.
+    reason: "research: An absence I could not support with a direct source; the open regtest-only Core
+      PRs are cited instead."
+  - statement: About 60 people signed the CTV and CSFS letter.
+    reason: "research: Seen only in a search summary of a later post; not fetched or counted."
+gated:
+  - topic: covenants
+    count: 30
+    reasons:
+      - contested topic
+      - contested status
+      - an argument
+      - names James O'Beirne
+      - contested subject
+      - names James O'Beirne, Matt Corallo
+      - names Michael Folkson, James O'Beirne
+      - names David A. Harding
+      - names Andrew Poelstra
+      - names Antoine Poinsot
+      - names Antoine Poinsot, Greg Sanders
+      - names Greg Sanders, Antoine Poinsot, Steven Roose
+      - names Matt Corallo, Antoine Poinsot, Greg Sanders
+      - names moonsettler
+      - names Antoine Poinsot, Greg Sanders, Matt Corallo
+      - a stance
+      - a security subject in its sources' own words
+open:
+  - Exact signet activation heights for each Inquisition deployment sit behind the
+    INQ_DEPLOYMENTS_SIGNET macro; reading its definition at commit 3db09a1b would give a code check
+    for the heights.
+  - Whether a Bitcoin Inquisition release after 29.4 (22 July 2026) has changed the deployment list;
+    reading the bitcoin-inquisition release tags would settle it.
+  - Whether OP_CHECKCONTRACTVERIFY (BIP 443) runs on any public signet or test network; Salvatore
+    Ingala's implementation repository or a Delving thread would settle it.
+injections: []

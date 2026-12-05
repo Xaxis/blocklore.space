@@ -1,6 +1,6 @@
 slug: covenants
 title: Covenant proposals
-lede: covenants.cat-history
+lede: covenants.vault-what-it-does
 group: governance
 contested: true
 safety: false
@@ -8,11 +8,6 @@ related:
   - taproot
   - lightning
 sections:
-  - id: trying-them
-    title: Where you can try them
-    depth: user
-    claims:
-      - covenants.cat-history
   - id: vaults
     title: Vaults for self-custody
     depth: holder
@@ -37,7 +32,9 @@ sections:
     depth: builder
     claims:
       - covenants.cat-what-it-does
+      - covenants.cat-history
       - covenants.signet-cat
+      - script.disabled-opcodes-reason
   - id: vault-ccv
     title: OP_VAULT and OP_CHECKCONTRACTVERIFY
     depth: builder
