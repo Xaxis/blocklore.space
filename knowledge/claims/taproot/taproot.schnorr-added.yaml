@@ -1,0 +1,54 @@
+id: taproot.schnorr-added
+statement: Taproot added a second kind of digital signature to Bitcoin, Schnorr signatures as
+  specified in BIP 340, beside the ECDSA signatures that Bitcoin had traditionally used to authorize
+  spending.
+kind: fact
+topics:
+  - taproot
+depth: curious
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 340, Schnorr Signatures for secp256k1
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0340.mediawiki
+    locator: Motivation, first sentence
+    quote: Bitcoin has traditionally used ECDSA signatures over the secp256k1 curve with SHA256 hashes
+      for authenticating transactions.
+    accessed: 2026-12-05
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: "Bitcoin Optech Newsletter #153"
+    url: https://bitcoinops.org/en/newsletters/2021/06/16/
+    locator: News, Taproot locked in
+    quote: the taproot soft fork and related changes specified in BIPs 340, 341, and 342 were locked in
+      by signaling miners
+    accessed: 2026-12-05
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 340
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-12-05T00:54:26Z
+  height: 978811
+last_verified:
+  time: 2026-12-05T00:54:26Z
+  height: 978811
+  run: 2026-12-05-daily-taproot
+  method: quotes 2/2, code 1/1
+run: 2026-12-05-daily-taproot
+related:
+  - taproot.bip340-schnorr
+  - taproot.three-bips
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-05T00:54:26Z
+      height: 978811
+    run: 2026-12-05-daily-taproot
+    change: created

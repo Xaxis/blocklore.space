@@ -13,11 +13,14 @@ sections:
     claims:
       - taproot.what-it-is
       - taproot.why-it-was-added
+      - taproot.schnorr-added
   - id: addresses-and-activation
     title: Addresses and activation
     depth: user
     claims:
       - taproot.bc1p-addresses
+      - taproot.bech32m-breaks-old-senders
+      - taproot.core-wallet-tr-default
       - taproot.activation-height
   - id: privacy-and-efficiency
     title: Privacy and efficiency
@@ -26,7 +29,10 @@ sections:
       - taproot.key-path-hides-scripts
       - taproot.script-path-reveals-one
       - taproot.multisig-looks-single
+      - taproot.unspendable-script-path
       - taproot.key-path-witness
+      - taproot.single-sig-size
+      - self-custody.fee-overpayment-taproot
   - id: specifications
     title: The specifications
     depth: builder
@@ -35,16 +41,21 @@ sections:
       - taproot.bip340-schnorr
       - taproot.schnorr-linearity
       - segwit.taproot-is-v1
+      - taproot.other-v1-unencumbered
       - taproot.key-or-script-path
       - taproot.output-key-commitment
       - taproot.script-tree-leaves
+      - taproot.branch-sorting
       - taproot.checksigadd
+      - transactions.taproot-sighash-default
+      - taproot.core-bech32m-22
   - id: code
     title: In the code
     depth: builder
     claims:
       - taproot.sighash-trace
       - taproot.merge-pr
+      - taproot.core-version-timeline
   - id: tapscript-details
     title: Tapscript and tree details
     depth: researcher
@@ -52,6 +63,10 @@ sections:
       - taproot.control-block
       - taproot.op-success
       - taproot.tapscript-limits
+      - script.tapscript-sigops-budget
+      - taproot.annex-reserved
+      - taproot.annex-nonstandard
+      - taproot.batch-verification
   - id: activation-history
     title: Activation history
     depth: researcher
@@ -62,3 +77,5 @@ sections:
       - taproot.buried-deployment
       - taproot.exception-block
       - taproot.warning-height
+      - taproot.bip9-deployment-removed
+      - taproot.getdeploymentinfo-dropped

@@ -1,0 +1,52 @@
+id: taproot.single-sig-size
+statement: "Bitcoin Optech Newsletter #155 (30 June 2021) calculated that spending a
+  single-signature P2TR output takes 57.5 vB per input against 68 vB for P2WPKH, about 15% less,
+  while each P2TR output takes 43 vB against 31 vB, so simple P2TR transactions are slightly
+  larger."
+kind: fact
+topics:
+  - taproot
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: "Bitcoin Optech Newsletter #155, Preparing for taproot #2"
+    url: https://bitcoinops.org/en/newsletters/2021/06/30/
+    locator: "Preparing for taproot #2: is taproot even worth it for single-sig?, Cheaper to spend"
+    quote: it costs about 15% less at the input level to spend a single-sig P2TR UTXO than it does to
+      spend a P2WPKH UTXO.
+    published: 2021-06-30
+    accessed: 2026-12-05
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: "Bitcoin Optech Newsletter #155, Preparing for taproot #2"
+    url: https://bitcoinops.org/en/newsletters/2021/06/30/
+    locator: "Preparing for taproot #2, size table (input 148, 68, 57.5 vbytes; output 43 and 31 vbytes)"
+    quote: perhaps surprisingly, P2TR transactions are slightly larger than equivalent P2WPKH
+      transactions.
+    published: 2021-06-30
+    accessed: 2026-12-05
+    supports: direct
+first_seen:
+  time: 2026-12-05T00:54:26Z
+  height: 978811
+last_verified:
+  time: 2026-12-05T00:54:26Z
+  height: 978811
+  run: 2026-12-05-daily-taproot
+  method: quotes 2/2
+run: 2026-12-05-daily-taproot
+related:
+  - taproot.key-path-witness
+  - segwit.spend-size-comparison
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-05T00:54:26Z
+      height: 978811
+    run: 2026-12-05-daily-taproot
+    change: created

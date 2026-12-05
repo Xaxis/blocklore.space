@@ -1,0 +1,117 @@
+id: 2026-12-05-daily-taproot
+kind: daily
+started:
+  time: 2026-12-05T00:38:26Z
+  height: 978810
+finished:
+  time: 2026-12-05T00:54:26Z
+  height: 978811
+agent: Claude Code headless, research role and verifier role (opus)
+summary: "Traced the three moved chainparams sources: Bitcoin Core PR #26201 (merged 20 March 2026,
+  merge commit 483769c0) deleted Taproot's BIP 9 deployment from src/kernel/chainparams.cpp and
+  dropped taproot from getdeploymentinfo, which became two new Researcher claims. taproot.three-bips
+  gets a sources revision citing doc/bips.md at head; taproot.activation-height and
+  taproot.speedy-trial describe what happened in 2021 and keep their pinned v22.0 source. Wrote 15
+  new claims, filling the Curious and User depths (origin of the idea, Schnorr, Bitcoin Core wallet
+  default, Bech32m incompatibility) and adding efficiency, tree, annex and code-trace claims.
+  Adoption figures were not written: no dated T1 or T2 source was found."
+read:
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/52562c9546dc3196bf2d7dda67fd40723d70bed5/src/kernel/chainparams.cpp
+    why: Confirmed no DEPLOYMENT_TAPROOT or 709632 in mainnet params at head; MinBIP9WarningHeight
+      remains
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/52562c9546dc3196bf2d7dda67fd40723d70bed5/src/consensus/params.h
+    why: Confirmed Taproot is neither a BuriedDeployment nor a DeploymentPos at head
+  - url: https://github.com/bitcoin/bitcoin/pull/26201
+    why: The PR that removed Taproot's BIP 9 deployment; description quotes; merge date
+  - url: https://api.github.com/repos/bitcoin/bitcoin/pulls/26201
+    why: Exact PR body text, merged_at and merge commit
+  - url: https://api.github.com/repos/bitcoin/bitcoin/commits/483769c0461b4c6d0b619de0e27c496dfc0ad734
+    why: Merge commit parents, message and the deleted chainparams lines
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/19c947474260d18558db4121f28fba01028c9dab/src/kernel/chainparams.cpp
+    why: The Taproot deployment lines just before the merge, for pinned checks
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/483769c0461b4c6d0b619de0e27c496dfc0ad734/doc/release-notes-26201.md
+    why: Release note on getdeploymentinfo
+  - url: https://github.com/bitcoin/bitcoin/pull/34694
+    why: A later, closed PR proposing Taproot as a buried deployment; confirmed not merged
+  - url: https://insider.btcpp.dev/p/taproot-bip-9-deployment-deleted
+    why: Lead to PR
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/52562c9546dc3196bf2d7dda67fd40723d70bed5/doc/release-notes/release-notes-31.0.md
+    why: Checked whether 31.0 shipped the removal; it does not mention it
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/52562c9546dc3196bf2d7dda67fd40723d70bed5/doc/bips.md
+    why: Bitcoin Core's own record of Taproot and Bech32m implementation versions
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/52562c9546dc3196bf2d7dda67fd40723d70bed5/doc/release-notes/release-notes-23.0.md
+    why: Descriptor wallets get a tr() descriptor by default
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/52562c9546dc3196bf2d7dda67fd40723d70bed5/src/script/interpreter.cpp
+    why: VerifyWitnessProgram, annex detection, ComputeTapbranchHash
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/52562c9546dc3196bf2d7dda67fd40723d70bed5/src/policy/policy.cpp
+    why: Annex non-standard policy
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0341.mediawiki
+    why: Unspendable script path, unencumbered v1 outputs, annex, branch sorting, acknowledgements
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0340.mediawiki
+    why: ECDSA background and batch verification
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0350.mediawiki
+    why: Intentional incompatibility with Bech32-only senders
+  - url: https://raw.githubusercontent.com/bitcoin/bips/a7f91321f25b5be8d93e901775621c21519e80b7/bip-0342.mediawiki
+    why: Re-read the kept BIP 342 source of taproot.three-bips
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAAS2fgTXg5kk6TyUM9dS=tf5N0_Z-GKVmzMLwTW1HxUgrqdo+Q@mail.gmail.com/
+    why: Gregory Maxwell's original Taproot post, 23 January 2018
+  - url: http://mirror.b10c.me/lists/bitcoindev/20180124015256.GR9082@boulet.lan/T/#u
+    why: Found the message id of the original post
+  - url: https://bitcoinops.org/en/newsletters/2021/06/30/
+    why: Optech
+  - url: https://bitcoinops.org/en/newsletters/2021/06/16/
+    why: Re-read Optech
+  - url: https://bitcoinops.org/en/topics/taproot/
+    why: Looked for attribution and adoption lines; none usable
+  - url: https://mempool.space/api/block-height/709632
+    why: Hash of block 709,632 for the chain check
+published:
+  - taproot.annex-nonstandard
+  - taproot.annex-reserved
+  - taproot.batch-verification
+  - taproot.bech32m-breaks-old-senders
+  - taproot.bip9-deployment-removed
+  - taproot.branch-sorting
+  - taproot.core-bech32m-22
+  - taproot.core-version-timeline
+  - taproot.core-wallet-tr-default
+  - taproot.getdeploymentinfo-dropped
+  - taproot.other-v1-unencumbered
+  - taproot.schnorr-added
+  - taproot.single-sig-size
+  - taproot.unspendable-script-path
+revised:
+  - id: taproot.three-bips
+    change: sources
+    note: "Source 2 quoted the comment \"// Deployment of Taproot (BIPs 340-342)\" in
+      src/chainparams.cpp at v22.0 (a0988140). The file moved to src/kernel/chainparams.cpp, and
+      Bitcoin Core PR #26201 (merged 20 March 2026, commit 483769c0) deleted the Taproot deployment
+      block with that comment, so it is absent at head. The statement still holds; source 2 and its
+      code check now cite Bitcoin Core's doc/bips.md at 52562c95, whose single entry lists BIPs 340,
+      341 and 342 as Taproot's validation rules. Re-read the other two sources this run."
+rejected:
+  - statement: Taproot outputs were a given share of the UTXO set or of transaction inputs in 2025 or 2026.
+    reason: "research: Only low-authority or SEO-style trackers with conflicting figures were found; no
+      dated T1 or T2 source. The layout's adoption section (taproot.utxo-share-2025,
+      taproot.input-share-2025) referenced claims that are not in the published set, so it was
+      dropped."
+  - statement: Bitcoin Core 31.0 was the first release without Taproot's BIP 9 deployment.
+    reason: "research: The 31.0 release notes do not mention it and the merge date suggests it landed
+      after branch-off; unverified which release ships it."
+  - statement: Revise taproot.activation-height and taproot.speedy-trial to cite chainparams at head.
+    reason: "research: Both describe what happened in 2021; their pinned v22.0 source is correct
+      provenance, and the passage no longer exists at head, so they were left unchanged per the
+      task."
+  - statement: Optech's Taproot topic page names Gregory Maxwell as Taproot's proposer.
+    reason: "research: The page links the original description but does not name him; attribution rests
+      on the post itself and BIP 341's acknowledgements."
+gated:
+  - topic: taproot
+    count: 1
+    reasons:
+      - names Gregory Maxwell
+open:
+  - Which Bitcoin Core release first ships PR
+  - A dated, method-documented measurement of Taproot adoption (for example a research blog with
+    published data) would let the adoption section return.
+injections: []

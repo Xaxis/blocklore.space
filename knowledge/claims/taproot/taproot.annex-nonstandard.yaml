@@ -1,0 +1,63 @@
+id: taproot.annex-nonstandard
+statement: As relay policy, Bitcoin Core treats a Taproot spend whose witness includes an annex as
+  non-standard, with a code comment in src/policy/policy.cpp saying annexes stay non-standard as
+  long as no semantics are defined for them (as of commit 52562c95).
+kind: fact
+topics:
+  - taproot
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/policy/policy.cpp, IsWitnessStandard
+    url: https://github.com/bitcoin/bitcoin/blob/52562c9546dc3196bf2d7dda67fd40723d70bed5/src/policy/policy.cpp
+    locator: IsWitnessStandard, Taproot branch
+    quote: // Annexes are nonstandard as long as no semantics are defined for them.
+    accessed: 2026-12-05
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/policy/policy.cpp, IsWitnessStandard
+    url: https://github.com/bitcoin/bitcoin/blob/52562c9546dc3196bf2d7dda67fd40723d70bed5/src/policy/policy.cpp
+    locator: IsWitnessStandard, Taproot branch
+    quote: if (stack.size() >= 2 && !last.empty() && last[0] == ANNEX_TAG) {
+    accessed: 2026-12-05
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 341, Taproot
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0341.mediawiki
+    locator: Footnote on the annex
+    quote: The annex is a reserved space for future extensions, such as indicating the validation costs
+      of computationally
+    accessed: 2026-12-05
+    supports: background
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 52562c9546dc3196bf2d7dda67fd40723d70bed5
+    path: src/policy/policy.cpp
+    text: // Annexes are nonstandard as long as no semantics are defined for them.
+    live: true
+first_seen:
+  time: 2026-12-05T00:54:26Z
+  height: 978811
+last_verified:
+  time: 2026-12-05T00:54:26Z
+  height: 978811
+  run: 2026-12-05-daily-taproot
+  method: quotes 3/3, code 1/1
+run: 2026-12-05-daily-taproot
+related:
+  - taproot.annex-reserved
+  - script.op-success-policy
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-05T00:54:26Z
+      height: 978811
+    run: 2026-12-05-daily-taproot
+    change: created

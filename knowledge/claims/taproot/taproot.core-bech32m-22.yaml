@@ -1,0 +1,57 @@
+id: taproot.core-bech32m-22
+statement: Bitcoin Core's list of implemented BIPs (doc/bips.md) records that since Bitcoin Core
+  22.0, through PR 20861, addresses for native SegWit version 1 and later outputs, such as Taproot
+  addresses, use Bech32m (BIP 350) instead of Bech32.
+kind: trace
+topics:
+  - taproot
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core doc/bips.md
+    url: https://github.com/bitcoin/bitcoin/blob/52562c9546dc3196bf2d7dda67fd40723d70bed5/doc/bips.md
+    locator: BIP 350 entry
+    quote: Addresses for native v1+ segregated Witness outputs use Bech32m instead of Bech32 as of
+    accessed: 2026-12-05
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 52562c9546dc3196bf2d7dda67fd40723d70bed5
+    path: doc/bips.md
+    text: Addresses for native v1+ segregated Witness outputs use Bech32m instead of Bech32 as of
+      **v22.0**
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 52562c9546dc3196bf2d7dda67fd40723d70bed5
+    path: doc/bips.md
+    text: "[PR 20861](https://github.com/bitcoin/bitcoin/pull/20861)"
+    live: true
+  - type: bip.field
+    bip: 350
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-12-05T00:54:26Z
+  height: 978811
+last_verified:
+  time: 2026-12-05T00:54:26Z
+  height: 978811
+  run: 2026-12-05-daily-taproot
+  method: quotes 1/1, code 3/3
+run: 2026-12-05-daily-taproot
+related:
+  - taproot.bc1p-addresses
+  - wallet-standards.bech32m-constant
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-05T00:54:26Z
+      height: 978811
+    run: 2026-12-05-daily-taproot
+    change: created

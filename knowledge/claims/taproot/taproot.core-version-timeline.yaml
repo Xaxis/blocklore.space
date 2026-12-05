@@ -1,0 +1,61 @@
+id: taproot.core-version-timeline
+statement: Bitcoin Core's doc/bips.md records Taproot's validation rules (BIPs 340 to 342) as
+  implemented in Bitcoin Core 0.21.0, with mainnet activation added in 0.21.1 and the rules always
+  active from 24.0 (as of commit 52562c95, read on 5 December 2026).
+kind: trace
+topics:
+  - taproot
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core doc/bips.md
+    url: https://github.com/bitcoin/bitcoin/blob/52562c9546dc3196bf2d7dda67fd40723d70bed5/doc/bips.md
+    locator: BIP 340, 341, 342 entry
+    quote: Validation rules for Taproot (including Schnorr signatures and Tapscript
+    accessed: 2026-12-05
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core doc/bips.md
+    url: https://github.com/bitcoin/bitcoin/blob/52562c9546dc3196bf2d7dda67fd40723d70bed5/doc/bips.md
+    locator: BIP 340, 341, 342 entry, last line
+    quote: always active as of **v24.0** ([PR 23536](https://github.com/bitcoin/bitcoin/pull/23536)).
+    accessed: 2026-12-05
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 52562c9546dc3196bf2d7dda67fd40723d70bed5
+    path: doc/bips.md
+    text: with mainnet activation as of **v0.21.1**
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 52562c9546dc3196bf2d7dda67fd40723d70bed5
+    path: doc/bips.md
+    text: leaves) are implemented as of **v0.21.0**
+    live: true
+first_seen:
+  time: 2026-12-05T00:54:26Z
+  height: 978811
+last_verified:
+  time: 2026-12-05T00:54:26Z
+  height: 978811
+  run: 2026-12-05-daily-taproot
+  method: quotes 2/2, code 2/2
+run: 2026-12-05-daily-taproot
+related:
+  - taproot.merge-pr
+  - taproot.speedy-trial-params-pr
+  - taproot.buried-deployment
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-05T00:54:26Z
+      height: 978811
+    run: 2026-12-05-daily-taproot
+    change: created

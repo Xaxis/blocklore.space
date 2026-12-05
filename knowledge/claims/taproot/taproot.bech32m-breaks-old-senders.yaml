@@ -1,0 +1,55 @@
+id: taproot.bech32m-breaks-old-senders
+statement: BIP 350 intentionally makes bc1p Taproot addresses fail the address checks of software
+  that implements only the original Bech32 format (BIP 173), so such wallets reject them. BIP 350
+  says experiments had found SegWit implementations that would have burned funds sending to version
+  1 addresses, and that this approach prevents such software from destroying funds.
+kind: mechanism
+topics:
+  - taproot
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 350, Bech32m format for v1+ witness addresses
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0350.mediawiki
+    locator: Compatibility
+    quote: as new addresses will be incompatible with the existing Bech32 address validation.
+    accessed: 2026-12-05
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 350, Bech32m format for v1+ witness addresses
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0350.mediawiki
+    locator: Compatibility, last sentence, after the experiments that found implementations burning
+      funds sent to version 1 addresses
+    quote: In case it is still in use, the chosen approach will prevent such software from destroying
+      funds
+    accessed: 2026-12-05
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 350
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-12-05T00:54:26Z
+  height: 978811
+last_verified:
+  time: 2026-12-05T00:54:26Z
+  height: 978811
+  run: 2026-12-05-daily-taproot
+  method: quotes 2/2, code 1/1
+run: 2026-12-05-daily-taproot
+related:
+  - taproot.bc1p-addresses
+  - segwit.bech32m-for-v1
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-05T00:54:26Z
+      height: 978811
+    run: 2026-12-05-daily-taproot
+    change: created

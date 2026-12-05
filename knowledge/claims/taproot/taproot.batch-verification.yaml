@@ -1,0 +1,55 @@
+id: taproot.batch-verification
+statement: "BIP 340 gives batch verification as a reason to replace ECDSA: it says standardized
+  ECDSA signatures cannot be verified more efficiently in batch than one at a time unless extra
+  witness data is added, while batch verification of its Schnorr signatures enables significant
+  speedups."
+kind: fact
+topics:
+  - taproot
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 340, Schnorr Signatures for secp256k1
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0340.mediawiki
+    locator: Motivation, Batch verification
+    quote: cannot be verified more efficiently in batch compared to individually, unless additional
+      witness data is added.
+    accessed: 2026-12-05
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 340, Schnorr Signatures for secp256k1
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0340.mediawiki
+    locator: Design
+    quote: Batch verification enables significant speedups.
+    accessed: 2026-12-05
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 340
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-12-05T00:54:26Z
+  height: 978811
+last_verified:
+  time: 2026-12-05T00:54:26Z
+  height: 978811
+  run: 2026-12-05-daily-taproot
+  method: quotes 2/2, code 1/1
+run: 2026-12-05-daily-taproot
+related:
+  - taproot.bip340-schnorr
+  - taproot.checksigadd
+  - cryptography.bip340-non-malleable
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-05T00:54:26Z
+      height: 978811
+    run: 2026-12-05-daily-taproot
+    change: created

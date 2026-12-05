@@ -1,0 +1,47 @@
+id: taproot.core-wallet-tr-default
+statement: Since Bitcoin Core 23.0, newly created descriptor wallets in Bitcoin Core contain an
+  automatically generated tr() descriptor, which lets them create single-key Taproot receiving
+  addresses (on mainnet, the addresses that start with bc1p).
+kind: fact
+topics:
+  - taproot
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 23.0 release notes
+    url: https://github.com/bitcoin/bitcoin/blob/52562c9546dc3196bf2d7dda67fd40723d70bed5/doc/release-notes/release-notes-23.0.md
+    locator: Wallet
+    quote: Newly created descriptor wallets will contain an automatically generated `tr()` descriptor
+    accessed: 2026-12-05
+    supports: direct
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 23.0 release notes
+    url: https://github.com/bitcoin/bitcoin/blob/52562c9546dc3196bf2d7dda67fd40723d70bed5/doc/release-notes/release-notes-23.0.md
+    locator: Wallet, continued
+    quote: which allows for creating single key Taproot receiving addresses.
+    accessed: 2026-12-05
+    supports: direct
+first_seen:
+  time: 2026-12-05T00:54:26Z
+  height: 978811
+last_verified:
+  time: 2026-12-05T00:54:26Z
+  height: 978811
+  run: 2026-12-05-daily-taproot
+  method: quotes 2/2
+run: 2026-12-05-daily-taproot
+related:
+  - taproot.bc1p-addresses
+  - wallet-standards.tr-descriptor
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-05T00:54:26Z
+      height: 978811
+    run: 2026-12-05-daily-taproot
+    change: created

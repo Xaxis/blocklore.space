@@ -1,0 +1,72 @@
+id: taproot.branch-sorting
+statement: BIP 341 hashes the two children of each Taproot script tree node in lexicographic order
+  under the tag TapBranch, so a revealed Merkle path need not say which side each hash is on;
+  Bitcoin Core does this in ComputeTapbranchHash in src/script/interpreter.cpp (as of commit
+  52562c95).
+kind: trace
+topics:
+  - taproot
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 341, Taproot
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0341.mediawiki
+    locator: Footnote, Why are child elements sorted before hashing in the Merkle tree?
+    quote: By doing so, it is not necessary to reveal the left/right directions along with the hashes in
+      revealed Merkle branches.
+    accessed: 2026-12-05
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.cpp, ComputeTapbranchHash
+    url: https://github.com/bitcoin/bitcoin/blob/52562c9546dc3196bf2d7dda67fd40723d70bed5/src/script/interpreter.cpp
+    locator: ComputeTapbranchHash
+    quote: uint256 ComputeTapbranchHash(std::span<const unsigned char> a, std::span<const unsigned char>
+      b)
+    accessed: 2026-12-05
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.cpp, ComputeTapbranchHash
+    url: https://github.com/bitcoin/bitcoin/blob/52562c9546dc3196bf2d7dda67fd40723d70bed5/src/script/interpreter.cpp
+    locator: ComputeTapbranchHash body
+    quote: if (std::lexicographical_compare(a.begin(), a.end(), b.begin(), b.end())) {
+    accessed: 2026-12-05
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 52562c9546dc3196bf2d7dda67fd40723d70bed5
+    path: src/script/interpreter.cpp
+    text: const HashWriter HASHER_TAPBRANCH{TaggedHash("TapBranch")};
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 52562c9546dc3196bf2d7dda67fd40723d70bed5
+    path: src/script/interpreter.cpp
+    text: if (std::lexicographical_compare(a.begin(), a.end(), b.begin(), b.end())) {
+    live: true
+first_seen:
+  time: 2026-12-05T00:54:26Z
+  height: 978811
+last_verified:
+  time: 2026-12-05T00:54:26Z
+  height: 978811
+  run: 2026-12-05-daily-taproot
+  method: quotes 3/3, code 2/2
+run: 2026-12-05-daily-taproot
+related:
+  - taproot.output-key-commitment
+  - taproot.control-block
+  - taproot.script-tree-leaves
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-05T00:54:26Z
+      height: 978811
+    run: 2026-12-05-daily-taproot
+    change: created

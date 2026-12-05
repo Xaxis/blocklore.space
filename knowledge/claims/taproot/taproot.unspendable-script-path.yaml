@@ -1,0 +1,58 @@
+id: taproot.unspendable-script-path
+statement: BIP 341 recommends that a Taproot output needing no script path still commit to an
+  unspendable one, because if the output key is an aggregate of several parties' keys, a malicious
+  party could otherwise add a script path unnoticed; BIP 341 notes that MuSig key aggregation does
+  not have this issue.
+kind: mechanism
+topics:
+  - taproot
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 341, Taproot
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0341.mediawiki
+    locator: Constructing and spending Taproot outputs, Initial steps
+    quote: the output key should commit to an unspendable script path instead of having no script path.
+    accessed: 2026-12-05
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 341, Taproot
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0341.mediawiki
+    locator: Footnote on committing to an unspendable script path
+    quote: If the taproot output key is an aggregate of keys, there is the possibility for a malicious
+      party to add a script path
+    accessed: 2026-12-05
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 341, Taproot
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0341.mediawiki
+    locator: Footnote on committing to an unspendable script path, the MuSig exception
+    quote: MuSig key aggregation does not have this issue because it already causes the internal key to
+      be randomized.
+    accessed: 2026-12-05
+    supports: direct
+first_seen:
+  time: 2026-12-05T00:54:26Z
+  height: 978811
+last_verified:
+  time: 2026-12-05T00:54:26Z
+  height: 978811
+  run: 2026-12-05-daily-taproot
+  method: quotes 3/3
+run: 2026-12-05-daily-taproot
+related:
+  - taproot.multisig-looks-single
+  - taproot.output-key-commitment
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-05T00:54:26Z
+      height: 978811
+    run: 2026-12-05-daily-taproot
+    change: created

@@ -1,0 +1,55 @@
+id: taproot.getdeploymentinfo-dropped
+statement: "Since Bitcoin Core PR #26201, merged on 20 March 2026, Bitcoin Core's getdeploymentinfo
+  RPC no longer reports a taproot entry, rather than listing it as buried, because Taproot's
+  historical activation height is no longer used anywhere in the code."
+kind: event
+topics:
+  - taproot
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core doc/release-notes-26201.md
+    url: https://github.com/bitcoin/bitcoin/blob/483769c0461b4c6d0b619de0e27c496dfc0ad734/doc/release-notes-26201.md
+    locator: RPC
+    quote: because its historical activation height is no longer used anywhere
+    accessed: 2026-12-05
+    supports: direct
+  - tier: T1
+    kind: pr
+    title: "Bitcoin Core PR #26201, Remove Taproot BIP 9 deployment"
+    url: https://github.com/bitcoin/bitcoin/pull/26201
+    locator: Pull request description; merged 2026-03-20T22:22:44Z
+    quote: We drop taproot from `getdeploymentinfo` RPC, rather than mark it as `buried`,
+    accessed: 2026-12-05
+    supports: direct
+  - tier: T1
+    kind: pr
+    title: "Bitcoin Core PR #26201, Remove Taproot BIP 9 deployment"
+    url: https://github.com/bitcoin/bitcoin/pull/26201
+    locator: Pull request description, the reason
+    quote: This is because the activation height has been completely removed from the code,
+    accessed: 2026-12-05
+    supports: direct
+first_seen:
+  time: 2026-12-05T00:54:26Z
+  height: 978811
+last_verified:
+  time: 2026-12-05T00:54:26Z
+  height: 978811
+  run: 2026-12-05-daily-taproot
+  method: quotes 3/3
+run: 2026-12-05-daily-taproot
+related:
+  - taproot.bip9-deployment-removed
+  - taproot.buried-deployment
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-05T00:54:26Z
+      height: 978811
+    run: 2026-12-05-daily-taproot
+    change: created
