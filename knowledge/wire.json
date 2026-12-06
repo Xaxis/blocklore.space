@@ -1,6 +1,55 @@
 {
- "updated": "2026-12-05T23:02:44Z",
+ "updated": "2026-12-06T00:04:58Z",
  "items": [
+  {
+   "source": "delving",
+   "title": "Handling PQ signatures on the stack",
+   "url": "https://delvingbitcoin.org/t/handling-pq-signatures-on-the-stack/3128/11",
+   "published": "2026-12-05T23:56:56Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bitcoindev",
+   "title": "[bitcoindev] Re: [RFC] Miner-Triggered Post-Quantum Activation with a Minimum Migration Period",
+   "url": "https://gnusha.org/pi/bitcoindev/a8b763b0-d2f6-4c1a-8bda-431241cbf368n@googlegroups.com/",
+   "published": "2026-12-05T23:38:27Z",
+   "tier": "T1"
+  },
+  {
+   "source": "delving",
+   "title": "Joint statement on post-quantum signature prioritization",
+   "url": "https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166/5",
+   "published": "2026-12-05T23:35:14Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bitcoindev",
+   "title": "Re: [bitcoindev] Re: SHRINCS: an efficient hash-based signature scheme for Bitcoin (first draft)",
+   "url": "https://gnusha.org/pi/bitcoindev/90858126-f8a8-4c09-a2c3-2ed242cb83d4n@googlegroups.com/",
+   "published": "2026-12-05T23:33:14Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bitcoindev",
+   "title": "Re: [bitcoindev] [RFC] Miner-Triggered Post-Quantum Activation with a Minimum Migration Period",
+   "url": "https://gnusha.org/pi/bitcoindev/CAJowKg+KTJSj4B1c23nbTJGZNGVAKVgMX0gMzi1QDWpk-Xy6Qg@mail.gmail.com/",
+   "published": "2026-12-05T23:33:05Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bitcoindev",
+   "title": "[bitcoindev] Re: PACTs as landmines: plantable today, and an alternative to a freeze?",
+   "url": "https://gnusha.org/pi/bitcoindev/b4003159-e540-427a-8e66-1968aee3e524n@googlegroups.com/",
+   "published": "2026-12-05T23:32:12Z",
+   "tier": "T1"
+  },
+  {
+   "source": "delving",
+   "title": "After the joint statement: what wallets should tell everyday users about quantum exposure right now",
+   "url": "https://delvingbitcoin.org/t/after-the-joint-statement-what-wallets-should-tell-everyday-users-about-quantum-exposure-right-now/3197/5",
+   "published": "2026-12-05T23:25:21Z",
+   "tier": "T1"
+  },
   {
    "source": "delving",
    "title": "2009. a 5 year exit for the early P2PK coins instead of a freeze, and P2PK spend stats 2018-2026",
@@ -80,13 +129,6 @@
   },
   {
    "source": "delving",
-   "title": "After the joint statement: what wallets should tell everyday users about quantum exposure right now",
-   "url": "https://delvingbitcoin.org/t/after-the-joint-statement-what-wallets-should-tell-everyday-users-about-quantum-exposure-right-now/3197/4",
-   "published": "2026-12-05T17:58:05Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
    "title": "Missing a migration deadline should not cost you your Bitcoin",
    "url": "https://delvingbitcoin.org/t/missing-a-migration-deadline-should-not-cost-you-your-bitcoin/3225/1",
    "published": "2026-12-05T17:46:42Z",
@@ -132,13 +174,6 @@
    "title": "Merge bitcoin/bitcoin#37098: chainparams: Replace achownodes.xyz with achownodes.org",
    "url": "https://github.com/bitcoin/bitcoin/commit/22230c174e2c7086f21fc2f91ced744ba23e3166",
    "published": "2026-12-05T15:06:16Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "Handling PQ signatures on the stack",
-   "url": "https://delvingbitcoin.org/t/handling-pq-signatures-on-the-stack/3128/10",
-   "published": "2026-12-05T14:59:16Z",
    "tier": "T1"
   },
   {
@@ -216,13 +251,6 @@
    "title": "Bitcoin-rs: an independent Bitcoin full node written in Rust",
    "url": "https://delvingbitcoin.org/t/bitcoin-rs-an-independent-bitcoin-full-node-written-in-rust/2918/5",
    "published": "2026-12-05T05:08:22Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "Joint statement on post-quantum signature prioritization",
-   "url": "https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166/3",
-   "published": "2026-12-05T01:23:30Z",
    "tier": "T1"
   },
   {
@@ -531,34 +559,6 @@
    "title": "Merge bitcoin/bitcoin#37075: test: fix port collision in feature_torcontrol.py",
    "url": "https://github.com/bitcoin/bitcoin/commit/6fb33164bc3c42f4fe30ce70146763a524312af7",
    "published": "2026-12-03T09:51:47Z",
-   "tier": "T1"
-  },
-  {
-   "source": "bitcoindev",
-   "title": "[bitcoindev] Re: A Post Quantum Migration Proposal",
-   "url": "https://gnusha.org/pi/bitcoindev/a26c3331-1555-494a-b8ac-1ca830e808fcn@googlegroups.com/",
-   "published": "2026-12-03T09:04:41Z",
-   "tier": "T1"
-  },
-  {
-   "source": "bips",
-   "title": "Merge pull request #2376 from devdavidejesus/bip360-pqc-vectors",
-   "url": "https://github.com/bitcoin/bips/commit/13283d7a644ba8e98efe41b937e921aa25328352",
-   "published": "2026-12-03T02:16:50Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "Stratum Local: A Binary Local Mining Protocol for Home Miners and LANs",
-   "url": "https://delvingbitcoin.org/t/stratum-local-a-binary-local-mining-protocol-for-home-miners-and-lans/3146/3",
-   "published": "2026-12-03T00:44:07Z",
-   "tier": "T1"
-  },
-  {
-   "source": "bips",
-   "title": "Merge pull request #2373 from jeanpablojp/bip380-appendix",
-   "url": "https://github.com/bitcoin/bips/commit/eb74838c839085b4ea22bd9d7170e9b88f65ab5b",
-   "published": "2026-12-02T23:45:32Z",
    "tier": "T1"
   }
  ]
