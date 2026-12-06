@@ -1,0 +1,30 @@
+id: 2026-12-06-evaluate-c0d8f66e38
+kind: review
+started:
+  time: 2026-12-06T00:08:57Z
+  height: 978945
+finished:
+  time: 2026-12-06T00:13:59Z
+  height: 978945
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 3 published, 5 rejected, 0 held."
+read: []
+published:
+  - covenants.signet-not-included
+  - covenants.signet-templatehash
+  - covenants.ctv-proponents
+revised: []
+rejected:
+  - statement: "(covenants: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(covenants: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(covenants: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said reject
+  - statement: "(covenants: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(covenants: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

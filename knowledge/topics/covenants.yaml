@@ -18,6 +18,7 @@ sections:
     depth: builder
     claims:
       - covenants.ctv-what-it-does
+      - covenants.ctv-proponents
       - covenants.signet-apo-ctv
   - id: csfs-internalkey-lnhance
     title: OP_CHECKSIGFROMSTACK, OP_INTERNALKEY and LNHANCE
@@ -28,6 +29,11 @@ sections:
       - covenants.internalkey-what-it-does
       - covenants.signet-csfs-internalkey
       - covenants.lnhance-proponents
+  - id: templatehash
+    title: OP_TEMPLATEHASH (BIP 446) and BIP 448
+    depth: builder
+    claims:
+      - covenants.signet-templatehash
   - id: cat
     title: OP_CAT (BIP 347)
     depth: builder
@@ -55,6 +61,7 @@ sections:
     depth: builder
     claims:
       - covenants.txhash-what-it-does
+      - covenants.signet-not-included
   - id: code
     title: Code and review history
     depth: researcher

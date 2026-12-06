@@ -1,0 +1,67 @@
+id: covenants.signet-not-included
+statement: The Bitcoin Inquisition 29.4 release announcement of 22 July 2026 lists seven proposed
+  consensus changes it supports on signet; OP_TXHASH (BIP 346), OP_CHECKCONTRACTVERIFY (BIP 443) and
+  OP_PAIRCOMMIT (BIP 442) are not among them.
+kind: fact
+topics:
+  - covenants
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: delving
+    title: Delving Bitcoin, Bitcoin Inquisition 29.4 release announcement
+    url: https://delvingbitcoin.org/t/bitcoin-inquisition-29-4/2739/1
+    locator: Post 1, list of supported consensus changes
+    quote: "This includes support for the following proposed consensus changes:"
+    published: 2026-07-22
+    accessed: 2026-12-05
+    supports: direct
+  - tier: T1
+    kind: delving
+    title: Delving Bitcoin, Bitcoin Inquisition 29.4 release announcement
+    url: https://delvingbitcoin.org/t/bitcoin-inquisition-29-4/2739/1
+    locator: Post 1, activation heights
+    quote: The seventh has been triggered as of block 314315 and should be active as of block 314928
+      (around 2026-07-26).
+    published: 2026-07-22
+    accessed: 2026-12-05
+    supports: partial
+first_seen:
+  time: 2026-12-06T00:13:59Z
+  height: 978945
+last_verified:
+  time: 2026-12-06T00:13:59Z
+  height: 978945
+  run: 2026-12-05-daily-covenants
+  method: quotes 2/2
+run: 2026-12-05-daily-covenants
+related:
+  - covenants.signet-testing
+  - covenants.txhash-what-it-does
+  - covenants.ccv-what-it-does
+  - covenants.paircommit-what-it-does
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: covenants"
+  at: 2026-12-06T00:08:57Z
+  batch: 2026-12-06-evaluate-c0d8f66e38
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T00:13:59Z
+      height: 978945
+    run: 2026-12-05-daily-covenants
+    change: created

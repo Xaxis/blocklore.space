@@ -1,0 +1,80 @@
+id: covenants.ctv-proponents
+statement: The letter James O'Beirne posted to the bitcoindev mailing list on 9 June 2025, calling
+  for OP_CHECKTEMPLATEVERIFY (BIP 119) and OP_CHECKSIGFROMSTACK to be reviewed and activated, says
+  CTV unlocks functionality for scaling solutions, vaults, congestion control, non-custodial mining
+  and discreet log contracts.
+kind: argument
+topics:
+  - covenants
+depth: builder
+status: speculative
+confidence: medium
+people:
+  - James O'Beirne
+attributed_to:
+  - name: James O'Beirne
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/a86c2737-db79-4f54-9c1d-51beeb765163n@googlegroups.com/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: bitcoindev, James O'Beirne, CTV + CSFS a letter
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/a86c2737-db79-4f54-9c1d-51beeb765163n@googlegroups.com/
+    locator: Message body, paragraph on CTV
+    quote: It unlocks valuable functionality for scaling solutions, vaults, congestion control,
+      non-custodial mining, discreet log contracts, and more.
+    published: 2025-06-09
+    accessed: 2026-12-05
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 119, CHECKTEMPLATEVERIFY
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0119.mediawiki
+    locator: Motivation, second sentence
+    quote: OP_CHECKTEMPLATEVERIFY reduces many of the trust, interactivity, and storage requirements
+      inherent with the use of pre-signing in applications.
+    accessed: 2026-12-05
+    supports: background
+checks:
+  - type: bip.field
+    bip: 119
+    field: Status
+    expect: Draft
+first_seen:
+  time: 2026-12-06T00:13:59Z
+  height: 978945
+last_verified:
+  time: 2026-12-06T00:13:59Z
+  height: 978945
+  run: 2026-12-05-daily-covenants
+  method: quotes 2/2, code 1/1
+run: 2026-12-05-daily-covenants
+related:
+  - covenants.ctv-what-it-does
+  - covenants.stance-letter-activate
+  - covenants.argument-premature-poinsot
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: CTV"
+    - "contested topic: covenants"
+    - an argument
+    - names James O'Beirne
+  at: 2026-12-06T00:08:57Z
+  batch: 2026-12-06-evaluate-c0d8f66e38
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, attributed
+      with a link, in their own words, dated, not settled, named as listed, person attributed, their
+      words or a p"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T00:13:59Z
+      height: 978945
+    run: 2026-12-05-daily-covenants
+    change: created
