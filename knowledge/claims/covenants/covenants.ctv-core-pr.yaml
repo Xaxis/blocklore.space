@@ -1,0 +1,62 @@
+id: covenants.ctv-core-pr
+statement: "Bitcoin Core PR #31989 (BIP 119, OP_CHECKTEMPLATEVERIFY), opened on 4 March 2025, and PR
+  #32247 (BIP 348, OP_CHECKSIGFROMSTACK), opened on 10 April 2025, each implement the opcode with
+  only a regtest deployment, and both were open and unmerged as of 5 December 2026."
+kind: fact
+topics:
+  - covenants
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: pr
+    title: Bitcoin Core PR
+    url: https://github.com/bitcoin/bitcoin/pull/31989
+    locator: PR description, first sentence
+    quote: This implements BIP-119 (OP_CHECKTEMPLATEVERIFY), but only specifies a regtest deployment.
+    accessed: 2026-12-05
+    supports: direct
+  - tier: T1
+    kind: pr
+    title: Bitcoin Core PR
+    url: https://github.com/bitcoin/bitcoin/pull/32247
+    locator: PR description, first sentence
+    quote: This implements BIP-348 (OP_CHECKSIGFROMSTACK), but only specifies a regtest deployment.
+    accessed: 2026-12-05
+    supports: direct
+first_seen:
+  time: 2026-12-06T00:08:55Z
+  height: 978945
+last_verified:
+  time: 2026-12-06T00:08:55Z
+  height: 978945
+  run: 2026-12-05-daily-covenants
+  method: quotes 2/2
+run: 2026-12-05-daily-covenants
+related:
+  - covenants.stance-letter-activate
+  - covenants.inquisition-code
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: covenants"
+  at: 2026-12-06T00:04:24Z
+  batch: 2026-12-06-evaluate-3526279103
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T00:08:55Z
+      height: 978945
+    run: 2026-12-05-daily-covenants
+    change: created

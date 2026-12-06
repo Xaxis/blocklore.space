@@ -1,0 +1,95 @@
+id: covenants.argument-too-narrow
+statement: Matt Corallo, replying on 24 June 2025 to the case by Antoine Poinsot and Greg Sanders
+  for CTV plus CSFS capabilities as a stopping point, argued that even a rate limit needs fuller
+  transaction introspection than a commitment to the exact next transaction, and that introspection
+  like TXHASH gives builders a lot of flexibility.
+kind: argument
+topics:
+  - covenants
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - Matt Corallo
+  - Antoine Poinsot
+  - Greg Sanders
+attributed_to:
+  - name: Matt Corallo
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/8a9a2299-ab4b-45a4-8b9d-95798e6bb62a@mattcorallo.com/
+  - name: Antoine Poinsot
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/F5vsDVNGXP_hmCvp4kFnptFLBCXOoRxWk9d05kSInq_kXj0ePqVAJGADkBFJxYIGkjk8Pw1gzBonTivH6WUUb4f6mwNCmJIwdXBMrjjQ0lI=@protonmail.com/
+  - name: Greg Sanders
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/F5vsDVNGXP_hmCvp4kFnptFLBCXOoRxWk9d05kSInq_kXj0ePqVAJGADkBFJxYIGkjk8Pw1gzBonTivH6WUUb4f6mwNCmJIwdXBMrjjQ0lI=@protonmail.com/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: "bitcoindev, Matt Corallo, Re: What's a good stopping point? Making the case for the
+      capabilities enabled by CTV+CSFS"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/8a9a2299-ab4b-45a4-8b9d-95798e6bb62a@mattcorallo.com/
+    locator: Message body, rate limits
+    quote: ISTM even something as simple as a rate-limit requires more full-featured introspection than
+      only
+    published: 2025-06-24
+    accessed: 2026-12-05
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: "bitcoindev, Matt Corallo, Re: What's a good stopping point? Making the case for the
+      capabilities enabled by CTV+CSFS"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/8a9a2299-ab4b-45a4-8b9d-95798e6bb62a@mattcorallo.com/
+    locator: Message body, flexibility
+    quote: provides a lot of flexibility in the constructs people can build.
+    published: 2025-06-24
+    accessed: 2026-12-05
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: bitcoindev, Antoine Poinsot and Greg Sanders, What's a good stopping point? Making the case
+      for the capabilities enabled by CTV+CSFS
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/F5vsDVNGXP_hmCvp4kFnptFLBCXOoRxWk9d05kSInq_kXj0ePqVAJGADkBFJxYIGkjk8Pw1gzBonTivH6WUUb4f6mwNCmJIwdXBMrjjQ0lI=@protonmail.com/
+    locator: Message body, introduction
+    quote: are a good stopping point for a Bitcoin soft fork.
+    published: 2025-06-23
+    accessed: 2026-12-05
+    supports: background
+first_seen:
+  time: 2026-12-06T00:08:55Z
+  height: 978945
+last_verified:
+  time: 2026-12-06T00:08:55Z
+  height: 978945
+  run: 2026-12-05-daily-covenants
+  method: quotes 3/3
+run: 2026-12-05-daily-covenants
+related:
+  - covenants.argument-stopping-point
+  - covenants.argument-prefer-txhash
+  - covenants.open-introspection-needed
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: CTV"
+    - "contested subject: CSFS"
+    - "contested topic: covenants"
+    - contested status
+    - an argument
+    - names Matt Corallo, Antoine Poinsot, Greg Sanders
+  at: 2026-12-06T00:04:24Z
+  batch: 2026-12-06-evaluate-3526279103
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T00:08:55Z
+      height: 978945
+    run: 2026-12-05-daily-covenants
+    change: created

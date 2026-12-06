@@ -1,0 +1,69 @@
+id: covenants.csfs-proponents
+statement: BIP 348's motivation section (text as of bips commit c597d68e, read on 5 December 2026)
+  states that OP_CHECKSIGFROMSTACK, combined with OP_CHECKTEMPLATEVERIFY (BIP 119), can be used to
+  implement Lightning Symmetry channels, and gives delegation of spending to other keys as a further
+  use.
+kind: fact
+topics:
+  - covenants
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 348, CHECKSIGFROMSTACK
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0348.md
+    locator: Motivation, LN Symmetry
+    quote: "`OP_CHECKSIGFROMSTACK` (CSFS) can be used to implement Lightning Symmetry"
+    accessed: 2026-12-05
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 348, CHECKSIGFROMSTACK
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0348.md
+    locator: Motivation, delegation
+    quote: either direct verification or delegation can be achieved by the following
+    accessed: 2026-12-05
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 348
+    field: Status
+    expect: Draft
+first_seen:
+  time: 2026-12-06T00:08:55Z
+  height: 978945
+last_verified:
+  time: 2026-12-06T00:08:55Z
+  height: 978945
+  run: 2026-12-05-daily-covenants
+  method: quotes 2/2, code 1/1
+run: 2026-12-05-daily-covenants
+related:
+  - covenants.csfs-what-it-does
+  - covenants.lnhance-bundle
+  - covenants.templatehash-bundle
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: covenants"
+  at: 2026-12-06T00:04:24Z
+  batch: 2026-12-06-evaluate-3526279103
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T00:08:55Z
+      height: 978945
+    run: 2026-12-05-daily-covenants
+    change: created

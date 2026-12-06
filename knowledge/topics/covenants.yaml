@@ -24,6 +24,7 @@ sections:
     depth: builder
     claims:
       - covenants.csfs-what-it-does
+      - covenants.csfs-proponents
       - covenants.internalkey-what-it-does
       - covenants.signet-csfs-internalkey
       - covenants.lnhance-proponents
@@ -33,6 +34,7 @@ sections:
     claims:
       - covenants.cat-what-it-does
       - covenants.cat-history
+      - covenants.cat-proponents
       - covenants.signet-cat
       - script.disabled-opcodes-reason
   - id: vault-ccv
@@ -40,6 +42,8 @@ sections:
     depth: builder
     claims:
       - covenants.vault-bip345-closed
+      - covenants.ccv-what-it-does
+      - covenants.ccv-proponents
   - id: apo
     title: SIGHASH_ANYPREVOUT (BIP 118)
     depth: builder
@@ -56,6 +60,7 @@ sections:
     depth: researcher
     claims:
       - covenants.inquisition-code
+      - covenants.ctv-core-pr
   - id: for-activation
     title: Arguments for activating
     depth: researcher
@@ -64,6 +69,7 @@ sections:
       - covenants.argument-poelstra-good-enough
       - covenants.argument-stopping-point
       - covenants.argument-ctv-over-txhash
+      - covenants.argument-templatehash-replacement
   - id: against-or-caution
     title: Arguments against or for caution
     depth: researcher
@@ -71,6 +77,7 @@ sections:
       - covenants.argument-premature-poinsot
       - covenants.argument-folkson-ccv
       - covenants.argument-prefer-txhash
+      - covenants.argument-too-narrow
   - id: facts-and-values
     title: Empirical and value questions
     depth: researcher

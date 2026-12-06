@@ -1,0 +1,91 @@
+id: covenants.argument-templatehash-replacement
+statement: Greg Sanders, proposing on 9 July 2025 a bundle he had worked on with Antoine Poinsot and
+  Steven Roose, presented OP_TEMPLATEHASH as a fully specified drop-in replacement for BIP 119's
+  OP_CHECKTEMPLATEVERIFY that differs by committing to the Taproot annex and being otherwise Taproot
+  native.
+kind: argument
+topics:
+  - covenants
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - Greg Sanders
+  - Antoine Poinsot
+  - Steven Roose
+attributed_to:
+  - name: Greg Sanders
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/26b96fb1-d916-474a-bd23-920becc3412cn@googlegroups.com/
+  - name: Antoine Poinsot
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/26b96fb1-d916-474a-bd23-920becc3412cn@googlegroups.com/
+  - name: Steven Roose
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/26b96fb1-d916-474a-bd23-920becc3412cn@googlegroups.com/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: bitcoindev, Greg Sanders, A Taproot-native (re-)bindable transaction bundle proposal
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/26b96fb1-d916-474a-bd23-920becc3412cn@googlegroups.com/
+    locator: Message body, main contribution
+    quote: Our main contribution is a fully specified `OP_TEMPLATEHASH` as a drop-in replacement for
+      BIP119 `OP_CHECKTEMPLATEVERIFY`.
+    published: 2025-07-09
+    accessed: 2026-12-05
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: bitcoindev, Greg Sanders, A Taproot-native (re-)bindable transaction bundle proposal
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/26b96fb1-d916-474a-bd23-920becc3412cn@googlegroups.com/
+    locator: Message body, difference from CTV
+    quote: "It differs in committing to the Taproot annex and being otherwise Taproot native, which
+      allows us to:"
+    published: 2025-07-09
+    accessed: 2026-12-05
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: bitcoindev, Greg Sanders, A Taproot-native (re-)bindable transaction bundle proposal
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/26b96fb1-d916-474a-bd23-920becc3412cn@googlegroups.com/
+    locator: Message body, opening
+    quote: Antoine Poinsot, Steven Roose, and I have been working on a familiar, yet concrete technical
+      proposal that
+    published: 2025-07-09
+    accessed: 2026-12-05
+    supports: direct
+first_seen:
+  time: 2026-12-06T00:08:55Z
+  height: 978945
+last_verified:
+  time: 2026-12-06T00:08:55Z
+  height: 978945
+  run: 2026-12-05-daily-covenants
+  method: quotes 3/3
+run: 2026-12-05-daily-covenants
+related:
+  - covenants.templatehash-bundle
+  - covenants.argument-annex-concern
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: covenants"
+    - contested status
+    - an argument
+    - names Greg Sanders, Antoine Poinsot, Steven Roose
+  at: 2026-12-06T00:04:24Z
+  batch: 2026-12-06-evaluate-3526279103
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T00:08:55Z
+      height: 978945
+    run: 2026-12-05-daily-covenants
+    change: created

@@ -1,0 +1,78 @@
+id: covenants.ccv-what-it-does
+statement: BIP 443 (status Draft as of 5 December 2026) specifies OP_CHECKCONTRACTVERIFY, a
+  tapscript opcode that checks that a given input or output is a taproot output whose key is derived
+  from a given public key, optionally tweaked with a hash of some data and with a taproot script
+  tree, so outputs can carry a commitment to data.
+kind: mechanism
+topics:
+  - covenants
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 443, OP_CHECKCONTRACTVERIFY
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0443.mediawiki
+    locator: Specification, summary of the check
+    quote: Verify that the input/output with the given 'index' is a P2TR UTXO whose taproot output key
+      is obtained from 'pk',
+    accessed: 2026-12-05
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 443, OP_CHECKCONTRACTVERIFY
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0443.mediawiki
+    locator: Specification, summary of the check
+    quote: tweaked with the hash of 'data' (if non-empty), then taptweaked with 'taptree' (if non-empty).
+    accessed: 2026-12-05
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 443, OP_CHECKCONTRACTVERIFY
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0443.mediawiki
+    locator: Abstract
+    quote: This opcode enables users to create UTXOs that carry a dynamic commitment to a piece of data.
+    accessed: 2026-12-05
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 443
+    field: Status
+    expect: Draft
+first_seen:
+  time: 2026-12-06T00:08:55Z
+  height: 978945
+last_verified:
+  time: 2026-12-06T00:08:55Z
+  height: 978945
+  run: 2026-12-05-daily-covenants
+  method: quotes 3/3, code 1/1
+run: 2026-12-05-daily-covenants
+related:
+  - covenants.ccv-proponents
+  - covenants.vault-bip345-closed
+  - covenants.signet-not-included
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: covenants"
+  at: 2026-12-06T00:04:24Z
+  batch: 2026-12-06-evaluate-3526279103
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T00:08:55Z
+      height: 978945
+    run: 2026-12-05-daily-covenants
+    change: created
