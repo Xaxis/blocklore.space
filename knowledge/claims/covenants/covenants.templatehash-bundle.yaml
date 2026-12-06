@@ -1,0 +1,83 @@
+id: covenants.templatehash-bundle
+statement: BIP 448, "Taproot-native (Re)bindable Transactions" (status Draft as of 5 December 2026),
+  proposes deploying OP_TEMPLATEHASH (BIP 446), OP_CHECKSIGFROMSTACK (BIP 348) and OP_INTERNALKEY
+  (BIP 349) together, and states that the first two together enable rebindable transaction
+  signatures, making possible the LN-Symmetry payment channel.
+kind: fact
+topics:
+  - covenants
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 448, Taproot-native (Re)bindable Transactions
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0448.md
+    locator: Abstract, list of operations
+    quote: "[BIP 349 `OP_INTERNALKEY`][internalkey-bip]."
+    accessed: 2026-12-05
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 448, Taproot-native (Re)bindable Transactions
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0448.md
+    locator: Motivation, LN-Symmetry
+    quote: "Together, these features enable rebindable transaction signatures, making possible a new
+      type of payment channel:"
+    accessed: 2026-12-05
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: bitcoindev, A Taproot-native (re-)bindable transaction bundle proposal
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/26b96fb1-d916-474a-bd23-920becc3412cn@googlegroups.com/
+    locator: Message body, opening
+    quote: focuses on three well-understood capabilities
+    published: 2025-07-09
+    accessed: 2026-12-05
+    supports: partial
+checks:
+  - type: bip.field
+    bip: 448
+    field: Status
+    expect: Draft
+  - type: bip.field
+    bip: 448
+    field: Title
+    expect: Taproot-native (Re)bindable Transactions
+first_seen:
+  time: 2026-12-06T00:17:51Z
+  height: 978945
+last_verified:
+  time: 2026-12-06T00:17:51Z
+  height: 978945
+  run: 2026-12-05-daily-covenants
+  method: quotes 3/3, code 2/2
+run: 2026-12-05-daily-covenants
+related:
+  - covenants.templatehash-what-it-does
+  - covenants.argument-templatehash-replacement
+  - covenants.argument-annex-concern
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: covenants"
+  at: 2026-12-06T00:14:02Z
+  batch: 2026-12-06-evaluate-edc9ec1603
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T00:17:51Z
+      height: 978945
+    run: 2026-12-05-daily-covenants
+    change: created

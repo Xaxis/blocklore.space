@@ -1,0 +1,78 @@
+id: covenants.argument-harding-open-letter
+statement: David A. Harding, replying in the CTV and CSFS letter thread on 9 June 2025 (10 June
+  UTC), wrote that he thought Bitcoin Core contributors already faced significant social pressure to
+  work on CTV and CSFS, and that he would expect more pressure from an open letter to create more
+  frustration on all sides rather than new results.
+kind: argument
+topics:
+  - covenants
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - David A. Harding
+attributed_to:
+  - name: David A. Harding
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/195051b7c393b9a28727e87647ac002b@dtrt.org/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: "bitcoindev, David A. Harding, Re: CTV + CSFS: a letter"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/195051b7c393b9a28727e87647ac002b@dtrt.org/
+    locator: Message body
+    quote: I thought there was already significant social pressure on Bitcoin Core contributors to work
+      on CTV (and now CSFS);
+    published: 2025-06-09
+    accessed: 2026-12-05
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: "bitcoindev, David A. Harding, Re: CTV + CSFS: a letter"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/195051b7c393b9a28727e87647ac002b@dtrt.org/
+    locator: Message body
+    quote: I wouldn't expect more pressure to achieve new results; rather, I'd expect more pressure to
+      create more frustration on all sides.
+    published: 2025-06-09
+    accessed: 2026-12-05
+    supports: direct
+first_seen:
+  time: 2026-12-06T00:17:51Z
+  height: 978945
+last_verified:
+  time: 2026-12-06T00:17:51Z
+  height: 978945
+  run: 2026-12-05-daily-covenants
+  method: quotes 2/2
+run: 2026-12-05-daily-covenants
+related:
+  - covenants.stance-letter-activate
+  - covenants.argument-poelstra-good-enough
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: CTV"
+    - "contested subject: CSFS"
+    - "contested topic: covenants"
+    - contested status
+    - an argument
+    - names David A. Harding
+  at: 2026-12-06T00:14:02Z
+  batch: 2026-12-06-evaluate-edc9ec1603
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-06-evaluate-3aa220d0b9, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T00:17:51Z
+      height: 978945
+    run: 2026-12-05-daily-covenants
+    change: created

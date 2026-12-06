@@ -1,0 +1,85 @@
+id: covenants.templatehash-what-it-does
+statement: BIP 446 (status Draft as of 5 December 2026) specifies OP_TEMPLATEHASH, a redefinition of
+  tapscript opcode OP_SUCCESS206 (0xce) that pushes a hash of the spending transaction onto the
+  stack. Unlike OP_CHECKTEMPLATEVERIFY (BIP 119), it does not commit to the scriptSigs of the
+  transaction's inputs.
+kind: mechanism
+topics:
+  - covenants
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 446, OP_TEMPLATEHASH
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0446.md
+    locator: Specification, opcode assignment
+    quote: "`OP_TEMPLATEHASH` redefines `OP_SUCCESS206` (0xce) in the Tapscript execution context with
+      further restrictions."
+    accessed: 2026-12-05
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 446, OP_TEMPLATEHASH
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0446.md
+    locator: Specification, execution
+    quote: Upon execution of the opcode, the template hash of the transaction in context is pushed onto
+      the stack
+    accessed: 2026-12-05
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 446, OP_TEMPLATEHASH
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0446.md
+    locator: Rationale, comparison with BIP 119
+    quote: Unlike `OP_TEMPLATEHASH`, `OP_CHECKTEMPLATEVERIFY` also commits to the scriptSig of all
+      inputs of the spending transaction.
+    accessed: 2026-12-05
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 446
+    field: Status
+    expect: Draft
+  - type: code.contains
+    repo: bitcoin-inquisition/bitcoin
+    ref: 3db09a1b5821b049af295091055c39e0f80846c7
+    path: src/script/interpreter.cpp
+    text: "case OP_TEMPLATEHASH:"
+first_seen:
+  time: 2026-12-06T00:17:51Z
+  height: 978945
+last_verified:
+  time: 2026-12-06T00:17:51Z
+  height: 978945
+  run: 2026-12-05-daily-covenants
+  method: quotes 3/3, code 2/2
+run: 2026-12-05-daily-covenants
+related:
+  - covenants.templatehash-bundle
+  - covenants.signet-templatehash
+  - covenants.ctv-what-it-does
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: covenants"
+  at: 2026-12-06T00:14:02Z
+  batch: 2026-12-06-evaluate-edc9ec1603
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T00:17:51Z
+      height: 978945
+    run: 2026-12-05-daily-covenants
+    change: created

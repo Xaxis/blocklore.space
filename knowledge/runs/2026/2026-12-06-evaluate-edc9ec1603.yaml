@@ -1,0 +1,29 @@
+id: 2026-12-06-evaluate-edc9ec1603
+kind: review
+started:
+  time: 2026-12-06T00:14:02Z
+  height: 978945
+finished:
+  time: 2026-12-06T00:17:51Z
+  height: 978945
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 4 published, 4 rejected, 0 held."
+read: []
+published:
+  - covenants.templatehash-what-it-does
+  - covenants.argument-harding-open-letter
+  - covenants.templatehash-bundle
+  - covenants.templatehash-proponents
+revised: []
+rejected:
+  - statement: "(covenants: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(covenants: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(covenants: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(covenants: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise
+gated: []
+open: []
+injections: []
