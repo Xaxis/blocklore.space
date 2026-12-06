@@ -1,0 +1,48 @@
+id: bip-process.process-bips-living
+statement: BIP 3 describes Process BIPs, the type that BIP 3 itself has, as living documents that do
+  not ossify and may be modified indefinitely.
+kind: fact
+topics:
+  - bip-process
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: "BIP 3: Updated BIP Process"
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0003.md
+    locator: Backward Compatibility, Changes from BIP 2, Workflow
+    quote: Process BIPs are living documents that do not ossify and may be modified indefinitely
+    accessed: 2026-12-06
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 3
+    field: Type
+    expect: Process
+  - type: code.contains
+    repo: bitcoin/bips
+    ref: c597d68e983096f623817c9feb1692d46722eb89
+    path: bip-0003.md
+    text: living documents
+first_seen:
+  time: 2026-12-06T02:47:55Z
+  height: 978958
+last_verified:
+  time: 2026-12-06T02:47:55Z
+  height: 978958
+  run: 2026-12-06-daily-bip-process
+  method: quotes 1/1, code 2/2
+run: 2026-12-06-daily-bip-process
+related:
+  - bip-process.process-bip-rough-consensus
+  - bip-process.deployed-no-breaking-changes
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T02:47:55Z
+      height: 978958
+    run: 2026-12-06-daily-bip-process
+    change: created

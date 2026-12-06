@@ -1,0 +1,75 @@
+id: bip-process.bip34-supermajority
+statement: "Before version bits (BIP 9, assigned 4 October 2015), BIP 34, assigned 6 July 2012, was
+  deployed by counting block versions: on mainnet, once 750 of the last 1,000 blocks were version 2
+  or higher, invalid version 2 blocks were rejected, and once 950 were, all version 1 blocks were
+  rejected."
+kind: event
+topics:
+  - bip-process
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: "BIP 34: Block v2, Height in Coinbase"
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0034.mediawiki
+    locator: Specification
+    quote: If 750 of the last 1,000 blocks are version 2 or greater, reject invalid version 2 blocks.
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: "BIP 34: Block v2, Height in Coinbase"
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0034.mediawiki
+    locator: Specification
+    quote: If 950 of the last 1,000 blocks are version 2 or greater, reject all version 1 blocks.
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: "BIP 34: Block v2, Height in Coinbase"
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0034.mediawiki
+    locator: Preamble
+    quote: "Assigned: 2012-07-06"
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: "BIP 9: Version bits with timeout and delay"
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0009.mediawiki
+    locator: Preamble
+    quote: "Assigned: 2015-10-04"
+    accessed: 2026-12-06
+    supports: partial
+checks:
+  - type: bip.field
+    bip: 34
+    field: Status
+    expect: Deployed
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: e8a59362c9589f327f87a30b3ce03cd7d1bb3edc
+    path: src/kernel/chainparams.cpp
+    text: consensus.BIP34Height = 227931;
+    live: true
+first_seen:
+  time: 2026-12-06T02:47:55Z
+  height: 978958
+last_verified:
+  time: 2026-12-06T02:47:55Z
+  height: 978958
+  run: 2026-12-06-daily-bip-process
+  method: quotes 4/4, code 2/2
+run: 2026-12-06-daily-bip-process
+related:
+  - bip-process.bip9-mechanism
+  - bip-process.buried-deployments
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T02:47:55Z
+      height: 978958
+    run: 2026-12-06-daily-bip-process
+    change: created

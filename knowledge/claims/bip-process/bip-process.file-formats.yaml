@@ -1,0 +1,51 @@
+id: bip-process.file-formats
+statement: Under BIP 3, authors may submit a BIP in either MediaWiki or Markdown. As of bitcoin/bips
+  commit c597d68 (6 December 2026), BIP 3 itself is the Markdown file bip-0003.md, while BIP 2 is
+  the MediaWiki file bip-0002.mediawiki.
+kind: fact
+topics:
+  - bip-process
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: "BIP 3: Updated BIP Process"
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0003.md
+    locator: BIP Format and Structure
+    quote: Authors may choose to submit BIPs in MediaWiki or Markdown
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: "BIP 2: BIP process, revised"
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0002.mediawiki
+    locator: Preamble
+    quote: "Title: BIP process, revised"
+    accessed: 2026-12-06
+    supports: partial
+checks:
+  - type: bip.field
+    bip: 3
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-12-06T02:47:55Z
+  height: 978958
+last_verified:
+  time: 2026-12-06T02:47:55Z
+  height: 978958
+  run: 2026-12-06-daily-bip-process
+  method: quotes 2/2, code 1/1
+run: 2026-12-06-daily-bip-process
+related:
+  - bip-process.license-requirement
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T02:47:55Z
+      height: 978958
+    run: 2026-12-06-daily-bip-process
+    change: created

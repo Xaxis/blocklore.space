@@ -1,0 +1,55 @@
+id: bip-process.deployed-after-activation
+statement: BIP 3 lists a soft fork proposal's activation criteria having been met on the network as
+  one example of convincing evidence that a Complete BIP is in active use and may be advanced to
+  Deployed.
+kind: mechanism
+topics:
+  - bip-process
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: "BIP 3: Updated BIP Process"
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0003.md
+    locator: Workflow, Progression through BIP Statuses, Deployed
+    quote: a soft fork proposal's activation criteria having been met on the network, or rough consensus
+      for the BIP having been demonstrated.
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: "BIP 3: Updated BIP Process"
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0003.md
+    locator: Workflow, Progression through BIP Statuses, Deployed
+    quote: "the BIP is in active use. Convincing evidence includes for example: an established project
+      having deployed"
+    accessed: 2026-12-06
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 3
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-12-06T02:47:55Z
+  height: 978958
+last_verified:
+  time: 2026-12-06T02:47:55Z
+  height: 978958
+  run: 2026-12-06-daily-bip-process
+  method: quotes 2/2, code 1/1
+run: 2026-12-06-daily-bip-process
+related:
+  - bip-process.deployed-status
+  - bip-process.activation-in-node-software
+  - bip-process.taproot-activation
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T02:47:55Z
+      height: 978958
+    run: 2026-12-06-daily-bip-process
+    change: created

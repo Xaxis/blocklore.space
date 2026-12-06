@@ -1,0 +1,56 @@
+id: bip-process.deputies
+statement: BIP 3 lets a BIP's authors assign one or more Deputies to their BIP when they want help
+  with the BIP process after writing an initial draft. Deputies are stand-in owners of the BIP who
+  were not involved in writing the document.
+kind: definition
+topics:
+  - bip-process
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: "BIP 3: Updated BIP Process"
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0003.md
+    locator: BIP Ownership
+    quote: Deputies are stand-in owners of a BIP who were not involved in writing the document.
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: "BIP 3: Updated BIP Process"
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0003.md
+    locator: BIP Ownership
+    quote: Authors may want additional help with the BIP process after writing an initial draft.
+    accessed: 2026-12-06
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bips
+    ref: c597d68e983096f623817c9feb1692d46722eb89
+    path: bip-0003.md
+    text: stand-in owners
+  - type: bip.field
+    bip: 3
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-12-06T02:47:55Z
+  height: 978958
+last_verified:
+  time: 2026-12-06T02:47:55Z
+  height: 978958
+  run: 2026-12-06-daily-bip-process
+  method: quotes 2/2, code 2/2
+run: 2026-12-06-daily-bip-process
+related:
+  - bip-process.editors-role
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T02:47:55Z
+      height: 978958
+    run: 2026-12-06-daily-bip-process
+    change: created

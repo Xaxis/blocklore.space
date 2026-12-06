@@ -1,0 +1,74 @@
+id: bip-process.bip149-first-bip8
+statement: BIP 149, assigned on 14 April 2017, specified a user activated soft fork for segwit (BIPs
+  141, 143 and 147) to be deployed with BIP 8 on bit 1. Bitcoin Optech calls it the first proposal
+  to use BIP 8 and says it never gained much public support; as of block 978,955 its status is
+  Closed.
+kind: event
+topics:
+  - bip-process
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: "BIP 149: Segregated Witness (second deployment)"
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0149.mediawiki
+    locator: Abstract
+    quote: This document specifies a user activated soft fork for BIP141, BIP143 and BIP147 using
+      versionbits with guaranteed lock-in.
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: "BIP 149: Segregated Witness (second deployment)"
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0149.mediawiki
+    locator: Deployment
+    quote: This BIP will be deployed by BIP8 with the name "segwit" and using bit 1.
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: "BIP 149: Segregated Witness (second deployment)"
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0149.mediawiki
+    locator: Preamble
+    quote: "Assigned: 2017-04-14"
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, Soft fork activation
+    url: https://bitcoinops.org/en/topics/soft-fork-activation/
+    locator: History, BIP8
+    quote: BIP149 never gained much public support, but it was the first proposal to use BIP8,
+    accessed: 2026-12-06
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 149
+    field: Status
+    expect: Closed
+  - type: bip.field
+    bip: 8
+    field: Status
+    expect: Complete
+first_seen:
+  time: 2026-12-06T02:47:55Z
+  height: 978958
+last_verified:
+  time: 2026-12-06T02:47:55Z
+  height: 978958
+  run: 2026-12-06-daily-bip-process
+  method: quotes 4/4, code 2/2
+run: 2026-12-06-daily-bip-process
+related:
+  - bip-process.bip8-mechanism
+  - bip-process.segwit-activation
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T02:47:55Z
+      height: 978958
+    run: 2026-12-06-daily-bip-process
+    change: created

@@ -1,0 +1,58 @@
+id: bip-process.license-requirement
+statement: BIP 3 requires every new BIP to be available under at least one acceptable license, named
+  by an SPDX License Expression in the preamble's License field. As of bips commit c597d68 (6
+  December 2026), the acceptable licenses are BSD-2-Clause, BSD-3-Clause, CC0-1.0, FSFAP, CC-BY-4.0,
+  MIT, MIT-0, Apache-2.0 and BSL-1.0.
+kind: mechanism
+topics:
+  - bip-process
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: "BIP 3: Updated BIP Process"
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0003.md
+    locator: Licensing
+    quote: Each new BIP must be made available under at least one acceptable license as listed below.
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: "BIP 3: Updated BIP Process"
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0003.md
+    locator: BIP Format and Structure, BIP header preamble, License
+    quote: The License header specifies SPDX License Expressions describing the terms under which the
+      BIP and its auxiliary files are available.
+    accessed: 2026-12-06
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bips
+    ref: c597d68e983096f623817c9feb1692d46722eb89
+    path: bip-0003.md
+    text: BSD-2-Clause
+  - type: bip.field
+    bip: 3
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-12-06T02:47:55Z
+  height: 978958
+last_verified:
+  time: 2026-12-06T02:47:55Z
+  height: 978958
+  run: 2026-12-06-daily-bip-process
+  method: quotes 2/2, code 2/2
+run: 2026-12-06-daily-bip-process
+related:
+  - bip-process.file-formats
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T02:47:55Z
+      height: 978958
+    run: 2026-12-06-daily-bip-process
+    change: created

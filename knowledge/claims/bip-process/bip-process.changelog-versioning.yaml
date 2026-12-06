@@ -1,0 +1,58 @@
+id: bip-process.changelog-versioning
+statement: Under BIP 3, once a BIP has reached Complete, any change to it must be tracked in a
+  Changelog section with a version, a date and a description, and the version number follows a
+  scheme inspired by semantic versioning (MAJOR.MINOR.PATCH).
+kind: mechanism
+topics:
+  - bip-process
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: "BIP 3: Updated BIP Process"
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0003.md
+    locator: BIP Format and Structure, Changelog
+    quote: any changes after it has reached Complete must be tracked with version, date, and description
+      in a Changelog section
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: "BIP 3: Updated BIP Process"
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0003.md
+    locator: BIP Format and Structure, Changelog
+    quote: The version number is inspired by semantic versioning (MAJOR.MINOR.PATCH).
+    accessed: 2026-12-06
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bips
+    ref: c597d68e983096f623817c9feb1692d46722eb89
+    path: bip-0003.md
+    text: MAJOR.MINOR.PATCH
+  - type: bip.field
+    bip: 3
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-12-06T02:47:55Z
+  height: 978958
+last_verified:
+  time: 2026-12-06T02:47:55Z
+  height: 978958
+  run: 2026-12-06-daily-bip-process
+  method: quotes 2/2, code 2/2
+run: 2026-12-06-daily-bip-process
+related:
+  - bip-process.complete-needs-reference-implementation
+  - bip-process.deployed-no-breaking-changes
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T02:47:55Z
+      height: 978958
+    run: 2026-12-06-daily-bip-process
+    change: created

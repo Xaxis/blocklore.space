@@ -16,6 +16,7 @@ sections:
       - bip-process.not-consensus
       - bip-process.no-decision-body
       - bip-process.anyone-may-submit
+      - bip-process.repository-is-archive
   - id: number-is-not-adoption
     title: A number is not adoption
     depth: user
@@ -24,11 +25,15 @@ sections:
       - bip-process.some-never-adopted
       - bip-process.users-decide
       - bip-process.repository-does-not-track-adoption
+      - bip-process.controversial-closed
   - id: your-software
     title: What your software implements
     depth: holder
     claims:
       - bip-process.check-your-software
+      - bip-process.not-implementation-signpost
+      - bip-process.bip39-applications-layer
+      - bip-process.deployed-no-breaking-changes
   - id: process-documents
     title: The process documents
     depth: builder
@@ -37,31 +42,56 @@ sections:
       - bip-process.bip2-closed
       - bip-process.mailing-list-first
       - bip-process.numbers-assigned-by-editors
+      - bip-process.assigned-header
       - bip-process.editors-role
+      - bip-process.deputies
+      - bip-process.file-formats
+      - bip-process.license-requirement
   - id: statuses-types-layers
     title: Statuses, types and layers
     depth: builder
     claims:
       - bip-process.four-statuses
+      - bip-process.complete-needs-reference-implementation
+      - bip-process.changelog-versioning
+      - bip-process.complete-indefinitely
       - bip-process.deployed-status
       - bip-process.closed-status
       - bip-process.three-types
+      - bip-process.process-bips-living
       - bip-process.standards-track-renamed
       - bip-process.layers
   - id: process-history
     title: How the process changed
     depth: researcher
     claims:
+      - bip-process.status-mapping
+      - bip-process.comments-abolished
       - bip-process.process-bip-rough-consensus
       - bip-process.bip3-activated
   - id: activation
     title: Activation happens outside the process
     depth: researcher
     claims:
+      - bip-process.deployed-after-activation
+      - bip-process.activation-bips-informational
+      - bip-process.bip34-supermajority
       - bip-process.bip9-mechanism
       - bip-process.bip8-mechanism
+      - bip-process.bip9-deployment-list
       - bip-process.csv-activation
       - bip-process.segwit-activation
+      - bip-process.bip149-first-bip8
+      - segwit.bip148
+      - segwit.bip91
       - bip-process.taproot-activation
+      - taproot.speedy-trial-params-pr
+  - id: activation-code
+    title: Activation in Bitcoin Core's code
+    depth: researcher
+    claims:
+      - bip-process.core-threshold-states
       - bip-process.buried-deployments
       - bip-process.taproot-always-enforced
+      - taproot.bip9-deployment-removed
+      - bip-process.core-no-pending-deployment

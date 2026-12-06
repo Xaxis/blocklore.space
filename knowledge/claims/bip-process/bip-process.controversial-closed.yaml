@@ -1,0 +1,47 @@
+id: bip-process.controversial-closed
+statement: Not every proposal gets published as a BIP. As of commit c597d68 (6 December 2026), the
+  bitcoin/bips README says that when a proposal is controversial and it cannot be agreed whether it
+  should be published, the conservative option is preferred and the proposal is closed.
+kind: fact
+topics:
+  - bip-process
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: bitcoin/bips README
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/README.mediawiki
+    locator: Introduction, before the BIP table
+    quote: "the conservative option will always be preferred: the proposal will be closed."
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: bitcoin/bips README
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/README.mediawiki
+    locator: Introduction, before the BIP table
+    quote: When a proposal is controversial and it cannot be agreed upon whether it should be published,
+    accessed: 2026-12-06
+    supports: direct
+first_seen:
+  time: 2026-12-06T02:47:55Z
+  height: 978958
+last_verified:
+  time: 2026-12-06T02:47:55Z
+  height: 978958
+  run: 2026-12-06-daily-bip-process
+  method: quotes 2/2
+run: 2026-12-06-daily-bip-process
+related:
+  - bip-process.number-not-adoption
+  - bip-process.editors-role
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T02:47:55Z
+      height: 978958
+    run: 2026-12-06-daily-bip-process
+    change: created

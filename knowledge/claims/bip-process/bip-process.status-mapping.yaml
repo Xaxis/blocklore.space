@@ -1,0 +1,64 @@
+id: bip-process.status-mapping
+statement: "BIP 3 mapped BIP 2's statuses onto its own: Deferred, Obsolete, Rejected, Replaced and
+  Withdrawn were gathered into Closed, Final and Active were collapsed into Deployed, and Proposed
+  was renamed Complete, leaving Draft, Complete, Deployed and Closed."
+kind: fact
+topics:
+  - bip-process
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: "BIP 3: Updated BIP Process"
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0003.md
+    locator: Backward Compatibility, Changes from BIP 2, Workflow
+    quote: Deferred, Obsolete, Rejected, Replaced, and Withdrawn are gathered up into Closed
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: "BIP 3: Updated BIP Process"
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0003.md
+    locator: Backward Compatibility, Changes from BIP 2, Workflow
+    quote: Final and Active are collapsed into Deployed
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: "BIP 3: Updated BIP Process"
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0003.md
+    locator: Backward Compatibility, Changes from BIP 2, Workflow
+    quote: Proposed is renamed to Complete
+    accessed: 2026-12-06
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 3
+    field: Status
+    expect: Deployed
+  - type: bip.field
+    bip: 2
+    field: Status
+    expect: Closed
+first_seen:
+  time: 2026-12-06T02:47:55Z
+  height: 978958
+last_verified:
+  time: 2026-12-06T02:47:55Z
+  height: 978958
+  run: 2026-12-06-daily-bip-process
+  method: quotes 3/3, code 2/2
+run: 2026-12-06-daily-bip-process
+related:
+  - bip-process.four-statuses
+  - bip-process.bip2-closed
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T02:47:55Z
+      height: 978958
+    run: 2026-12-06-daily-bip-process
+    change: created

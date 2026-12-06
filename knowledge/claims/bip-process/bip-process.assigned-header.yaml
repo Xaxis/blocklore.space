@@ -1,0 +1,47 @@
+id: bip-process.assigned-header
+statement: A BIP's Assigned header gives the date its number was assigned. BIP 3 renamed it from BIP
+  2's Created header for that reason, and asks authors to write "?" there until the BIP Editors have
+  assigned a number.
+kind: mechanism
+topics:
+  - bip-process
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: "BIP 3: Updated BIP Process"
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0003.md
+    locator: Backward Compatibility, Changes from BIP 2, Preamble
+    quote: The "Created" header is renamed to "Assigned", as the header's value is the date of number
+      assignment.
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: "BIP 3: Updated BIP Process"
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0003.md
+    locator: BIP Format and Structure, BIP header preamble, Assigned
+    quote: Please use "?" before a number has been assigned by the BIP Editors.
+    accessed: 2026-12-06
+    supports: direct
+first_seen:
+  time: 2026-12-06T02:47:55Z
+  height: 978958
+last_verified:
+  time: 2026-12-06T02:47:55Z
+  height: 978958
+  run: 2026-12-06-daily-bip-process
+  method: quotes 2/2
+run: 2026-12-06-daily-bip-process
+related:
+  - bip-process.numbers-assigned-by-editors
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T02:47:55Z
+      height: 978958
+    run: 2026-12-06-daily-bip-process
+    change: created

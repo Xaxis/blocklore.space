@@ -1,0 +1,91 @@
+id: bip-process.bip9-deployment-list
+statement: "BIP 9 points to a living list of deployments, bip-0009/assignments.mediawiki. As of bips
+  commit c597d68 (6 December 2026), that list holds two mainnet deployments: csv on bit 0 (BIPs 68,
+  112 and 113), active since block 419,328, and segwit on bit 1 (BIPs 141, 143 and 147), active
+  since block 481,824."
+kind: trace
+topics:
+  - bip-process
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: "BIP 9: Version bits with timeout and delay"
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0009.mediawiki
+    locator: Deployments
+    quote: A living list of deployment proposals can be found
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 9 deployment assignments
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0009/assignments.mediawiki
+    locator: Deployments table, introduction
+    quote: State can be defined, active, failed. Dates are in UTC.
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 9 deployment assignments
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0009/assignments.mediawiki
+    locator: Deployments table, segwit row, Mainnet State
+    quote: "active since #481824"
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/kernel/chainparams.cpp, CMainParams
+    url: https://github.com/bitcoin/bitcoin/blob/e8a59362c9589f327f87a30b3ce03cd7d1bb3edc/src/kernel/chainparams.cpp
+    locator: CMainParams, consensus.CSVHeight (block hash in the comment)
+    quote: consensus.CSVHeight = 419328; //
+      000000000000000004a1b34462cb8aeebd5799177f7a29cf28f2d1961716b5b5
+    accessed: 2026-12-06
+    supports: partial
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/kernel/chainparams.cpp, CMainParams
+    url: https://github.com/bitcoin/bitcoin/blob/e8a59362c9589f327f87a30b3ce03cd7d1bb3edc/src/kernel/chainparams.cpp
+    locator: CMainParams, consensus.SegwitHeight (block hash in the comment)
+    quote: consensus.SegwitHeight = 481824; //
+      0000000000000000001c8018d9cb3b742ef25114f27563e3fc4a1902167f9893
+    accessed: 2026-12-06
+    supports: partial
+checks:
+  - type: code.contains
+    repo: bitcoin/bips
+    ref: c597d68e983096f623817c9feb1692d46722eb89
+    path: bip-0009/assignments.mediawiki
+    text: "active since #419328"
+  - type: code.contains
+    repo: bitcoin/bips
+    ref: c597d68e983096f623817c9feb1692d46722eb89
+    path: bip-0009/assignments.mediawiki
+    text: "active since #481824"
+  - type: chain.block-hash
+    height: 419328
+    expect: 000000000000000004a1b34462cb8aeebd5799177f7a29cf28f2d1961716b5b5
+  - type: chain.block-hash
+    height: 481824
+    expect: 0000000000000000001c8018d9cb3b742ef25114f27563e3fc4a1902167f9893
+first_seen:
+  time: 2026-12-06T02:47:55Z
+  height: 978958
+last_verified:
+  time: 2026-12-06T02:47:55Z
+  height: 978958
+  run: 2026-12-06-daily-bip-process
+  method: quotes 5/5, code 2/2, chain 2/2 (esplora pair agreed)
+run: 2026-12-06-daily-bip-process
+related:
+  - bip-process.csv-activation
+  - bip-process.segwit-activation
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T02:47:55Z
+      height: 978958
+    run: 2026-12-06-daily-bip-process
+    change: created

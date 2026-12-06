@@ -1,0 +1,69 @@
+id: bip-process.core-threshold-states
+statement: "As of commit e8a5936 (6 December 2026), Bitcoin Core implements version bits deployment
+  states in the ThresholdState enum in src/versionbits_impl.h: DEFINED, STARTED, LOCKED_IN, ACTIVE
+  and FAILED. LOCKED_IN lasts at least one retarget period and until the deployment's
+  min_activation_height, and ACTIVE and FAILED are final states."
+kind: trace
+topics:
+  - bip-process
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/versionbits_impl.h, enum ThresholdState
+    url: https://github.com/bitcoin/bitcoin/blob/e8a59362c9589f327f87a30b3ce03cd7d1bb3edc/src/versionbits_impl.h#L17-L23
+    locator: enum ThresholdState, LOCKED_IN member comment
+    quote: of which at least threshold have the associated bit set in nVersion, until
+      min_activation_height is reached.
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/versionbits_impl.h, enum ThresholdState
+    url: https://github.com/bitcoin/bitcoin/blob/e8a59362c9589f327f87a30b3ce03cd7d1bb3edc/src/versionbits_impl.h#L17-L23
+    locator: enum ThresholdState, ACTIVE member comment
+    quote: For all blocks after the LOCKED_IN retarget period (final state)
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/versionbits.h
+    url: https://github.com/bitcoin/bitcoin/blob/e8a59362c9589f327f87a30b3ce03cd7d1bb3edc/src/versionbits.h
+    locator: Forward declaration of ThresholdState
+    quote: Opaque type for BIP9 state. See versionbits_impl.h for details.
+    accessed: 2026-12-06
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: e8a59362c9589f327f87a30b3ce03cd7d1bb3edc
+    path: src/versionbits_impl.h
+    text: "enum class ThresholdState : uint8_t {"
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: e8a59362c9589f327f87a30b3ce03cd7d1bb3edc
+    path: src/versionbits_impl.h
+    text: For all blocks after the LOCKED_IN retarget period (final state)
+first_seen:
+  time: 2026-12-06T02:47:55Z
+  height: 978958
+last_verified:
+  time: 2026-12-06T02:47:55Z
+  height: 978958
+  run: 2026-12-06-daily-bip-process
+  method: quotes 3/3, code 2/2
+run: 2026-12-06-daily-bip-process
+related:
+  - bip-process.bip9-mechanism
+  - bip-process.core-no-pending-deployment
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T02:47:55Z
+      height: 978958
+    run: 2026-12-06-daily-bip-process
+    change: created

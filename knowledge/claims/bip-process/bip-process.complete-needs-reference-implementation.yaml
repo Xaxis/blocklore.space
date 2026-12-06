@@ -1,0 +1,44 @@
+id: bip-process.complete-needs-reference-implementation
+statement: Under BIP 3, a Specification BIP cannot move from Draft to Complete until it comes with
+  or refers to a working reference implementation and comprehensive test vectors.
+kind: mechanism
+topics:
+  - bip-process
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: "BIP 3: Updated BIP Process"
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0003.md
+    locator: Workflow, Progression through BIP Statuses, Complete
+    quote: Specification BIPs must come with or refer to a working reference implementation and
+      comprehensive test vectors before they can be moved to Complete.
+    accessed: 2026-12-06
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 3
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-12-06T02:47:55Z
+  height: 978958
+last_verified:
+  time: 2026-12-06T02:47:55Z
+  height: 978958
+  run: 2026-12-06-daily-bip-process
+  method: quotes 1/1, code 1/1
+run: 2026-12-06-daily-bip-process
+related:
+  - bip-process.four-statuses
+  - bip-process.changelog-versioning
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T02:47:55Z
+      height: 978958
+    run: 2026-12-06-daily-bip-process
+    change: created

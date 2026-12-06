@@ -1,0 +1,111 @@
+id: 2026-12-06-daily-bip-process
+kind: daily
+started:
+  time: 2026-12-06T02:31:41Z
+  height: 978955
+finished:
+  time: 2026-12-06T02:47:55Z
+  height: 978958
+agent: Claude Code headless, research role and verifier role (opus)
+summary: "Read BIP 3, BIP 2, the bitcoin/bips README and the activation BIPs (8, 9, 34, 123, 149 and
+  BIP 9's deployment list) at bips commit c597d68, Bitcoin Core's version bits code and mainnet
+  parameters at commit e8a5936, and Optech's soft fork activation topic and its 16 January 2026
+  newsletter. Wrote 23 candidates that extend the 29 published claims: three for holders
+  (implementation lists, BIP 39's layer and Deployed stability), BIP 3's format, licensing,
+  changelog, Deputies and status rules for builders, and for researchers the BIP 2 to BIP 3 status
+  mapping, the end of the comment system, how BIP status follows activation, pre-BIP 9 deployment,
+  BIP 149 as the first BIP 8 proposal, and the version bits code in Bitcoin Core. The layout drops
+  bip-process.activation-outside-process, which it listed but which is not among the published
+  claims, and adds activation-in-node-software in its place."
+read:
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0003.md
+    why: Process document in force; preamble, statuses, evidence for Deployed, licensing, formats,
+      Deputies, changelog, changes from BIP 2
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c597d68e983096f623817c9feb1692d46722eb89/README.mediawiki
+    why: Repository's own description, controversial proposals closed, pointer to BIP 3, statuses in the
+      table
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0002.mediawiki
+    why: BIP 2 preamble (Closed, Proposed-Replacement 3) and its comment system
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0008.mediawiki
+    why: BIP 8 preamble (Complete, Informational)
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0009.mediawiki
+    why: BIP 9 preamble (Deployed, Informational), pointer to deployment list
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0009/assignments.mediawiki
+    why: BIP 9 mainnet deployment list (csv, segwit)
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0034.mediawiki
+    why: Pre-version-bits supermajority deployment rule
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0039.mediawiki
+    why: BIP 39 preamble (Layer Applications, Deployed, Specification)
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0123.mediawiki
+    why: Description of the applications layer
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0149.mediawiki
+    why: BIP 149 abstract, deployment by BIP 8, Closed status
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/e8a59362c9589f327f87a30b3ce03cd7d1bb3edc/src/versionbits.h
+    why: Version bits constants and pointer to ThresholdState
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/e8a59362c9589f327f87a30b3ce03cd7d1bb3edc/src/versionbits_impl.h
+    why: ThresholdState enum
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/e8a59362c9589f327f87a30b3ce03cd7d1bb3edc/src/kernel/chainparams.cpp
+    why: Mainnet buried heights and the only remaining version bits deployment
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/e8a59362c9589f327f87a30b3ce03cd7d1bb3edc/src/consensus/params.h
+    why: DeploymentPos enum holds only DEPLOYMENT_TESTDUMMY
+  - url: https://bitcoinops.org/en/topics/soft-fork-activation/
+    why: Definition of soft fork activation; BIP 149 as first BIP 8 proposal
+  - url: https://bitcoinops.org/en/newsletters/2026/01/16/
+    why: Coverage of BIP 3's deployment and its simplifications
+  - url: https://bitcoinops.org/en/newsletters/2026/03/13/
+    why: Checked for BIP process news; none
+  - url: https://bitcoinops.org/en/newsletters/2026/07/24/
+    why: Checked for BIP process news; none
+published:
+  - bip-process.activation-bips-informational
+  - bip-process.assigned-header
+  - bip-process.bip149-first-bip8
+  - bip-process.bip34-supermajority
+  - bip-process.bip39-applications-layer
+  - bip-process.bip9-deployment-list
+  - bip-process.changelog-versioning
+  - bip-process.comments-abolished
+  - bip-process.complete-indefinitely
+  - bip-process.complete-needs-reference-implementation
+  - bip-process.controversial-closed
+  - bip-process.core-no-pending-deployment
+  - bip-process.core-threshold-states
+  - bip-process.deployed-after-activation
+  - bip-process.deployed-no-breaking-changes
+  - bip-process.deputies
+  - bip-process.file-formats
+  - bip-process.license-requirement
+  - bip-process.not-implementation-signpost
+  - bip-process.process-bips-living
+  - bip-process.repository-is-archive
+  - bip-process.status-mapping
+revised: []
+rejected:
+  - statement: The README says BIP Editors are expected to be liberal with publishing and not too
+      involved in decision-making for the community.
+    reason: "research: Too close to the published bip-process.editors-role."
+  - statement: BIP 148, the 2017 mandatory segwit signaling proposal, has Status Deployed.
+    reason: "research: segwit.bip148 already covers BIP 148; the status alone invites a reading about
+      endorsement that the sources do not make."
+  - statement: BIP 3 lists five current BIP Editors.
+    reason: "research: The list names people and the task asks to avoid names; the count alone adds
+      little."
+  - statement: Segwit's BIP 9 signaling peaked far below the 95% threshold (Optech).
+    reason: "research: segwit.* claims elsewhere already cover the 2017 history."
+  - statement: BIP 3's own preamble gives Version 1.4.0.
+    reason: "research: Trivial and would split the changelog claim into two ideas."
+gated:
+  - topic: bip-process
+    count: 1
+    reasons:
+      - contested subject
+open:
+  - The layout listed bip-process.activation-outside-process, but no such published claim was in
+    context/existing; whether it was withdrawn or never published is unknown. A new id was used to
+    avoid reusing a withdrawn one; the owner's records would settle it.
+  - No Bitcoin Core mainnet deployment ever used BIP 8 as far as these sources show, but no source
+    fetched states that directly; the Optech topic says only that BIP 8 was used to compare Taproot
+    activation proposals.
+  - The BIP 3 quote fetches came through a tool that returns fragments; long quotes were requested
+    in pieces and joined at what appeared to be line wraps, so the checker should confirm them.
+injections: []

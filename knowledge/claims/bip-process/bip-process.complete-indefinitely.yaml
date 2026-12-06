@@ -1,0 +1,53 @@
+id: bip-process.complete-indefinitely
+statement: Under BIP 3, a BIP may remain in Complete status indefinitely. BIP 3 also dropped BIP 2's
+  rule under which a BIP could be closed solely for not making progress for three years.
+kind: mechanism
+topics:
+  - bip-process
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: "BIP 3: Updated BIP Process"
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0003.md
+    locator: Backward Compatibility, Changes from BIP 2, Workflow
+    quote: Complete BIPs can only be moved to Closed by its authors and may remain in Complete
+      indefinitely
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: "BIP 3: Updated BIP Process"
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0003.md
+    locator: Backward Compatibility, Changes from BIP 2, Workflow
+    quote: A BIP in Draft or Complete status may no longer be closed solely on grounds of not making
+      progress for three years
+    accessed: 2026-12-06
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 3
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-12-06T02:47:55Z
+  height: 978958
+last_verified:
+  time: 2026-12-06T02:47:55Z
+  height: 978958
+  run: 2026-12-06-daily-bip-process
+  method: quotes 2/2, code 1/1
+run: 2026-12-06-daily-bip-process
+related:
+  - bip-process.closed-status
+  - bip-process.four-statuses
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T02:47:55Z
+      height: 978958
+    run: 2026-12-06-daily-bip-process
+    change: created

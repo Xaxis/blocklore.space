@@ -1,0 +1,61 @@
+id: bip-process.bip39-applications-layer
+statement: "BIP 39, the mnemonic seed phrase standard, is an Applications layer BIP rather than a
+  Consensus layer one: as of bips commit c597d68 (6 December 2026), its preamble gives Layer
+  Applications and Type Specification, and BIP 123 describes the applications layer as specifying
+  high level structures, abstractions and conventions."
+kind: fact
+topics:
+  - bip-process
+depth: holder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: "BIP 39: Mnemonic code for generating deterministic keys"
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0039.mediawiki
+    locator: Preamble
+    quote: "Layer: Applications"
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: "BIP 123: BIP Classification"
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0123.mediawiki
+    locator: Specification, Applications Layer
+    quote: The applications layer specifies high level structures, abstractions, and conventions
+    accessed: 2026-12-06
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 39
+    field: Layer
+    expect: Applications
+  - type: bip.field
+    bip: 39
+    field: Type
+    expect: Specification
+  - type: bip.field
+    bip: 123
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-12-06T02:47:55Z
+  height: 978958
+last_verified:
+  time: 2026-12-06T02:47:55Z
+  height: 978958
+  run: 2026-12-06-daily-bip-process
+  method: quotes 2/2, code 3/3
+run: 2026-12-06-daily-bip-process
+related:
+  - bip-process.layers
+  - bip-process.check-your-software
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T02:47:55Z
+      height: 978958
+    run: 2026-12-06-daily-bip-process
+    change: created
