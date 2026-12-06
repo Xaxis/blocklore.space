@@ -1,6 +1,6 @@
 slug: covenants
 title: Covenant proposals
-lede: covenants.vault-what-it-does
+lede: covenants.what-a-covenant-is
 group: governance
 contested: true
 safety: false
@@ -8,6 +8,17 @@ related:
   - taproot
   - lightning
 sections:
+  - id: what-it-is
+    title: What it is
+    depth: curious
+    claims:
+      - covenants.what-a-covenant-is
+      - covenants.covenant-example
+  - id: trying-them
+    title: Where you can try them
+    depth: user
+    claims:
+      - covenants.signet-testing
   - id: vaults
     title: Vaults for self-custody
     depth: holder
@@ -28,6 +39,8 @@ sections:
       - covenants.csfs-proponents
       - covenants.internalkey-what-it-does
       - covenants.signet-csfs-internalkey
+      - covenants.lnhance-bundle
+      - covenants.paircommit-what-it-does
       - covenants.lnhance-proponents
   - id: templatehash
     title: OP_TEMPLATEHASH (BIP 446) and BIP 448
@@ -75,6 +88,7 @@ sections:
     title: Arguments for activating
     depth: researcher
     claims:
+      - covenants.stance-letter-activate
       - covenants.argument-roose-first-step
       - covenants.argument-poelstra-good-enough
       - covenants.argument-stopping-point
@@ -94,3 +108,4 @@ sections:
     depth: researcher
     claims:
       - covenants.argument-ctv-csfs-recursion
+      - covenants.open-introspection-needed

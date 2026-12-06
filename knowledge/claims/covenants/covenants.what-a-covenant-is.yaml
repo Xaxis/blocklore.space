@@ -1,0 +1,58 @@
+id: covenants.what-a-covenant-is
+statement: In Bitcoin, a covenant is a rule in a script that limits which other scripts the coins
+  may be sent to next, not only who may spend them. Bitcoin Optech describes covenants as a category
+  of proposed changes to Bitcoin's consensus rules.
+kind: definition
+topics:
+  - covenants
+depth: curious
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, Covenants
+    url: https://bitcoinops.org/en/topics/covenants/
+    locator: Topic definition, first sentence
+    quote: Covenants are a category of proposed changes to Bitcoin's consensus rules that would allow a
+      script to prevent an authorized spender from spending to certain other scripts.
+    accessed: 2026-12-05
+    supports: direct
+first_seen:
+  time: 2026-12-06T00:20:47Z
+  height: 978945
+last_verified:
+  time: 2026-12-06T00:20:47Z
+  height: 978945
+  run: 2026-12-05-daily-covenants
+  method: quotes 1/1
+run: 2026-12-05-daily-covenants
+related:
+  - covenants.covenant-example
+  - covenants.vault-purpose
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: covenant"
+    - "contested subject: covenants"
+    - "contested topic: covenants"
+  at: 2026-12-06T00:17:53Z
+  batch: 2026-12-06-evaluate-a1e12eb7d2
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-06-evaluate-edc9ec1603, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T00:20:47Z
+      height: 978945
+    run: 2026-12-05-daily-covenants
+    change: created

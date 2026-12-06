@@ -1,0 +1,26 @@
+id: 2026-12-06-evaluate-a1e12eb7d2
+kind: review
+started:
+  time: 2026-12-06T00:17:53Z
+  height: 978945
+finished:
+  time: 2026-12-06T00:20:47Z
+  height: 978945
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 7 published, 1 rejected, 0 held."
+read: []
+published:
+  - covenants.open-introspection-needed
+  - covenants.what-a-covenant-is
+  - covenants.paircommit-what-it-does
+  - covenants.stance-letter-activate
+  - covenants.covenant-example
+  - covenants.signet-testing
+  - covenants.lnhance-bundle
+revised: []
+rejected:
+  - statement: "(covenants: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise
+gated: []
+open: []
+injections: []

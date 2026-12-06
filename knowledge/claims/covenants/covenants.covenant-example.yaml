@@ -1,0 +1,65 @@
+id: covenants.covenant-example
+statement: "Bitcoin Optech gives an example of a covenant: coins that may normally be spent only to
+  an allowed set of scripts, such as back to the owner's own balance or to a staging address, where
+  the staging address allows spending to any address only after a period of time."
+kind: definition
+topics:
+  - covenants
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, Covenants
+    url: https://bitcoinops.org/en/topics/covenants/
+    locator: Topic definition, example after the quotation
+    quote: For example, a covenant may normally only allow spending to a whitelisted set of scripts,
+      such as returning bitcoins to the user's own balance or spending to a staging address
+    accessed: 2026-12-05
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, Covenants
+    url: https://bitcoinops.org/en/topics/covenants/
+    locator: Topic definition, example after the quotation
+    quote: that only allows spending to any arbitrary address after a period of time.
+    accessed: 2026-12-05
+    supports: direct
+first_seen:
+  time: 2026-12-06T00:20:47Z
+  height: 978945
+last_verified:
+  time: 2026-12-06T00:20:47Z
+  height: 978945
+  run: 2026-12-05-daily-covenants
+  method: quotes 2/2
+run: 2026-12-05-daily-covenants
+related:
+  - covenants.what-a-covenant-is
+  - covenants.vault-purpose
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: covenant"
+    - "contested topic: covenants"
+  at: 2026-12-06T00:17:53Z
+  batch: 2026-12-06-evaluate-a1e12eb7d2
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-06-evaluate-3526279103, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T00:20:47Z
+      height: 978945
+    run: 2026-12-05-daily-covenants
+    change: created
