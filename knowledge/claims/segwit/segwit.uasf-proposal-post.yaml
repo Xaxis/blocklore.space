@@ -1,0 +1,78 @@
+id: segwit.uasf-proposal-post
+statement: On 25 February 2017, Shaolin Fry (posting as shaolinfry), later listed as the author of
+  BIP 148, proposed on the bitcoin-dev mailing list a "flag day activation" for soft forks, in which
+  nodes begin enforcing new rules at a predetermined time, and suggested combining it with BIP 9 to
+  give the option of a faster activation coordinated by hash power.
+kind: event
+topics:
+  - segwit
+depth: researcher
+status: established
+confidence: medium
+people:
+  - Shaolin Fry
+attributed_to:
+  - name: Shaolin Fry
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/jo5-7HCZX7tgdMpIQgK85HCPP14FWxvOIbjV_oerIfc-HOP1GbK3SxFX82Ls23yU1L7y95QsFFggddMNdo5Sxy7YhTJhRFN1f8d6PaA8b7s=@protonmail.ch/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: shaolinfry, "Moving towards user activated soft fork activation", bitcoin-dev, 25 February 2017
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/jo5-7HCZX7tgdMpIQgK85HCPP14FWxvOIbjV_oerIfc-HOP1GbK3SxFX82Ls23yU1L7y95QsFFggddMNdo5Sxy7YhTJhRFN1f8d6PaA8b7s=@protonmail.ch/
+    locator: Message body
+    quote: where nodes begin enforcement at a predetermined time in the future.
+    published: 2017-02-25
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: shaolinfry, "Moving towards user activated soft fork activation", bitcoin-dev, 25 February 2017
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/jo5-7HCZX7tgdMpIQgK85HCPP14FWxvOIbjV_oerIfc-HOP1GbK3SxFX82Ls23yU1L7y95QsFFggddMNdo5Sxy7YhTJhRFN1f8d6PaA8b7s=@protonmail.ch/
+    locator: Message body
+    quote: we can combine with BIP9 to give the option of a faster hash power coordinated activation
+    published: 2017-02-25
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 148, Mandatory activation of segwit deployment
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0148.mediawiki
+    locator: Preamble, Authors
+    quote: "Authors: Shaolin Fry"
+    accessed: 2026-12-06
+    supports: direct
+first_seen:
+  time: 2026-12-06T01:57:12Z
+  height: 978954
+last_verified:
+  time: 2026-12-06T01:57:12Z
+  height: 978954
+  run: 2026-12-06-daily-segwit
+  method: quotes 3/3
+run: 2026-12-06-daily-segwit
+related:
+  - segwit.bip148
+  - segwit.bip148-stated-aim
+review:
+  by: evaluator
+  reasons:
+    - names Shaolin Fry
+  at: 2026-12-06T01:55:32Z
+  batch: 2026-12-06-evaluate-d419f2166a
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, named as listed, person attributed, their words or a
+      primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-06-evaluate-0be2792750, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T01:57:12Z
+      height: 978954
+    run: 2026-12-06-daily-segwit
+    change: created
