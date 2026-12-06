@@ -1,0 +1,94 @@
+id: 2026-12-06-reverify
+kind: reverify
+started:
+  time: 2026-12-06T04:25:03Z
+  height: 978969
+finished:
+  time: 2026-12-06T04:25:33Z
+  height: 978969
+agent: "Deterministic recheck (no model): the same checks a claim passed to publish"
+summary: Checked the 30 least recently verified claims again against their sources and the chain.
+  All still hold as cited.
+read:
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/doc/release-notes/release-notes-28.0.md
+    why: recheck of fees-and-mempool.full-rbf-default
+  - url: https://bitcoincore.org/en/releases/28.0/
+    why: recheck of fees-and-mempool.full-rbf-default
+  - url: https://bitcoinops.org/en/topics/replace-by-fee/
+    why: recheck of fees-and-mempool.full-rbf-default
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/doc/release-notes/release-notes-29.0.md
+    why: recheck of fees-and-mempool.full-rbf-option-removed
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/doc/policy/mempool-replacements.md
+    why: recheck of fees-and-mempool.full-rbf-option-removed
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/consensus/consensus.h
+    why: recheck of fees-and-mempool.limited-block-space
+  - url: https://github.com/bitcoin/bips/blob/a7f91321f25b5be8d93e901775621c21519e80b7/bip-0141.mediawiki
+    why: recheck of fees-and-mempool.limited-block-space
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/policy/fees/block_policy_estimator.h
+    why: recheck of fees-and-mempool.limited-block-space
+  - url: https://developer.bitcoin.org/devguide/p2p_network.html
+    why: recheck of fees-and-mempool.mempool-definition
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/txmempool.h
+    why: recheck of fees-and-mempool.mempool-definition
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/doc/policy/README.md
+    why: recheck of fees-and-mempool.mempool-definition
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/kernel/mempool_options.h
+    why: recheck of fees-and-mempool.mempool-expiry
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/doc/release-notes/release-notes-31.0.md
+    why: recheck of fees-and-mempool.mempool-full-eviction
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/doc/release-notes/release-notes-30.0.md
+    why: recheck of fees-and-mempool.min-relay-fee
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/policy/policy.h
+    why: recheck of fees-and-mempool.min-relay-fee
+  - url: https://bitcoincore.org/en/releases/30.0/
+    why: recheck of fees-and-mempool.min-relay-fee
+  - url: https://bitcoinops.org/en/topics/package-relay/
+    why: recheck of fees-and-mempool.package-relay-1p1c
+  - url: https://github.com/bitcoin/bips/blob/a7f91321f25b5be8d93e901775621c21519e80b7/bip-0431.mediawiki
+    why: recheck of fees-and-mempool.pinning
+  - url: https://bitcoinops.org/en/topics/version-3-transaction-relay/
+    why: recheck of fees-and-mempool.pinning
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/policy/rbf.h
+    why: recheck of fees-and-mempool.rbf-feerate-diagram
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/policy/truc_policy.h
+    why: recheck of fees-and-mempool.truc-rules
+  - url: https://bitcoincore.org/en/2024/09/18/disclose-headers-oom/
+    why: recheck of p2p-network.header-spam-what
+  - url: https://github.com/bitcoin/bitcoin/pull/25717
+    why: recheck of p2p-network.headers-presync
+  - url: https://bitcoinops.org/en/newsletters/2022/09/07/#bitcoin-core-25717
+    why: recheck of p2p-network.headers-presync
+  - url: https://github.com/bitcoin/bitcoin/blob/dbe9eacd17ae1cc24581081613123a40b44a9f31/src/headerssync.h
+    why: recheck of p2p-network.headers-presync-two-passes
+  - url: https://eprint.iacr.org/2015/263
+    why: recheck of p2p-network.heilman-2015
+  - url: https://www.usenix.org/conference/usenixsecurity15/technical-sessions/presentation/heilman
+    why: recheck of p2p-network.heilman-2015
+  - url: https://github.com/bitcoin/bitcoin/blob/dbe9eacd17ae1cc24581081613123a40b44a9f31/doc/i2p.md
+    why: recheck of p2p-network.i2p-support
+  - url: https://bitcoincore.org/en/2024/07/03/disclose-getdata-cpu/
+    why: recheck of p2p-network.peer-dos-getdata
+  - url: https://bitcoincore.org/en/2024/07/03/disclose-inv-buffer-blowup/
+    why: recheck of p2p-network.peer-dos-inv-memory
+  - url: https://bitcoincore.org/en/2024/07/03/disclose-orphan-dos/
+    why: recheck of p2p-network.peer-dos-orphans
+  - url: https://github.com/bitcoin/bitcoin/blob/dbe9eacd17ae1cc24581081613123a40b44a9f31/src/net.h
+    why: recheck of p2p-network.several-connections
+  - url: https://github.com/bitcoin/bitcoin/blob/dbe9eacd17ae1cc24581081613123a40b44a9f31/doc/tor.md
+    why: recheck of p2p-network.tor-support
+  - url: https://github.com/bitcoin/bips/blob/0d99ffd39fdaf75209c43b1f8ec3fbbc23f10814/bip-0030.mediawiki
+    why: recheck of consensus-security.bip30-motivation
+  - url: https://github.com/bitcoin/bitcoin/blob/dbe9eacd17ae1cc24581081613123a40b44a9f31/test/functional/feature_block.py
+    why: recheck of consensus-security.bip30-test
+  - url: https://github.com/bitcoin/bitcoin/blob/dbe9eacd17ae1cc24581081613123a40b44a9f31/src/validation.cpp
+    why: recheck of consensus-security.bip30-test
+  - url: https://github.com/bitcoin/bips/blob/0d99ffd39fdaf75209c43b1f8ec3fbbc23f10814/bip-0034.mediawiki
+    why: recheck of consensus-security.bip34-height-in-coinbase
+  - url: https://github.com/bitcoin/bitcoin/blob/dbe9eacd17ae1cc24581081613123a40b44a9f31/src/kernel/chainparams.cpp
+    why: recheck of consensus-security.bip34-height-in-coinbase
+published: []
+revised: []
+rejected: []
+gated: []
+open: []
+injections: []
