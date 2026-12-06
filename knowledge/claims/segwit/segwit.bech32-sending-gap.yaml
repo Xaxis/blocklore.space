@@ -1,0 +1,50 @@
+id: segwit.bech32-sending-gap
+statement: In March 2019, Bitcoin Optech reported that some popular wallets and services still could
+  not send bitcoin to native SegWit (bech32) addresses, while developers of other wallets wanted to
+  default to receiving payments at bech32 addresses.
+kind: fact
+topics:
+  - segwit
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 19 March 2019, Bech32 sending support
+    url: https://bitcoinops.org/en/newsletters/2019/03/19/
+    locator: Bech32 sending support
+    quote: some popular wallets and services still don't support sending bitcoins to bech32 addresses
+    published: 2019-03-19
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 19 March 2019, Bech32 sending support
+    url: https://bitcoinops.org/en/newsletters/2019/03/19/
+    locator: Bech32 sending support
+    quote: Developers of other wallets and services are tired of waiting and want to default to
+      receiving payments to bech32 addresses
+    published: 2019-03-19
+    accessed: 2026-12-06
+    supports: direct
+first_seen:
+  time: 2026-12-06T01:16:51Z
+  height: 978952
+last_verified:
+  time: 2026-12-06T01:16:51Z
+  height: 978952
+  run: 2026-12-06-daily-segwit
+  method: quotes 2/2
+run: 2026-12-06-daily-segwit
+related:
+  - segwit.native-address-prefix
+  - segwit.p2sh-wrapped
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T01:16:51Z
+      height: 978952
+    run: 2026-12-06-daily-segwit
+    change: created

@@ -1,0 +1,59 @@
+id: segwit.bip91-motivation
+statement: "BIP 91 activates SegWit's existing BIP 9 deployment rather than replacing it: its
+  abstract targets a hashpower majority below 95%, and its motivation says a complete redeployment
+  of SegWit would be difficult before the existing deployment expired, because Bitcoin Core 0.13.1
+  and later already ran many SegWit features."
+kind: fact
+topics:
+  - segwit
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 91, Reduced threshold Segwit MASF
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0091.mediawiki
+    locator: Abstract
+    quote: This document specifies a method to activate the existing BIP9 segwit deployment with a
+      majority hashpower less than 95%.
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 91, Reduced threshold Segwit MASF
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0091.mediawiki
+    locator: Motivation
+    quote: For a number of reasons a complete redeployment of segwit is difficult to do until the
+      existing deployment expires.
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 91, Reduced threshold Segwit MASF
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0091.mediawiki
+    locator: Motivation
+    quote: This is due to 0.13.1+ having many segwit related features active already, including all the
+      P2P components,
+    accessed: 2026-12-06
+    supports: direct
+first_seen:
+  time: 2026-12-06T01:16:51Z
+  height: 978952
+last_verified:
+  time: 2026-12-06T01:16:51Z
+  height: 978952
+  run: 2026-12-06-daily-segwit
+  method: quotes 3/3
+run: 2026-12-06-daily-segwit
+related:
+  - segwit.bip91
+  - segwit.bip9-deployment
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T01:16:51Z
+      height: 978952
+    run: 2026-12-06-daily-segwit
+    change: created

@@ -1,0 +1,71 @@
+id: segwit.bip91
+statement: BIP 91 defined a BIP 9 style deployment named "segsignal" on bit 4, locking in when 269
+  of 336 blocks (80%) signaled, with a start of 1 June 2017; while active, it required every block
+  to signal for SegWit's existing deployment on bit 1 and rejected blocks that did not.
+kind: mechanism
+topics:
+  - segwit
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 91, Reduced threshold Segwit MASF
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0091.mediawiki
+    locator: Deployment
+    quote: 269 block activation threshold and 336 block confirmation window BIP9 with the name
+      "segsignal" and using bit 4.
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 91, Reduced threshold Segwit MASF
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0091.mediawiki
+    locator: Deployment
+    quote: This BIP will have a start time of midnight June 1st, 2017 (epoch time 1496275200)
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 91, Reduced threshold Segwit MASF
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0091.mediawiki
+    locator: Specification
+    quote: together with bit field (1<<1) (according to the existing segwit deployment). Blocks that do
+      not signal as required will be rejected.
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, Soft fork activation
+    url: https://bitcoinops.org/en/topics/soft-fork-activation/
+    locator: History, 2016 to 2017
+    quote: This first stage was proposed in BIP91, which was a modification of the BIP9 rules.
+    accessed: 2026-12-06
+    supports: partial
+checks:
+  - type: bip.field
+    bip: 91
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-12-06T01:16:51Z
+  height: 978952
+last_verified:
+  time: 2026-12-06T01:16:51Z
+  height: 978952
+  run: 2026-12-06-daily-segwit
+  method: quotes 4/4, code 1/1
+run: 2026-12-06-daily-segwit
+related:
+  - segwit.bip91-motivation
+  - segwit.bip91-proposal-post
+  - segwit.bip91-outcome
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T01:16:51Z
+      height: 978952
+    run: 2026-12-06-daily-segwit
+    change: created

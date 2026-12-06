@@ -1,0 +1,48 @@
+id: segwit.rewind-removed
+statement: 'Bitcoin Core PR #21009, "Remove RewindBlockIndex logic", merged on 27 April 2021,
+  removed the mechanism that let a node running pre-SegWit software be upgraded after SegWit
+  activation while keeping its chainstate and data directory consistent.'
+kind: trace
+topics:
+  - segwit
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: pr
+    title: Bitcoin Core PR
+    url: https://github.com/bitcoin/bitcoin/pull/21009
+    locator: PR description, first paragraph
+    quote: is a mechanism to allow nodes to be upgraded after segwit activation, while still keeping
+      their chainstate/datadir in a consistent state.
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, Segregated witness
+    url: https://bitcoinops.org/en/topics/segregated-witness/
+    locator: Optech newsletter and website mentions
+    quote: Bitcoin Core
+    accessed: 2026-12-06
+    supports: direct
+first_seen:
+  time: 2026-12-06T01:16:51Z
+  height: 978952
+last_verified:
+  time: 2026-12-06T01:16:51Z
+  height: 978952
+  run: 2026-12-06-daily-segwit
+  method: quotes 2/2
+run: 2026-12-06-daily-segwit
+related:
+  - segwit.buried-deployment
+  - segwit.core-implementation-pr
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T01:16:51Z
+      height: 978952
+    run: 2026-12-06-daily-segwit
+    change: created

@@ -1,0 +1,121 @@
+id: 2026-12-06-daily-segwit
+kind: daily
+started:
+  time: 2026-12-06T01:00:15Z
+  height: 978950
+finished:
+  time: 2026-12-06T01:16:51Z
+  height: 978952
+agent: Claude Code headless, research role and verifier role (opus)
+summary: Added 19 SegWit claims, mostly at the thin Curious and Holder depths and in the 2017
+  deployment history. New Curious and Holder claims draw on the Bitcoin Core 0.13.1 and 0.16.0
+  release notes and BIP 141's compatibility section. The history claims cite BIPs 9, 91 and 148 at
+  commit c597d68e and the original bitcoin-dev posts behind BIP 148 (25 February 2017) and BIP 91
+  (22 May 2017). The layout already listed five ids that had no published claim (bip141-authors,
+  bip148, bip148-stated-aim, bip91, bip91-motivation); this run drafted all five. The SegWit lock-in
+  period (blocks 479,808 to 481,823) is derived from BIP 9 and SegwitHeight and checked against the
+  chain; the layout also links relevant claims from other topics instead of restating them.
+read:
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0141.mediawiki
+    why: Authors, assigned date, sigops limit, backward compatibility, P2SH nesting
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0148.mediawiki
+    why: BIP 148 active window, signaling rule, motivation, author and assigned date
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0091.mediawiki
+    why: BIP 91 deployment parameters, specification, motivation, author, status
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0143.mediawiki
+    why: Restriction to compressed public keys as default policy
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c597d68e983096f623817c9feb1692d46722eb89/bip-0009.mediawiki
+    why: LOCKED_IN to ACTIVE transition, for the lock-in period claim
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/e8a59362c9589f327f87a30b3ce03cd7d1bb3edc/src/kernel/chainparams.cpp
+    why: SegwitHeight with its hash comment
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/e8a59362c9589f327f87a30b3ce03cd7d1bb3edc/src/consensus/consensus.h
+    why: MAX_BLOCK_SIGOPS_COST
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/e8a59362c9589f327f87a30b3ce03cd7d1bb3edc/src/script/interpreter.cpp
+    why: CheckPubKeyEncoding and SCRIPT_ERR_WITNESS_PUBKEYTYPE
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/e8a59362c9589f327f87a30b3ce03cd7d1bb3edc/src/policy/policy.h
+    why: SCRIPT_VERIFY_WITNESS_PUBKEYTYPE in STANDARD_SCRIPT_VERIFY_FLAGS
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/e8a59362c9589f327f87a30b3ce03cd7d1bb3edc/doc/release-notes/release-notes-0.13.1.md
+    why: Plain-language benefits of SegWit (capacity estimate, malleability, P2SH address prefix)
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/e8a59362c9589f327f87a30b3ce03cd7d1bb3edc/doc/release-notes/release-notes-0.16.0.md
+    why: Full SegWit wallet support and p2sh-segwit default
+  - url: https://github.com/bitcoin/bitcoin/pull/21009
+    why: Removal of RewindBlockIndex, merge date
+  - url: https://bitcoinops.org/en/topics/soft-fork-activation/
+    why: History of the 2017 deployment (early signaling, BIP 148, two-step proposal, BIP 91)
+  - url: https://bitcoinops.org/en/topics/segregated-witness/
+    why: Soft fork definition, PR 21009 mention
+  - url: https://bitcoinops.org/en/topics/bech32/
+    why: Checked for bech32 adoption statements (none usable beyond existing claims)
+  - url: https://bitcoinops.org/en/newsletters/2019/03/19/
+    why: Bech32 sending support gap in March 2019
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/jo5-7HCZX7tgdMpIQgK85HCPP14FWxvOIbjV_oerIfc-HOP1GbK3SxFX82Ls23yU1L7y95QsFFggddMNdo5Sxy7YhTJhRFN1f8d6PaA8b7s=@protonmail.ch/
+    why: shaolinfry's original flag day activation post, 25 February 2017
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/rpYqw5O9bfOKsEMD3y5e2PhTEgfyDV2OvYGiWhmgwXGp-xIb5SvYefpUNBBhWE4IX00k0e8Z-WTXW9TEdvSjqkgSAHp2dkebgyF99HlVpbA=@protonmail.ch/
+    why: 12 March 2017 follow-up (links a mandatory version bits draft, not BIP 148 itself); not cited
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CADvTj4pQ8eJvzm9UOgC8bYm1ERGuTX7qq+a7etRe55S=KodrHQ@mail.gmail.com/
+    why: James Hilliard's original BIP 91 proposal, 22 May 2017
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CADvTj4oQsHe3jR2Bm9n0H64ouJbAy0NiXbcmFPxD_C7PSy6L0g@mail.gmail.com/T/
+    why: Thread index, to find the root message id of the BIP 91 thread
+  - url: https://mempool.space/api/block-height/479808
+    why: Hash of block 479,808 (first block of the locked-in period)
+  - url: https://mempool.space/api/block/0000000000000000012e6060980c6475a9a8e62a1bf44b76c5d51f707d54522c
+    why: Height, version and timestamp of block 479,808
+  - url: https://mempool.space/api/block-height/481824
+    why: Hash of activation block 481,824
+published:
+  - segwit.bech32-sending-gap
+  - segwit.bip148-stated-aim
+  - segwit.bip148
+  - segwit.bip91-motivation
+  - segwit.bip91
+  - segwit.capacity-estimate
+  - segwit.compressed-keys-policy
+  - segwit.core-016-wallet
+  - segwit.lock-in-period
+  - segwit.old-nodes-keep-working
+  - segwit.p2sh-wrapped
+  - segwit.rewind-removed
+  - segwit.sigops-cost
+  - segwit.two-step-proposal
+  - segwit.why-malleability-mattered
+revised: []
+rejected:
+  - statement: BIP 91 locked in and activated at specific heights in July 2017 (block 477,120 is often
+      given for activation)
+    reason: "research: Only media and block-explorer sources found; no T1 or T2 record of the heights,
+      and the chain shows signaling, not node enforcement"
+  - statement: SegWit's 95% threshold was crossed at a particular block within the period 477,792 to 479,807
+    reason: "research: Media sources disagree (479,707 versus period boundaries); only the period-level
+      lock-in is derivable from BIP 9 and the chain"
+  - statement: The two-step proposal is known as the New York Agreement or SegWit2x and was announced by
+      named people
+    reason: "research: Optech does not use those names, and naming people or the agreement needs primary
+      attribution I did not fetch"
+  - statement: Optech says the second stage was withdrawn after vocal opposition from many users and
+      several businesses
+    reason: "research: Bears on the contested question of what caused activation; kept out of the
+      brain's voice and left to activation-causes-debated"
+  - statement: BIP 143 says users must not use uncompressed keys in version 0 witness programs to avoid
+      future loss of funds
+    reason: "research: Close to segwit.compressed-keys-policy, and the exact quote carries markup that
+      may not match after normalization"
+  - statement: Gregory Maxwell stated on 14 April 2017 that he did not support the BIP 148 UASF
+    reason: "research: A dated stance claim needs the message read in full and an opposing or supporting
+      stance alongside for balance; out of this run's capacity"
+gated:
+  - topic: segwit
+    count: 4
+    reasons:
+      - names Eric Lombrozo, Johnson Lau, Pieter Wuille
+      - names James Hilliard
+      - contested subject
+      - names Shaolin Fry
+open:
+  - At what heights did BIP 91 lock in and activate? A Bitcoin Core or segsignal release note, an
+    Optech or Stack Exchange answer giving the heights, or a chain analysis of bit 4 signaling in
+    336-block windows would settle it.
+  - When was Bitcoin Core 0.13.1 released? The release notes file carries no date; the
+    bitcoincore.org release announcement page would settle it.
+  - gnusha.org returned HTTP 403 to this run's fetcher, so mailing-list posts are cited at
+    mailing-list.bitcoindevs.xyz by message id; the checker should confirm it can read them there.
+injections: []

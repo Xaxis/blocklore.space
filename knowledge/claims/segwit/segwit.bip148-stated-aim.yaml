@@ -1,0 +1,48 @@
+id: segwit.bip148-stated-aim
+statement: BIP 148, assigned its number on 12 March 2017, states in its motivation the hope that
+  miners would respond to it by activating SegWit early, before BIP 148's own mandatory signaling
+  took effect.
+kind: fact
+topics:
+  - segwit
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 148, Mandatory activation of segwit deployment
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0148.mediawiki
+    locator: Motivation
+    quote: It is hoped that miners will respond to this BIP by activating segwit early, before this BIP
+      takes effect.
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 148, Mandatory activation of segwit deployment
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0148.mediawiki
+    locator: Preamble, Assigned
+    quote: "Assigned: 2017-03-12"
+    accessed: 2026-12-06
+    supports: direct
+first_seen:
+  time: 2026-12-06T01:16:51Z
+  height: 978952
+last_verified:
+  time: 2026-12-06T01:16:51Z
+  height: 978952
+  run: 2026-12-06-daily-segwit
+  method: quotes 2/2
+run: 2026-12-06-daily-segwit
+related:
+  - segwit.bip148
+  - segwit.activation-causes-debated
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T01:16:51Z
+      height: 978952
+    run: 2026-12-06-daily-segwit
+    change: created

@@ -1,0 +1,49 @@
+id: segwit.capacity-estimate
+statement: Before SegWit activated, the Bitcoin Core 0.13.1 release notes estimated that if all
+  wallets switched to SegWit, the Bitcoin network would be able to support about 70% more
+  transactions, because SegWit data is partly left out of the old block size calculation.
+kind: fact
+topics:
+  - segwit
+depth: curious
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 0.13.1 release notes, Segregated witness soft fork, Capacity increase
+    url: https://github.com/bitcoin/bitcoin/blob/e8a59362c9589f327f87a30b3ce03cd7d1bb3edc/doc/release-notes/release-notes-0.13.1.md
+    locator: Notable changes, Segregated witness soft fork, Capacity increase
+    quote: if all wallets switch to using segwit, the network will be able to support about 70% more
+      transactions.
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 0.13.1 release notes, Segregated witness soft fork, Capacity increase
+    url: https://github.com/bitcoin/bitcoin/blob/e8a59362c9589f327f87a30b3ce03cd7d1bb3edc/doc/release-notes/release-notes-0.13.1.md
+    locator: Notable changes, Segregated witness soft fork, Capacity increase, first sentence
+    quote: Segwit transactions contain new fields that are not part of the data currently used to
+      calculate the size of a block,
+    accessed: 2026-12-06
+    supports: direct
+first_seen:
+  time: 2026-12-06T01:16:51Z
+  height: 978952
+last_verified:
+  time: 2026-12-06T01:16:51Z
+  height: 978952
+  run: 2026-12-06-daily-segwit
+  method: quotes 2/2
+run: 2026-12-06-daily-segwit
+related:
+  - segwit.block-weight
+  - segwit.witness-discount
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T01:16:51Z
+      height: 978952
+    run: 2026-12-06-daily-segwit
+    change: created

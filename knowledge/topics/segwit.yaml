@@ -7,27 +7,38 @@ safety: false
 related:
   - taproot
   - lightning
+  - bip-process
 sections:
   - id: what-it-is
     title: What it is
     depth: curious
     claims:
       - segwit.what-it-is
+      - segwit.why-malleability-mattered
+      - segwit.capacity-estimate
+      - segwit.old-nodes-keep-working
   - id: using-segwit
     title: Addresses and fees
     depth: user
     claims:
       - segwit.activation-height
       - segwit.native-address-prefix
+      - script.address-bc1q
       - segwit.bech32-error-detection
       - segwit.virtual-size
+      - fees-and-mempool.fee-rate-units
       - segwit.spend-size-comparison
+      - segwit.bech32-sending-gap
   - id: wallet-defaults
     title: Why wallets use it
     depth: holder
     claims:
+      - segwit.p2sh-wrapped
+      - segwit.core-016-wallet
       - segwit.core-default-bech32
+      - wallet-standards.purpose-paths
       - segwit.input-value-signed
+      - self-custody.fee-overpayment
   - id: how-it-works
     title: How it works
     depth: builder
@@ -35,11 +46,13 @@ sections:
       - segwit.txid-and-wtxid
       - segwit.block-weight
       - segwit.witness-discount
+      - segwit.sigops-cost
       - segwit.malleability-fix
       - segwit.enables-lightning
       - segwit.lightning-funding-p2wsh
       - segwit.witness-program
       - segwit.v0-program-types
+      - cryptography.p2wsh-32-byte-hash
       - segwit.witness-versions-upgrade
       - segwit.taproot-is-v1
       - segwit.bech32m-for-v1
@@ -48,6 +61,8 @@ sections:
     depth: builder
     claims:
       - segwit.bip143-sighash
+      - transactions.bip143-digest
+      - segwit.compressed-keys-policy
       - segwit.bip144-p2p
       - segwit.bip145-gbt
   - id: code
@@ -55,13 +70,21 @@ sections:
     depth: researcher
     claims:
       - segwit.witness-commitment
+      - transactions.witness-unexpected
       - segwit.unknown-versions-policy
       - segwit.buried-deployment
+      - segwit.rewind-removed
   - id: deployment-history
     title: Deployment history
     depth: researcher
     claims:
       - segwit.core-implementation-pr
       - segwit.bip9-deployment
+      - segwit.bip148
+      - segwit.bip148-stated-aim
+      - segwit.two-step-proposal
+      - segwit.bip91
+      - segwit.bip91-motivation
       - segwit.bip91-outcome
+      - segwit.lock-in-period
       - segwit.activation-causes-debated

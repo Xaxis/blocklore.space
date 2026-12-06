@@ -1,0 +1,59 @@
+id: segwit.two-step-proposal
+statement: According to Bitcoin Optech's history of SegWit's 2017 deployment, after BIP 148 began
+  receiving significant public support, several miners, exchanges and other businesses signed
+  support for a two-step proposal whose first stage activated SegWit compatibly with BIP 148 and
+  whose second stage, a hard fork, its signers' spokespersons eventually withdrew.
+kind: event
+topics:
+  - segwit
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, Soft fork activation
+    url: https://bitcoinops.org/en/topics/soft-fork-activation/
+    locator: History, 2016 to 2017
+    quote: After BIP148 began receiving significant public support, several miners, exchanges, and other
+      businesses signed their support for a two-step proposal
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, Soft fork activation
+    url: https://bitcoinops.org/en/topics/soft-fork-activation/
+    locator: History, 2016 to 2017
+    quote: that started with activation of segwit in a way that would remain in consensus with nodes
+      supporting BIP148.
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, Soft fork activation
+    url: https://bitcoinops.org/en/topics/soft-fork-activation/
+    locator: History, 2016 to 2017
+    quote: required a hard fork; spokespersons for the signers eventually withdrew their proposal
+    accessed: 2026-12-06
+    supports: direct
+first_seen:
+  time: 2026-12-06T01:16:51Z
+  height: 978952
+last_verified:
+  time: 2026-12-06T01:16:51Z
+  height: 978952
+  run: 2026-12-06-daily-segwit
+  method: quotes 3/3
+run: 2026-12-06-daily-segwit
+related:
+  - segwit.bip91-proposal-post
+  - segwit.bip148
+  - segwit.activation-causes-debated
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T01:16:51Z
+      height: 978952
+    run: 2026-12-06-daily-segwit
+    change: created

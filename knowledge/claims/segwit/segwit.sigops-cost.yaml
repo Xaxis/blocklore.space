@@ -1,0 +1,65 @@
+id: segwit.sigops-cost
+statement: BIP 141 replaces the limit of 20,000 signature operations (sigops) per block with a limit
+  of 80,000, in which sigops in legacy pubkey scripts, signature scripts and P2SH scripts count 4
+  times their previous value, while each P2WPKH input counts as 1 sigop.
+kind: fact
+topics:
+  - segwit
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 141, Segregated Witness (Consensus layer)
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0141.mediawiki
+    locator: Specification, Sigops
+    quote: Sigops per block is currently limited to 20,000.
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 141, Segregated Witness (Consensus layer)
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0141.mediawiki
+    locator: Specification, Sigops
+    quote: Sigops in the current pubkey script, signature script, and P2SH check script are counted at 4
+      times their previous value.
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 141, Segregated Witness (Consensus layer)
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0141.mediawiki
+    locator: Specification, Sigops
+    quote: The sigop limit is likewise quadrupled to ≤ 80,000.
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 141, Segregated Witness (Consensus layer)
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0141.mediawiki
+    locator: Specification, Sigops
+    quote: Each P2WPKH input is counted as 1 sigop.
+    accessed: 2026-12-06
+    supports: direct
+first_seen:
+  time: 2026-12-06T01:16:51Z
+  height: 978952
+last_verified:
+  time: 2026-12-06T01:16:51Z
+  height: 978952
+  run: 2026-12-06-daily-segwit
+  method: quotes 4/4
+run: 2026-12-06-daily-segwit
+related:
+  - script.block-sigops
+  - segwit.block-weight
+  - segwit.witness-discount
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T01:16:51Z
+      height: 978952
+    run: 2026-12-06-daily-segwit
+    change: created

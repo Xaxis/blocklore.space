@@ -1,0 +1,88 @@
+id: segwit.lock-in-period
+statement: Under BIP 9, a deployment becomes active after one 2,016-block retarget period in the
+  LOCKED_IN state, so SegWit's activation at block 481,824 puts its locked-in period at blocks
+  479,808 to 481,823; block 479,808, whose version 0x20000002 signals on bit 1, was mined on 9
+  August 2017.
+kind: event
+topics:
+  - segwit
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 9, Version bits with timeout and delay
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0009.mediawiki
+    locator: Specification, State transitions
+    quote: After a retarget period of LOCKED_IN, we automatically transition to ACTIVE.
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 9, Version bits with timeout and delay
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0009.mediawiki
+    locator: Specification, States
+    quote: All blocks within a retarget period have the same state.
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/kernel/chainparams.cpp, CMainParams
+    url: https://github.com/bitcoin/bitcoin/blob/e8a59362c9589f327f87a30b3ce03cd7d1bb3edc/src/kernel/chainparams.cpp
+    locator: CMainParams, consensus.SegwitHeight
+    quote: consensus.SegwitHeight = 481824; //
+      0000000000000000001c8018d9cb3b742ef25114f27563e3fc4a1902167f9893
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: chain
+    title: Block 479,808
+    url: https://mempool.space/block/0000000000000000012e6060980c6475a9a8e62a1bf44b76c5d51f707d54522c
+    locator: Block header, version 536870914 (0x20000002), timestamp 1502282210 (9 August 2017, 12:36:50
+      UTC)
+    accessed: 2026-12-06
+    supports: direct
+checks:
+  - type: chain.block-hash
+    height: 479808
+    expect: 0000000000000000012e6060980c6475a9a8e62a1bf44b76c5d51f707d54522c
+  - type: chain.header
+    height: 479808
+    field: version
+    expect: 536870914
+  - type: chain.header
+    height: 479808
+    field: time
+    expect: 1502282210
+  - type: chain.block-hash
+    height: 481824
+    expect: 0000000000000000001c8018d9cb3b742ef25114f27563e3fc4a1902167f9893
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: e8a59362c9589f327f87a30b3ce03cd7d1bb3edc
+    path: src/kernel/chainparams.cpp
+    text: consensus.SegwitHeight = 481824; //
+      0000000000000000001c8018d9cb3b742ef25114f27563e3fc4a1902167f9893
+    live: true
+first_seen:
+  time: 2026-12-06T01:16:51Z
+  height: 978952
+last_verified:
+  time: 2026-12-06T01:16:51Z
+  height: 978952
+  run: 2026-12-06-daily-segwit
+  method: quotes 4/4, code 1/1, chain 4/4 (esplora pair agreed)
+run: 2026-12-06-daily-segwit
+related:
+  - segwit.activation-height
+  - segwit.bip9-deployment
+  - segwit.activation-causes-debated
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T01:16:51Z
+      height: 978952
+    run: 2026-12-06-daily-segwit
+    change: created

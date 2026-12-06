@@ -1,0 +1,75 @@
+id: segwit.bip148
+statement: BIP 148 specified that from 1 August 2017 until 15 November 2017, unless SegWit had
+  already locked in or activated by 1 August, nodes enforcing it would reject every block that did
+  not signal for SegWit's existing BIP 9 deployment on bit 1, and that it would stop applying once
+  SegWit locked in.
+kind: mechanism
+topics:
+  - segwit
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 148, Mandatory activation of segwit deployment
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0148.mediawiki
+    locator: Specification, first paragraph
+    quote: if the existing segwit deployment is not locked-in or activated before epoch time 1501545600.
+      This BIP will cease to be active when segwit is locked-in.
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 148, Mandatory activation of segwit deployment
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0148.mediawiki
+    locator: Specification, first paragraph
+    quote: This BIP will be active between midnight August 1st 2017 (epoch time 1501545600) and midnight
+      November 15th 2017
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 148, Mandatory activation of segwit deployment
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0148.mediawiki
+    locator: Specification, second paragraph
+    quote: together with bit field (1<<1) (according to the existing segwit deployment). Blocks that do
+      not signal as required will be rejected.
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, Soft fork activation
+    url: https://bitcoinops.org/en/topics/soft-fork-activation/
+    locator: History, 2016 to 2017
+    quote: The final form of BIP148 specified rejecting any blocks that didn’t signal support for segwit
+      starting on a certain date.
+    accessed: 2026-12-06
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 148
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-12-06T01:16:51Z
+  height: 978952
+last_verified:
+  time: 2026-12-06T01:16:51Z
+  height: 978952
+  run: 2026-12-06-daily-segwit
+  method: quotes 4/4, code 1/1
+run: 2026-12-06-daily-segwit
+related:
+  - segwit.bip148-stated-aim
+  - segwit.uasf-proposal-post
+  - segwit.bip91
+  - segwit.bip91-outcome
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T01:16:51Z
+      height: 978952
+    run: 2026-12-06-daily-segwit
+    change: created

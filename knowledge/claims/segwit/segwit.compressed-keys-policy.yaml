@@ -1,0 +1,69 @@
+id: segwit.compressed-keys-policy
+statement: As a default relay and mining policy, BIP 143 accepts only compressed public keys in
+  SegWit version 0 scripts; Bitcoin Core enforces this with the SCRIPT_VERIFY_WITNESS_PUBKEYTYPE
+  flag, which is among its standard script verification flags in src/policy/policy.h (as of commit
+  e8a59362).
+kind: mechanism
+topics:
+  - segwit
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 143, Transaction Signature Verification for Version 0 Witness Program
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0143.mediawiki
+    locator: Restrictions on public key type
+    quote: Transactions that break this rule will not be relayed or mined by default.
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.cpp, CheckPubKeyEncoding
+    url: https://github.com/bitcoin/bitcoin/blob/e8a59362c9589f327f87a30b3ce03cd7d1bb3edc/src/script/interpreter.cpp
+    locator: CheckPubKeyEncoding
+    quote: // Only compressed keys are accepted in segwit
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/policy/policy.h, STANDARD_SCRIPT_VERIFY_FLAGS
+    url: https://github.com/bitcoin/bitcoin/blob/e8a59362c9589f327f87a30b3ce03cd7d1bb3edc/src/policy/policy.h
+    locator: STANDARD_SCRIPT_VERIFY_FLAGS
+    quote: SCRIPT_VERIFY_WITNESS_PUBKEYTYPE |
+    accessed: 2026-12-06
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: e8a59362c9589f327f87a30b3ce03cd7d1bb3edc
+    path: src/script/interpreter.cpp
+    text: return set_error(serror, SCRIPT_ERR_WITNESS_PUBKEYTYPE);
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: e8a59362c9589f327f87a30b3ce03cd7d1bb3edc
+    path: src/policy/policy.h
+    text: SCRIPT_VERIFY_WITNESS_PUBKEYTYPE |
+    live: true
+first_seen:
+  time: 2026-12-06T01:16:51Z
+  height: 978952
+last_verified:
+  time: 2026-12-06T01:16:51Z
+  height: 978952
+  run: 2026-12-06-daily-segwit
+  method: quotes 3/3, code 2/2
+run: 2026-12-06-daily-segwit
+related:
+  - segwit.bip143-sighash
+  - segwit.unknown-versions-policy
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T01:16:51Z
+      height: 978952
+    run: 2026-12-06-daily-segwit
+    change: created
