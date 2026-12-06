@@ -1,0 +1,85 @@
+id: covenants.argument-premature-poinsot
+statement: Antoine Poinsot, replying to the CTV and CSFS letter on 9 June 2025, wrote that he was
+  sympathetic to a CTV plus CSFS soft fork, mainly for LN-Symmetry, but argued that calling for
+  final review and activation was premature, that the flagship use case had not been properly
+  demonstrated, and that a six-month deadline was reckless.
+kind: argument
+topics:
+  - covenants
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - Antoine Poinsot
+attributed_to:
+  - name: Antoine Poinsot
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/n4MR-H83t3x3B5yI8tjdTXR21smp_Ur7fRpqk_4EOc_im_zu0-9GlqxC1wl-gEzS__TdJNrf6XsV4XXOzxWn4kpdUocR3Xp8d6Uwo1m4ILw=@protonmail.com/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: "bitcoindev, Antoine Poinsot, Re: CTV + CSFS: a letter"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/n4MR-H83t3x3B5yI8tjdTXR21smp_Ur7fRpqk_4EOc_im_zu0-9GlqxC1wl-gEzS__TdJNrf6XsV4XXOzxWn4kpdUocR3Xp8d6Uwo1m4ILw=@protonmail.com/
+    locator: Message body, opening
+    quote: "I am sympathetic to the idea of a CTV+CSFS soft fork, mainly for its flagship use case:
+      LN-Symmetry."
+    published: 2025-06-09
+    accessed: 2026-12-05
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: "bitcoindev, Antoine Poinsot, Re: CTV + CSFS: a letter"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/n4MR-H83t3x3B5yI8tjdTXR21smp_Ur7fRpqk_4EOc_im_zu0-9GlqxC1wl-gEzS__TdJNrf6XsV4XXOzxWn4kpdUocR3Xp8d6Uwo1m4ILw=@protonmail.com/
+    locator: Message body, use case
+    quote: The flagship use case of the proposal has also not been properly demonstrated.
+    published: 2025-06-09
+    accessed: 2026-12-05
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: "bitcoindev, Antoine Poinsot, Re: CTV + CSFS: a letter"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/n4MR-H83t3x3B5yI8tjdTXR21smp_Ur7fRpqk_4EOc_im_zu0-9GlqxC1wl-gEzS__TdJNrf6XsV4XXOzxWn4kpdUocR3Xp8d6Uwo1m4ILw=@protonmail.com/
+    locator: Message body, conclusion
+    quote: and the urgency with a six months deadline is nothing short of reckless.
+    published: 2025-06-09
+    accessed: 2026-12-05
+    supports: direct
+first_seen:
+  time: 2026-12-06T00:04:20Z
+  height: 978943
+last_verified:
+  time: 2026-12-06T00:04:20Z
+  height: 978943
+  run: 2026-12-05-daily-covenants
+  method: quotes 3/3
+run: 2026-12-05-daily-covenants
+related:
+  - covenants.stance-letter-activate
+  - covenants.open-demonstrated-demand
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: CTV"
+    - "contested subject: CSFS"
+    - "contested topic: covenants"
+    - contested status
+    - an argument
+    - names Antoine Poinsot
+  at: 2026-12-06T00:00:19Z
+  batch: 2026-12-06-evaluate-3aa220d0b9
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T00:04:20Z
+      height: 978943
+    run: 2026-12-05-daily-covenants
+    change: created

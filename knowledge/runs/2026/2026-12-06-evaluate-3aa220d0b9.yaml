@@ -1,0 +1,27 @@
+id: 2026-12-06-evaluate-3aa220d0b9
+kind: review
+started:
+  time: 2026-12-06T00:00:19Z
+  height: 978943
+finished:
+  time: 2026-12-06T00:04:20Z
+  height: 978943
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 6 published, 2 rejected, 0 held."
+read: []
+published:
+  - covenants.argument-folkson-ccv
+  - covenants.argument-stopping-point
+  - covenants.argument-premature-poinsot
+  - covenants.argument-ctv-over-txhash
+  - covenants.argument-poelstra-good-enough
+  - covenants.apo-proponents
+revised: []
+rejected:
+  - statement: "(covenants: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(covenants: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

@@ -1,0 +1,75 @@
+id: covenants.argument-poelstra-good-enough
+statement: Andrew Poelstra, posting in the CTV and CSFS letter thread on 9 June 2025, wrote that CTV
+  plus CSFS would not be his first technical choice, but that he wanted something technically good
+  enough to enable vaults and new script uses while avoiding proposals that are politically toxic.
+kind: argument
+topics:
+  - covenants
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - Andrew Poelstra
+attributed_to:
+  - name: Andrew Poelstra
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/aEdoIvOgNNtT6L4s@mail.wpsoftware.net/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: "bitcoindev, Andrew Poelstra, Re: CTV + CSFS: a letter"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/aEdoIvOgNNtT6L4s@mail.wpsoftware.net/
+    locator: Message body, why he signed
+    quote: the specific choice of CTV + CSFS would not be my first choice on technical grounds.
+    published: 2025-06-09
+    accessed: 2026-12-05
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: "bitcoindev, Andrew Poelstra, Re: CTV + CSFS: a letter"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/aEdoIvOgNNtT6L4s@mail.wpsoftware.net/
+    locator: Message body, why he signed
+    quote: technically "good enough" to enable vaults and some new script usecases, while avoiding
+      things that are politically toxic
+    published: 2025-06-09
+    accessed: 2026-12-05
+    supports: direct
+first_seen:
+  time: 2026-12-06T00:04:20Z
+  height: 978943
+last_verified:
+  time: 2026-12-06T00:04:20Z
+  height: 978943
+  run: 2026-12-05-daily-covenants
+  method: quotes 2/2
+run: 2026-12-05-daily-covenants
+related:
+  - covenants.stance-letter-activate
+  - covenants.argument-roose-first-step
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: CTV"
+    - "contested subject: CSFS"
+    - "contested topic: covenants"
+    - contested status
+    - an argument
+    - names Andrew Poelstra
+  at: 2026-12-06T00:00:19Z
+  batch: 2026-12-06-evaluate-3aa220d0b9
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T00:04:20Z
+      height: 978943
+    run: 2026-12-05-daily-covenants
+    change: created

@@ -45,6 +45,7 @@ sections:
     depth: builder
     claims:
       - covenants.apo-what-it-does
+      - covenants.apo-proponents
   - id: txhash
     title: OP_TXHASH (BIP 346)
     depth: builder
@@ -60,10 +61,15 @@ sections:
     depth: researcher
     claims:
       - covenants.argument-roose-first-step
+      - covenants.argument-poelstra-good-enough
+      - covenants.argument-stopping-point
+      - covenants.argument-ctv-over-txhash
   - id: against-or-caution
     title: Arguments against or for caution
     depth: researcher
     claims:
+      - covenants.argument-premature-poinsot
+      - covenants.argument-folkson-ccv
       - covenants.argument-prefer-txhash
   - id: facts-and-values
     title: Empirical and value questions
