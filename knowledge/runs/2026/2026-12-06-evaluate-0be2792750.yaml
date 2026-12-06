@@ -1,0 +1,23 @@
+id: 2026-12-06-evaluate-0be2792750
+kind: review
+started:
+  time: 2026-12-06T01:53:15Z
+  height: 978954
+finished:
+  time: 2026-12-06T01:55:29Z
+  height: 978954
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 4 waiting claim(s): 2 published, 2 rejected, 0 held."
+read: []
+published:
+  - segwit.bip91-proposal-post
+  - segwit.bip141-authors
+revised: []
+rejected:
+  - statement: "(segwit: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(segwit: withheld, rejected by the evaluator)"
+    reason: "rejected by the structural rules: counted with care"
+gated: []
+open: []
+injections: []

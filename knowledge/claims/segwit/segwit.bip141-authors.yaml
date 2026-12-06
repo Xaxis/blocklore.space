@@ -1,0 +1,93 @@
+id: segwit.bip141-authors
+statement: BIP 141, the consensus-layer specification of Segregated Witness, lists Eric Lombrozo,
+  Johnson Lau and Pieter Wuille as its authors, and its preamble records that it was assigned its
+  number on 21 December 2015.
+kind: fact
+topics:
+  - segwit
+depth: researcher
+status: established
+confidence: medium
+people:
+  - Eric Lombrozo
+  - Johnson Lau
+  - Pieter Wuille
+attributed_to:
+  - name: Eric Lombrozo
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0141.mediawiki
+  - name: Johnson Lau
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0141.mediawiki
+  - name: Pieter Wuille
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0141.mediawiki
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 141, Segregated Witness (Consensus layer)
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0141.mediawiki
+    locator: Preamble, Authors
+    quote: "Authors: Eric Lombrozo"
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 141, Segregated Witness (Consensus layer)
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0141.mediawiki
+    locator: Preamble, Authors (second line)
+    quote: Johnson Lau
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 141, Segregated Witness (Consensus layer)
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0141.mediawiki
+    locator: Preamble, Authors (third line)
+    quote: Pieter Wuille
+    accessed: 2026-12-06
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 141, Segregated Witness (Consensus layer)
+    url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0141.mediawiki
+    locator: Preamble, Assigned
+    quote: "Assigned: 2015-12-21"
+    accessed: 2026-12-06
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 141
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-12-06T01:55:29Z
+  height: 978954
+last_verified:
+  time: 2026-12-06T01:55:29Z
+  height: 978954
+  run: 2026-12-06-daily-segwit
+  method: quotes 4/4, code 1/1
+run: 2026-12-06-daily-segwit
+related:
+  - segwit.core-implementation-pr
+  - segwit.bip9-deployment
+review:
+  by: evaluator
+  reasons:
+    - names Eric Lombrozo, Johnson Lau, Pieter Wuille
+  at: 2026-12-06T01:53:15Z
+  batch: 2026-12-06-evaluate-0be2792750
+  checks:
+    - every quote and check confirmed again (quotes 4/4, code 1/1)
+    - "structural rules held: primary evidence, named as listed, person attributed, their words or a
+      primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-06T01:55:29Z
+      height: 978954
+    run: 2026-12-06-daily-segwit
+    change: created
