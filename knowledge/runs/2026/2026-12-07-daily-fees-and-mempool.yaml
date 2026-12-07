@@ -1,0 +1,120 @@
+id: 2026-12-07-daily-fees-and-mempool
+kind: daily
+started:
+  time: 2026-12-07T02:01:06Z
+  height: 979098
+finished:
+  time: 2026-12-07T02:21:17Z
+  height: 979100
+agent: Claude Code headless, research role and verifier role (opus)
+summary: Added 24 candidate claims to the 30 published ones on fees and mempool policy. They cover
+  wallet fee defaults, Bitcoin Core's newer policy features (sibling eviction, package RBF, P2A,
+  ephemeral dust, zero-fee 1p1c parents, -blockmintxfee, the standard transaction weight limit),
+  Bitcoin Knots' differing defaults at commit b4c8f9f (fee floors, RBF policy, bare multisig,
+  datacarrierfullcount), and three arguments against relaxing OP_RETURN limits (Luke Dashjr, Jason
+  Hughes, Chris Guida) plus one for it (Antoine Poinsot) and an open question, so both sides of the
+  debate have three arguments. The layout dropped seven ids it had listed that are not published
+  (knots-min-relay-fee, cluster-motivation, core30-multiple-op-return and four argument ids); new
+  claims under new ids cover the same ground.
+read:
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/f81190c0bed3584858c51a7c07588f1b8d5b3f10/doc/release-notes/release-notes-28.0.md
+    why: package RBF, sibling eviction, P2A, estimatesmartfee default, TRUC standardness
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/f81190c0bed3584858c51a7c07588f1b8d5b3f10/doc/release-notes/release-notes-29.0.md
+    why: ephemeral dust, -mempoolfullrbf removal
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/f81190c0bed3584858c51a7c07588f1b8d5b3f10/doc/release-notes/release-notes-30.0.md
+    why: multiple OP_RETURN outputs, -blockmintxfee, getmempoolinfo fields
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/f81190c0bed3584858c51a7c07588f1b8d5b3f10/doc/release-notes/release-notes-31.0.md
+    why: zero-fee 1p1c parents for non-TRUC packages, -paytxfee removal
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/f81190c0bed3584858c51a7c07588f1b8d5b3f10/src/policy/policy.h
+    why: Core policy constants (standard weight, blockmintxfee, bare multisig, dust outputs)
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/f81190c0bed3584858c51a7c07588f1b8d5b3f10/src/wallet/wallet.h
+    why: wallet RBF and confirmation target defaults
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/f81190c0bed3584858c51a7c07588f1b8d5b3f10/src/wallet/init.cpp
+    why: -walletrbf (deprecated) and -txconfirmtarget help text
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/f81190c0bed3584858c51a7c07588f1b8d5b3f10/src/rpc/fees.cpp
+    why: estimatesmartfee default mode and target range
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/f81190c0bed3584858c51a7c07588f1b8d5b3f10/src/script/script.cpp
+    why: IsPayToAnchor
+  - url: https://raw.githubusercontent.com/bitcoinknots/bitcoin/b4c8f9f4aa5715c98d0d550fc1395c2cc7a416f1/src/policy/policy.h
+    why: Knots policy defaults
+  - url: https://raw.githubusercontent.com/bitcoinknots/bitcoin/b4c8f9f4aa5715c98d0d550fc1395c2cc7a416f1/src/init.cpp
+    why: Knots option help texts
+  - url: https://raw.githubusercontent.com/bitcoinknots/bitcoin/b4c8f9f4aa5715c98d0d550fc1395c2cc7a416f1/src/kernel/mempool_options.h
+    why: Knots RBF policy default
+  - url: https://raw.githubusercontent.com/bitcoin/bips/8a959f1c18583398b56f5e727c26ce2d2619020e/bip-0125.mediawiki
+    why: BIP 125 preamble (Status Deployed) and rules
+  - url: https://raw.githubusercontent.com/bitcoin/bips/8a959f1c18583398b56f5e727c26ce2d2619020e/bip-0431.mediawiki
+    why: BIP 431 preamble (Draft, Informational) and rule 2
+  - url: https://raw.githubusercontent.com/bitcoin/bips/8a959f1c18583398b56f5e727c26ce2d2619020e/bip-0433.mediawiki
+    why: BIP 433 P2A
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/?q=Relax+OP_RETURN+standardness+restrictions
+    why: index of the OP_RETURN thread (gnusha.org returned 403 to the fetcher)
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/rhfyCHr4RfaEalbfGejVdolYCVWIyf84PT2062DQbs5-eU8BPYty5sGyvI3hKeRZQtVC7rn_ugjUWFnWCymz9e9Chbn7FjWJePllFhZRKYk=@protonmail.com/
+    why: Antoine Poinsot's opening proposal
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/03be4934-f0ff-4b58-880d-861d63a4f970@dashjr.org/
+    why: Luke Dashjr's first reply
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/d18b4149-5523-44bd-8332-2b7962f4b674@dashjr.org/
+    why: Luke Dashjr's second reply
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/f4f6831a-d6b8-4f32-8a4e-c0669cc0a7b8n@googlegroups.com/
+    why: Jason Hughes's reply
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAAANnUy08NBOq3B++80Rpna2qkD6NJV9RdV9v0Oi8c3G8eq_4g@mail.gmail.com/
+    why: Chris Guida's reply
+  - url: https://delvingbitcoin.org/t/an-overview-of-the-cluster-mempool-proposal/393/1
+    why: cluster mempool motivation
+  - url: https://delvingbitcoin.org/t/sibling-eviction-for-v3-transactions/472/1
+    why: sibling eviction definition
+  - url: https://bitcoinops.org/en/topics/ephemeral-anchors/
+    why: Optech coverage of ephemeral dust
+  - url: https://bitcoinops.org/en/topics/cluster-mempool/
+    why: Optech coverage of cluster mempool
+published:
+  - fees-and-mempool.bip431-status
+  - fees-and-mempool.blockmintxfee-core30
+  - fees-and-mempool.cluster-eviction-motivation
+  - fees-and-mempool.ephemeral-dust
+  - fees-and-mempool.estimatesmartfee-economical
+  - fees-and-mempool.getmempoolinfo-datacarrier
+  - fees-and-mempool.max-standard-tx-weight
+  - fees-and-mempool.package-rbf
+  - fees-and-mempool.package-relay-zero-fee-parent
+  - fees-and-mempool.pay-to-anchor
+  - fees-and-mempool.paytxfee-removed
+  - fees-and-mempool.sibling-eviction
+  - fees-and-mempool.wallet-confirm-target
+  - fees-and-mempool.wallet-rbf-default
+revised: []
+rejected:
+  - statement: Since Bitcoin Core 31.0 the fee estimator's lowest bucket is 0.1 sat/vB.
+    reason: "research: the release-notes sentence uses markdown bold around the numbers, so no exact
+      quote could be taken safely; worth retrying with the raw text."
+  - statement: Bitcoin Core 31.0's -privatebroadcast option sends one's own transactions only over Tor or I2P.
+    reason: "research: about transaction privacy more than fees and policy; better on a privacy or p2p
+      topic."
+  - statement: Bitcoin Core 30.0 deprecated -datacarrier and -datacarriersize.
+    reason: "research: the 30.0 release notes at f81190c say nothing about deprecating them; not
+      supported."
+  - statement: Optech coverage of Bitcoin Core PRs
+    reason: "research: no Optech newsletter item for these PRs turned up in search; the claims rest on
+      release notes and code."
+gated:
+  - topic: fees-and-mempool
+    count: 10
+    reasons:
+      - contested subject
+      - contested status
+      - an argument
+      - names Luke Dashjr
+      - names Chris Guida
+      - names Jason Hughes
+      - names Antoine Poinsot
+      - names Antoine Poinsot, Luke Dashjr
+open:
+  - The seven ids the old layout listed without published claims (for example
+    argument-dashjr-fix-bugs) were presumably rejected or never published; the owner's review log
+    would say why, and whether the new ids repeat the problem.
+  - Whether Bitcoin Knots' -mempooltruc default (TRUCPolicy::Accept) differs in behavior from Core's
+    TRUC handling; reading Knots' validation code would settle it.
+  - Data on how often data-carrying transactions rejected by Knots' defaults are mined anyway (for
+    example 0xB10C's or mempool.space's measurements) would inform
+    open-question-filter-effectiveness.
+injections: []

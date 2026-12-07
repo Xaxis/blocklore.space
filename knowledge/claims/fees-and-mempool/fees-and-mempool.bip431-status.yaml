@@ -1,0 +1,48 @@
+id: fees-and-mempool.bip431-status
+statement: As of bips commit 8a959f1 (checked 7 December 2026), BIP 431, which describes the TRUC
+  (Topologically Restricted Until Confirmation) relay policy for version 3 transactions, is an
+  Informational BIP with status Draft.
+kind: fact
+topics:
+  - fees-and-mempool
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 431, Topology Restrictions for Pinning
+    url: https://github.com/bitcoin/bips/blob/8a959f1c18583398b56f5e727c26ce2d2619020e/bip-0431.mediawiki
+    locator: Preamble; Specification, rule 2
+    quote: Any TRUC transaction's unconfirmed ancestors must all be TRUC.
+    accessed: 2026-12-07
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 431
+    field: Status
+    expect: Draft
+  - type: bip.field
+    bip: 431
+    field: Type
+    expect: Informational
+first_seen:
+  time: 2026-12-07T02:21:17Z
+  height: 979100
+last_verified:
+  time: 2026-12-07T02:21:17Z
+  height: 979100
+  run: 2026-12-07-daily-fees-and-mempool
+  method: quotes 1/1, code 2/2
+run: 2026-12-07-daily-fees-and-mempool
+related:
+  - fees-and-mempool.truc-rules
+  - fees-and-mempool.truc-standard-since-28
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-07T02:21:17Z
+      height: 979100
+    run: 2026-12-07-daily-fees-and-mempool
+    change: created

@@ -1,0 +1,57 @@
+id: fees-and-mempool.package-rbf
+statement: "Bitcoin Core 28.0 (Bitcoin Core PR #28984) enabled limited package RBF, letting a parent
+  and child package replace conflicting mempool transactions only when the package would form a
+  cluster of 2 transactions and every cluster it conflicted with had at most 2 transactions."
+kind: event
+topics:
+  - fees-and-mempool
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 28.0 release notes
+    url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/doc/release-notes/release-notes-28.0.md
+    locator: Mempool policy changes, package RBF (#28984)
+    quote: Limited package RBF is now enabled, where the proposed conflicting package would result in
+    accessed: 2026-12-07
+    supports: direct
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 28.0 release notes
+    url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/doc/release-notes/release-notes-28.0.md
+    locator: Mempool policy changes, package RBF (#28984)
+    quote: a connected component, aka cluster, of size 2 in the mempool
+    accessed: 2026-12-07
+    supports: direct
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 28.0 release notes
+    url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/doc/release-notes/release-notes-28.0.md
+    locator: Mempool policy changes, package RBF (#28984)
+    quote: must be of size 2 or lower. (#28984)
+    accessed: 2026-12-07
+    supports: direct
+first_seen:
+  time: 2026-12-07T02:21:17Z
+  height: 979100
+last_verified:
+  time: 2026-12-07T02:21:17Z
+  height: 979100
+  run: 2026-12-07-daily-fees-and-mempool
+  method: quotes 3/3
+run: 2026-12-07-daily-fees-and-mempool
+related:
+  - fees-and-mempool.package-relay-1p1c
+  - fees-and-mempool.sibling-eviction
+  - fees-and-mempool.rbf-feerate-diagram
+  - fees-and-mempool.cluster-mempool
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-07T02:21:17Z
+      height: 979100
+    run: 2026-12-07-daily-fees-and-mempool
+    change: created

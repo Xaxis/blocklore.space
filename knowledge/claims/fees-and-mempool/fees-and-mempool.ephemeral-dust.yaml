@@ -1,0 +1,73 @@
+id: fees-and-mempool.ephemeral-dust
+statement: "Since Bitcoin Core 29.0 (Bitcoin Core PR #30239), a zero-fee transaction may carry one
+  dust output (ephemeral dust), provided any child spending its unconfirmed outputs also spends that
+  dust, so such a transaction is meant to be relayed in a package with the child that pays its fee."
+kind: mechanism
+topics:
+  - fees-and-mempool
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 29.0 release notes
+    url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/doc/release-notes/release-notes-29.0.md
+    locator: Mempool policy, ephemeral dust (#30239)
+    quote: Ephemeral dust is a new concept that allows a single dust output in a transaction, provided
+      the transaction is zero fee.
+    accessed: 2026-12-07
+    supports: direct
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 29.0 release notes
+    url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/doc/release-notes/release-notes-29.0.md
+    locator: Mempool policy, ephemeral dust (#30239)
+    quote: package where the dust is both created and spent simultaneously.
+    accessed: 2026-12-07
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/policy/policy.h, MAX_DUST_OUTPUTS_PER_TX
+    url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/src/policy/policy.h
+    locator: MAX_DUST_OUTPUTS_PER_TX
+    quote: inline constexpr unsigned int MAX_DUST_OUTPUTS_PER_TX{1};
+    accessed: 2026-12-07
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, Ephemeral anchors
+    url: https://bitcoinops.org/en/topics/ephemeral-anchors/
+    locator: Topic history, Bitcoin Core
+    quote: "Bitcoin Core #30239 makes ephemeral dust outputs standard, allowing zero-fee transaction
+      relay"
+    accessed: 2026-12-07
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f81190c0bed3584858c51a7c07588f1b8d5b3f10
+    path: src/policy/policy.h
+    text: inline constexpr unsigned int MAX_DUST_OUTPUTS_PER_TX{1};
+    live: true
+first_seen:
+  time: 2026-12-07T02:21:17Z
+  height: 979100
+last_verified:
+  time: 2026-12-07T02:21:17Z
+  height: 979100
+  run: 2026-12-07-daily-fees-and-mempool
+  method: quotes 4/4, code 1/1
+run: 2026-12-07-daily-fees-and-mempool
+related:
+  - fees-and-mempool.pay-to-anchor
+  - utxo-model.dust-threshold
+  - fees-and-mempool.package-relay-1p1c
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-07T02:21:17Z
+      height: 979100
+    run: 2026-12-07-daily-fees-and-mempool
+    change: created

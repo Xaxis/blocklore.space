@@ -1,0 +1,40 @@
+id: fees-and-mempool.getmempoolinfo-datacarrier
+statement: "Since Bitcoin Core 30.0 (Bitcoin Core PR #29954), the getmempoolinfo RPC returns the
+  fields maxdatacarriersize and permitbaremultisig, which reflect the node's configured
+  -datacarriersize and -permitbaremultisig values."
+kind: fact
+topics:
+  - fees-and-mempool
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 30.0 release notes
+    url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/doc/release-notes/release-notes-30.0.md
+    locator: Updated RPCs, getmempoolinfo (#29954)
+    quote: The `getmempoolinfo` RPC now returns an additional "permitbaremultisig" and
+      "maxdatacarriersize" field
+    accessed: 2026-12-07
+    supports: direct
+first_seen:
+  time: 2026-12-07T02:21:17Z
+  height: 979100
+last_verified:
+  time: 2026-12-07T02:21:17Z
+  height: 979100
+  run: 2026-12-07-daily-fees-and-mempool
+  method: quotes 1/1
+run: 2026-12-07-daily-fees-and-mempool
+related:
+  - fees-and-mempool.core30-datacarrier-default
+  - script.bare-multisig-policy
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-07T02:21:17Z
+      height: 979100
+    run: 2026-12-07-daily-fees-and-mempool
+    change: created

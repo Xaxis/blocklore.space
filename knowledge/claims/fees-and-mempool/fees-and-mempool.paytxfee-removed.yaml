@@ -1,0 +1,41 @@
+id: fees-and-mempool.paytxfee-removed
+statement: Bitcoin Core 31.0 deleted the wallet's -paytxfee startup option and settxfee RPC, which
+  had let users set a static fee rate for wallet transactions, after deprecating them in Bitcoin
+  Core 30.0. The release notes point users to fee estimation or a fee_rate argument given per
+  transaction instead.
+kind: event
+topics:
+  - fees-and-mempool
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 31.0 release notes
+    url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/doc/release-notes/release-notes-31.0.md
+    locator: Updated settings, -paytxfee and settxfee (#32138)
+    quote: The `-paytxfee` startup option and the `settxfee` RPC are now deleted after being deprecated
+      in Bitcoin Core 30.0.
+    accessed: 2026-12-07
+    supports: direct
+first_seen:
+  time: 2026-12-07T02:21:17Z
+  height: 979100
+last_verified:
+  time: 2026-12-07T02:21:17Z
+  height: 979100
+  run: 2026-12-07-daily-fees-and-mempool
+  method: quotes 1/1
+run: 2026-12-07-daily-fees-and-mempool
+related:
+  - fees-and-mempool.wallet-confirm-target
+  - fees-and-mempool.estimatesmartfee-economical
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-07T02:21:17Z
+      height: 979100
+    run: 2026-12-07-daily-fees-and-mempool
+    change: created

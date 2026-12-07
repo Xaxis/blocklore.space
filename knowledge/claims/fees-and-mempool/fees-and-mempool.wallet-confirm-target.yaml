@@ -1,0 +1,62 @@
+id: fees-and-mempool.wallet-confirm-target
+statement: As of commit f81190c (7 December 2026), Bitcoin Core's wallet, when it uses fee
+  estimation, aims by default for confirmation within 6 blocks, set by the -txconfirmtarget option.
+  The estimatesmartfee RPC accepts confirmation targets from 1 to 1,008 blocks.
+kind: fact
+topics:
+  - fees-and-mempool
+depth: holder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/wallet/wallet.h, DEFAULT_TX_CONFIRM_TARGET
+    url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/src/wallet/wallet.h
+    locator: DEFAULT_TX_CONFIRM_TARGET
+    quote: inline constexpr unsigned int DEFAULT_TX_CONFIRM_TARGET = 6;
+    accessed: 2026-12-07
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/wallet/init.cpp, -txconfirmtarget help text
+    url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/src/wallet/init.cpp
+    locator: Wallet option registration, -txconfirmtarget help text
+    quote: Include enough fee so transactions begin confirmation on average within n blocks
+    accessed: 2026-12-07
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/rpc/fees.cpp, estimatesmartfee help
+    url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/src/rpc/fees.cpp
+    locator: estimatesmartfee, conf_target argument
+    quote: Confirmation target in blocks (1 - 1008)
+    accessed: 2026-12-07
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f81190c0bed3584858c51a7c07588f1b8d5b3f10
+    path: src/wallet/wallet.h
+    text: inline constexpr unsigned int DEFAULT_TX_CONFIRM_TARGET = 6;
+    live: true
+first_seen:
+  time: 2026-12-07T02:21:17Z
+  height: 979100
+last_verified:
+  time: 2026-12-07T02:21:17Z
+  height: 979100
+  run: 2026-12-07-daily-fees-and-mempool
+  method: quotes 3/3, code 1/1
+run: 2026-12-07-daily-fees-and-mempool
+related:
+  - fees-and-mempool.fee-estimator
+  - fees-and-mempool.estimatesmartfee-economical
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-07T02:21:17Z
+      height: 979100
+    run: 2026-12-07-daily-fees-and-mempool
+    change: created

@@ -1,0 +1,61 @@
+id: fees-and-mempool.wallet-rbf-default
+statement: As of commit f81190c (7 December 2026), Bitcoin Core's wallet sends its transactions with
+  the replace-by-fee opt-in signal enabled by default (the -walletrbf option defaults to true), and
+  the option's help text marks -walletrbf as deprecated.
+kind: fact
+topics:
+  - fees-and-mempool
+depth: holder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/wallet/wallet.h, DEFAULT_WALLET_RBF
+    url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/src/wallet/wallet.h
+    locator: DEFAULT_WALLET_RBF
+    quote: inline constexpr bool DEFAULT_WALLET_RBF = true;
+    accessed: 2026-12-07
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/wallet/init.cpp, -walletrbf help text
+    url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/src/wallet/init.cpp
+    locator: Wallet option registration, -walletrbf help text
+    quote: (DEPRECATED) Send transactions with full-RBF opt-in enabled
+    accessed: 2026-12-07
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f81190c0bed3584858c51a7c07588f1b8d5b3f10
+    path: src/wallet/wallet.h
+    text: inline constexpr bool DEFAULT_WALLET_RBF = true;
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f81190c0bed3584858c51a7c07588f1b8d5b3f10
+    path: src/wallet/init.cpp
+    text: (DEPRECATED) Send transactions with full-RBF opt-in enabled
+    live: true
+first_seen:
+  time: 2026-12-07T02:21:17Z
+  height: 979100
+last_verified:
+  time: 2026-12-07T02:21:17Z
+  height: 979100
+  run: 2026-12-07-daily-fees-and-mempool
+  method: quotes 2/2, code 2/2
+run: 2026-12-07-daily-fees-and-mempool
+related:
+  - fees-and-mempool.bumpfee-rpc
+  - fees-and-mempool.full-rbf-option-removed
+  - transactions.rbf-sender-only
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-07T02:21:17Z
+      height: 979100
+    run: 2026-12-07-daily-fees-and-mempool
+    change: created

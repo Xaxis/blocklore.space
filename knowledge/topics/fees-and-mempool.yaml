@@ -13,6 +13,7 @@ sections:
       - fees-and-mempool.limited-block-space
       - fees-and-mempool.fee-definition
       - fees-and-mempool.mempool-definition
+      - halvings-and-supply.coinbase-limit
   - id: fee-rates
     title: Fee rates and waiting
     depth: user
@@ -27,15 +28,32 @@ sections:
     claims:
       - fees-and-mempool.rbf-definition
       - fees-and-mempool.cpfp-definition
+      - transactions.rbf-sender-only
+      - transactions.cpfp-sender-change
       - fees-and-mempool.bumpfee-rpc
+      - fees-and-mempool.wallet-rbf-default
+  - id: wallet-fees
+    title: How a wallet picks a fee
+    depth: holder
+    claims:
+      - fees-and-mempool.wallet-confirm-target
+      - fees-and-mempool.paytxfee-removed
   - id: policy
     title: Consensus and relay policy
     depth: builder
     claims:
       - fees-and-mempool.consensus-versus-policy
       - fees-and-mempool.policy-propagation-caveat
+      - fees-and-mempool.max-standard-tx-weight
       - fees-and-mempool.min-relay-fee
+      - fees-and-mempool.blockmintxfee-core30
+      - utxo-model.dust-threshold
+  - id: fee-estimation
+    title: Fee estimation
+    depth: builder
+    claims:
       - fees-and-mempool.fee-estimator
+      - fees-and-mempool.estimatesmartfee-economical
   - id: replacement
     title: Replacement rules
     depth: builder
@@ -50,20 +68,30 @@ sections:
     claims:
       - fees-and-mempool.truc-rules
       - fees-and-mempool.truc-standard-since-28
+      - fees-and-mempool.sibling-eviction
       - fees-and-mempool.package-relay-1p1c
+      - fees-and-mempool.package-relay-zero-fee-parent
+      - fees-and-mempool.package-rbf
+      - fees-and-mempool.pay-to-anchor
+      - fees-and-mempool.ephemeral-dust
       - fees-and-mempool.cluster-mempool
   - id: design-history
     title: Pinning and cluster mempool design
     depth: researcher
     claims:
       - fees-and-mempool.pinning
+      - lightning.replacement-cycling
+      - fees-and-mempool.bip431-status
+      - fees-and-mempool.cluster-eviction-motivation
       - fees-and-mempool.rbf-feerate-diagram
       - fees-and-mempool.cpfp-carveout-removed
   - id: data-carrier-policy
     title: Data-carrier policy by implementation
     depth: researcher
     claims:
+      - script.op-return-unspendable
       - fees-and-mempool.core30-datacarrier-default
+      - fees-and-mempool.getmempoolinfo-datacarrier
       - fees-and-mempool.knots-datacarrier-default
       - fees-and-mempool.knots-reject-filters
   - id: data-carrier-debate

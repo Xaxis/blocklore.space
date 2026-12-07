@@ -1,0 +1,50 @@
+id: fees-and-mempool.sibling-eviction
+statement: "Since Bitcoin Core 28.0 (Bitcoin Core PR #29306), a node can evict the existing child of
+  an unconfirmed TRUC (version 3) transaction when a more incentive-compatible second child arrives,
+  even though the two children spend different outputs; this is called sibling eviction."
+kind: mechanism
+topics:
+  - fees-and-mempool
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 28.0 release notes
+    url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/doc/release-notes/release-notes-28.0.md
+    locator: Mempool policy changes, TRUC bullet
+    quote: eviction of a previous descendant if a more incentive-compatible one is submitted (#29306)
+    accessed: 2026-12-07
+    supports: direct
+  - tier: T1
+    kind: delving
+    title: Sibling Eviction for v3 transactions (Delving Bitcoin, 24 January 2024)
+    url: https://delvingbitcoin.org/t/sibling-eviction-for-v3-transactions/472/1
+    locator: Opening post
+    quote: triggering the eviction of a non-conflicting descendant of your ancestor based on incentive
+      compatibility
+    published: 2024-01-24
+    accessed: 2026-12-07
+    supports: direct
+first_seen:
+  time: 2026-12-07T02:21:17Z
+  height: 979100
+last_verified:
+  time: 2026-12-07T02:21:17Z
+  height: 979100
+  run: 2026-12-07-daily-fees-and-mempool
+  method: quotes 2/2
+run: 2026-12-07-daily-fees-and-mempool
+related:
+  - fees-and-mempool.truc-rules
+  - fees-and-mempool.cpfp-carveout-removed
+  - fees-and-mempool.package-rbf
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-07T02:21:17Z
+      height: 979100
+    run: 2026-12-07-daily-fees-and-mempool
+    change: created

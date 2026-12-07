@@ -1,0 +1,61 @@
+id: fees-and-mempool.cluster-eviction-motivation
+statement: A Delving Bitcoin post of 9 January 2024 introducing the cluster mempool proposal argued
+  that Bitcoin Core's mempool at the time could not guarantee that the first transaction it evicted
+  would be the last one mined, and that its lack of a total ordering of transactions made
+  replacement checks hard to align with miner incentives.
+kind: trace
+topics:
+  - fees-and-mempool
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: delving
+    title: An overview of the cluster mempool proposal (Delving Bitcoin, 9 January 2024)
+    url: https://delvingbitcoin.org/t/an-overview-of-the-cluster-mempool-proposal/393/1
+    locator: Opening post, problems with the existing mempool
+    quote: the eviction algorithm does not guarantee that the first transaction evicted would be the
+      last transaction mined
+    published: 2024-01-09
+    accessed: 2026-12-07
+    supports: direct
+  - tier: T1
+    kind: delving
+    title: An overview of the cluster mempool proposal (Delving Bitcoin, 9 January 2024)
+    url: https://delvingbitcoin.org/t/an-overview-of-the-cluster-mempool-proposal/393/1
+    locator: Opening post, RBF
+    quote: This lack of a total ordering on mempool transactions makes RBF calculations difficult to
+      align with miner incentives
+    published: 2024-01-09
+    accessed: 2026-12-07
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, Cluster mempool
+    url: https://bitcoinops.org/en/topics/cluster-mempool/
+    locator: Topic summary
+    quote: Each cluster contains feerate-sorted chunks consisting of one or more transactions.
+    accessed: 2026-12-07
+    supports: background
+first_seen:
+  time: 2026-12-07T02:21:17Z
+  height: 979100
+last_verified:
+  time: 2026-12-07T02:21:17Z
+  height: 979100
+  run: 2026-12-07-daily-fees-and-mempool
+  method: quotes 3/3
+run: 2026-12-07-daily-fees-and-mempool
+related:
+  - fees-and-mempool.cluster-mempool
+  - fees-and-mempool.rbf-feerate-diagram
+  - fees-and-mempool.mempool-full-eviction
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-07T02:21:17Z
+      height: 979100
+    run: 2026-12-07-daily-fees-and-mempool
+    change: created

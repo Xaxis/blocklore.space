@@ -1,0 +1,55 @@
+id: fees-and-mempool.package-relay-zero-fee-parent
+statement: "Since Bitcoin Core 31.0 (Bitcoin Core PR #33892), 1-parent-1-child package relay accepts
+  a parent paying less than the -minrelaytxfee fee rate, even zero fee, for ordinary transactions as
+  well as TRUC ones, provided the child's other unconfirmed parents are already in the mempool."
+kind: event
+topics:
+  - fees-and-mempool
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 31.0 release notes
+    url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/doc/release-notes/release-notes-31.0.md
+    locator: P2P and network changes, package relay (#33892)
+    quote: can now have the parent with a feerate lower than the `-minrelaytxfee` feerate, even 0 fee.
+    accessed: 2026-12-07
+    supports: direct
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 31.0 release notes
+    url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/doc/release-notes/release-notes-31.0.md
+    locator: P2P and network changes, package relay (#33892)
+    quote: This expands the change from 28.0 to also cover packages of non-TRUC transactions.
+    accessed: 2026-12-07
+    supports: direct
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 31.0 release notes
+    url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/doc/release-notes/release-notes-31.0.md
+    locator: P2P and network changes, package relay (#33892)
+    quote: unconfirmed parents, but they must already be in-mempool for the new package to be relayed.
+    accessed: 2026-12-07
+    supports: direct
+first_seen:
+  time: 2026-12-07T02:21:17Z
+  height: 979100
+last_verified:
+  time: 2026-12-07T02:21:17Z
+  height: 979100
+  run: 2026-12-07-daily-fees-and-mempool
+  method: quotes 3/3
+run: 2026-12-07-daily-fees-and-mempool
+related:
+  - fees-and-mempool.package-relay-1p1c
+  - fees-and-mempool.min-relay-fee
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-07T02:21:17Z
+      height: 979100
+    run: 2026-12-07-daily-fees-and-mempool
+    change: created

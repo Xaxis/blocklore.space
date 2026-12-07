@@ -1,0 +1,56 @@
+id: fees-and-mempool.estimatesmartfee-economical
+statement: "Since Bitcoin Core 28.0, the estimatesmartfee RPC defaults to its economical mode
+  instead of its conservative mode (Bitcoin Core PR #30275); the release notes say this is expected
+  to reduce overestimation for many users, and conservative mode remains available for callers who
+  want higher confidence."
+kind: event
+topics:
+  - fees-and-mempool
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 28.0 release notes
+    url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/doc/release-notes/release-notes-28.0.md
+    locator: Updated RPCs, estimatesmartfee (#30275)
+    quote: The default mode for the `estimatesmartfee` RPC has been updated from `conservative` to
+      `economical`,
+    accessed: 2026-12-07
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/rpc/fees.cpp, estimatesmartfee help
+    url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/src/rpc/fees.cpp
+    locator: estimatesmartfee, estimate_mode argument
+    quote: RPCArg::Default{"economical"}, "The fee estimate mode.\n"
+    accessed: 2026-12-07
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f81190c0bed3584858c51a7c07588f1b8d5b3f10
+    path: src/rpc/fees.cpp
+    text: RPCArg::Default{"economical"}
+    live: true
+first_seen:
+  time: 2026-12-07T02:21:17Z
+  height: 979100
+last_verified:
+  time: 2026-12-07T02:21:17Z
+  height: 979100
+  run: 2026-12-07-daily-fees-and-mempool
+  method: quotes 2/2, code 1/1
+run: 2026-12-07-daily-fees-and-mempool
+related:
+  - fees-and-mempool.fee-estimator
+  - fees-and-mempool.wallet-confirm-target
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-07T02:21:17Z
+      height: 979100
+    run: 2026-12-07-daily-fees-and-mempool
+    change: created

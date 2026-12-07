@@ -1,0 +1,59 @@
+id: fees-and-mempool.pay-to-anchor
+statement: BIP 433 specifies Pay to Anchor (P2A), a keyless output type that lets presigned
+  transactions leave a hook for a later child pays for parent (CPFP) fee bump. As of bips commit
+  8a959f1 (checked 7 December 2026), BIP 433's status is Deployed.
+kind: fact
+topics:
+  - fees-and-mempool
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 433, Pay to Anchor (P2A)
+    url: https://github.com/bitcoin/bips/blob/8a959f1c18583398b56f5e727c26ce2d2619020e/bip-0433.mediawiki
+    locator: Motivation
+    quote: allows transactions which are presigned far in advance to leave a "hook" for CPFP fee bumping
+      later
+    accessed: 2026-12-07
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 433, Pay to Anchor (P2A)
+    url: https://github.com/bitcoin/bips/blob/8a959f1c18583398b56f5e727c26ce2d2619020e/bip-0433.mediawiki
+    locator: Specification
+    quote: A P2A output is defined as one with the scriptPubKey
+    accessed: 2026-12-07
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 433
+    field: Status
+    expect: Deployed
+  - type: bip.field
+    bip: 433
+    field: Title
+    expect: Pay to Anchor (P2A)
+first_seen:
+  time: 2026-12-07T02:21:17Z
+  height: 979100
+last_verified:
+  time: 2026-12-07T02:21:17Z
+  height: 979100
+  run: 2026-12-07-daily-fees-and-mempool
+  method: quotes 2/2, code 2/2
+run: 2026-12-07-daily-fees-and-mempool
+related:
+  - script.p2a-anchor
+  - fees-and-mempool.ephemeral-dust
+  - fees-and-mempool.cpfp-definition
+  - lightning.zero-fee-commitments
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-07T02:21:17Z
+      height: 979100
+    run: 2026-12-07-daily-fees-and-mempool
+    change: created
