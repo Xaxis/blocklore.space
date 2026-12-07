@@ -1,0 +1,72 @@
+id: halvings-and-supply.argument-dynamic-block-size-lopp
+statement: On Delving Bitcoin on 25 June 2026, Jameson Lopp argued that Bitcoin cannot know its own
+  value, so targeting a security budget in any unit of account is hard, and suggested instead a
+  dynamic block size that adjusts to demand for block space, measured by fees paid.
+kind: argument
+topics:
+  - halvings-and-supply
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - Jameson Lopp
+attributed_to:
+  - name: Jameson Lopp
+    url: https://delvingbitcoin.org/t/addressing-the-diminishing-block-subsidy/2640/13
+sources:
+  - tier: T1
+    kind: delving
+    title: Delving Bitcoin, Addressing the Diminishing Block Subsidy, post 13
+    url: https://delvingbitcoin.org/t/addressing-the-diminishing-block-subsidy/2640/13
+    locator: Post 13, by Jameson Lopp (statoshi)
+    quote: there is no way for Bitcoin as a system to know its own value.
+    published: 2026-06-25
+    accessed: 2026-12-07
+    supports: direct
+  - tier: T1
+    kind: delving
+    title: Delving Bitcoin, Addressing the Diminishing Block Subsidy, post 13
+    url: https://delvingbitcoin.org/t/addressing-the-diminishing-block-subsidy/2640/13
+    locator: Post 13, by Jameson Lopp (statoshi)
+    quote: introduce a dynamic block size that adjusts based upon the level of demand (fees paid) for
+      block space.
+    published: 2026-06-25
+    accessed: 2026-12-07
+    supports: direct
+first_seen:
+  time: 2026-12-07T01:24:21Z
+  height: 979093
+last_verified:
+  time: 2026-12-07T01:24:21Z
+  height: 979093
+  run: 2026-12-07-daily-halvings-and-supply
+  method: quotes 2/2
+run: 2026-12-07-daily-halvings-and-supply
+related:
+  - halvings-and-supply.security-budget-question
+  - halvings-and-supply.argument-unknown-budget-haddad
+review:
+  by: evaluator
+  reasons:
+    - contested status
+    - an argument
+    - names Jameson Lopp
+  at: 2026-12-07T01:21:47Z
+  batch: 2026-12-07-evaluate-bf8b3be191
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-07T01:24:21Z
+      height: 979093
+    run: 2026-12-07-daily-halvings-and-supply
+    change: created

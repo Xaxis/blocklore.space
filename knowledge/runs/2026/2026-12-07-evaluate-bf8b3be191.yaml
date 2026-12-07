@@ -1,0 +1,24 @@
+id: 2026-12-07-evaluate-bf8b3be191
+kind: review
+started:
+  time: 2026-12-07T01:21:47Z
+  height: 979092
+finished:
+  time: 2026-12-07T01:24:21Z
+  height: 979093
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 4 waiting claim(s): 1 published, 3 rejected, 0 held."
+read: []
+published:
+  - halvings-and-supply.argument-dynamic-block-size-lopp
+revised: []
+rejected:
+  - statement: "(halvings-and-supply: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(halvings-and-supply: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(halvings-and-supply: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []
