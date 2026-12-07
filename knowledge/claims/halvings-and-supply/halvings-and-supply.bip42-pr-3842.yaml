@@ -1,0 +1,66 @@
+id: halvings-and-supply.bip42-pr-3842
+statement: 'BIP 42, assigned on 1 April 2014, names Bitcoin Core PR #3842 as its implementation.
+  That PR, titled "Fix for GetBlockValue() after block 13,440,000" (the height of the 64th halving),
+  was merged on 3 April 2014 and forces the block reward to zero after 64 halvings.'
+kind: trace
+topics:
+  - halvings-and-supply
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 42, A finite monetary supply for Bitcoin
+    url: https://github.com/bitcoin/bips/blob/8a959f1c18583398b56f5e727c26ce2d2619020e/bip-0042.mediawiki
+    locator: Implementation
+    quote: An implementation for the reference client can be found on
+    accessed: 2026-12-07
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 42, A finite monetary supply for Bitcoin
+    url: https://github.com/bitcoin/bips/blob/8a959f1c18583398b56f5e727c26ce2d2619020e/bip-0042.mediawiki
+    locator: Preamble, Assigned
+    quote: "Assigned: 2014-04-01"
+    accessed: 2026-12-07
+    supports: direct
+  - tier: T1
+    kind: pr
+    title: Bitcoin Core PR
+    url: https://github.com/bitcoin/bitcoin/pull/3842
+    locator: PR description; merged 3 April 2014
+    quote: Forces the block reward to zero when right shift in GetBlockValue() is undefined, after 64
+      reward halvings
+    accessed: 2026-12-07
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 42
+    field: Status
+    expect: Deployed
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f81190c0bed3584858c51a7c07588f1b8d5b3f10
+    path: src/validation.cpp
+    text: Force block reward to zero when right shift is undefined.
+    live: true
+first_seen:
+  time: 2026-12-07T00:47:51Z
+  height: 979091
+last_verified:
+  time: 2026-12-07T00:47:51Z
+  height: 979091
+  run: 2026-12-07-daily-halvings-and-supply
+  method: quotes 3/3, code 2/2
+run: 2026-12-07-daily-halvings-and-supply
+related:
+  - halvings-and-supply.shift-guard-bip42
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-07T00:47:51Z
+      height: 979091
+    run: 2026-12-07-daily-halvings-and-supply
+    change: created

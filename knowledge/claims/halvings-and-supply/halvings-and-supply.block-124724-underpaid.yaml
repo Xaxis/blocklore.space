@@ -1,0 +1,51 @@
+id: halvings-and-supply.block-124724-underpaid
+statement: Block 124,724's coinbase paid 4,999,999,999 sats, 1 sat below its 50 BTC subsidy,
+  although the block's transactions carried 1,000,000 sats in fees. The 1,000,001 sats the miner
+  could have claimed were never issued, an example of the unclaimed rewards Bitcoin's supply
+  excludes.
+kind: event
+topics:
+  - halvings-and-supply
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: chain
+    title: Block 124,724
+    url: https://mempool.space/block/0000000000004c78956f8643262f3622acf22486b120421f893c0553702ba7b5
+    locator: Block 124,724 coinbase output total (4,999,999,999 sats) and fee total (1,000,000 sats)
+    accessed: 2026-12-07
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Wiki, Controlled supply
+    url: https://en.bitcoin.it/wiki/Controlled_supply
+    locator: Section on the projected total supply
+    quote: mined a solo block to himself which underpaid the reward by a single Satoshi
+    accessed: 2026-12-07
+    supports: partial
+checks:
+  - type: chain.block-hash
+    height: 124724
+    expect: 0000000000004c78956f8643262f3622acf22486b120421f893c0553702ba7b5
+first_seen:
+  time: 2026-12-07T00:47:51Z
+  height: 979091
+last_verified:
+  time: 2026-12-07T00:47:51Z
+  height: 979091
+  run: 2026-12-07-daily-halvings-and-supply
+  method: quotes 2/2, chain 1/1 (esplora pair agreed)
+run: 2026-12-07-daily-halvings-and-supply
+related:
+  - halvings-and-supply.unclaimed-rewards
+  - halvings-and-supply.unspendable-amounts
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-07T00:47:51Z
+      height: 979091
+    run: 2026-12-07-daily-halvings-and-supply
+    change: created

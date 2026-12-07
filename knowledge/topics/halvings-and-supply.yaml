@@ -4,7 +4,9 @@ lede: halvings-and-supply.what-it-is
 group: foundations
 contested: false
 safety: false
-related: []
+related:
+  - utxo-model
+  - proof-of-work
 sections:
   - id: what-it-is
     title: What it is
@@ -13,6 +15,8 @@ sections:
       - halvings-and-supply.what-it-is
       - halvings-and-supply.about-four-years
       - halvings-and-supply.started-at-50-btc
+      - halvings-and-supply.first-era-half
+      - halvings-and-supply.whitepaper-incentive
   - id: halvings-so-far
     title: The halvings so far
     depth: user
@@ -29,6 +33,7 @@ sections:
     depth: holder
     claims:
       - halvings-and-supply.max-money-not-supply
+      - halvings-and-supply.allowed-by-fourth-halving
       - halvings-and-supply.total-under-21-million
       - halvings-and-supply.subsidy-reaches-zero
       - halvings-and-supply.unspendable-amounts
@@ -38,7 +43,12 @@ sections:
     depth: builder
     claims:
       - halvings-and-supply.subsidy-rule
+      - halvings-and-supply.regtest-interval
+      - halvings-and-supply.miner-template-subsidy
+      - halvings-and-supply.getblockstats-subsidy
+      - utxo-model.coinbase-maturity
       - halvings-and-supply.unclaimed-rewards
+      - halvings-and-supply.block-124724-underpaid
       - halvings-and-supply.genesis-unspendable
       - halvings-and-supply.bip30-duplicate-coinbases
       - halvings-and-supply.bip30-overwritten-coinbases
@@ -47,6 +57,7 @@ sections:
     depth: researcher
     claims:
       - halvings-and-supply.shift-guard-bip42
+      - halvings-and-supply.bip42-pr-3842
       - halvings-and-supply.bip34-height-in-coinbase
       - halvings-and-supply.bip54-future-duplicates
   - id: fees-and-security
@@ -54,5 +65,6 @@ sections:
     depth: researcher
     claims:
       - halvings-and-supply.fee-share-of-revenue
+      - halvings-and-supply.halving-block-fees
       - halvings-and-supply.security-budget-question
       - halvings-and-supply.argument-unknown-budget-haddad

@@ -1,0 +1,58 @@
+id: halvings-and-supply.getblockstats-subsidy
+statement: As of commit f81190c, Bitcoin Core's getblockstats RPC reports a subsidy field, the
+  amount GetBlockSubsidy allows at the block's height rather than what the coinbase claimed, and a
+  totalfee field with the block's fee total, so a node operator can compare allowed subsidy and fees
+  block by block.
+kind: trace
+topics:
+  - halvings-and-supply
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/rpc/blockchain.cpp, getblockstats
+    url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/src/rpc/blockchain.cpp
+    locator: getblockstats, subsidy result
+    quote: ret_all.pushKV("subsidy", GetBlockSubsidy(pindex.nHeight,
+      chainman.GetParams().GetConsensus()));
+    accessed: 2026-12-07
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/rpc/blockchain.cpp, getblockstats
+    url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/src/rpc/blockchain.cpp
+    locator: getblockstats, RPCResult totalfee
+    quote: '{RPCResult::Type::NUM, "totalfee", /*optional=*/true, "The fee total"},'
+    accessed: 2026-12-07
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f81190c0bed3584858c51a7c07588f1b8d5b3f10
+    path: src/rpc/blockchain.cpp
+    text: ret_all.pushKV("subsidy", GetBlockSubsidy(pindex.nHeight,
+      chainman.GetParams().GetConsensus()));
+    live: true
+first_seen:
+  time: 2026-12-07T00:47:51Z
+  height: 979091
+last_verified:
+  time: 2026-12-07T00:47:51Z
+  height: 979091
+  run: 2026-12-07-daily-halvings-and-supply
+  method: quotes 2/2, code 1/1
+run: 2026-12-07-daily-halvings-and-supply
+related:
+  - halvings-and-supply.exact-supply-needs-node
+  - halvings-and-supply.halving-block-fees
+  - halvings-and-supply.unclaimed-rewards
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-07T00:47:51Z
+      height: 979091
+    run: 2026-12-07-daily-halvings-and-supply
+    change: created

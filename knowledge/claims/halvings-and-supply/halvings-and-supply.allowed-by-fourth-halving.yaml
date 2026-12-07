@@ -1,0 +1,66 @@
+id: halvings-and-supply.allowed-by-fourth-halving
+statement: "Bitcoin's first four subsidy eras, blocks 0 to 839,999, allowed 19,687,500 BTC: 210,000
+  blocks each at 50, 25, 12.5 and 6.25 BTC. That is 93.75% of 21 million BTC, so all blocks from
+  840,000 on together allow less than 1,312,500 BTC of new subsidy."
+kind: mechanism
+topics:
+  - halvings-and-supply
+depth: holder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/validation.cpp, GetBlockSubsidy
+    url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/src/validation.cpp
+    locator: GetBlockSubsidy, halving count from height
+    quote: int halvings = nHeight / consensusParams.nSubsidyHalvingInterval;
+    accessed: 2026-12-07
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/validation.cpp, GetBlockSubsidy
+    url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/src/validation.cpp
+    locator: GetBlockSubsidy, right shift of the satoshi amount
+    quote: nSubsidy >>= halvings;
+    accessed: 2026-12-07
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f81190c0bed3584858c51a7c07588f1b8d5b3f10
+    path: src/validation.cpp
+    text: nSubsidy >>= halvings;
+    live: true
+  - type: chain.subsidy
+    height: 209999
+    expect_sats: 5000000000
+  - type: chain.subsidy
+    height: 419999
+    expect_sats: 2500000000
+  - type: chain.subsidy
+    height: 629999
+    expect_sats: 1250000000
+  - type: chain.subsidy
+    height: 839999
+    expect_sats: 625000000
+first_seen:
+  time: 2026-12-07T00:47:51Z
+  height: 979091
+last_verified:
+  time: 2026-12-07T00:47:51Z
+  height: 979091
+  run: 2026-12-07-daily-halvings-and-supply
+  method: quotes 2/2, code 1/1, chain 4/4 (esplora pair agreed)
+run: 2026-12-07-daily-halvings-and-supply
+related:
+  - halvings-and-supply.total-under-21-million
+  - halvings-and-supply.exact-supply-needs-node
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-07T00:47:51Z
+      height: 979091
+    run: 2026-12-07-daily-halvings-and-supply
+    change: created

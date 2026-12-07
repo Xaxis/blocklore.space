@@ -26,6 +26,15 @@ sources:
     quote: According to the supply schedule, the actual predetermined limit is 20,999,999.9769 bitcoin
     accessed: 2026-11-20
     supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Wiki, Controlled supply
+    url: https://en.bitcoin.it/wiki/Controlled_supply
+    locator: Section on the projected total supply, integer storage of output amounts
+    quote: specifically the integer storage type of the transaction output, this exact value would have
+      been 20,999,999.9769 bitcoin.
+    accessed: 2026-12-07
+    supports: direct
 checks:
   - type: code.contains
     repo: bitcoin/bitcoin
@@ -37,11 +46,11 @@ first_seen:
   time: 2026-11-20T16:20:42Z
   height: 976753
 last_verified:
-  time: 2026-11-28T04:26:08Z
-  height: 977893
-  run: 2026-11-28-reverify
-  method: recheck, quotes 2/2, code 1/1
-run: 2026-11-20-seed-halvings-and-supply
+  time: 2026-12-07T00:47:51Z
+  height: 979091
+  run: 2026-12-07-daily-halvings-and-supply
+  method: quotes 3/3, code 1/1
+run: 2026-12-07-daily-halvings-and-supply
 related:
   - halvings-and-supply.subsidy-reaches-zero
   - halvings-and-supply.unspendable-amounts
@@ -52,3 +61,29 @@ revisions:
       height: 976753
     run: 2026-11-20-seed-halvings-and-supply
     change: created
+  - rev: 2
+    at:
+      time: 2026-12-07T00:47:51Z
+      height: 979091
+    run: 2026-12-07-daily-halvings-and-supply
+    change: sources
+    note: Added the Bitcoin Wiki's Controlled supply page as a second direct source for the
+      20,999,999.9769 BTC figure, so the claim no longer rests on a media source alone for it.
+    before:
+      sources:
+        - tier: T1
+          kind: code
+          title: Bitcoin Core src/validation.cpp, GetBlockSubsidy
+          url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/validation.cpp#L1827-L1838
+          locator: GetBlockSubsidy, right shift of the satoshi amount
+          quote: nSubsidy >>= halvings;
+          accessed: 2026-11-20
+          supports: partial
+        - tier: T3
+          kind: media
+          title: Strike, How many bitcoin are there?
+          url: https://strike.me/learn/how-many-bitcoin-are-there
+          locator: Section on the supply limit
+          quote: According to the supply schedule, the actual predetermined limit is 20,999,999.9769 bitcoin
+          accessed: 2026-11-20
+          supports: direct

@@ -1,0 +1,125 @@
+id: 2026-12-07-daily-halvings-and-supply
+kind: daily
+started:
+  time: 2026-12-07T00:35:43Z
+  height: 979088
+finished:
+  time: 2026-12-07T00:47:51Z
+  height: 979091
+agent: Claude Code headless, research role and verifier role (opus)
+summary: "Built on the 26 published claims by filling gaps at every depth: the whitepaper's
+  incentive section, how the schedule front-loads issuance, the regtest halving interval, the mining
+  template and getblockstats code paths, BIP 42's implementing PR, a block that left 1,000,001 sats
+  unclaimed, and the fourth halving block's fees. A lost-coins estimate was dropped after the checks
+  because only media coverage of it could be found. The layout listed three security-budget
+  arguments (Sho, Pieter Wuille, Anthony Towns) that were never published; they are redrafted from
+  the Delving thread with exact quotes and dates, with a fourth from Jameson Lopp. The
+  total-under-21-million claim gets a second direct source (Bitcoin Wiki)."
+read:
+  - url: https://delvingbitcoin.org/t/addressing-the-diminishing-block-subsidy/2640.json
+    why: Thread overview, authors and dates of posts 1 to 20
+  - url: https://delvingbitcoin.org/posts/by_number/2640/1.json
+    why: Sho's tail emission proposal, exact quotes
+  - url: https://delvingbitcoin.org/posts/by_number/2640/6.json
+    why: Pieter Wuille's reply, exact quotes
+  - url: https://delvingbitcoin.org/posts/by_number/2640/7.json
+    why: Anthony Towns's reply, exact quotes
+  - url: https://delvingbitcoin.org/posts/by_number/2640/13.json
+    why: Jameson Lopp's reply, exact quotes
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/f81190c0bed3584858c51a7c07588f1b8d5b3f10/src/kernel/chainparams.cpp
+    why: nSubsidyHalvingInterval per network
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/f81190c0bed3584858c51a7c07588f1b8d5b3f10/src/validation.cpp
+    why: GetBlockSubsidy at the current commit
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/f81190c0bed3584858c51a7c07588f1b8d5b3f10/src/node/miner.cpp
+    why: CreateNewBlock reward computation
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/f81190c0bed3584858c51a7c07588f1b8d5b3f10/src/rpc/blockchain.cpp
+    why: getblockstats subsidy and totalfee
+  - url: https://raw.githubusercontent.com/bitcoin/bips/8a959f1c18583398b56f5e727c26ce2d2619020e/bip-0042.mediawiki
+    why: BIP 42 preamble and implementation link
+  - url: https://github.com/bitcoin/bitcoin/pull/3842
+    why: Title, merge date and description of the BIP 42 implementation
+  - url: https://bitcoin.org/bitcoin.pdf
+    why: Whitepaper section 6, Incentive
+  - url: https://mempool.space/api/v1/block/0000000000000000000320283a032748cef8227873ff4872689bf23f1cda83a5
+    why: Block 840,000 fees, reward and transaction count
+  - url: https://forklog.com/en/bitcoin-block-840000-sees-users-pay-2-4-million-in-fees/
+    why: Quoted coverage of block 840,000 fees
+  - url: https://www.theblock.co/post/289992/bitcoins-halving-created-the-most-valuable-blocks-in-history-aside-from-one
+    why: Checked for BTC figures; it gives only USD, not cited
+  - url: https://blockstream.info/api/block-height/124724
+    why: Block 124,724 hash
+  - url: https://mempool.space/api/v1/block/0000000000004c78956f8643262f3622acf22486b120421f893c0553702ba7b5
+    why: Block 124,724 reward and fees
+  - url: https://en.bitcoin.it/wiki/Controlled_supply
+    why: Block 124,724 underpayment and the 20,999,999.9769 BTC figure
+  - url: https://cryptoslate.com/more-than-1-6-million-bitcoins-are-lost-forever/
+    why: Coverage of Coin Metrics' 2019 lost-coins estimate (claim dropped)
+  - url: https://coinmetrics.substack.com/p/coin-metrics-state-of-the-network-44c
+    why: Looked for a primary copy of the lost-coins report; this issue does not cover it
+  - url: https://coinmetrics.io/insights/state-of-the-network/26
+    why: Looked for a primary copy; redirects to an unrelated talos.com page
+published:
+  - halvings-and-supply.allowed-by-fourth-halving
+  - halvings-and-supply.bip42-pr-3842
+  - halvings-and-supply.block-124724-underpaid
+  - halvings-and-supply.first-era-half
+  - halvings-and-supply.getblockstats-subsidy
+  - halvings-and-supply.halving-block-fees
+  - halvings-and-supply.miner-template-subsidy
+  - halvings-and-supply.regtest-interval
+  - halvings-and-supply.whitepaper-incentive
+revised:
+  - id: halvings-and-supply.total-under-21-million
+    change: sources
+    note: Added the Bitcoin Wiki's Controlled supply page as a second direct source for the
+      20,999,999.9769 BTC figure, so the claim no longer rests on a media source alone for it.
+rejected:
+  - statement: "(halvings-and-supply.lost-coins-estimate: withheld, it touches a gated subject)"
+    reason: "verifier: checks.json reports ok false. The gate marks this claim (contested subject:
+      OP_RETURN), and its only sources are three quotes from one T3 CryptoSlate article. That breaks
+      the primary-evidence rule, so it cannot publish as written. The Coin Metrics report itself is
+      not cited, so the figures are second-hand. The article also words them loosely: \"only 182
+      provably lost\" in one place and \"Nearly 182 bitcoins were provably lost\" in another, and
+      its headline gives 1.6 million while the body says 1.5 million. The opening sentence,
+      \"Estimates of lost bitcoin rest on assumptions\", is a general claim in Blocklore's voice
+      that no source supports. The claim needs the primary Coin Metrics report, and that is research
+      work, not a revision."
+  - statement: Estimates of lost bitcoin rest on assumptions. A Coin Metrics report, as covered on 19
+      November 2019, counted only 182 BTC provably lost by block 600,000 but assumed at least 1.5
+      million BTC most likely lost (halvings-and-supply.lost-coins-estimate).
+    reason: "research: Failed the evaluator: the claim names OP_RETURN outputs, a contested subject, and
+      its only sources were T3 media (CryptoSlate). The Coin Metrics report URL redirects to an
+      unrelated page, and a second search on 2026-12-06 found no primary copy and no Stack Exchange
+      or Optech source. A third attempt (State of the Network Issue 25 on Substack, coinmetrics.io
+      insights issue 26) also found no primary: Issue 25 does not cover lost coins and the
+      coinmetrics.io page redirects to talos.com. Removed from the layout. The research role has no
+      file-delete tool, so claims/halvings-and-supply.lost-coins-estimate.yaml must be deleted by
+      the publisher."
+  - statement: Chainalysis and Glassnode estimates of 2.3 to 4 million BTC lost
+    reason: "research: Only secondary media coverage found, with differing methods; one dated estimate
+      is enough to show that loss figures rest on assumptions."
+  - statement: Scheduled issuance as of block 979,088 (about 20,122,153 BTC allowed)
+    reason: "research: Arithmetic only, no source states it; the era claims cover the schedule with code
+      support."
+  - statement: Block 840,000 began a run of 104 blocks where fees exceeded the subsidy
+    reason: "research: Seen only in a search summary of media; not fetched or verified on chain."
+  - statement: Corey Haddad's post 15 argument that tail emission could be done by soft fork
+    reason: "research: Haddad already has an argument claim; kept to one per person for this run."
+gated:
+  - topic: halvings-and-supply
+    count: 4
+    reasons:
+      - contested status
+      - an argument
+      - names Jameson Lopp
+      - names Anthony Towns
+      - names Pieter Wuille
+      - names Sho
+open:
+  - Whether the 2640 thread's posts 21 to 30 add further positions; fetching them would settle it.
+  - A primary copy of Coin Metrics' 2019 lost-coins report, or a newer primary estimate with a
+    published method, would lift the lost-coins claim above low confidence.
+  - The three argument ids listed in the earlier layout were never published and no review record
+    was available here, so why they failed before is unknown; the redrafts may meet the same
+    objection.
+injections: []
