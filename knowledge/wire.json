@@ -1,18 +1,53 @@
 {
- "updated": "2026-12-07T16:03:24Z",
+ "updated": "2026-12-07T17:02:18Z",
  "items": [
   {
    "source": "core",
-   "title": "Merge bitcoin/bitcoin#37130: refactor: drop redundant `get()` calls on smart pointers",
-   "url": "https://github.com/bitcoin/bitcoin/commit/dd930d1266e39605c34812517a8c13894904c375",
-   "published": "2026-12-07T15:34:18Z",
+   "title": "Merge bitcoin/bitcoin#36870: mining: use steady clock for waitNext timeout",
+   "url": "https://github.com/bitcoin/bitcoin/commit/650aed2cdaa9f9ac3a7bb4456074977726ee155a",
+   "published": "2026-12-07T16:52:09Z",
+   "tier": "T1"
+  },
+  {
+   "source": "delving",
+   "title": "A static page that tells if an address's key is already public, and about 130,000 BTC behind keys shown only on Bitcoin Cash and other chains",
+   "url": "https://delvingbitcoin.org/t/a-static-page-that-tells-if-an-addresss-key-is-already-public-and-about-130-000-btc-behind-keys-shown-only-on-bitcoin-cash-and-other-chains/3255/8",
+   "published": "2026-12-07T16:35:52Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bitcoindev",
+   "title": "[bitcoindev] Re: Joint statement on post-quantum signature prioritization",
+   "url": "https://gnusha.org/pi/bitcoindev/25b1388b-f786-4c0b-93fd-bb32cc394726n@googlegroups.com/",
+   "published": "2026-12-07T16:19:21Z",
+   "tier": "T1"
+  },
+  {
+   "source": "core",
+   "title": "Merge bitcoin/bitcoin#36328: p2p: Reconsider package transactions that are immediately trimmed",
+   "url": "https://github.com/bitcoin/bitcoin/commit/12b0d61babb000faa5872a6206714794fecbb9e3",
+   "published": "2026-12-07T16:19:18Z",
    "tier": "T1"
   },
   {
    "source": "bitcoindev",
    "title": "Re: [bitcoindev] Joint statement on post-quantum signature prioritization",
-   "url": "https://gnusha.org/pi/bitcoindev/CE26EBB2-C810-4A9E-9A59-41C58DEE10AF@taoeffect.com/",
-   "published": "2026-12-07T15:23:54Z",
+   "url": "https://gnusha.org/pi/bitcoindev/CADdN2+SzW6Wrc9z4OgE1ng9LzVV+6Wy+Gj_WZh0m7f+vVe=tKA@mail.gmail.com/",
+   "published": "2026-12-07T16:17:04Z",
+   "tier": "T1"
+  },
+  {
+   "source": "core",
+   "title": "Merge bitcoin/bitcoin#37090: ci: Try apt Retries config",
+   "url": "https://github.com/bitcoin/bitcoin/commit/ed598a9217d4d1357ceb79fccde8448f9183e539",
+   "published": "2026-12-07T16:09:03Z",
+   "tier": "T1"
+  },
+  {
+   "source": "core",
+   "title": "Merge bitcoin/bitcoin#37130: refactor: drop redundant `get()` calls on smart pointers",
+   "url": "https://github.com/bitcoin/bitcoin/commit/dd930d1266e39605c34812517a8c13894904c375",
+   "published": "2026-12-07T15:34:18Z",
    "tier": "T1"
   },
   {
@@ -34,13 +69,6 @@
    "title": "After the joint statement: what wallets should tell everyday users about quantum exposure right now",
    "url": "https://delvingbitcoin.org/t/after-the-joint-statement-what-wallets-should-tell-everyday-users-about-quantum-exposure-right-now/3197/8",
    "published": "2026-12-07T14:03:13Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "A static page that tells if an address's key is already public, and about 130,000 BTC behind keys shown only on Bitcoin Cash and other chains",
-   "url": "https://delvingbitcoin.org/t/a-static-page-that-tells-if-an-addresss-key-is-already-public-and-about-130-000-btc-behind-keys-shown-only-on-bitcoin-cash-and-other-chains/3255/7",
-   "published": "2026-12-07T14:02:00Z",
    "tier": "T1"
   },
   {
@@ -485,13 +513,6 @@
    "tier": "T1"
   },
   {
-   "source": "bitcoindev",
-   "title": "[bitcoindev] Re: Joint statement on post-quantum signature prioritization",
-   "url": "https://gnusha.org/pi/bitcoindev/7135fddc-ca2d-4745-8b94-8de304ed83c6n@googlegroups.com/",
-   "published": "2026-12-04T19:13:09Z",
-   "tier": "T1"
-  },
-  {
    "source": "bips",
    "title": "Merge pull request #2323 from fametrano/bip352-malleated-p2pkh-vector",
    "url": "https://github.com/bitcoin/bips/commit/c597d68e983096f623817c9feb1692d46722eb89",
@@ -538,27 +559,6 @@
    "title": "[bitcoindev] [RFC] Is a native SHRINCS single-key output worth a separate witness version?",
    "url": "https://gnusha.org/pi/bitcoindev/0bdc0e18-8e1f-4081-82c6-3aca40387aeen@googlegroups.com/",
    "published": "2026-12-04T17:26:49Z",
-   "tier": "T1"
-  },
-  {
-   "source": "bips",
-   "title": "bip-87: fix \"Assigned\" date",
-   "url": "https://github.com/bitcoin/bips/commit/270354bf9ac1e43e0a7d4d8db33150cd8aa1dbc4",
-   "published": "2026-12-04T17:24:51Z",
-   "tier": "T1"
-  },
-  {
-   "source": "bitcoindev",
-   "title": "[bitcoindev] [BIP Proposal] mr() Output Script Descriptors",
-   "url": "https://gnusha.org/pi/bitcoindev/3E4E6F84-74C2-49EF-9191-37E10E8B120D@jeanpablo.jp/",
-   "published": "2026-12-04T16:41:28Z",
-   "tier": "T1"
-  },
-  {
-   "source": "core",
-   "title": "Merge bitcoin/bitcoin#36832: test: speed up wallet unit test",
-   "url": "https://github.com/bitcoin/bitcoin/commit/52562c9546dc3196bf2d7dda67fd40723d70bed5",
-   "published": "2026-12-04T16:36:09Z",
    "tier": "T1"
   }
  ]
