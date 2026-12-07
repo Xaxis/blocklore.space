@@ -1,0 +1,55 @@
+id: bip-process.activation-in-node-software
+statement: Bitcoin Optech defines soft fork activation as the moment when a Bitcoin full node begins
+  to enforce one or more additional consensus rules.
+kind: definition
+topics:
+  - bip-process
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, Soft fork activation
+    url: https://bitcoinops.org/en/topics/soft-fork-activation/
+    locator: Opening definition
+    quote: Soft fork activation describes the moment when a Bitcoin full node begins to enforce one or
+      more additional consensus rules.
+    accessed: 2026-12-06
+    supports: direct
+first_seen:
+  time: 2026-12-07T00:01:28Z
+  height: 979085
+last_verified:
+  time: 2026-12-07T00:01:28Z
+  height: 979085
+  run: 2026-12-06-daily-bip-process
+  method: quotes 1/1
+run: 2026-12-06-daily-bip-process
+related:
+  - bip-process.deployed-after-activation
+  - bip-process.no-decision-body
+  - bip-process.buried-deployments
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: soft fork activation"
+  at: 2026-12-07T00:00:05Z
+  batch: 2026-12-07-evaluate-92747aadc3
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-07T00:01:28Z
+      height: 979085
+    run: 2026-12-06-daily-bip-process
+    change: created
