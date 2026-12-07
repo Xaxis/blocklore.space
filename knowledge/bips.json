@@ -1,8 +1,8 @@
 {
- "commit": "8a959f1c18583398b56f5e727c26ce2d2619020e",
+ "commit": "0eb2775bd8fffe05fabc61a6a263db0f9f503a1a",
  "read": {
-  "time": "2026-12-06T03:00:51Z",
-  "height": 978959
+  "time": "2026-12-07T21:04:15Z",
+  "height": 979196
  },
  "bips": [
   {
@@ -1686,6 +1686,13 @@
    "file": "bip-0443.mediawiki"
   },
   {
+   "n": 445,
+   "title": "FROST Signing Protocol for BIP340 Signatures",
+   "type": "Specification",
+   "status": "Draft",
+   "file": "bip-0445.md"
+  },
+  {
    "n": 446,
    "layer": "Consensus (soft fork)",
    "title": "OP_TEMPLATEHASH",
@@ -1828,6 +1835,17 @@
    "at": {
     "time": "2026-12-01T00:00:46Z",
     "height": 978255
+   }
+  },
+  {
+   "n": 445,
+   "title": "FROST Signing Protocol for BIP340 Signatures",
+   "field": "added",
+   "after": "Draft",
+   "commit": "0eb2775bd8fffe05fabc61a6a263db0f9f503a1a",
+   "at": {
+    "time": "2026-12-07T21:04:15Z",
+    "height": 979196
    }
   }
  ]
