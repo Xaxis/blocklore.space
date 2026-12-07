@@ -1,18 +1,13 @@
 {
- "updated": "2026-12-07T00:05:40Z",
+ "updated": "2026-12-07T01:03:37Z",
  "watches": [
   {
    "id": "hashrate",
-   "at": "2026-12-07T00:05:40Z",
+   "at": "2026-12-07T01:03:37Z",
    "height": null,
    "status": "ok",
-   "value": 21.8,
+   "value": 22.1,
    "history": [
-    {
-     "at": "2026-12-04T07:04:28Z",
-     "value": 23.9,
-     "status": "ok"
-    },
     {
      "at": "2026-12-04T09:04:56Z",
      "value": 23.7,
@@ -247,14 +242,19 @@
      "at": "2026-12-07T00:05:40Z",
      "value": 21.8,
      "status": "ok"
+    },
+    {
+     "at": "2026-12-07T01:03:37Z",
+     "value": 22.1,
+     "status": "ok"
     }
    ],
    "data": {
-    "blocks": 957,
+    "blocks": 958,
     "pools": [
      {
       "name": "AntPool",
-      "blocks": 209
+      "blocks": 212
      },
      {
       "name": "Foundry USA",
@@ -262,7 +262,7 @@
      },
      {
       "name": "F2Pool",
-      "blocks": 169
+      "blocks": 168
      },
      {
       "name": "ViaBTC",
@@ -282,15 +282,15 @@
      },
      {
       "name": "SECPOOL",
-      "blocks": 40
+      "blocks": 39
      }
     ]
    }
   },
   {
    "id": "block-gaps",
-   "at": "2026-12-07T00:05:40Z",
-   "height": 979085,
+   "at": "2026-12-07T01:03:37Z",
+   "height": 979092,
    "status": "ok",
    "value": 45.5,
    "history": [
@@ -456,8 +456,8 @@
     }
    ],
    "data": {
-    "from": 978941,
-    "to": 979085,
+    "from": 978948,
+    "to": 979092,
     "longest": {
      "height": 979029,
      "minutes": 45.5
@@ -467,8 +467,8 @@
   },
   {
    "id": "timestamps",
-   "at": "2026-12-07T00:05:40Z",
-   "height": 979085,
+   "at": "2026-12-07T01:03:37Z",
+   "height": 979092,
    "status": "ok",
    "value": 4.6,
    "history": [
@@ -639,8 +639,8 @@
     }
    ],
    "data": {
-    "from": 978941,
-    "to": 979085,
+    "from": 978948,
+    "to": 979092,
     "backward": [
      {
       "height": 979084,
@@ -668,8 +668,8 @@
   },
   {
    "id": "difficulty",
-   "at": "2026-12-07T00:05:40Z",
-   "height": 979085,
+   "at": "2026-12-07T01:03:37Z",
+   "height": 979092,
    "status": "ok",
    "value": 7.61,
    "history": [
@@ -757,8 +757,8 @@
    "data": {
     "period": 977760,
     "last": 7.61,
-    "projected": -5.84,
-    "minutes": 10.62,
+    "projected": -5.75,
+    "minutes": 10.61,
     "adjustments": [
      {
       "height": 955584,
@@ -813,8 +813,8 @@
   },
   {
    "id": "reorgs",
-   "at": "2026-12-07T00:05:40Z",
-   "height": 979085,
+   "at": "2026-12-07T01:03:37Z",
+   "height": 979092,
    "status": "ok",
    "value": 0,
    "history": [
