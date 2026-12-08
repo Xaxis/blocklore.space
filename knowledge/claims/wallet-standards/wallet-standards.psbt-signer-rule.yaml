@@ -1,0 +1,64 @@
+id: wallet-standards.psbt-signer-rule
+statement: BIP 174 requires a PSBT Signer to use only the UTXOs provided in the PSBT to produce
+  signatures, and, before signing a non-witness input, to verify that the TXID of the non-witness
+  UTXO matches the TXID specified in the unsigned transaction.
+kind: mechanism
+topics:
+  - wallet-standards
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 174, Partially Signed Bitcoin Transaction Format
+    url: https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0174.mediawiki#signer
+    locator: Roles, Signer
+    quote: The Signer must only use the UTXOs provided in the PSBT to produce signatures for inputs.
+    accessed: 2026-12-08
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 174, Partially Signed Bitcoin Transaction Format
+    url: https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0174.mediawiki#signer
+    locator: Roles, Signer
+    quote: Before signing a non-witness input, the Signer must verify that the TXID of the non-witness
+      UTXO matches the TXID specified in the unsigned transaction.
+    accessed: 2026-12-08
+    supports: direct
+first_seen:
+  time: 2026-12-08T02:21:10Z
+  height: 979225
+last_verified:
+  time: 2026-12-08T02:21:10Z
+  height: 979225
+  run: 2026-12-08-daily-wallet-standards
+  method: quotes 2/2
+run: 2026-12-08-daily-wallet-standards
+related:
+  - self-custody.psbt
+  - self-custody.fee-overpayment
+  - wallet-standards.psbt-updater
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-08T02:17:56Z
+  batch: 2026-12-08-evaluate-126c34c6c0
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-08T02:21:10Z
+      height: 979225
+    run: 2026-12-08-daily-wallet-standards
+    change: created

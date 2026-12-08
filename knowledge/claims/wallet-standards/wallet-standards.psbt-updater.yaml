@@ -1,0 +1,72 @@
+id: wallet-standards.psbt-updater
+statement: "In BIP 174, the PSBT Updater adds information it has access to: the UTXO for an input
+  when it has it, and redeemScripts, witnessScripts and BIP 32 derivation paths for the input and
+  output data when it knows them. BIP 174 says one entity is likely to be both Signer and Updater."
+kind: mechanism
+topics:
+  - wallet-standards
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 174, Partially Signed Bitcoin Transaction Format
+    url: https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0174.mediawiki#updater
+    locator: Roles, Updater
+    quote: The Updater should also add redeemScripts, witnessScripts, and BIP 32 derivation paths to the
+      input and output data if it knows them.
+    accessed: 2026-12-08
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 174, Partially Signed Bitcoin Transaction Format
+    url: https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0174.mediawiki#updater
+    locator: Roles, Updater
+    quote: If it has the UTXO for an input, it should add it to the PSBT.
+    accessed: 2026-12-08
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 174, Partially Signed Bitcoin Transaction Format
+    url: https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0174.mediawiki#signer
+    locator: Roles, Signer
+    quote: A single entity is likely to be both a Signer and an Updater as it can update a PSBT with
+      necessary information prior to signing it.
+    accessed: 2026-12-08
+    supports: direct
+first_seen:
+  time: 2026-12-08T02:21:10Z
+  height: 979225
+last_verified:
+  time: 2026-12-08T02:21:10Z
+  height: 979225
+  run: 2026-12-08-daily-wallet-standards
+  method: quotes 3/3
+run: 2026-12-08-daily-wallet-standards
+related:
+  - self-custody.psbt
+  - wallet-standards.psbt-signer-rule
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-08T02:17:56Z
+  batch: 2026-12-08-evaluate-126c34c6c0
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-08T02:21:10Z
+      height: 979225
+    run: 2026-12-08-daily-wallet-standards
+    change: created

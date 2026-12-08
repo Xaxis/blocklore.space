@@ -1,0 +1,56 @@
+id: wallet-standards.passphrase-deniability
+statement: "BIP 39 says its optional passphrase provides plausible deniability: every passphrase
+  generates a valid seed, and so a valid wallet, but only the correct passphrase makes the intended
+  wallet available."
+kind: mechanism
+topics:
+  - wallet-standards
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 39, Mnemonic code for generating deterministic keys
+    url: https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0039.mediawiki#from-mnemonic-to-seed
+    locator: From mnemonic to seed
+    quote: The described method also provides plausible deniability, because every passphrase generates
+      a valid seed (and thus a deterministic wallet) but only the correct one will make the desired
+      wallet available.
+    accessed: 2026-12-08
+    supports: direct
+first_seen:
+  time: 2026-12-08T02:21:10Z
+  height: 979225
+last_verified:
+  time: 2026-12-08T02:21:10Z
+  height: 979225
+  run: 2026-12-08-daily-wallet-standards
+  method: quotes 1/1
+run: 2026-12-08-daily-wallet-standards
+related:
+  - self-custody.passphrase
+  - self-custody.passphrase-tradeoff
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-08T02:17:56Z
+  batch: 2026-12-08-evaluate-126c34c6c0
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-08T02:21:10Z
+      height: 979225
+    run: 2026-12-08-daily-wallet-standards
+    change: created

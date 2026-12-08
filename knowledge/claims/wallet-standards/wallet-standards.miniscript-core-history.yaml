@@ -1,0 +1,72 @@
+id: wallet-standards.miniscript-core-history
+statement: "Bitcoin Optech reported Bitcoin Core's Miniscript wallet support in stages: PR #24148
+  added watch-only support for output script descriptors written in miniscript (newsletter of 20
+  July 2022), PR #24149 added signing support for P2WSH-based miniscript descriptors (22 February
+  2023), and PR #27255 ported miniscript to tapscript (18 October 2023)."
+kind: event
+topics:
+  - wallet-standards
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 20 July 2022
+    url: https://bitcoinops.org/en/newsletters/2022/07/20/#bitcoin-core-24148
+    locator: Notable code and documentation changes, Bitcoin Core
+    quote: "Bitcoin Core #24148 adds watch-only support for output script descriptors written in
+      miniscript."
+    accessed: 2026-12-08
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 22 February 2023
+    url: https://bitcoinops.org/en/newsletters/2023/02/22/#bitcoin-core-24149
+    locator: Notable code and documentation changes, Bitcoin Core
+    quote: "Bitcoin Core #24149 adds signing support for P2WSH-based miniscript-based output descriptors."
+    accessed: 2026-12-08
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 18 October 2023
+    url: https://bitcoinops.org/en/newsletters/2023/10/18/#bitcoin-core-27255
+    locator: Notable code and documentation changes, Bitcoin Core
+    quote: "Bitcoin Core #27255 ports miniscript to tapscript."
+    accessed: 2026-12-08
+    supports: direct
+first_seen:
+  time: 2026-12-08T02:21:10Z
+  height: 979225
+last_verified:
+  time: 2026-12-08T02:21:10Z
+  height: 979225
+  run: 2026-12-08-daily-wallet-standards
+  method: quotes 3/3
+run: 2026-12-08-daily-wallet-standards
+related:
+  - wallet-standards.miniscript
+  - wallet-standards.miniscript-sane
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-08T02:17:56Z
+  batch: 2026-12-08-evaluate-126c34c6c0
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-08T02:21:10Z
+      height: 979225
+    run: 2026-12-08-daily-wallet-standards
+    change: created

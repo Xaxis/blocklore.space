@@ -16,6 +16,7 @@ sections:
     claims:
       - wallet-standards.wallet-holds-keys
       - utxo-model.wallet-balance
+      - wallet-standards.one-backup
       - self-custody.bip32-tree
   - id: restoring
     title: Restoring in another wallet
@@ -34,6 +35,7 @@ sections:
     depth: holder
     claims:
       - self-custody.passphrase
+      - wallet-standards.passphrase-deniability
       - self-custody.passphrase-tradeoff
       - self-custody.multisig
       - wallet-standards.multisig-descriptor
@@ -46,6 +48,7 @@ sections:
       - wallet-standards.bip32-master-key
       - wallet-standards.extended-key
       - wallet-standards.hardened-derivation
+      - wallet-standards.key-fingerprint
       - wallet-standards.bip39-checksum
       - self-custody.bip39-seed-derivation
       - wallet-standards.bip39-nfkd
@@ -77,6 +80,9 @@ sections:
     claims:
       - self-custody.psbt
       - wallet-standards.psbt-magic
+      - wallet-standards.psbt-updater
+      - wallet-standards.psbt-signer-rule
+      - wallet-standards.psbt-combiner
       - self-custody.psbt-v2
       - wallet-standards.psbt-taproot-fields
       - wallet-standards.core-psbt-flow
@@ -94,6 +100,7 @@ sections:
     depth: researcher
     claims:
       - wallet-standards.descriptor-wallet-history
+      - wallet-standards.miniscript-core-history
   - id: silent-payments
     title: Silent payments
     depth: researcher

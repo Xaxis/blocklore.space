@@ -1,0 +1,78 @@
+id: wallet-standards.key-fingerprint
+statement: BIP 32 identifies an extended key by the Hash160 (RIPEMD160 after SHA256) of its
+  serialized public key, and calls the first 32 bits of that identifier the key fingerprint. Bitcoin
+  Core's extended public key structure, CExtPubKey in src/pubkey.h, has a KeyFingerprint field named
+  fingerprint (as of commit eae1f9b1).
+kind: trace
+topics:
+  - wallet-standards
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 32, Hierarchical Deterministic Wallets
+    url: https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0032.mediawiki
+    locator: Specification, Key identifiers
+    quote: The first 32 bits of the identifier are called the key fingerprint.
+    accessed: 2026-12-08
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 32, Hierarchical Deterministic Wallets
+    url: https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0032.mediawiki
+    locator: Specification, Key identifiers
+    quote: Extended keys can be identified by the Hash160 (RIPEMD160 after SHA256) of the serialized
+      ECDSA public key K
+    accessed: 2026-12-08
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/pubkey.h, struct CExtPubKey
+    url: https://github.com/bitcoin/bitcoin/blob/eae1f9b168cb67fbf7c023e42efa944813ece25a/src/pubkey.h
+    locator: struct CExtPubKey
+    quote: KeyFingerprint fingerprint;
+    accessed: 2026-12-08
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: eae1f9b168cb67fbf7c023e42efa944813ece25a
+    path: src/pubkey.h
+    text: KeyFingerprint fingerprint;
+first_seen:
+  time: 2026-12-08T02:21:10Z
+  height: 979225
+last_verified:
+  time: 2026-12-08T02:21:10Z
+  height: 979225
+  run: 2026-12-08-daily-wallet-standards
+  method: quotes 3/3, code 1/1
+run: 2026-12-08-daily-wallet-standards
+related:
+  - wallet-standards.key-origin
+  - wallet-standards.extended-key
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-08T02:17:56Z
+  batch: 2026-12-08-evaluate-126c34c6c0
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-08T02:21:10Z
+      height: 979225
+    run: 2026-12-08-daily-wallet-standards
+    change: created
