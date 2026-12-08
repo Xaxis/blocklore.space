@@ -1,0 +1,70 @@
+id: fees-and-mempool.knots-datacarrier-fullcount
+statement: As of commit b4c8f9f on its 29.x-knots branch (checked 7 December 2026), Bitcoin Knots
+  turns on by default a -datacarrierfullcount option, whose help text says it applies the
+  -datacarriersize limit "to all known datacarrier methods".
+kind: fact
+topics:
+  - fees-and-mempool
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Knots src/policy/policy.h (29.x-knots), DEFAULT_DATACARRIER_FULLCOUNT
+    url: https://github.com/bitcoinknots/bitcoin/blob/b4c8f9f4aa5715c98d0d550fc1395c2cc7a416f1/src/policy/policy.h
+    locator: DEFAULT_DATACARRIER_FULLCOUNT
+    quote: static constexpr bool DEFAULT_DATACARRIER_FULLCOUNT{true};
+    accessed: 2026-12-07
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Knots src/init.cpp (29.x-knots), -datacarrierfullcount help text
+    url: https://github.com/bitcoinknots/bitcoin/blob/b4c8f9f4aa5715c98d0d550fc1395c2cc7a416f1/src/init.cpp
+    locator: SetupServerArgs, -datacarrierfullcount
+    quote: Apply datacarriersize limit to all known datacarrier methods
+    accessed: 2026-12-07
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoinknots/bitcoin
+    ref: b4c8f9f4aa5715c98d0d550fc1395c2cc7a416f1
+    path: src/policy/policy.h
+    text: static constexpr bool DEFAULT_DATACARRIER_FULLCOUNT{true};
+    live: true
+first_seen:
+  time: 2026-12-08T00:04:44Z
+  height: 979215
+last_verified:
+  time: 2026-12-08T00:04:44Z
+  height: 979215
+  run: 2026-12-07-daily-fees-and-mempool
+  method: quotes 2/2, code 1/1
+run: 2026-12-07-daily-fees-and-mempool
+related:
+  - fees-and-mempool.knots-datacarrier-default
+  - fees-and-mempool.knots-reject-filters
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: datacarrier"
+    - "contested subject: Bitcoin Knots"
+  at: 2026-12-08T00:00:09Z
+  batch: 2026-12-08-evaluate-4f72f841f4
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-08T00:04:44Z
+      height: 979215
+    run: 2026-12-07-daily-fees-and-mempool
+    change: created

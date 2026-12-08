@@ -1,0 +1,28 @@
+id: 2026-12-08-evaluate-4f72f841f4
+kind: review
+started:
+  time: 2026-12-08T00:00:09Z
+  height: 979214
+finished:
+  time: 2026-12-08T00:04:44Z
+  height: 979215
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 5 published, 3 rejected, 0 held."
+read: []
+published:
+  - fees-and-mempool.knots-datacarrier-fullcount
+  - fees-and-mempool.argument-guida-filters-outlast-funding
+  - fees-and-mempool.knots-baremultisig-default
+  - fees-and-mempool.argument-hughes-not-file-storage
+  - fees-and-mempool.argument-poinsot-nudge-ineffective
+revised: []
+rejected:
+  - statement: "(fees-and-mempool: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(fees-and-mempool: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(fees-and-mempool: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []
