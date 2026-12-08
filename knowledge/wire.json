@@ -1,6 +1,27 @@
 {
- "updated": "2026-12-08T15:04:06Z",
+ "updated": "2026-12-08T16:04:07Z",
  "items": [
+  {
+   "source": "core",
+   "title": "Merge bitcoin/bitcoin#37162: depends: don't use glibc FPE extensions in Boost.Test on RISC-V",
+   "url": "https://github.com/bitcoin/bitcoin/commit/da2bdc812a3067c44f8ed73eb8d1a6defe43c571",
+   "published": "2026-12-08T16:02:08Z",
+   "tier": "T1"
+  },
+  {
+   "source": "delving",
+   "title": "Design for a Bitcoin cryptography upgrade",
+   "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/38",
+   "published": "2026-12-08T16:01:57Z",
+   "tier": "T1"
+  },
+  {
+   "source": "delving",
+   "title": "Exploiting Wallet Rebroadcast to Link Addresses to Node IPs and More",
+   "url": "https://delvingbitcoin.org/t/exploiting-wallet-rebroadcast-to-link-addresses-to-node-ips-and-more/3123/6",
+   "published": "2026-12-08T15:31:43Z",
+   "tier": "T1"
+  },
   {
    "source": "delving",
    "title": "A static page that tells if an address's key is already public, and about 130,000 BTC behind keys shown only on Bitcoin Cash and other chains",
@@ -9,10 +30,10 @@
    "tier": "T1"
   },
   {
-   "source": "delving",
-   "title": "Design for a Bitcoin cryptography upgrade",
-   "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/33",
-   "published": "2026-12-08T14:45:20Z",
+   "source": "core",
+   "title": "guix: use --fatal-warnings on riscv64-linux-gnu",
+   "url": "https://github.com/bitcoin/bitcoin/commit/09640992a75f14845296975625b74d946cc51f57",
+   "published": "2026-12-08T14:01:42Z",
    "tier": "T1"
   },
   {
@@ -34,6 +55,13 @@
    "title": "Separate leaf types for ECC and PQC scripts",
    "url": "https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288/15",
    "published": "2026-12-08T13:03:06Z",
+   "tier": "T1"
+  },
+  {
+   "source": "core",
+   "title": "depends: don't use glibc FPE extensions in Boost.Test on RISC-V",
+   "url": "https://github.com/bitcoin/bitcoin/commit/8edce42540fb19c76dd98928bc0a8067acecafcd",
+   "published": "2026-12-08T12:53:57Z",
    "tier": "T1"
   },
   {
@@ -531,34 +559,6 @@
    "title": "doc: remove reference to deleted callback.h",
    "url": "https://github.com/bitcoin/bitcoin/commit/afac1892a1f598226d5c31771d952c918d8db90d",
    "published": "2026-12-05T15:45:34Z",
-   "tier": "T1"
-  },
-  {
-   "source": "core",
-   "title": "Merge bitcoin/bitcoin#37098: chainparams: Replace achownodes.xyz with achownodes.org",
-   "url": "https://github.com/bitcoin/bitcoin/commit/22230c174e2c7086f21fc2f91ced744ba23e3166",
-   "published": "2026-12-05T15:06:16Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "How much BTC sits behind keys or scripts already on chain (block 975,019)",
-   "url": "https://delvingbitcoin.org/t/how-much-btc-sits-behind-keys-or-scripts-already-on-chain-block-975-019/3088/4",
-   "published": "2026-12-05T14:51:32Z",
-   "tier": "T1"
-  },
-  {
-   "source": "core",
-   "title": "Merge bitcoin/bitcoin#37103: depends, qt: Add missing <stdlib.h> for `getenv`",
-   "url": "https://github.com/bitcoin/bitcoin/commit/9846bf760be0104ff1f40f790737ab7d522b3941",
-   "published": "2026-12-05T13:39:52Z",
-   "tier": "T1"
-  },
-  {
-   "source": "core",
-   "title": "Merge bitcoin/bitcoin#36972: doc: clarify that `backupwallet` requires a filename",
-   "url": "https://github.com/bitcoin/bitcoin/commit/69ea67ffe810a848f41e27278ea1f3d8bd32ef04",
-   "published": "2026-12-05T10:10:00Z",
    "tier": "T1"
   }
  ]
