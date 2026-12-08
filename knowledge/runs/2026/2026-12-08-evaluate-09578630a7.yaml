@@ -1,0 +1,19 @@
+id: 2026-12-08-evaluate-09578630a7
+kind: review
+started:
+  time: 2026-12-08T02:27:43Z
+  height: 979225
+finished:
+  time: 2026-12-08T02:29:28Z
+  height: 979225
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 1 waiting claim(s): 0 published, 1 rejected, 0 held."
+read: []
+published: []
+revised: []
+rejected:
+  - statement: "(wallet-standards: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise
+gated: []
+open: []
+injections: []
