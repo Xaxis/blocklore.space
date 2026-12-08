@@ -1,6 +1,34 @@
 {
- "updated": "2026-12-08T09:04:48Z",
+ "updated": "2026-12-08T10:01:27Z",
  "items": [
+  {
+   "source": "delving",
+   "title": "End-to-End Encrypted Payer Notes for LNURL-pay and BOLT12",
+   "url": "https://delvingbitcoin.org/t/end-to-end-encrypted-payer-notes-for-lnurl-pay-and-bolt12/3368/1",
+   "published": "2026-12-08T09:52:43Z",
+   "tier": "T1"
+  },
+  {
+   "source": "core",
+   "title": "Merge bitcoin/bitcoin#36948: indexes: Save progress on early flushes",
+   "url": "https://github.com/bitcoin/bitcoin/commit/697fde2811074d479f806db609404b8317beaa29",
+   "published": "2026-12-08T09:45:42Z",
+   "tier": "T1"
+  },
+  {
+   "source": "core",
+   "title": "Merge bitcoin/bitcoin#37123: doc: fix pre-push-hook reference in verify-commits",
+   "url": "https://github.com/bitcoin/bitcoin/commit/a898aee700b4a5e69fa32b8eadf70c2e5777f3b3",
+   "published": "2026-12-08T09:18:55Z",
+   "tier": "T1"
+  },
+  {
+   "source": "delving",
+   "title": "Design for a Bitcoin cryptography upgrade",
+   "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/21",
+   "published": "2026-12-08T09:17:53Z",
+   "tier": "T1"
+  },
   {
    "source": "bitcoindev",
    "title": "[bitcoindev] Re: [BIP Proposal] mr() Output Script Descriptors",
@@ -16,17 +44,17 @@
    "tier": "T1"
   },
   {
-   "source": "delving",
-   "title": "PQOP: Preserving Historical Bitcoin Ownership Through Confidential Pre-Quantum Commitments",
-   "url": "https://delvingbitcoin.org/t/pqop-preserving-historical-bitcoin-ownership-through-confidential-pre-quantum-commitments/3306/5",
-   "published": "2026-12-08T08:07:05Z",
+   "source": "core",
+   "title": "doc: fix pre-push-hook reference in verify-commits",
+   "url": "https://github.com/bitcoin/bitcoin/commit/79df06f2dfbc0f3abc91ca3ab1d9d63e59928fc3",
+   "published": "2026-12-08T08:20:26Z",
    "tier": "T1"
   },
   {
    "source": "delving",
-   "title": "Design for a Bitcoin cryptography upgrade",
-   "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/19",
-   "published": "2026-12-08T06:04:29Z",
+   "title": "PQOP: Preserving Historical Bitcoin Ownership Through Confidential Pre-Quantum Commitments",
+   "url": "https://delvingbitcoin.org/t/pqop-preserving-historical-bitcoin-ownership-through-confidential-pre-quantum-commitments/3306/5",
+   "published": "2026-12-08T08:07:05Z",
    "tier": "T1"
   },
   {
@@ -531,34 +559,6 @@
    "title": "Merge bitcoin/bitcoin#36853: test: Add test for CompactSize larger than MAX_SIZE value",
    "url": "https://github.com/bitcoin/bitcoin/commit/f9e4b8970709b737abc50bbc73911fab40bd4cc1",
    "published": "2026-12-05T09:41:44Z",
-   "tier": "T1"
-  },
-  {
-   "source": "core",
-   "title": "Merge bitcoin/bitcoin#36827: test: Kill validation mutants",
-   "url": "https://github.com/bitcoin/bitcoin/commit/6c009b74a4949b60cc1d4f485d1c4de1db6091a2",
-   "published": "2026-12-05T09:15:50Z",
-   "tier": "T1"
-  },
-  {
-   "source": "core",
-   "title": "test: check GetPruneRange on unvalidated snapshot",
-   "url": "https://github.com/bitcoin/bitcoin/commit/be816c5dc3929bfc6e666fde29274f0e97bdf206",
-   "published": "2026-12-05T07:09:16Z",
-   "tier": "T1"
-  },
-  {
-   "source": "core",
-   "title": "test: check all inputs after joinpsbts in rpc_psbt.py",
-   "url": "https://github.com/bitcoin/bitcoin/commit/6e1d96fc02a4959c26ab599e952d10cd712e0aab",
-   "published": "2026-12-05T05:37:55Z",
-   "tier": "T1"
-  },
-  {
-   "source": "core",
-   "title": "test: fix tap tree absence check in rpc_psbt.py",
-   "url": "https://github.com/bitcoin/bitcoin/commit/435407a4886c9e6cc43252e47b4e848b069219d8",
-   "published": "2026-12-05T05:37:55Z",
    "tier": "T1"
   }
  ]
