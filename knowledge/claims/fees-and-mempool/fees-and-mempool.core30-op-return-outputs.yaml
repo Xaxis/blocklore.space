@@ -1,0 +1,68 @@
+id: fees-and-mempool.core30-op-return-outputs
+statement: "Since Bitcoin Core 30.0 (Bitcoin Core PR #32406), a transaction may have more than one
+  OP_RETURN (data carrier) output and still be relayed and mined by default; the release notes say
+  the -datacarriersize limit then applies to the aggregate size of the scriptPubKeys across all such
+  outputs, not including the scriptPubKey size itself."
+kind: event
+topics:
+  - fees-and-mempool
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 30.0 release notes
+    url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/doc/release-notes/release-notes-30.0.md
+    locator: Policy, multiple data carrier outputs (#32406)
+    quote: Multiple data carrier (OP_RETURN) outputs in a transaction are now permitted for relay and
+      mining.
+    accessed: 2026-12-07
+    supports: direct
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 30.0 release notes
+    url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/doc/release-notes/release-notes-30.0.md
+    locator: Policy, multiple data carrier outputs (#32406)
+    quote: The `-datacarriersize` limit applies to the aggregate size of the scriptPubKeys across all
+      such outputs in a transaction, not including the scriptPubKey size itself.
+    accessed: 2026-12-07
+    supports: direct
+first_seen:
+  time: 2026-12-08T00:07:43Z
+  height: 979215
+last_verified:
+  time: 2026-12-08T00:07:43Z
+  height: 979215
+  run: 2026-12-07-daily-fees-and-mempool
+  method: quotes 2/2
+run: 2026-12-07-daily-fees-and-mempool
+related:
+  - fees-and-mempool.core30-datacarrier-default
+  - fees-and-mempool.knots-datacarrier-default
+  - script.op-return-unspendable
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: OP_RETURN"
+    - "contested subject: data carrier"
+  at: 2026-12-08T00:04:47Z
+  batch: 2026-12-08-evaluate-7db1f86b15
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-08-evaluate-4f72f841f4, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-08T00:07:43Z
+      height: 979215
+    run: 2026-12-07-daily-fees-and-mempool
+    change: created

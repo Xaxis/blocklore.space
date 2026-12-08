@@ -47,6 +47,7 @@ sections:
       - fees-and-mempool.max-standard-tx-weight
       - fees-and-mempool.min-relay-fee
       - fees-and-mempool.blockmintxfee-core30
+      - fees-and-mempool.knots-fee-floors
       - utxo-model.dust-threshold
   - id: fee-estimation
     title: Fee estimation
@@ -61,6 +62,7 @@ sections:
       - fees-and-mempool.bip125-signaling
       - fees-and-mempool.full-rbf-default
       - fees-and-mempool.full-rbf-option-removed
+      - fees-and-mempool.knots-rbf-policy
       - fees-and-mempool.rbf-pays-more
   - id: packages
     title: TRUC, packages and clusters
@@ -91,6 +93,7 @@ sections:
     claims:
       - script.op-return-unspendable
       - fees-and-mempool.core30-datacarrier-default
+      - fees-and-mempool.core30-op-return-outputs
       - fees-and-mempool.getmempoolinfo-datacarrier
       - fees-and-mempool.knots-datacarrier-default
       - fees-and-mempool.knots-datacarrier-fullcount
@@ -101,7 +104,9 @@ sections:
     depth: researcher
     claims:
       - fees-and-mempool.argument-poinsot-nudge-ineffective
+      - fees-and-mempool.argument-dashjr-filters-effective
       - fees-and-mempool.argument-wuille-public-network
       - fees-and-mempool.argument-hughes-not-file-storage
       - fees-and-mempool.argument-relay-statement
       - fees-and-mempool.argument-guida-filters-outlast-funding
+      - fees-and-mempool.open-question-filter-effectiveness

@@ -1,0 +1,70 @@
+id: fees-and-mempool.knots-rbf-policy
+statement: As of commit b4c8f9f on its 29.x-knots branch (checked 7 December 2026), Bitcoin Knots by
+  default accepts replacements of unconfirmed transactions whether or not they signal replaceability
+  (RBFPolicy::Always), and its -mempoolreplacement option can instead disable replacement entirely
+  or honor the BIP 125 opt-in signal.
+kind: fact
+topics:
+  - fees-and-mempool
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Knots src/kernel/mempool_options.h (29.x-knots), DEFAULT_MEMPOOL_RBF_POLICY
+    url: https://github.com/bitcoinknots/bitcoin/blob/b4c8f9f4aa5715c98d0d550fc1395c2cc7a416f1/src/kernel/mempool_options.h
+    locator: DEFAULT_MEMPOOL_RBF_POLICY
+    quote: static constexpr RBFPolicy DEFAULT_MEMPOOL_RBF_POLICY{RBFPolicy::Always};
+    accessed: 2026-12-07
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Knots src/init.cpp (29.x-knots), -mempoolreplacement help text
+    url: https://github.com/bitcoinknots/bitcoin/blob/b4c8f9f4aa5715c98d0d550fc1395c2cc7a416f1/src/init.cpp
+    locator: SetupServerArgs, -mempoolreplacement
+    quote: Set to 0 to disable RBF entirely
+    accessed: 2026-12-07
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoinknots/bitcoin
+    ref: b4c8f9f4aa5715c98d0d550fc1395c2cc7a416f1
+    path: src/kernel/mempool_options.h
+    text: static constexpr RBFPolicy DEFAULT_MEMPOOL_RBF_POLICY{RBFPolicy::Always};
+    live: true
+first_seen:
+  time: 2026-12-08T00:07:43Z
+  height: 979215
+last_verified:
+  time: 2026-12-08T00:07:43Z
+  height: 979215
+  run: 2026-12-07-daily-fees-and-mempool
+  method: quotes 2/2, code 1/1
+run: 2026-12-07-daily-fees-and-mempool
+related:
+  - fees-and-mempool.full-rbf-option-removed
+  - fees-and-mempool.full-rbf-default
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: Bitcoin Knots"
+  at: 2026-12-08T00:04:47Z
+  batch: 2026-12-08-evaluate-7db1f86b15
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-08T00:07:43Z
+      height: 979215
+    run: 2026-12-07-daily-fees-and-mempool
+    change: created

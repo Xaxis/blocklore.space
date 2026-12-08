@@ -1,0 +1,76 @@
+id: fees-and-mempool.argument-dashjr-filters-effective
+statement: Luke Dashjr, replying on the bitcoindev mailing list on 26 April 2025 to the proposal to
+  relax OP_RETURN limits, wrote that "The bugs should be fixed, not the abuse embraced". In a second
+  reply that day he argued that his earlier proposals such as Ordisrespector "were and continue to
+  be very effective, even with only a small amount of adoption."
+kind: argument
+topics:
+  - fees-and-mempool
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - Luke Dashjr
+attributed_to:
+  - name: Luke Dashjr
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/03be4934-f0ff-4b58-880d-861d63a4f970@dashjr.org/
+  - name: Luke Dashjr
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/d18b4149-5523-44bd-8332-2b7962f4b674@dashjr.org/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: "Luke Dashjr, Re: [bitcoindev] Relax OP_RETURN standardness restrictions"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/03be4934-f0ff-4b58-880d-861d63a4f970@dashjr.org/
+    locator: Reply of 26 April 2025, 09:50 UTC
+    quote: The bugs should be fixed, not the abuse embraced.
+    published: 2025-04-26
+    accessed: 2026-12-07
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: "Luke Dashjr, Re: [bitcoindev] Relax OP_RETURN standardness restrictions"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/d18b4149-5523-44bd-8332-2b7962f4b674@dashjr.org/
+    locator: Reply of 26 April 2025, 11:35 UTC
+    quote: They were and continue to be very effective, even with only a small amount of adoption.
+    published: 2025-04-26
+    accessed: 2026-12-07
+    supports: direct
+first_seen:
+  time: 2026-12-08T00:07:43Z
+  height: 979215
+last_verified:
+  time: 2026-12-08T00:07:43Z
+  height: 979215
+  run: 2026-12-07-daily-fees-and-mempool
+  method: quotes 2/2
+run: 2026-12-07-daily-fees-and-mempool
+related:
+  - fees-and-mempool.argument-poinsot-nudge-ineffective
+  - fees-and-mempool.argument-wuille-public-network
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: OP_RETURN"
+    - contested status
+    - an argument
+    - names Luke Dashjr
+  at: 2026-12-08T00:04:47Z
+  batch: 2026-12-08-evaluate-7db1f86b15
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-08-evaluate-4f72f841f4, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-08T00:07:43Z
+      height: 979215
+    run: 2026-12-07-daily-fees-and-mempool
+    change: created
