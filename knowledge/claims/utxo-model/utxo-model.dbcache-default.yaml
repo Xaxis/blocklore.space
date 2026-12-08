@@ -1,0 +1,66 @@
+id: utxo-model.dbcache-default
+statement: "Since Bitcoin Core 31.0 (PR #34692), published on 19 April 2026, the default -dbcache,
+  the memory a node sets aside for its database caches, is 1,024 MiB on 64-bit systems with at least
+  4,096 MiB of detected RAM, and 450 MiB otherwise."
+kind: fact
+topics:
+  - utxo-model
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 31.0 release notes
+    url: https://bitcoincore.org/en/releases/31.0/
+    locator: Notable changes, default -dbcache
+    quote: has been increased to 1024 MiB from 450 MiB on systems where at least 4096 MiB
+    accessed: 2026-12-08
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/node/caches.cpp, GetDefaultDBCache
+    url: https://github.com/bitcoin/bitcoin/blob/eae1f9b168cb67fbf7c023e42efa944813ece25a/src/node/caches.cpp#L31-L45
+    locator: HIGH_DEFAULT_DBCACHE and GetDefaultDBCache
+    quote: Larger default dbcache on 64-bit systems with enough RAM.
+    accessed: 2026-12-08
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: eae1f9b168cb67fbf7c023e42efa944813ece25a
+    path: src/node/caches.cpp
+    text: static constexpr uint64_t HIGH_DEFAULT_DBCACHE{1_GiB};
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: eae1f9b168cb67fbf7c023e42efa944813ece25a
+    path: src/node/caches.cpp
+    text: static constexpr uint64_t HIGH_DEFAULT_DBCACHE_MIN_TOTAL_RAM{4_GiB};
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: eae1f9b168cb67fbf7c023e42efa944813ece25a
+    path: src/kernel/caches.h
+    text: inline constexpr uint64_t DEFAULT_KERNEL_CACHE{450_MiB};
+    live: true
+first_seen:
+  time: 2026-12-08T00:55:40Z
+  height: 979220
+last_verified:
+  time: 2026-12-08T00:55:40Z
+  height: 979220
+  run: 2026-12-08-daily-utxo-model
+  method: quotes 2/2, code 3/3
+run: 2026-12-08-daily-utxo-model
+related:
+  - utxo-model.ccoinsview
+  - utxo-model.chainstate-database
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-08T00:55:40Z
+      height: 979220
+    run: 2026-12-08-daily-utxo-model
+    change: created

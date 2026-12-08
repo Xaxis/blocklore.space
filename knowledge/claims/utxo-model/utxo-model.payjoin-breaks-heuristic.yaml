@@ -1,0 +1,53 @@
+id: utxo-model.payjoin-breaks-heuristic
+statement: A payjoin is a Bitcoin payment in which the receiver adds one of their own unspent
+  outputs as an input. BIP 78 says that because payjoin mixes the sender's and receiver's inputs,
+  the common input ownership heuristic becomes unreliable for such transactions.
+kind: mechanism
+topics:
+  - utxo-model
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 78, A Simple Payjoin Proposal
+    url: https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0078.mediawiki
+    locator: Motivation, heuristics payjoin breaks
+    quote: Because payjoin is mixing the inputs of the sender and receiver, this heuristic becomes
+      unreliable.
+    accessed: 2026-12-08
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, Payjoin
+    url: https://bitcoinops.org/en/topics/payjoin/
+    locator: Opening definition
+    quote: Payjoin is a technique for paying someone while including one of their inputs in the payment
+    accessed: 2026-12-08
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 78
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-12-08T00:55:40Z
+  height: 979220
+last_verified:
+  time: 2026-12-08T00:55:40Z
+  height: 979220
+  run: 2026-12-08-daily-utxo-model
+  method: quotes 2/2, code 1/1
+run: 2026-12-08-daily-utxo-model
+related:
+  - utxo-model.common-input-heuristic
+  - utxo-model.coinjoin
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-08T00:55:40Z
+      height: 979220
+    run: 2026-12-08-daily-utxo-model
+    change: created

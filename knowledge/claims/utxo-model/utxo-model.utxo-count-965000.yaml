@@ -1,0 +1,62 @@
+id: utxo-model.utxo-count-965000
+statement: "A dumptxoutset run at block 965,000, posted on 4 October 2026 in a review of Bitcoin
+  Core PR #36196, wrote 165,734,792 unspent outputs. That is about 19.1 million fewer than the
+  184,821,030 outputs a review of PR #31969 recorded at block 880,000, so the UTXO set's output
+  count fell between those heights."
+kind: fact
+topics:
+  - utxo-model
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: pr
+    title: Bitcoin Core PR
+    url: https://github.com/bitcoin/bitcoin/pull/36196#pullrequestreview-5403548378
+    locator: Review submitted 2026-10-04, mainnet dumptxoutset output for height 965,000
+    quote: '"coins_written": 165734792,'
+    published: 2026-10-04
+    accessed: 2026-12-08
+    supports: direct
+  - tier: T1
+    kind: pr
+    title: Bitcoin Core PR
+    url: https://github.com/bitcoin/bitcoin/pull/31969#pullrequestreview-2652599416
+    locator: Approving review submitted 2025-03-01, dumptxoutset output for height 880,000
+    quote: '"coins_written": 184821030,'
+    published: 2025-03-01
+    accessed: 2026-12-08
+    supports: direct
+checks:
+  - type: chain.block-hash
+    height: 965000
+    expect: 00000000000000000001595977e6000ce56129f5c9b4073e31ccc30b90b97da9
+  - type: chain.block-hash
+    height: 880000
+    expect: 000000000000000000010b17283c3c400507969a9c2afd1dcf2082ec5cca2880
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: eae1f9b168cb67fbf7c023e42efa944813ece25a
+    path: src/kernel/chainparams.cpp
+    text: .height = 965'000,
+first_seen:
+  time: 2026-12-08T00:55:40Z
+  height: 979220
+last_verified:
+  time: 2026-12-08T00:55:40Z
+  height: 979220
+  run: 2026-12-08-daily-utxo-model
+  method: quotes 2/2, code 1/1, chain 2/2 (esplora pair agreed)
+run: 2026-12-08-daily-utxo-model
+related:
+  - utxo-model.utxo-set-growth
+  - utxo-model.assumeutxo-heights
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-08T00:55:40Z
+      height: 979220
+    run: 2026-12-08-daily-utxo-model
+    change: created

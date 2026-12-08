@@ -1,0 +1,57 @@
+id: utxo-model.swiftsync
+statement: SwiftSync is a proposed method for speeding up a Bitcoin node's initial block download
+  with an untrusted hints file that says, for each output created during the sync, whether it is
+  still unspent at a target block. Only those outputs go into the UTXO set; spent ones are checked
+  through a hash aggregate that must end at zero.
+kind: mechanism
+topics:
+  - utxo-model
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, SwiftSync
+    url: https://bitcoinops.org/en/topics/swiftsync/
+    locator: Opening definition
+    quote: SwiftSync is a proposed method for speeding up initial block download (IBD) using an
+      untrusted hints file
+    accessed: 2026-12-08
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, SwiftSync
+    url: https://bitcoinops.org/en/topics/swiftsync/
+    locator: Opening definition
+    quote: An aggregate of zero at the end of the sync proves the hints were correct
+    accessed: 2026-12-08
+    supports: direct
+  - tier: T1
+    kind: delving
+    title: Delving Bitcoin, SwiftSync, speeding up IBD with pre-generated hints (PoC), post 1
+    url: https://delvingbitcoin.org/t/swiftsync-speeding-up-ibd-with-pre-generated-hints-poc/1562/1
+    locator: Post 1, description of the hints file
+    quote: Is this transaction output ending up in the UTXO set at block N?
+    accessed: 2026-12-08
+    supports: partial
+first_seen:
+  time: 2026-12-08T00:55:40Z
+  height: 979220
+last_verified:
+  time: 2026-12-08T00:55:40Z
+  height: 979220
+  run: 2026-12-08-daily-utxo-model
+  method: quotes 3/3
+run: 2026-12-08-daily-utxo-model
+related:
+  - utxo-model.swiftsync-speedup
+  - utxo-model.assumeutxo
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-08T00:55:40Z
+      height: 979220
+    run: 2026-12-08-daily-utxo-model
+    change: created

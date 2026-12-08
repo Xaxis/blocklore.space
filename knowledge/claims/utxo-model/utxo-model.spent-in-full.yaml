@@ -1,0 +1,48 @@
+id: utxo-model.spent-in-full
+statement: A Bitcoin unspent output cannot be partly spent. A transaction that uses it as an input
+  consumes its full value, which must either go to the transaction's new outputs (often including
+  change back to the sender) or be left over as the fee paid to the miner.
+kind: mechanism
+topics:
+  - utxo-model
+depth: curious
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Bitcoin Developer Guide, Transactions
+    url: https://developer.bitcoin.org/devguide/transactions.html
+    locator: Transactions, transaction fees and change
+    quote: the full value of the included UTXOs must be spent or given to a miner as a transaction fee
+    accessed: 2026-12-08
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Developer Guide, Transactions
+    url: https://developer.bitcoin.org/devguide/transactions.html
+    locator: Transactions, transaction fees and change
+    quote: Change outputs are regular outputs which spend the surplus satoshis from the UTXOs back to
+      the spender.
+    accessed: 2026-12-08
+    supports: partial
+first_seen:
+  time: 2026-12-08T00:55:40Z
+  height: 979220
+last_verified:
+  time: 2026-12-08T00:55:40Z
+  height: 979220
+  run: 2026-12-08-daily-utxo-model
+  method: quotes 2/2
+run: 2026-12-08-daily-utxo-model
+related:
+  - utxo-model.change
+  - utxo-model.fee-is-difference
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-08T00:55:40Z
+      height: 979220
+    run: 2026-12-08-daily-utxo-model
+    change: created

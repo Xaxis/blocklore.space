@@ -1,0 +1,104 @@
+id: 2026-12-08-daily-utxo-model
+kind: daily
+started:
+  time: 2026-12-08T00:43:33Z
+  height: 979220
+finished:
+  time: 2026-12-08T00:55:40Z
+  height: 979220
+agent: Claude Code headless, research role and verifier role (opus)
+summary: "The topic already had 37 published claims across all five depths, so this run filled gaps:
+  a Curious claim that outputs are spent in full, Holder claims on the common input ownership
+  heuristic, payjoin and coinjoin, Builder claims on UTXO compression, the 0.15.0 per-output
+  chainstate and the 31.0 dbcache default, and Researcher claims on a newer UTXO count at block
+  965,000 (lower than at 880,000), the assumeutxo release step, utreexod and SwiftSync. The layout
+  now links related claims from script, halvings-and-supply and fees-and-mempool instead of
+  restating them. The assumeutxo heights at the current master commit are unchanged (840,000 to
+  965,000), so the existing claim needs no revision."
+read:
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/eae1f9b168cb67fbf7c023e42efa944813ece25a/src/kernel/chainparams.cpp
+    why: confirm m_assumeutxo_data heights at the current commit
+  - url: https://api.github.com/repos/bitcoin/bitcoin/pulls/36196/reviews?per_page=100
+    why: dumptxoutset output (coins_written) at block 965,000
+  - url: https://api.github.com/repos/bitcoin/bitcoin/pulls/31969/reviews?per_page=100
+    why: re-read coins_written at block 880,000 for the comparison
+  - url: https://api.github.com/repos/bitcoin/bitcoin/pulls/34677/reviews?per_page=100
+    why: looked for a coins_written figure at block 935,000 (none found)
+  - url: https://api.github.com/repos/bitcoin/bitcoin/pulls/33274/reviews?per_page=100
+    why: looked for a coins_written figure at block 910,000 (none found)
+  - url: https://mempool.space/api/block-height/965000
+    why: block hash for the chain check
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/eae1f9b168cb67fbf7c023e42efa944813ece25a/doc/release-process.md
+    why: assumeutxo step of the release process
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/eae1f9b168cb67fbf7c023e42efa944813ece25a/doc/release-notes/release-notes-0.15.0.md
+    why: per-output chainstate change and its measured effects
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/eae1f9b168cb67fbf7c023e42efa944813ece25a/src/compressor.h
+    why: script compression special cases
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/eae1f9b168cb67fbf7c023e42efa944813ece25a/src/coins.h
+    why: Coin serialization with TxOutCompression
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/eae1f9b168cb67fbf7c023e42efa944813ece25a/src/node/caches.cpp
+    why: GetDefaultDBCache and HIGH_DEFAULT_DBCACHE
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/eae1f9b168cb67fbf7c023e42efa944813ece25a/src/kernel/caches.h
+    why: DEFAULT_KERNEL_CACHE of 450 MiB
+  - url: https://bitcoincore.org/en/releases/31.0/
+    why: release note for the dbcache default and release date
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0078.mediawiki
+    why: common input ownership heuristic and payjoin
+  - url: https://bitcoinops.org/en/topics/payjoin/
+    why: payjoin definition
+  - url: https://bitcoinops.org/en/topics/coinjoin/
+    why: coinjoin definition
+  - url: https://bitcoinops.org/en/topics/output-linking/
+    why: checked for common input heuristic coverage (none)
+  - url: https://bitcoinops.org/en/topics/utreexo/
+    why: index of Utreexo coverage
+  - url: https://bitcoinops.org/en/topics/swiftsync/
+    why: SwiftSync definition and coverage index
+  - url: https://bitcoinops.org/en/newsletters/2025/04/11/
+    why: SwiftSync proof-of-concept speedup
+  - url: https://bitcoinops.org/en/newsletters/2024/05/15/
+    why: utreexod beta and the 12 GB UTXO set figure
+  - url: https://bitcoinops.org/en/newsletters/2026/04/17/
+    why: utreexod v0.5 with SwiftSync
+  - url: https://delvingbitcoin.org/posts/by_number/1562/1.json
+    why: SwiftSync hints file description (primary)
+  - url: https://developer.bitcoin.org/devguide/transactions.html
+    why: outputs are spent in full
+  - url: https://learnmeabitcoin.com/technical/transaction/utxo/
+    why: looked for whole-output and account-model wording (none suitable)
+published:
+  - utxo-model.assumeutxo-release-process
+  - utxo-model.coin-compression
+  - utxo-model.coinjoin
+  - utxo-model.common-input-heuristic
+  - utxo-model.dbcache-default
+  - utxo-model.payjoin-breaks-heuristic
+  - utxo-model.per-output-chainstate
+  - utxo-model.spent-in-full
+  - utxo-model.swiftsync-speedup
+  - utxo-model.swiftsync
+  - utxo-model.utreexod-beta
+  - utxo-model.utreexod-swiftsync
+  - utxo-model.utxo-count-965000
+  - utxo-model.utxo-set-size-2024
+revised: []
+rejected:
+  - statement: UTXO counts at blocks 910,000 and 935,000 from dumptxoutset runs in PRs
+    reason: "research: no coins_written figure found in those PRs' reviews or comments (one review body
+      was unreadable)"
+  - statement: Bitcoin Core PR
+    reason: "research: seen only in search results and a mirror; merge status not checked, so not cited"
+  - statement: The Bitcoin white paper's section on combining and splitting value
+    reason: "research: the PDF could not be read as text in this run; existing claims already cite the
+      white paper"
+  - statement: A contrast between Bitcoin's UTXO model and account-based ledgers
+    reason: "research: no primary or T2 source fetched this run states it directly"
+  - statement: Consolidating many small outputs at low feerates to save future fees
+    reason: "research: Optech has no consolidation topic page; no direct source fetched"
+gated: []
+open:
+  - Why did the UTXO set shrink by about 19 million outputs between blocks 880,000 and 965,000? A
+    dated measurement series (for example gettxoutsetinfo at regular heights, or a published
+    analysis) would settle the timing and cause.
+  - Has Bitcoin Core PR
+injections: []

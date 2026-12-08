@@ -1,0 +1,47 @@
+id: utxo-model.coinjoin
+statement: Coinjoin, which Bitcoin Optech describes as a trustless protocol for mixing unspent
+  outputs from multiple owners, aims to make it difficult for outside parties to use Bitcoin's
+  transaction history to determine who owns which coin.
+kind: definition
+topics:
+  - utxo-model
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, Coinjoin
+    url: https://bitcoinops.org/en/topics/coinjoin/
+    locator: Opening definition
+    quote: Coinjoin is a trustless protocol for mixing UTXOs from multiple owners
+    accessed: 2026-12-08
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, Coinjoin
+    url: https://bitcoinops.org/en/topics/coinjoin/
+    locator: Opening definition
+    quote: in order to make it difficult for outside parties to use the block chain’s transaction history
+    accessed: 2026-12-08
+    supports: direct
+first_seen:
+  time: 2026-12-08T00:55:40Z
+  height: 979220
+last_verified:
+  time: 2026-12-08T00:55:40Z
+  height: 979220
+  run: 2026-12-08-daily-utxo-model
+  method: quotes 2/2
+run: 2026-12-08-daily-utxo-model
+related:
+  - utxo-model.common-input-heuristic
+  - utxo-model.payjoin-breaks-heuristic
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-08T00:55:40Z
+      height: 979220
+    run: 2026-12-08-daily-utxo-model
+    change: created

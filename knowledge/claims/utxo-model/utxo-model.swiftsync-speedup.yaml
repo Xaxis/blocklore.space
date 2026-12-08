@@ -1,0 +1,60 @@
+id: utxo-model.swiftsync-speedup
+statement: Bitcoin Optech's newsletter of 11 April 2025 reported that a proof-of-concept SwiftSync
+  implementation showed a 5.28x speedup of initial block download over Bitcoin Core's default
+  settings, which use assumevalid but not assumeUTXO, from about 41 hours to about 8 hours, without
+  yet using the parallel block validation SwiftSync allows.
+kind: fact
+topics:
+  - utxo-model
+depth: researcher
+status: speculative
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 11 April 2025
+    url: https://bitcoinops.org/en/newsletters/2025/04/11/#swiftsync-speedup-for-initial-block-download
+    locator: News, SwiftSync speedup for initial block download
+    quote: show a 5.28x speedup of initial block download (IBD) over Bitcoin Core’s default IBD settings
+      (which uses assumevalid but not assumeUTXO)
+    published: 2025-04-11
+    accessed: 2026-12-08
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 11 April 2025
+    url: https://bitcoinops.org/en/newsletters/2025/04/11/#swiftsync-speedup-for-initial-block-download
+    locator: News, SwiftSync speedup for initial block download
+    quote: reducing the initial sync time from about 41 hours to about 8 hours
+    published: 2025-04-11
+    accessed: 2026-12-08
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 11 April 2025
+    url: https://bitcoinops.org/en/newsletters/2025/04/11/#swiftsync-speedup-for-initial-block-download
+    locator: News, SwiftSync speedup for initial block download
+    quote: An additional property of SwiftSync that has not yet been implemented is allowing parallel
+      validation
+    published: 2025-04-11
+    accessed: 2026-12-08
+    supports: direct
+first_seen:
+  time: 2026-12-08T00:55:40Z
+  height: 979220
+last_verified:
+  time: 2026-12-08T00:55:40Z
+  height: 979220
+  run: 2026-12-08-daily-utxo-model
+  method: quotes 3/3
+run: 2026-12-08-daily-utxo-model
+related:
+  - utxo-model.swiftsync
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-08T00:55:40Z
+      height: 979220
+    run: 2026-12-08-daily-utxo-model
+    change: created

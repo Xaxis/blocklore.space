@@ -1,0 +1,46 @@
+id: utxo-model.assumeutxo-release-process
+statement: Bitcoin Core's release process document, as of commit eae1f9b, lists among the steps
+  before branch-off for every major release appending a new entry to the m_assumeutxo_data array,
+  using the values returned by running the dumptxoutset RPC with a rollback height.
+kind: trace
+topics:
+  - utxo-model
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core doc/release-process.md
+    url: https://github.com/bitcoin/bitcoin/blob/eae1f9b168cb67fbf7c023e42efa944813ece25a/doc/release-process.md
+    locator: Branch updates, Before every major release, Before branch-off, assumeutxo item
+    quote: array should be appended to with the values returned by calling
+    accessed: 2026-12-08
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: eae1f9b168cb67fbf7c023e42efa944813ece25a
+    path: doc/release-process.md
+    text: array should be appended to with the values returned by calling
+    live: true
+first_seen:
+  time: 2026-12-08T00:55:40Z
+  height: 979220
+last_verified:
+  time: 2026-12-08T00:55:40Z
+  height: 979220
+  run: 2026-12-08-daily-utxo-model
+  method: quotes 1/1, code 1/1
+run: 2026-12-08-daily-utxo-model
+related:
+  - utxo-model.assumeutxo-heights
+  - utxo-model.utxo-count-965000
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-08T00:55:40Z
+      height: 979220
+    run: 2026-12-08-daily-utxo-model
+    change: created

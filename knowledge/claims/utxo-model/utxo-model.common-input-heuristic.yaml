@@ -1,0 +1,54 @@
+id: utxo-model.common-input-heuristic
+statement: The common input ownership heuristic is the assumption, used to analyze Bitcoin's public
+  transaction history, that all the inputs of a transaction belong to the same party. BIP 78
+  (payjoin) names it as one of the heuristics that affect the privacy of Bitcoin users.
+kind: definition
+topics:
+  - utxo-model
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 78, A Simple Payjoin Proposal
+    url: https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0078.mediawiki
+    locator: Motivation, list of heuristics
+    quote: "Common input ownership heuristic: In most transactions, all the inputs belong to the same
+      party."
+    accessed: 2026-12-08
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 78, A Simple Payjoin Proposal
+    url: https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0078.mediawiki
+    locator: Motivation
+    quote: This simple model gave birth to several heuristics impacting the privacy of the parties and
+      of the network as a whole.
+    accessed: 2026-12-08
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 78
+    field: Title
+    expect: A Simple Payjoin Proposal
+first_seen:
+  time: 2026-12-08T00:55:40Z
+  height: 979220
+last_verified:
+  time: 2026-12-08T00:55:40Z
+  height: 979220
+  run: 2026-12-08-daily-utxo-model
+  method: quotes 2/2, code 1/1
+run: 2026-12-08-daily-utxo-model
+related:
+  - utxo-model.input-linking
+  - utxo-model.payjoin-breaks-heuristic
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-08T00:55:40Z
+      height: 979220
+    run: 2026-12-08-daily-utxo-model
+    change: created

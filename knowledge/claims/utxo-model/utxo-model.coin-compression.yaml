@@ -1,0 +1,68 @@
+id: utxo-model.coin-compression
+statement: Bitcoin Core compresses each output it stores in the UTXO database (TxOutCompression).
+  Its ScriptCompression serializer in src/compressor.h encodes pay-to-pubkey-hash and
+  pay-to-script-hash locking scripts in 21 bytes, and pay-to-pubkey scripts with a compressed key
+  (starting with 0x02 or 0x03) in 33 bytes, as of commit eae1f9b.
+kind: mechanism
+topics:
+  - utxo-model
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/coins.h, class Coin
+    url: https://github.com/bitcoin/bitcoin/blob/eae1f9b168cb67fbf7c023e42efa944813ece25a/src/coins.h#L38-L44
+    locator: doc comment above class Coin, serialized format
+    quote: the non-spent CTxOut (via TxOutCompression)
+    accessed: 2026-12-08
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/compressor.h, ScriptCompression
+    url: https://github.com/bitcoin/bitcoin/blob/eae1f9b168cb67fbf7c023e42efa944813ece25a/src/compressor.h#L43-L53
+    locator: doc comment above struct ScriptCompression
+    quote: Pay to pubkey hash (encoded as 21 bytes)
+    accessed: 2026-12-08
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/compressor.h, ScriptCompression
+    url: https://github.com/bitcoin/bitcoin/blob/eae1f9b168cb67fbf7c023e42efa944813ece25a/src/compressor.h#L43-L53
+    locator: doc comment above struct ScriptCompression
+    quote: Pay to pubkey starting with 0x02, 0x03 or 0x04 (encoded as 33 bytes)
+    accessed: 2026-12-08
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: eae1f9b168cb67fbf7c023e42efa944813ece25a
+    path: src/coins.h
+    text: ::Serialize(s, Using<TxOutCompression>(out));
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: eae1f9b168cb67fbf7c023e42efa944813ece25a
+    path: src/compressor.h
+    text: Pay to script hash (encoded as 21 bytes)
+first_seen:
+  time: 2026-12-08T00:55:40Z
+  height: 979220
+last_verified:
+  time: 2026-12-08T00:55:40Z
+  height: 979220
+  run: 2026-12-08-daily-utxo-model
+  method: quotes 3/3, code 2/2
+run: 2026-12-08-daily-utxo-model
+related:
+  - utxo-model.coin-entry
+  - utxo-model.per-output-chainstate
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-08T00:55:40Z
+      height: 979220
+    run: 2026-12-08-daily-utxo-model
+    change: created
