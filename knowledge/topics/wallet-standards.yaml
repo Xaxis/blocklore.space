@@ -23,7 +23,9 @@ sections:
     claims:
       - self-custody.seed-phrase
       - wallet-standards.restore-needs-path
+      - wallet-standards.bip39-no-version
       - wallet-standards.bip39-english-wordlist
+      - wallet-standards.bip39-wordlist-design
       - wallet-standards.gap-limit
       - self-custody.descriptors
       - bip-process.check-your-software
@@ -46,6 +48,8 @@ sections:
       - wallet-standards.hardened-derivation
       - wallet-standards.bip39-checksum
       - self-custody.bip39-seed-derivation
+      - wallet-standards.bip39-nfkd
+      - wallet-standards.bip39-one-way
   - id: paths
     title: Derivation paths
     depth: builder
@@ -56,6 +60,7 @@ sections:
     title: Descriptors and miniscript
     depth: builder
     claims:
+      - wallet-standards.descriptor-bips
       - wallet-standards.descriptor-checksum
       - wallet-standards.key-origin
       - wallet-standards.tr-descriptor
@@ -63,6 +68,7 @@ sections:
       - wallet-standards.miniscript
       - wallet-standards.miniscript-sane
       - self-custody.decaying-multisig-example
+      - wallet-standards.core-descriptor-spkm
       - wallet-standards.core-legacy-removed
       - wallet-standards.core-watch-only-multisig
   - id: psbt
@@ -79,9 +85,15 @@ sections:
     title: Bech32 and Bech32m
     depth: builder
     claims:
+      - wallet-standards.bech32-structure
       - segwit.bech32-error-detection
       - segwit.bech32m-for-v1
       - wallet-standards.bech32m-constant
+  - id: history
+    title: How Bitcoin Core got here
+    depth: researcher
+    claims:
+      - wallet-standards.descriptor-wallet-history
   - id: silent-payments
     title: Silent payments
     depth: researcher

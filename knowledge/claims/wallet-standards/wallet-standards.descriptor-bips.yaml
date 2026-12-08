@@ -1,0 +1,65 @@
+id: wallet-standards.descriptor-bips
+statement: BIP 380 defines the general descriptor language and leaves script expressions to further
+  BIPs. As of bips commit 0eb2775b, its appendix lists pk, pkh and sh in BIP 381, wpkh and wsh in
+  BIP 382, multi and sortedmulti in BIP 383, combo in BIP 384, raw and addr in BIP 385, tr in BIP
+  386, multi_a and sortedmulti_a in BIP 387, musig in BIP 390, sp in BIP 392 and rawtr in BIP 394.
+kind: trace
+topics:
+  - wallet-standards
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 380, Output Script Descriptors General Operation
+    url: https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0380.mediawiki
+    locator: Appendix B, Index of script expressions
+    quote: Script expressions will be specified in additional BIPs.
+    accessed: 2026-12-08
+    supports: partial
+  - tier: T1
+    kind: bip
+    title: BIP 380, Output Script Descriptors General Operation
+    url: https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0380.mediawiki
+    locator: Appendix B, Index of script expressions (table)
+    quote: This Table lists all available Script expressions and the BIPs specifying them.
+    accessed: 2026-12-08
+    supports: direct
+first_seen:
+  time: 2026-12-08T02:17:53Z
+  height: 979224
+last_verified:
+  time: 2026-12-08T02:17:53Z
+  height: 979224
+  run: 2026-12-08-daily-wallet-standards
+  method: quotes 2/2
+run: 2026-12-08-daily-wallet-standards
+related:
+  - self-custody.descriptors
+  - wallet-standards.multisig-descriptor
+  - wallet-standards.tr-descriptor
+  - wallet-standards.sp-descriptor
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-08T02:14:35Z
+  batch: 2026-12-08-evaluate-c11d27948f
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-08T02:17:53Z
+      height: 979224
+    run: 2026-12-08-daily-wallet-standards
+    change: created

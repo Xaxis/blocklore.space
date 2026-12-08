@@ -1,0 +1,63 @@
+id: wallet-standards.bip39-wordlist-design
+statement: BIP 39 lists traits of an ideal seed phrase wordlist, among them words chosen so that
+  typing the first four letters is enough to identify each word unambiguously, and similar words
+  avoided, such as "build" and "built" or "woman" and "women".
+kind: fact
+topics:
+  - wallet-standards
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 39, Mnemonic code for generating deterministic keys
+    url: https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0039.mediawiki#wordlist
+    locator: Wordlist, a) smart selection of words
+    quote: the wordlist is created in such a way that it's enough to type the first four letters to
+      unambiguously identify the word
+    accessed: 2026-12-08
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 39, Mnemonic code for generating deterministic keys
+    url: https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0039.mediawiki#wordlist
+    locator: Wordlist, b) similar words avoided
+    quote: word pairs like "build" and "built", "woman" and "women", or "quick" and "quickly"
+    accessed: 2026-12-08
+    supports: direct
+first_seen:
+  time: 2026-12-08T02:17:53Z
+  height: 979224
+last_verified:
+  time: 2026-12-08T02:17:53Z
+  height: 979224
+  run: 2026-12-08-daily-wallet-standards
+  method: quotes 2/2
+run: 2026-12-08-daily-wallet-standards
+related:
+  - wallet-standards.bip39-english-wordlist
+  - self-custody.seed-phrase
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-08T02:14:35Z
+  batch: 2026-12-08-evaluate-c11d27948f
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-08T02:17:53Z
+      height: 979224
+    run: 2026-12-08-daily-wallet-standards
+    change: created

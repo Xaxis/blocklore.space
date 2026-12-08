@@ -1,0 +1,66 @@
+id: wallet-standards.bip39-no-version
+statement: "BIP 39 lists among its own shortcomings that it has no versioning scheme: when it was
+  introduced, there was no way to distinguish the address format that should be used for a BIP 39
+  seed phrase. BIP 39 says this is now largely mitigated by using descriptor wallets (BIP 380) in
+  addition to a seed."
+kind: fact
+topics:
+  - wallet-standards
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 39, Mnemonic code for generating deterministic keys
+    url: https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0039.mediawiki
+    locator: Shortcomings, "No versioning scheme"
+    quote: When originally introduced, there was no way to distinguish the address format that should be
+      used for a BIP-0039 key.
+    accessed: 2026-12-08
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 39, Mnemonic code for generating deterministic keys
+    url: https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0039.mediawiki
+    locator: Shortcomings, "No versioning scheme"
+    quote: This is now largely mitigated by use of descriptor wallets (BIP-0380) in addition to a seed
+      however.
+    accessed: 2026-12-08
+    supports: direct
+first_seen:
+  time: 2026-12-08T02:17:53Z
+  height: 979224
+last_verified:
+  time: 2026-12-08T02:17:53Z
+  height: 979224
+  run: 2026-12-08-daily-wallet-standards
+  method: quotes 2/2
+run: 2026-12-08-daily-wallet-standards
+related:
+  - wallet-standards.restore-needs-path
+  - wallet-standards.purpose-paths
+  - self-custody.descriptors
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-08T02:14:35Z
+  batch: 2026-12-08-evaluate-c11d27948f
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-08T02:17:53Z
+      height: 979224
+    run: 2026-12-08-daily-wallet-standards
+    change: created

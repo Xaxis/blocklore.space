@@ -1,0 +1,88 @@
+id: wallet-standards.bech32-structure
+statement: "BIP 173 defines a Bech32 string as at most 90 characters: a human-readable part, the
+  separator \"1\" (the last \"1\" in the string, if the human-readable part may contain one), and a
+  data part whose last six characters are a checksum carrying no information. Bitcoin Core's decoder
+  in src/bech32.cpp finds the separator by searching from the end of the string (as of commit
+  eae1f9b1)."
+kind: trace
+topics:
+  - wallet-standards
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 173, Base32 address format for native v0-16 witness outputs
+    url: https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0173.mediawiki
+    locator: Specification, Bech32
+    quote: "string is at most 90 characters long and consists of:"
+    accessed: 2026-12-08
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 173, Base32 address format for native v0-16 witness outputs
+    url: https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0173.mediawiki
+    locator: Specification, Bech32, the separator
+    quote: In case "1" is allowed inside the human-readable part, the last one in the string is the
+      separator
+    accessed: 2026-12-08
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 173, Base32 address format for native v0-16 witness outputs
+    url: https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0173.mediawiki
+    locator: Specification, Bech32, checksum
+    quote: The last six characters of the data part form a checksum and contain no information.
+    accessed: 2026-12-08
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/bech32.cpp, Decode
+    url: https://github.com/bitcoin/bitcoin/blob/eae1f9b168cb67fbf7c023e42efa944813ece25a/src/bech32.cpp
+    locator: Decode
+    quote: size_t pos = str.rfind(SEPARATOR);
+    accessed: 2026-12-08
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: eae1f9b168cb67fbf7c023e42efa944813ece25a
+    path: src/bech32.cpp
+    text: size_t pos = str.rfind(SEPARATOR);
+first_seen:
+  time: 2026-12-08T02:17:53Z
+  height: 979224
+last_verified:
+  time: 2026-12-08T02:17:53Z
+  height: 979224
+  run: 2026-12-08-daily-wallet-standards
+  method: quotes 4/4, code 1/1
+run: 2026-12-08-daily-wallet-standards
+related:
+  - segwit.bech32-error-detection
+  - segwit.native-address-prefix
+  - wallet-standards.bech32m-constant
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-08T02:14:35Z
+  batch: 2026-12-08-evaluate-c11d27948f
+  checks:
+    - every quote and check confirmed again (quotes 4/4, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-08T02:17:53Z
+      height: 979224
+    run: 2026-12-08-daily-wallet-standards
+    change: created
