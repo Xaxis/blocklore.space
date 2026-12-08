@@ -1,0 +1,74 @@
+id: wallet-standards.silent-payments-inputs
+statement: "BIP 352 limits which inputs count toward a silent payment's shared secret: sender and
+  receiver must derive it from inputs of four types, P2TR, P2WPKH, P2SH-P2WPKH and P2PKH. For each
+  Taproot output it spends, the sending wallet must have the private key for the Taproot output key,
+  unless the point H is used as the internal public key."
+kind: mechanism
+topics:
+  - wallet-standards
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 352, Silent Payments
+    url: https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0352.mediawiki
+    locator: Specification, Inputs For Shared Secret Derivation
+    quote: "the sender and receiver MUST use inputs from the following list when deriving the shared
+      secret:"
+    accessed: 2026-12-08
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 352, Silent Payments
+    url: https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0352.mediawiki
+    locator: Sender, Selecting inputs
+    quote: For each taproot output spent the sending wallet MUST have access to the private key
+      corresponding to the taproot output key
+    accessed: 2026-12-08
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 352, Silent Payments
+    url: https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0352.mediawiki
+    locator: Sender, Selecting inputs, the exception to the Taproot rule
+    quote: is used as the internal public key
+    accessed: 2026-12-08
+    supports: direct
+first_seen:
+  time: 2026-12-08T02:27:41Z
+  height: 979225
+last_verified:
+  time: 2026-12-08T02:27:41Z
+  height: 979225
+  run: 2026-12-08-daily-wallet-standards
+  method: quotes 3/3
+run: 2026-12-08-daily-wallet-standards
+related:
+  - wallet-standards.silent-payments
+  - wallet-standards.silent-payments-scanning
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-08T02:25:22Z
+  batch: 2026-12-08-evaluate-8cb9edc2d2
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-08-evaluate-ac248f20ee, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-08T02:27:41Z
+      height: 979225
+    run: 2026-12-08-daily-wallet-standards
+    change: created

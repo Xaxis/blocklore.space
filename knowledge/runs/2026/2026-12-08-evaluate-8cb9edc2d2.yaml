@@ -1,0 +1,21 @@
+id: 2026-12-08-evaluate-8cb9edc2d2
+kind: review
+started:
+  time: 2026-12-08T02:25:22Z
+  height: 979225
+finished:
+  time: 2026-12-08T02:27:41Z
+  height: 979225
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 3 waiting claim(s): 2 published, 1 rejected, 0 held."
+read: []
+published:
+  - wallet-standards.silent-payments-inputs
+  - wallet-standards.descriptor-wildcard
+revised: []
+rejected:
+  - statement: "(wallet-standards: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

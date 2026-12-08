@@ -68,6 +68,7 @@ sections:
       - wallet-standards.descriptor-bips
       - wallet-standards.descriptor-checksum
       - wallet-standards.key-origin
+      - wallet-standards.descriptor-wildcard
       - wallet-standards.tr-descriptor
       - self-custody.musig-descriptor
       - wallet-standards.miniscript
@@ -110,6 +111,7 @@ sections:
     claims:
       - wallet-standards.silent-payments
       - wallet-standards.silent-payments-address
+      - wallet-standards.silent-payments-inputs
       - wallet-standards.silent-payments-labels
       - wallet-standards.silent-payments-scanning
       - wallet-standards.sp-descriptor
