@@ -1,0 +1,26 @@
+id: 2026-12-08-evaluate-ac248f20ee
+kind: review
+started:
+  time: 2026-12-08T02:21:13Z
+  height: 979225
+finished:
+  time: 2026-12-08T02:25:19Z
+  height: 979225
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 7 published, 1 rejected, 0 held."
+read: []
+published:
+  - wallet-standards.silent-payments-address
+  - wallet-standards.sp-descriptor
+  - wallet-standards.silent-payments
+  - wallet-standards.webserver-receiver
+  - wallet-standards.psbt-v2-constructor
+  - wallet-standards.watch-only
+  - wallet-standards.silent-payments-labels
+revised: []
+rejected:
+  - statement: "(wallet-standards: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

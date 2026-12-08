@@ -1,0 +1,95 @@
+id: wallet-standards.psbt-v2-constructor
+statement: BIP 370 adds a Constructor role, present only in PSBT version 2, that adds inputs and
+  outputs after a Creator initializes the PSBT. Bits 0 and 1 of the PSBT_GLOBAL_TX_MODIFIABLE field
+  say whether inputs and outputs can still be added or removed; Bitcoin Core defines that field's
+  key type as 0x06 in src/psbt.h (as of commit eae1f9b1).
+kind: trace
+topics:
+  - wallet-standards
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 370, PSBT Version 2
+    url: https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0370.mediawiki
+    locator: Roles, Constructor
+    quote: Once a Creator initializes the PSBT, a constructor will add inputs and outputs.
+    accessed: 2026-12-08
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 370, PSBT Version 2
+    url: https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0370.mediawiki
+    locator: Roles, Constructor
+    quote: This Constructor is only present for PSBTv2.
+    accessed: 2026-12-08
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 370, PSBT Version 2
+    url: https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0370.mediawiki
+    locator: Specification, PSBT_GLOBAL_TX_MODIFIABLE
+    quote: Bit 0 is the Inputs Modifiable Flag, set to 1 to indicate whether inputs can be added or
+      removed.
+    accessed: 2026-12-08
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 370, PSBT Version 2
+    url: https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0370.mediawiki
+    locator: Specification, PSBT_GLOBAL_TX_MODIFIABLE
+    quote: Bit 1 is the Outputs Modifiable Flag, set to 1 to indicate whether outputs can be added or
+      removed.
+    accessed: 2026-12-08
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/psbt.h, global key types
+    url: https://github.com/bitcoin/bitcoin/blob/eae1f9b168cb67fbf7c023e42efa944813ece25a/src/psbt.h
+    locator: Global types, PSBT_GLOBAL_TX_MODIFIABLE
+    quote: inline constexpr uint8_t PSBT_GLOBAL_TX_MODIFIABLE = 0x06;
+    accessed: 2026-12-08
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: eae1f9b168cb67fbf7c023e42efa944813ece25a
+    path: src/psbt.h
+    text: inline constexpr uint8_t PSBT_GLOBAL_TX_MODIFIABLE = 0x06;
+first_seen:
+  time: 2026-12-08T02:25:19Z
+  height: 979225
+last_verified:
+  time: 2026-12-08T02:25:19Z
+  height: 979225
+  run: 2026-12-08-daily-wallet-standards
+  method: quotes 5/5, code 1/1
+run: 2026-12-08-daily-wallet-standards
+related:
+  - self-custody.psbt-v2
+  - self-custody.psbt
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-08T02:21:13Z
+  batch: 2026-12-08-evaluate-ac248f20ee
+  checks:
+    - every quote and check confirmed again (quotes 5/5, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-08T02:25:19Z
+      height: 979225
+    run: 2026-12-08-daily-wallet-standards
+    change: created

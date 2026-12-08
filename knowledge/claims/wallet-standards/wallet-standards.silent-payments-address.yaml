@@ -1,0 +1,62 @@
+id: wallet-standards.silent-payments-address
+statement: A BIP 352 silent payment address is a Bech32m encoding whose human-readable part is "sp"
+  on mainnet and "tsp" on test networks such as signet and testnet, and whose data part begins with
+  the character "q", which marks a silent payment address of version 0.
+kind: definition
+topics:
+  - wallet-standards
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 352, Silent Payments
+    url: https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0352.mediawiki
+    locator: Specification, Address encoding
+    quote: The human-readable part "sp" for mainnet, "tsp" for testnets (e.g.  signet, testnet)
+    accessed: 2026-12-08
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 352, Silent Payments
+    url: https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0352.mediawiki
+    locator: Specification, Address encoding, data-part values
+    quote: The character "q", to represent a silent payment address of version 0
+    accessed: 2026-12-08
+    supports: direct
+first_seen:
+  time: 2026-12-08T02:25:19Z
+  height: 979225
+last_verified:
+  time: 2026-12-08T02:25:19Z
+  height: 979225
+  run: 2026-12-08-daily-wallet-standards
+  method: quotes 2/2
+run: 2026-12-08-daily-wallet-standards
+related:
+  - wallet-standards.silent-payments
+  - wallet-standards.bech32m-constant
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-08T02:21:13Z
+  batch: 2026-12-08-evaluate-ac248f20ee
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-08T02:25:19Z
+      height: 979225
+    run: 2026-12-08-daily-wallet-standards
+    change: created

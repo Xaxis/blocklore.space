@@ -1,0 +1,87 @@
+id: wallet-standards.silent-payments
+statement: BIP 352 specifies silent payments, a protocol for static payment addresses without
+  on-chain linkability of payments. Bitcoin Optech describes them as payments that can be made to a
+  unique onchain address for every payment, even though the receiver provided the spender with a
+  reusable address. As of block 979,222, BIP 352's status is Complete.
+kind: definition
+topics:
+  - wallet-standards
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 352, Silent Payments
+    url: https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0352.mediawiki#abstract
+    locator: Abstract
+    quote: This document specifies a protocol for static payment addresses in Bitcoin without on-chain
+      linkability of payments
+    accessed: 2026-12-08
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech, Silent payments topic
+    url: https://bitcoinops.org/en/topics/silent-payments/
+    locator: Topic summary
+    quote: Silent payments are a type of payment that can be made to a unique onchain address for every
+      payment
+    accessed: 2026-12-08
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech, Silent payments topic
+    url: https://bitcoinops.org/en/topics/silent-payments/
+    locator: Topic summary
+    quote: even though the receiver provided the spender with a reusable (offchain) address.
+    accessed: 2026-12-08
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 17 May 2024
+    url: https://bitcoinops.org/en/newsletters/2024/05/17/#bips-1458
+    locator: Notable code and documentation changes, BIPs
+    quote: adds BIP352 which proposes silent payments, a protocol for reusable payment addresses
+    accessed: 2026-12-08
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 352
+    field: Status
+    expect: Complete
+first_seen:
+  time: 2026-12-08T02:25:19Z
+  height: 979225
+last_verified:
+  time: 2026-12-08T02:25:19Z
+  height: 979225
+  run: 2026-12-08-daily-wallet-standards
+  method: quotes 4/4, code 1/1
+run: 2026-12-08-daily-wallet-standards
+related:
+  - wallet-standards.silent-payments-scanning
+  - wallet-standards.silent-payments-core
+  - wallet-standards.silent-payments-address
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-08T02:21:13Z
+  batch: 2026-12-08-evaluate-ac248f20ee
+  checks:
+    - every quote and check confirmed again (quotes 4/4, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-08T02:25:19Z
+      height: 979225
+    run: 2026-12-08-daily-wallet-standards
+    change: created

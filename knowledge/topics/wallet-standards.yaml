@@ -40,6 +40,8 @@ sections:
       - self-custody.multisig
       - wallet-standards.multisig-descriptor
       - self-custody.descriptor-backup
+      - wallet-standards.watch-only
+      - wallet-standards.webserver-receiver
       - wallet-standards.xpub-plus-child-key
   - id: keys
     title: HD keys and seed phrases
@@ -84,6 +86,7 @@ sections:
       - wallet-standards.psbt-signer-rule
       - wallet-standards.psbt-combiner
       - self-custody.psbt-v2
+      - wallet-standards.psbt-v2-constructor
       - wallet-standards.psbt-taproot-fields
       - wallet-standards.core-psbt-flow
       - self-custody.untrusted-host
@@ -105,5 +108,9 @@ sections:
     title: Silent payments
     depth: researcher
     claims:
+      - wallet-standards.silent-payments
+      - wallet-standards.silent-payments-address
+      - wallet-standards.silent-payments-labels
       - wallet-standards.silent-payments-scanning
+      - wallet-standards.sp-descriptor
       - wallet-standards.silent-payments-core
