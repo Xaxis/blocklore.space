@@ -1,0 +1,96 @@
+id: 2026-12-08-daily-wallet-standards
+kind: daily
+started:
+  time: 2026-12-08T01:30:04Z
+  height: 979222
+finished:
+  time: 2026-12-08T01:44:25Z
+  height: 979224
+agent: Claude Code headless, research role and verifier role (opus)
+summary: "Wrote 25 candidate claims for wallet-standards, all from sources fetched today: BIPs 32,
+  39, 173, 174, 352, 370, 380 and 392 at bips commit 0eb2775b, Bitcoin Core files and release notes
+  at commit eae1f9b1, and Optech newsletters and topic pages. Six earlier drafts a verifier judged
+  fixable (watch-only, psbt-signer-rule, silent-payments, core-descriptor-spkm,
+  miniscript-core-history, one-backup) were redrafted so every part rests on a quoted passage, most
+  by narrowing them. New claims fill the thin Curious, User and Researcher depths and add the PSBT
+  roles, BIP 370's Constructor, descriptor ranges, Bech32 structure and silent payment details."
+read:
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0032.mediawiki
+    why: Motivation (reserve key pool, backups), audit and webserver use cases, key fingerprint
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0039.mediawiki
+    why: Abstract and motivation, plausible deniability, NFKD, wordlist design, Shortcomings section
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0173.mediawiki
+    why: Bech32 string structure, checked for wiki markup inside quotes
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0174.mediawiki
+    why: Updater, Signer and Combiner roles
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0370.mediawiki
+    why: Constructor role and PSBT_GLOBAL_TX_MODIFIABLE bits
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0380.mediawiki
+    why: Ranged key expressions (/* and /*h) and the index of script expression BIPs
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0352.mediawiki
+    why: Silent payments abstract, address encoding, eligible inputs, labels, status
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0392.mediawiki
+    why: sp() descriptor arguments and Draft status
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/eae1f9b168cb67fbf7c023e42efa944813ece25a/src/wallet/scriptpubkeyman.h
+    why: DescriptorScriptPubKeyMan declaration and keypool comment
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/eae1f9b168cb67fbf7c023e42efa944813ece25a/src/psbt.h
+    why: PSBT_GLOBAL_TX_MODIFIABLE constant
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/eae1f9b168cb67fbf7c023e42efa944813ece25a/src/pubkey.h
+    why: CExtPubKey fingerprint field
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/eae1f9b168cb67fbf7c023e42efa944813ece25a/src/bech32.cpp
+    why: separator search in Decode
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/eae1f9b168cb67fbf7c023e42efa944813ece25a/doc/release-notes/release-notes-0.21.0.md
+    why: descriptor wallets introduced as non-default
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/eae1f9b168cb67fbf7c023e42efa944813ece25a/doc/release-notes/release-notes-23.0.md
+    why: descriptor wallets made the default
+  - url: https://bitcoinops.org/en/topics/output-script-descriptors/
+    why: finding the newsletters for PRs
+  - url: https://bitcoinops.org/en/newsletters/2020/05/06/
+    why: Bitcoin Core
+  - url: https://bitcoinops.org/en/newsletters/2021/10/27/
+    why: Bitcoin Core
+  - url: https://bitcoinops.org/en/topics/miniscript/
+    why: finding the newsletters for Core's Miniscript PRs (its wording differs from the newsletters, so
+      the newsletters are cited)
+  - url: https://bitcoinops.org/en/newsletters/2022/07/20/
+    why: Bitcoin Core
+  - url: https://bitcoinops.org/en/newsletters/2023/02/22/
+    why: Bitcoin Core
+  - url: https://bitcoinops.org/en/newsletters/2023/10/18/
+    why: Bitcoin Core
+  - url: https://bitcoinops.org/en/topics/silent-payments/
+    why: silent payments definition and BIP history
+  - url: https://bitcoinops.org/en/newsletters/2024/05/17/
+    why: BIPs
+  - url: https://bitcoinops.org/en/newsletters/2026/03/13/
+    why: BIPs
+  - url: https://bitcoinops.org/en/topics/psbt/
+    why: background on PSBT v2; not cited
+published: []
+revised: []
+rejected:
+  - statement: A Bech32 string's human-readable part is "bc" on mainnet and "tb" on testnet.
+    reason: 'research: The BIP 173 line has <ref> tags between the words, so no clean quote exists;
+      segwit.native-address-prefix already covers "bc1".'
+  - statement: Decoders must reject mixed-case Bech32 strings.
+    reason: "research: Thin on its own next to existing Bech32 claims; left for a later run."
+  - statement: BIP 32 organizes an HD wallet as accounts, each with an internal and an external chain.
+    reason: "research: Largely restates wallet-standards.bip44-levels."
+  - statement: Each silent payment goes to a unique output even though the receiver publishes one
+      address (as BIP 352's own wording).
+    reason: "research: Carried by Optech's wording in wallet-standards.silent-payments instead; the BIP
+      abstract's continuation line was not verified for markup."
+  - statement: The earlier one-backup draft's developer-guide framing of loose-key wallets.
+    reason: "research: Replaced with BIP 32's own motivation, which states the reserve pool and backup
+      point directly."
+gated:
+  - topic: wallet-standards
+    count: 25
+    reasons:
+      - contested topic
+open:
+  - Whether Bitcoin Core's silent payments sending or receiving through RPC has merged since
+    Optech's 2 October 2026 report; a later Optech newsletter or the merged PR would settle it.
+  - Line anchors for the Core code citations; a line-numbered read of each file at eae1f9b1 would
+    let the URLs carry
+injections: []
