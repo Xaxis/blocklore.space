@@ -1,0 +1,67 @@
+id: covenants.ln-symmetry-explained
+statement: LN-Symmetry (also called eltoo) is a proposed way of enforcing Lightning channels in
+  which any later channel state can replace any earlier one. Bitcoin Optech says that, used without
+  a penalty mechanism, publishing an old channel state does no harm except the transaction fees it
+  costs.
+kind: definition
+topics:
+  - covenants
+  - lightning
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, Eltoo
+    url: https://bitcoinops.org/en/topics/eltoo/
+    locator: Topic definition, first sentence
+    quote: Eltoo (also called LN-Symmetry) is a proposed enforcement mechanism for LN that allows any
+      later channel state to replace any earlier channel state.
+    accessed: 2026-12-09
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, Eltoo
+    url: https://bitcoinops.org/en/topics/eltoo/
+    locator: Topic body, penalty mechanism
+    quote: no harm in publishing an old state, except that it costs transaction fees to publish.
+    accessed: 2026-12-09
+    supports: direct
+first_seen:
+  time: 2026-12-09T02:51:05Z
+  height: 979359
+last_verified:
+  time: 2026-12-09T02:51:05Z
+  height: 979359
+  run: 2026-12-09-daily-covenants
+  method: quotes 2/2
+run: 2026-12-09-daily-covenants
+related:
+  - lightning.old-state-danger
+  - covenants.csfs-proponents
+  - covenants.apo-proponents
+  - covenants.templatehash-bundle
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: covenants"
+  at: 2026-12-09T02:46:38Z
+  batch: 2026-12-09-evaluate-7d20a98685
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-09T02:51:05Z
+      height: 979359
+    run: 2026-12-09-daily-covenants
+    change: created

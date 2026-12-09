@@ -1,0 +1,67 @@
+id: covenants.argument-annex-concern
+statement: James O'Beirne, replying on 10 July 2025 to the OP_TEMPLATEHASH bundle proposal, argued
+  that rather than bundling a commitment to the annex with TEMPLATEHASH, it would seem more prudent
+  to defer treatment of the annex until it is decided what the annex is.
+kind: argument
+topics:
+  - covenants
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - James O'Beirne
+attributed_to:
+  - name: James O'Beirne
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAPfvXf+E0YDzqY_jsGVoc4KKh_Kgsp-p20wNAD05tv_rMNG2sA@mail.gmail.com/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: "bitcoindev, James O'Beirne, Re: A Taproot-native (re-)bindable transaction bundle proposal"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAPfvXf+E0YDzqY_jsGVoc4KKh_Kgsp-p20wNAD05tv_rMNG2sA@mail.gmail.com/
+    locator: Message body, on the annex
+    quote: Rather than bundling a commitment to the annex with TEMPLATEHASH, it would seem more prudent
+      to defer treatment of the annex until we've decided what it is.
+    published: 2025-07-10
+    accessed: 2026-12-09
+    supports: direct
+first_seen:
+  time: 2026-12-09T02:51:05Z
+  height: 979359
+last_verified:
+  time: 2026-12-09T02:51:05Z
+  height: 979359
+  run: 2026-12-09-daily-covenants
+  method: quotes 1/1
+run: 2026-12-09-daily-covenants
+related:
+  - covenants.argument-tapscript-only
+  - covenants.argument-templatehash-replacement
+  - covenants.templatehash-what-it-does
+  - covenants.argument-v0-value-transfer
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: covenants"
+    - contested status
+    - an argument
+    - names James O'Beirne
+  at: 2026-12-09T02:46:38Z
+  batch: 2026-12-09-evaluate-7d20a98685
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-09-evaluate-4b55f7c789, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-09T02:51:05Z
+      height: 979359
+    run: 2026-12-09-daily-covenants
+    change: created
