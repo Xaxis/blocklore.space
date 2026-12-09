@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { rejectedOnTopic, rejectedSection } from "../src/redraft.ts";
+import {
+  refusedOnTopic,
+  refusedSection,
+  rejectedOnTopic,
+  rejectedSection,
+} from "../src/redraft.ts";
 
 type Stage = {
   stage: "recheck" | "rules" | "verifier-a" | "verifier-b";
@@ -212,4 +217,52 @@ test("drafts rejected by rule and drafts judged fixable get a section each", () 
   const fixable = text.indexOf("a verifier judged fixable");
   assert.ok(rule >= 0 && fixable > rule, text);
   assert.ok(text.indexOf("taproot.rule") < fixable && text.indexOf("taproot.fixable") > fixable);
+});
+
+test("drafts the disclosure review refused reach the next run on their topic, in code's words", () => {
+  const line = (claim: string, at: string, note: string, topic = "p2p-network") => ({
+    decision: "refused",
+    at,
+    note,
+    claim,
+    topic,
+    statement: `The draft of ${claim}.`,
+  });
+  const closed = [
+    line(
+      "p2p-network.evict",
+      "2026-12-09T13:00:00Z",
+      "it cites only code, so nothing it cites can already describe what it states",
+    ),
+    // Newest of the same id wins.
+    line("p2p-network.stall", "2026-12-08T13:00:00Z", "opus: an inference the paper does not make"),
+    line(
+      "p2p-network.stall",
+      "2026-12-09T14:00:00Z",
+      "sonnet: what a page said, which must never reach research",
+    ),
+    line("p2p-network.taken", "2026-12-09T15:00:00Z", "it cites only code"),
+    line("script.other", "2026-12-09T15:00:00Z", "it cites only code", "script"),
+    {
+      decision: "cleared",
+      at: "2026-12-09T16:00:00Z",
+      note: "x",
+      claim: "p2p-network.clear",
+      topic: "p2p-network",
+      statement: "s",
+    },
+  ];
+  const r = refusedOnTopic(closed, "p2p-network", new Set(["p2p-network.taken"]));
+  assert.deepEqual(
+    r.map((x) => [x.id, x.why]),
+    [
+      ["p2p-network.stall", "review"],
+      ["p2p-network.evict", "code"],
+    ],
+  );
+  const text = refusedSection(r).join("\n");
+  assert.match(text, /## Drafts on this topic held as possible security findings/);
+  assert.match(text, /`p2p-network.evict`: The draft of p2p-network.evict. \(it cited only code\)/);
+  assert.doesNotMatch(text, /a page said|opus|sonnet/, "no verifier's words reach research");
+  assert.deepEqual(refusedSection([]), []);
 });

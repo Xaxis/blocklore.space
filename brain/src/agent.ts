@@ -34,7 +34,7 @@ import { controlStore, readSettings } from "./control.ts";
 import { AGENT_HOME, ROOT, VAR } from "./env.ts";
 
 /** The roles, each with its prompt in brain/prompts/<role>.md; framing reviews debate maps. */
-export type Role = "research" | "verifier" | "framing";
+export type Role = "research" | "verifier" | "framing" | "disclosure";
 
 export interface RoleLimits {
   model: string;

@@ -7,7 +7,8 @@ import { SentList, useBrain } from "./live";
 
 /**
  * The owner's private list of embargoed findings (SECURITY.md, T9): what was found, why the gate
- * held it, and where to report it. Release is off until the owner says the project has published.
+ * held it, and where to report it. None waits for the owner: the brain settles each by itself. The
+ * owner may still decide one first; release is off until the owner says the project has published.
  */
 export function Embargo({ items }: { items: EmbargoView[] }) {
   const router = useRouter();
@@ -30,6 +31,13 @@ export function Embargo({ items }: { items: EmbargoView[] }) {
 
   return (
     <>
+      <p className="small muted">
+        None of these waits for you. Each night two verifiers on different models check whether a
+        held research finding is already described in a source it cites that is not code: one both
+        clear goes to the evaluator like any claim, one either finds undescribed is refused and
+        never published. A lab run closes once a later run passes, or after 28 days. You may still
+        release or dismiss one first.
+      </p>
       <div className="panel block">
         <div className="panel-body" style={{ paddingTop: 0, paddingBottom: 0 }}>
           {items.map((i) => (

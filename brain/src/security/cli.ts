@@ -16,7 +16,7 @@
 //                                        gate and commit each release, and log how it went
 //   pnpm brain lab gate <record.json> [--no-publish] [--commit]   that one release's gate, under
 //                                        the tick lock (the lab in its own unit runs it)
-//   pnpm brain embargo [list | show <id> | release <id> | dismiss <id>]
+//   pnpm brain embargo [list | show <id> | release <id> | dismiss <id> | settle]
 //   pnpm brain advisories [--nvd N | --nvd all] [--commit] [--push]   every advisory matched to
 //                                         the threats, and the threat map's CVE ids against NVD
 import path from "node:path";
@@ -26,6 +26,7 @@ import { ROOT } from "../env.ts";
 import { commitAsOwner } from "../git.ts";
 import { recordStep, recordStops } from "../looplog.ts";
 import { advisoriesCommand, NVD_PER_RUN } from "./advisorylog.ts";
+import { settleNow } from "./disclosurereview.ts";
 import { type Decision, decide, listEmbargo, readItem } from "./embargo.ts";
 // Each kind registers how a release works when its module loads.
 import "./gate.ts";
@@ -137,6 +138,11 @@ async function embargoCommand(args: string[]): Promise<number> {
       console.log(`${i.id}  ${i.at}  ${i.kind.padEnd(8)}  ${i.title}\n    ${i.reasons.join("; ")}`);
     return 0;
   }
+  if (sub === "settle") {
+    const notes = settleNow(new Date().toISOString());
+    console.log(`RESULT: ${notes.length ? `${notes.length} closed` : "nothing to settle"}`);
+    return 0;
+  }
   if (!id) throw new Error(`usage: brain embargo ${sub} <id>`);
   if (sub === "show") {
     const item = readItem(id);
@@ -148,5 +154,5 @@ async function embargoCommand(args: string[]): Promise<number> {
     console.log((await settle(id, sub, new Date().toISOString())).note);
     return 0;
   }
-  throw new Error("usage: brain embargo [list | show <id> | release <id> | dismiss <id>]");
+  throw new Error("usage: brain embargo [list | show <id> | release <id> | dismiss <id> | settle]");
 }

@@ -1,11 +1,14 @@
 // The embargo (core/src/disclosure.ts; SECURITY.md, T9): findings that may be undisclosed
-// vulnerabilities, kept privately on the devbox for the owner and nowhere else. Nothing here is ever
-// written to knowledge/, counted in the review queue, put in a run log or sent to the public feed.
-// The admin shows the owner each item with the project's responsible-disclosure path; only the
-// owner releases or dismisses one.
+// vulnerabilities, kept privately on the devbox and nowhere else. Nothing here is ever written to
+// knowledge/, counted in the review queue, put in a run log or sent to the public feed. The admin
+// shows each item with the project's responsible-disclosure path. None waits for the owner: the
+// gate lifts its own holds, the disclosure review clears or refuses research candidates, and a
+// lab hold closes when a later run answers it or after LAB_HOLD_DAYS (disclosurereview.ts). The
+// owner may still release or dismiss one first.
 //
 //   var/embargo/<id>.json      one finding: what, why it was held, the detail, where to report it
-//   var/embargo/closed.jsonl   what the owner decided, and when
+//   var/embargo/closed.jsonl   how each was closed (the owner's decision, lifted, cleared,
+//                              refused or closed), when, and why
 import { createHash } from "node:crypto";
 import {
   appendFileSync,
@@ -185,6 +188,61 @@ export async function decide(id: string, decision: Decision, at: string): Promis
   return note;
 }
 
+/** How a hold is closed without the owner (disclosurereview.ts). */
+export type Settled = "cleared" | "refused" | "closed";
+
+/**
+ * Closes a hold decided without the owner: cleared (its candidate went on to the review queue),
+ * refused or closed (nothing was published).
+ */
+export function settle(item: EmbargoItem, decision: Settled, at: string, note: string): void {
+  const d = item.detail as {
+    candidate?: { id: string; statement: string; topics?: string[] };
+    pending?: { candidate: { id: string; statement: string; topics?: string[] } } | null;
+  } | null;
+  const c = d?.pending?.candidate ?? d?.candidate;
+  // A refused draft is research's own words; it is kept so the next run on its topic can draft it
+  // again from a write-up (redraft.ts), never shown anywhere public.
+  close(
+    item,
+    decision,
+    at,
+    note,
+    c && item.kind === "research"
+      ? { claim: c.id, topic: c.topics?.[0] ?? "", statement: c.statement }
+      : undefined,
+  );
+}
+
+/** One line of closed.jsonl as written. */
+export interface ClosedLine {
+  id: string;
+  kind: EmbargoItem["kind"];
+  title: string;
+  decision: Decision | "lifted" | Settled;
+  at: string;
+  note: string;
+  claim?: string;
+  topic?: string;
+  statement?: string;
+}
+
+/** Every hold closed so far, oldest first. */
+export function closedLines(): ClosedLine[] {
+  const f = path.join(EMBARGO_DIR, "closed.jsonl");
+  if (!existsSync(f)) return [];
+  return readFileSync(f, "utf8")
+    .split("\n")
+    .filter(Boolean)
+    .flatMap((l) => {
+      try {
+        return [JSON.parse(l) as ClosedLine];
+      } catch {
+        return [];
+      }
+    });
+}
+
 /**
  * Closes a hold the disclosure gate itself no longer makes (security/gate.ts, `liftHolds`). It is
  * recorded beside the owner's decisions, as the gate's.
@@ -193,11 +251,24 @@ export function lift(item: EmbargoItem, at: string, note: string): void {
   close(item, "lifted", at, note);
 }
 
-function close(item: EmbargoItem, decision: Decision | "lifted", at: string, note: string) {
-  appendFileSync(
-    path.join(EMBARGO_DIR, "closed.jsonl"),
-    `${JSON.stringify({ id: item.id, kind: item.kind, title: item.title, decision, at, note })}\n`,
-    { mode: 0o600 },
-  );
+function close(
+  item: EmbargoItem,
+  decision: Decision | "lifted" | Settled,
+  at: string,
+  note: string,
+  draft?: { claim: string; topic: string; statement: string },
+) {
+  const line: ClosedLine = {
+    id: item.id,
+    kind: item.kind,
+    title: item.title,
+    decision,
+    at,
+    note,
+    ...draft,
+  };
+  appendFileSync(path.join(EMBARGO_DIR, "closed.jsonl"), `${JSON.stringify(line)}\n`, {
+    mode: 0o600,
+  });
   rmSync(file(item.id));
 }

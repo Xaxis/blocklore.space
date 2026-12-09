@@ -9,6 +9,7 @@ export * from "./commands.ts";
 export * from "./debateview.ts";
 export * from "./digest.ts";
 export * from "./disclosure.ts";
+export * from "./disclosurereview.ts";
 export * from "./evaluate.ts";
 export * from "./framing.ts";
 export * from "./gaps.ts";

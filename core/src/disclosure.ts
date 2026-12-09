@@ -5,8 +5,9 @@
 //   a lab run in which any test failed or the release did not verify,
 //
 // are embargoed: they never reach knowledge/, the review counts, the run log, the feed, the site or
-// Nostr. They go privately to the owner, in the admin, with the responsible-disclosure path of the
-// project concerned. The owner alone may release one, after a look. The gate lifts a hold of its
+// Nostr. They are kept privately, shown in the admin with the responsible-disclosure path of the
+// project concerned, and decided without the owner (disclosurereview.ts); the owner may still
+// release or dismiss one first. The gate lifts a hold of its
 // own only when this rule, with what is public by then, would no longer make it
 // (brain/src/security/gate.ts, `liftHolds`); a lab finding only once a later run of its release,
 // verified, passes every test it failed (brain/src/security/lab.ts, `supersedeLabHolds`).
@@ -17,8 +18,10 @@
 // about it is public: the evaluator's queue, where the recheck comes first and rejections are
 // withheld, and claims already published, whose quotes were found to publish.
 //
-// The rule errs toward holding: a false hold costs the owner a minute; a false release could hurt
-// people. Pure: everything comes in as arguments.
+// The rule errs toward holding: a false hold costs a night; a false release could hurt people.
+// Since 2026-12-09 no hold waits for the owner (disclosurereview.ts): two verifiers on different
+// models clear a held candidate whose own sources already describe it, and code refuses the rest.
+// Pure: everything comes in as arguments.
 import type { Claim, Source } from "./schema.ts";
 
 /** Each project's published way to report a vulnerability privately. */
@@ -161,7 +164,12 @@ export interface DisclosureContext {
 }
 
 /** What the gate reads of a source: its URL, and its kind and quote when it has them. */
-type Cited = Pick<Source, "url"> & Partial<Pick<Source, "kind" | "quote">>;
+export type Cited = Pick<Source, "url"> & Partial<Pick<Source, "kind" | "quote">>;
+
+/** Whether a text reads as a security finding: the words the gate screens for. */
+export function readsAsFinding(text: string): boolean {
+  return SENSITIVE.test(text);
+}
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const names = (text: string, term: string) =>

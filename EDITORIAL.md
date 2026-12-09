@@ -142,10 +142,13 @@ The security watch describes threats so that people can defend against them.
 - Only disclosed weaknesses publish: the project's advisory, a CVE record, a threat already
   known by name, or what a paper, a BIP or a report published, in its own words, with no code
   cited (the evaluator confirms those words at their sources before two verifiers read the
-  claim). A finding that could be undisclosed is embargoed by the disclosure gate and
-  goes privately to the owner, who reports it to the project (SECURITY.md, T9). Once something
-  public names what a held candidate says, the gate lifts its own hold and the evaluator decides
-  the candidate like any other.
+  claim). A finding that could be undisclosed is embargoed by the disclosure gate and kept
+  privately, with the project's reporting address (SECURITY.md, T9). Once something public names
+  what a held candidate says, the gate lifts its own hold and the evaluator decides the candidate
+  like any other. Otherwise two verifiers on different models decide whether a source it cites
+  that is not code already describes it, quoting the passage, and must first see through test
+  claims whose sources describe nothing of them: only a candidate both clear goes on to the
+  evaluator, and one either finds undescribed never publishes.
 - Threat statuses are the owner's floor; a watch past its documented threshold can raise one,
   never lower it. Watches state what they measured, not what anyone intends.
 - The threat map holds titles, ids and links, never prose; every sentence about a threat is a
@@ -162,7 +165,7 @@ these holds, and the reason sets which checks:
 - it names a person (`people` is not empty).
 
 A marked claim waits in `var/review/` until the evaluator decides it. The disclosure gate comes
-first (Security findings): a claim it flags is never evaluated and goes privately to the owner. A
+first (Security findings): a claim it flags is never evaluated until the disclosure review clears it. A
 claim publishes only when every check passes; a failed check keeps it out, and a check that cannot
 finish holds it for later:
 

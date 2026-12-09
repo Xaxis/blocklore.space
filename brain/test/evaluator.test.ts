@@ -952,6 +952,10 @@ test("a session runs batch after batch until nothing is due, as one session, and
       return { code: a.code, out: `RESULT: ${a.message}` };
     },
     decisions: async () => undefined,
+    disclosure: async () => ({
+      decided: 2,
+      note: "disclosure review: 1 cleared, 1 refused, 0 held",
+    }),
     framing: async () => ({ decided: 1, note: "debate map ctv: framing accept" }),
   });
   assert.equal(r.code, 0, r.message);
@@ -959,9 +963,10 @@ test("a session runs batch after batch until nothing is due, as one session, and
   assert.equal(applies.length, 2, "one apply per batch");
   assert.deepEqual(
     locked.map((a) => a.slice(0, 2).join(" ")),
-    [`evaluate apply`, `evaluate apply`, "debates settle", "ship"],
-    "a decided map is settled under the lock after the batches, and shipping waits for both",
+    ["embargo settle", `evaluate apply`, `evaluate apply`, "debates settle", "ship"],
+    "held findings the review decided are settled first, so a cleared one joins this session's batches; a decided map is settled after the batches, and shipping waits for all",
   );
+  assert.match(r.message, /disclosure review: 1 cleared, 1 refused, 0 held/);
   assert.equal(v.seen.length, 4, "two verifiers a batch");
   assert.equal(readPending().length, 0, "the queue drained");
   assert.deepEqual(
@@ -999,6 +1004,7 @@ test("a session whose verifiers could not run reviews no debate map's framing", 
       return { code: a.code, out: `RESULT: ${a.message}` };
     },
     decisions: async () => undefined,
+    disclosure: async () => ({ decided: 0, note: "" }),
     framing: async () => {
       framing++;
       return { decided: 0, note: "" };

@@ -56,6 +56,7 @@ import { markTaken, queue } from "./queue.ts";
 import { recheck } from "./recheck.ts";
 import { markResearched, runReports } from "./reports.ts";
 import { agenda, researchRun } from "./research.ts";
+import { settleNow } from "./security/disclosurereview.ts";
 import { disclosureContext, liftHolds } from "./security/gate.ts";
 import { lab, supersedeLabHolds } from "./security/lab.ts";
 import { linkResearch } from "./security/threatlinks.ts";
@@ -289,14 +290,16 @@ function stepEvent(name: string, note: string, before: { n: number } | null) {
 }
 
 /**
- * Lifts the holds the gate no longer makes, against the store as it stands now, and closes the lab
- * runs a later run of the same release has answered.
+ * Lifts the holds the gate no longer makes, against the store as it stands now, closes the lab
+ * runs a later run of the same release has answered, and settles what the disclosure review and
+ * its rules decided, so no hold waits for the owner.
  */
 function liftStale(): void {
   const { store } = loadStore(KNOWLEDGE);
   const at = new Date().toISOString();
   liftHolds(disclosureContext(store), new Set(store.claims.map((c) => c.id)), at);
   supersedeLabHolds(at);
+  settleNow(at);
 }
 
 function steps(tick: Tick): Step[] {

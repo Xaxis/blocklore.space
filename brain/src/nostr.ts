@@ -48,7 +48,7 @@ import { feedEvent } from "./feed.ts";
 import { commitAsOwner } from "./git.ts";
 import { type Publisher, publisherFrom } from "./orangecheck.ts";
 import { type EmbargoItem, listEmbargo } from "./security/embargo.ts";
-import { disclosureContext, RELEASED } from "./security/gate.ts";
+import { disclosureContext, passedDisclosure } from "./security/gate.ts";
 
 export const NOSTR_DIR = process.env.BLOCKLORE_NOSTR_DIR || path.join(VAR, "nostr");
 const logFile = () => path.join(NOSTR_DIR, "published.json");
@@ -175,7 +175,7 @@ export function channelState(
   const screen = noteScreen({
     disclosure: disclosureContext(store),
     embargoed: embargoNeedles(opts.embargo ?? listEmbargo()),
-    released: (c) => c.review?.reasons.includes(RELEASED) ?? false,
+    released: (c) => passedDisclosure(c.review?.reasons ?? []),
   });
   // While it is off, the preview shows what turning it on now would send.
   const since = settings.post && settings.changed ? settings.changed : at;

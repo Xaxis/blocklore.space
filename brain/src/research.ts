@@ -17,8 +17,9 @@ import { evaluatorFiles, VERIFY_TASK } from "./evaluator.ts";
 import { heldBackSection } from "./heldback.ts";
 import { ownerNotes } from "./plan.ts";
 import { publish } from "./publish.ts";
-import { rejectedOnTopic, rejectedSection } from "./redraft.ts";
+import { refusedOnTopic, refusedSection, rejectedOnTopic, rejectedSection } from "./redraft.ts";
 import { passesChecks, ruleIssues } from "./rulecheck.ts";
+import { closedLines } from "./security/embargo.ts";
 import { loadRun, runDir } from "./staging.ts";
 import {
   claimYaml,
@@ -345,6 +346,9 @@ export async function researchRun(
     ...heldBackSection(heldBack(decisions)),
     ...rejectedSection(
       rejectedOnTopic(decisions, slug, new Set([...existing.map((c) => c.id), ...pendingIds])),
+    ),
+    ...refusedSection(
+      refusedOnTopic(closedLines(), slug, new Set([...existing.map((c) => c.id), ...pendingIds])),
     ),
     "## What already exists",
     "",

@@ -40,6 +40,7 @@ import {
 import { feedDone, feedNow } from "./feed.ts";
 import { type FramingDeps, framingDue, framingLines, reviewFraming } from "./framing.ts";
 import { underLock } from "./lock.ts";
+import { reviewDueHolds } from "./security/disclosurereview.ts";
 import { runMinutes } from "./session.ts";
 import { nowStamp } from "./store.ts";
 
@@ -81,6 +82,11 @@ export interface JobDeps {
   /** Runs a brain command under the tick lock (lock.ts's underLock). */
   lock: (args: string[]) => { code: number; out: string };
   decisions: () => Promise<string | undefined>;
+  /** Reviews the embargo's held findings due for it (security/disclosurereview.ts). */
+  disclosure: (
+    settings: Settings,
+    say: (text: string) => void,
+  ) => Promise<{ decided: number; note: string }>;
   /** Reviews the framing of the debate maps due for it (reviewDueMaps). */
   framing: (
     settings: Settings,
@@ -147,6 +153,14 @@ function jobDeps(): JobDeps {
       ),
     lock: underLock,
     decisions: () => publishDecisions(),
+    disclosure: (settings, say) =>
+      reviewDueHolds({
+        verify: (dir, task, model) => runRole("disclosure", dir, task, { model }),
+        models: verifierModels(settings),
+        published: () => loadStore(KNOWLEDGE).store.claims,
+        say,
+        nowMs: Date.now(),
+      }),
     framing: (settings, say) =>
       reviewDueMaps({
         settings,
@@ -193,6 +207,13 @@ export async function evaluateJob(
     "The evaluator is checking waiting claims: sources again, the rules, two verifiers",
   );
   try {
+    // Held findings first: one the review clears joins the queue this session's batches decide.
+    const disclosed = await j.disclosure(readSettings(), say);
+    if (disclosed.note) notes.push(disclosed.note);
+    if (disclosed.decided > 0) {
+      const s = j.lock(["embargo", "settle"]);
+      if (s.code !== 0) notes.push(`the embargo was not settled: ${last(s.out)}`);
+    }
     let longest = 0;
     for (;;) {
       const t0 = Date.now();

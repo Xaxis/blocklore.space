@@ -79,7 +79,9 @@ import {
   reviewCounts,
   updateClaim,
 } from "./publish.ts";
-import { disclosureContext, holdPending, RELEASED } from "./security/gate.ts";
+import { disclosureDue, disclosureLines } from "./security/disclosurereview.ts";
+import { listEmbargo } from "./security/embargo.ts";
+import { disclosureContext, holdPending, passedDisclosure } from "./security/gate.ts";
 import { type Candidate, loadRun, REASON_MAX, runDir, type Verdict } from "./staging.ts";
 import {
   claimYaml,
@@ -336,14 +338,14 @@ export interface EvaluatorDeps {
 /**
  * The disclosure gate (security/gate.ts) over the review queue, before anything is evaluated or
  * published: a claim that waited from before the gate, or that what counts as public now flags,
- * leaves the queue for the owner's embargo list. One the owner released stays. Here a claim in its
+ * leaves the queue for the embargo. One released or cleared stays. Here a claim in its
  * sources' own words passes: the recheck confirms every quote before a verifier reads it, and what
  * the evaluator rejects is withheld.
  */
 export function screenEmbargo(pending: Pending[], store: Store, at: string): Pending[] {
   const ctx = disclosureContext(store);
   return pending.filter((p) => {
-    if (p.reasons.includes(RELEASED)) return true;
+    if (passedDisclosure(p.reasons)) return true;
     const reasons = embargoReasons(p.candidate, ctx, { quotes: true });
     if (reasons.length === 0) return true;
     holdPending(p, reasons, at);
@@ -1178,6 +1180,7 @@ export function evaluatorWanted(s: Settings, files: EvaluatorFiles = evaluatorFi
   if (s.evaluator.decides !== "evaluator" || !modelReady()) return false;
   const lines = files.outcomes();
   if (dueItems(readPending(), lines, new Date()).length > 0) return true;
+  if (disclosureDue(listEmbargo(), disclosureLines(), Date.now()).length > 0) return true;
   if (framingDue(readWaitingDebates(), framingLines(), Date.now()).length === 0) return false;
   return batchPublishing(calibration(canaryResults(lines), s.evaluator), 0).allowed;
 }

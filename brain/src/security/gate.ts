@@ -15,11 +15,23 @@ import type { ChainSource } from "../chain.ts";
 import { checkClaim } from "../check.ts";
 import type { Candidate, RunNotes, Verdict } from "../staging.ts";
 import { type Pending, readPending, removePending, writePending } from "../store.ts";
-import { hold, lift, listEmbargo, onRelease } from "./embargo.ts";
+import { type EmbargoItem, hold, lift, listEmbargo, onRelease } from "./embargo.ts";
 import { namedInRun, recordLinks, takeLinks } from "./threatlinks.ts";
 
 /** The reason a released finding waits for review with; the gate lets such a claim through. */
 export const RELEASED = "held by the disclosure gate, released by the owner";
+
+/**
+ * The reason a finding the disclosure review cleared waits for review with: both verifiers found it
+ * described in a source it cites that is not code (disclosurereview.ts). The gate lets it through
+ * as it does a release.
+ */
+export const CLEARED = "held by the disclosure gate, cleared by the disclosure review";
+
+/** Whether a waiting claim's disclosure hold was released by the owner or cleared by the review. */
+export function passedDisclosure(reasons: readonly string[]): boolean {
+  return reasons.includes(RELEASED) || reasons.includes(CLEARED);
+}
 
 /**
  * The reason a claim waits for review with once the gate lifted its own hold (`liftHolds`). Unlike
@@ -156,6 +168,22 @@ export function publicNotes(
     skipped,
     open: notes?.open ?? [],
   };
+}
+
+/**
+ * Queues a held candidate the disclosure review cleared, as a release does: the evaluator still
+ * rechecks it and two verifiers judge it. Null when its run's verifier or checks did not pass it.
+ */
+export function queueCleared(item: EmbargoItem): string | null {
+  const d = item.detail as { pending: Pending | null; links?: NamedLink[] } | null;
+  if (!d?.pending) return null;
+  const p = d.pending;
+  writePending({
+    ...p,
+    reasons: [...p.reasons.filter((r) => r !== RELEASED && r !== CLEARED && r !== LIFTED), CLEARED],
+  });
+  recordLinks(heldLinks(p, d.links));
+  return `queued ${p.candidate.id} for review`;
 }
 
 /** Releasing a research finding queues it for the owner's ordinary review, never straight out. */

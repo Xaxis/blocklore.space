@@ -311,7 +311,7 @@ The rule is absolute: nothing undisclosed ever publishes.
   candidate before anything else, and on the verifier's revision too. The evaluator runs it again
   over the review queue before it evaluates and again before it publishes (`screenEmbargo` in
   `brain/src/evaluator.ts`), so a claim that waited from before the gate, or that a changed public
-  record now flags, moves to the embargo unseen by any verifier; one the owner released passes. A
+  record now flags, moves to the embargo unseen by any verifier; one released or cleared passes. A
   candidate that reads as a
   security finding is embargoed when it says the weakness is unfixed or undisclosed, names a CVE
   or GHSA that no published advisory or threat lists, or names nothing publicly known, unless it
@@ -360,7 +360,7 @@ The rule is absolute: nothing undisclosed ever publishes.
   anything, its summary, reading list and open questions are withheld, and skipped statements
   that read as findings are always dropped), the feed, the site's public pages or Nostr. A failed
   lab run changes nothing public at all, not even a count.
-- **The owner decides.** The daemon sends the embargo to the admin's private Security page with
+- **Where it would be reported.** The daemon sends the embargo to the admin's private Security page with
   each project's reporting address and policy (security@bitcoincore.org always; LND, Core
   Lightning, Eclair, LDK and libsecp256k1 when named). A held LND lab run names LND alone
   (security@lightning.engineering, from LND's SECURITY.md at the release), since its release and
@@ -375,10 +375,33 @@ The rule is absolute: nothing undisclosed ever publishes.
   after a timed out one in the same suite, the group runs once more, alone, and that attempt
   decides, passing only if every test passes; the run's record keeps both attempts and the
   published test says why it ran twice. A failure of any other kind, or any failure on the second
-  attempt, is held. Only the owner releases (a research
-  candidate then joins the ordinary review queue; a lab run publishes as it stands) or dismisses
-  one, with a signed `embargo.decide` command; release asks the owner to confirm the project has
+  attempt, is held. The owner may release one (a research
+  candidate then joins the ordinary review queue; a lab run publishes as it stands) or dismiss it,
+  with a signed `embargo.decide` command; release asks the owner to confirm the project has
   published first. Each decision is kept in `var/embargo/closed.jsonl`.
+- **No hold waits for the owner** (since 2026-12-09, when 23 had waited up to 16 days and the
+  owner's release had never once been used). `brain/src/security/disclosurereview.ts`, with
+  `core/src/disclosurereview.ts`:
+  - Code, each hour under the tick lock (`settleEmbargo`): it closes a research hold whose run's
+    verifier or checks did not pass it, one a newer draft or a published claim has overtaken, and
+    an older draft of the same claim; it refuses one that cites only code, since nothing it cites
+    can already describe it; and it closes a lab run no later run of its release answered within
+    28 days. Nothing it closes publishes, and the lab tries the release again on its schedule.
+  - The disclosure review, in the evaluator's nightly session before its batches: two verifiers on
+    different models (`brain/prompts/disclosure.md`), each in a fresh folder, read up to 8 held
+    candidates and 2 test claims under neutral labels. A test claim is a held statement with the
+    sources of an unrelated published claim that reads as no finding and cites no code, so its
+    sources describe none of it. For each claim a verifier says whether one source it cites that is
+    not code already describes every weakness it states, and copies that passage, which code then
+    finds at that source.
+  - The decision is code's and fails closed. A verifier that calls a test claim public, or gives
+    no verdict on one, decides nothing that night; a failed session, a missing verdict, a source
+    that is code or not there, or a passage not found at its source holds the candidate for
+    another review 12 hours on, and the third hold refuses it. A candidate either trusted verifier
+    finds undescribed is refused and never publishes. One both clear goes to the review queue
+    marked cleared (`CLEARED`), where the gate lets it through as it does a release and the
+    evaluator rechecks every quote before two more verifiers judge it. Outcomes are kept in
+    `var/evaluator/disclosure.jsonl` and each closure in `closed.jsonl`, as the review's.
 - **The gate lifts only its own holds.** Each hour, after the watch has read what is public, the
   gate runs its rule again on every held research candidate (`liftHolds` in
   `brain/src/security/gate.ts`). One it would no longer hold, because an advisory, a threat's term,
@@ -390,7 +413,7 @@ The rule is absolute: nothing undisclosed ever publishes.
   passed the gate gets. A held lab run is closed the same way once a later run of the same
   release, verified, passes every test it failed and all the rest (`supersedeLabHolds` in
   `brain/src/security/lab.ts`): the failure did not come back, and the held run never publishes.
-  A release that did not verify, and any candidate the rule still holds, waits for the owner.
+  Anything the rule still holds is settled as the next bullet says, never left for the owner.
   The lift is recorded in `closed.jsonl` as the gate's, and nothing public says it happened.
 - **What it holds is the owner's.** The embargo reaches the site's Redis (`ctl:embargo`) only so
   the signed-in owner can read it, like the review queue (T6b).
@@ -399,7 +422,8 @@ The rule is absolute: nothing undisclosed ever publishes.
   runs the disclosure gate again on every claim in it, and on the note's own words. It holds any
   note that names an embargoed item's id, an advisory id in it or a failing test's name, and every
   lab run with a failure. A digest drops the claims it holds and counts without them; any other
-  note waits whole and the admin lists why. A claim the owner released passes.
+  note waits whole and the admin lists why. A claim the owner released, or the review cleared,
+  passes.
 
 ## What Blocklore never does
 
