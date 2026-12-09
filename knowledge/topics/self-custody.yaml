@@ -39,6 +39,8 @@ sections:
     claims:
       - self-custody.passphrase
       - self-custody.passphrase-tradeoff
+      - wallet-standards.passphrase-deniability
+      - cryptography.milk-sad-cve-2023-39910
       - self-custody.weak-randomness-recovery
   - id: signers-and-multisig
     title: Hardware signers and multisig
@@ -65,19 +67,27 @@ sections:
     depth: builder
     claims:
       - self-custody.bip32-tree
+      - wallet-standards.bip32-master-key
+      - wallet-standards.hardened-derivation
+      - wallet-standards.xpub-plus-child-key
       - self-custody.bip39-seed-derivation
   - id: descriptors
     title: Descriptors
     depth: builder
     claims:
       - self-custody.descriptors
+      - wallet-standards.descriptor-checksum
       - self-custody.decaying-multisig-example
+      - wallet-standards.descriptor-wallet-history
+      - wallet-standards.core-legacy-removed
   - id: psbt
     title: Signing with PSBTs
     depth: builder
     claims:
       - self-custody.psbt
       - self-custody.psbt-v2
+      - wallet-standards.psbt-signer-rule
+      - wallet-standards.core-psbt-flow
       - self-custody.fee-overpayment
       - self-custody.fee-overpayment-taproot
   - id: open-questions
@@ -86,3 +96,5 @@ sections:
     claims:
       - self-custody.musig-descriptor
       - self-custody.codex32
+      - cryptography.key-exfiltration-dark-skippy
+      - cryptography.optech-exfiltration-defenses

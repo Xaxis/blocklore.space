@@ -1,0 +1,44 @@
+id: 2026-12-09-daily-self-custody
+kind: daily
+started:
+  time: 2026-12-09T00:00:09Z
+  height: 979348
+finished:
+  time: 2026-12-09T00:20:13Z
+  height: 979350
+agent: Claude Code headless, research role and verifier role (opus)
+summary: The notes of this run are withheld while the owner reviews part of it.
+read: []
+published: []
+revised: []
+rejected:
+  - statement: A BIP 174 signer can detect change outputs from BIP 32 derivation paths and global xpubs,
+      to omit them from display.
+    reason: "research: Only one publisher found; the 2019 bitcoin-dev xpub thread could not be fetched
+      (archive returned 403), and the safety topic needs two independent publishers."
+  - statement: BIP 32 hardened account derivation keeps a leaked account key from compromising the
+      master or other accounts.
+    reason: "research: Restates wallet-standards.hardened-derivation and
+      wallet-standards.xpub-plus-child-key closely; linked them in the layout instead."
+  - statement: Know Your Customer data collected by exchanges can expose holders to wrench attacks.
+    reason: "research: The AFT 2024 study supports it, but I found no second independent publisher
+      stating it directly in this run."
+  - statement: About 25% of wrench attacks in the AFT 2024 news dataset occurred during in-person
+      peer-to-peer trades.
+    reason: "research: Single publisher only."
+  - statement: Reported wrench attacks rose to a record of about 60 to 70 in 2025.
+    reason: "research: Only media reports of the counts (The Block, Tom's Hardware); the TRM Labs data
+      and the index's own yearly totals were not fetched in this run."
+  - statement: Bitcoin Core made descriptor wallets the default in 23.0; Milk Sad's Mersenne Twister
+      seeding; descriptor checksums.
+    reason: "research: Already published as wallet-standards.descriptor-wallet-history,
+      cryptography.milk-sad-cve-2023-39910 and wallet-standards.descriptor-checksum; linked in the
+      layout."
+gated:
+  - topic: self-custody
+    count: 14
+    reasons:
+      - safety topic
+      - a security subject in its sources' own words
+open: []
+injections: []
