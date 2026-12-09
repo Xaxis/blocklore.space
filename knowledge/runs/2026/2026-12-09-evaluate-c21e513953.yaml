@@ -1,0 +1,32 @@
+id: 2026-12-09-evaluate-c21e513953
+kind: review
+started:
+  time: 2026-12-09T00:59:40Z
+  height: 979352
+finished:
+  time: 2026-12-09T01:06:24Z
+  height: 979353
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 1 published, 7 rejected, 0 held."
+read: []
+published:
+  - self-custody.threshold-signatures
+revised: []
+rejected:
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise
+gated: []
+open: []
+injections: []
