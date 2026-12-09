@@ -303,7 +303,7 @@ export function RunsTable({ runs }: { runs: DaemonState["runs"] }) {
               <td>{r.topic}</td>
               <td>
                 <span
-                  className={`badge ${r.status === "done" ? "badge-ok" : r.status === "running" ? "badge-accent" : r.status === "failed" ? "badge-bad" : ""}`}
+                  className={`badge ${r.status === "done" ? "badge-ok" : r.status === "running" ? "badge-accent" : r.status === "failed" ? "badge-bad" : r.status === "limited" ? "badge-info" : ""}`}
                 >
                   {r.status}
                 </span>

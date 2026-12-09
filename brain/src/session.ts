@@ -5,12 +5,13 @@
 //   pnpm brain session [--topic <slug>] [--focus "..."]
 //
 // Exit 0 when the session ran, 1 when it failed, 3 when there was nothing to research (every
-// agenda topic waits for review); the daemon backs off an hour on 3.
+// agenda topic waits for review), 4 when the subscription's usage limit stopped it; the daemon backs
+// off an hour on 3, and until the reset on 4 (the agent saved it), counting 4 as no session.
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import type { RunSummary } from "@blocklore/core/control";
 import { parse } from "yaml";
-import { usageLedger } from "./agent.ts";
+import { UsageLimited, usageLedger } from "./agent.ts";
 import { controlStore, readSettings } from "./control.ts";
 import { ROOT } from "./env.ts";
 import { feedDone, feedEvent, feedNow, publicTopic } from "./feed.ts";
@@ -29,6 +30,7 @@ import { markResearched, type ReportTarget } from "./reports.ts";
 import { agenda, researchRun } from "./research.ts";
 
 export const NOTHING_TO_RESEARCH = 3;
+export const USAGE_LIMITED = 4;
 
 /** The ids of the claims a published run log says it published or revised. */
 export function publishedIds(runId: string): string[] {
@@ -223,9 +225,18 @@ export async function session(opts: { topic: string | null; focus?: string }): P
     const msg = e instanceof Error ? e.message : String(e);
     const cur = control.current();
     if (!runId && cur && cur.started >= started) runId = cur.run;
-    if (runId) control.addSession(summary("failed", msg));
+    // The limit is a wait, not a failure: no question counts as taken, no report as researched,
+    // and the session is not one of the day's.
+    const limited = e instanceof UsageLimited;
+    if (runId) control.addSession(summary(limited ? "limited" : "failed", msg));
+    if (limited)
+      feedEvent({
+        kind: "research",
+        text: `Paused the session ${about}: the subscription's usage limit was reached, and research resumes once it resets`,
+        topic,
+      });
     feedDone();
     console.log(`RESULT: ${runId || slug}: ${msg}`);
-    return 1;
+    return limited ? USAGE_LIMITED : 1;
   }
 }

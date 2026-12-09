@@ -12,7 +12,14 @@ import {
   signCommand,
 } from "@blocklore/core/control";
 import { parse as parseYaml } from "yaml";
-import { condense, limitsFor, parseResult, roleCredential, usageLimit } from "../src/agent.ts";
+import {
+  condense,
+  limitsFor,
+  parseResult,
+  roleCredential,
+  UsageLimited,
+  usageLimit,
+} from "../src/agent.ts";
 import { controlStore } from "../src/control.ts";
 import {
   afterJob,
@@ -20,6 +27,7 @@ import {
   dispatch,
   jobMessage,
   researchDecision,
+  sessionsOn,
   shouldReload,
   slotFor,
 } from "../src/daemon.ts";
@@ -355,6 +363,66 @@ test("a session stopped by the plan's usage limit backs model work off until the
   assert.equal(plain?.until, new Date(NOW.getTime() + 3_600_000).toISOString());
   assert.equal(usageLimit(ended("the verifier wrote no verdicts"), NOW), null);
   assert.equal(usageLimit({ ...ended("usage limit reached"), ok: true }, NOW), null);
+});
+
+test("the CLI's weekly limit, in its own fields, backs off until the reset it gave", () => {
+  // The lines the CLI wrote on 2026-12-03, trimmed to what matters: its words name no "usage
+  // limit", so only its fields say what stopped the session, and only they give the reset.
+  const words = "You've hit your weekly limit · resets 12am (America/Juneau)";
+  const stream = [
+    { type: "system", subtype: "init" },
+    {
+      type: "rate_limit_event",
+      rate_limit_info: { status: "rejected", resetsAt: 1796288400, rateLimitType: "seven_day" },
+    },
+    { type: "assistant", message: { content: [{ type: "text", text: words }] } },
+    {
+      type: "result",
+      subtype: "success",
+      is_error: true,
+      num_turns: 1,
+      api_error_status: 429,
+      api_error_type: "rate_limit_error",
+      api_error: "usage_limit_reached",
+      result: words,
+    },
+  ]
+    .map((l) => JSON.stringify(l))
+    .join("\n");
+  const r = parseResult(stream);
+  assert.equal(r.ok, false);
+  assert.deepEqual(r.limit, { resetsAt: 1796288400 });
+  const at = new Date("2026-12-03T00:31:30Z");
+  assert.deepEqual(usageLimit(r, at), {
+    until: "2026-12-03T09:00:00.000Z",
+    why: words,
+  });
+  // Its words alone, without the fields, still read as the limit, an hour off.
+  const bare = { ok: false, result: words, turns: 1, denials: 0, subtype: "success" };
+  assert.equal(usageLimit(bare, at)?.until, "2026-12-03T01:31:30.000Z");
+  // A rate limit event that was allowed is not a stop.
+  const allowed = stream.replace('"rejected"', '"allowed"').replace("usage_limit_reached", "x");
+  assert.equal(parseResult(allowed).limit, undefined);
+  // The error names the reset, and is what the session records as a wait.
+  assert.match(
+    new UsageLimited("2026-12-03T09:00:00.000Z", words).message,
+    /waits until 2026-12-03T09/,
+  );
+});
+
+test("a session the usage limit stopped is not one of the day's", () => {
+  const day = "2026-12-02";
+  const s = (status: "done" | "failed" | "limited", started = `${day}T01:00:00Z`) => ({
+    started,
+    status,
+  });
+  assert.equal(
+    sessionsOn(
+      [s("done"), s("failed"), s("limited"), s("limited"), s("done", "2026-12-01T23:00:00Z")],
+      day,
+    ),
+    2,
+  );
 });
 
 test("saved settings from before the subscription switch keep the owner's choices", () => {

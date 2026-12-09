@@ -69,14 +69,16 @@ export function roleCredential(
 
 /**
  * When a session ended because the subscription's usage limit was reached, until when model work
- * should wait: the reset time when the CLI gave one as epoch seconds, otherwise an hour, after
- * which the brain tries again. Null for any other ending.
+ * should wait: the reset time the CLI gave (its own field, or epoch seconds in the text), otherwise
+ * an hour, after which the brain tries again. Null for any other ending. The CLI's fields decide
+ * first; its words ("You've hit your weekly limit", "usage limit reached") only when it gave none.
  */
 export function usageLimit(r: RunResult, now: Date): { until: string; why: string } | null {
   if (r.ok) return null;
   const text = r.result;
-  if (!/usage limit|limit reached|hit your limit|rate.?limit/i.test(text)) return null;
-  const epoch = /\|(\d{10})\b/.exec(text)?.[1];
+  if (!r.limit && !/usage limit|limit reached|hit your (\w+ )?limit|rate.?limit/i.test(text))
+    return null;
+  const epoch = r.limit?.resetsAt ?? /\|(\d{10})\b/.exec(text)?.[1];
   const at = epoch ? Number(epoch) * 1000 : Number.NaN;
   const until =
     Number.isFinite(at) && at > now.getTime() && at - now.getTime() < 8 * 86_400_000
@@ -109,6 +111,21 @@ export interface RunResult {
   turns: number;
   denials: number;
   subtype: string;
+  /**
+   * Set when the CLI said the subscription's usage limit refused the session: its own fields
+   * (`api_error: "usage_limit_reached"`, or a rate limit event `rejected`), with the reset it gave
+   * in epoch seconds when it gave one.
+   */
+  limit?: { resetsAt: number | null };
+}
+
+/** The usage limit stopped a session: model work waits until `until`, research resumes then. */
+export class UsageLimited extends Error {
+  readonly until: string;
+  constructor(until: string, why: string) {
+    super(`the subscription's usage limit: model work waits until ${until} (${why})`);
+    this.until = until;
+  }
 }
 
 /** Copies the shared rules into a run folder so a confined role can read them. */
@@ -205,6 +222,7 @@ export function condense(line: string, run: string, role: string, at: string): L
 
 /** The run's outcome, from the stream's final result line. */
 export function parseResult(stream: string): RunResult {
+  type LimitInfo = { status?: string; resetsAt?: number };
   type ResultLine = {
     type?: string;
     result?: string;
@@ -212,17 +230,27 @@ export function parseResult(stream: string): RunResult {
     permission_denials?: unknown[];
     subtype?: string;
     is_error?: boolean;
+    api_error?: string;
+    api_error_params?: { rate_limit_info?: LimitInfo };
+    rate_limit_info?: LimitInfo;
   };
   let last: ResultLine | undefined;
+  let rejected: LimitInfo | undefined;
   for (const l of stream.split("\n")) {
     if (!l.trim()) continue;
     try {
       const m = JSON.parse(l) as ResultLine;
       if (m.type === "result") last = m;
+      if (m.type === "rate_limit_event" && m.rate_limit_info?.status === "rejected")
+        rejected = m.rate_limit_info;
     } catch {
       // not a JSON line (stderr, or a truncated tail)
     }
   }
+  const info = last?.api_error_params?.rate_limit_info ?? rejected;
+  const limited =
+    last?.is_error === true && (last.api_error === "usage_limit_reached" || !!rejected);
+  const resetsAt = typeof info?.resetsAt === "number" ? info.resetsAt : null;
   const parsed: ResultLine = last ?? {
     result: stream.slice(-2000),
     is_error: true,
@@ -234,6 +262,7 @@ export function parseResult(stream: string): RunResult {
     turns: parsed.num_turns ?? 0,
     denials: parsed.permission_denials?.length ?? 0,
     subtype: parsed.subtype ?? "unknown",
+    ...(limited ? { limit: { resetsAt } } : {}),
   };
 }
 
@@ -327,7 +356,7 @@ export async function runRole(
   const control = controlStore();
   const mem = control.memory();
   if (mem.backoffUntil && Date.parse(mem.backoffUntil) > Date.now() && mem.limited)
-    throw new Error(`the subscription's usage limit: model work waits until ${mem.backoffUntil}`);
+    throw new UsageLimited(mem.backoffUntil, mem.backoffWhy ?? "the subscription's usage limit");
   const credential = roleCredential();
 
   const prompt = readFileSync(path.join(ROOT, "brain", "prompts", `${role}.md`), "utf8");
@@ -357,12 +386,16 @@ export async function runRole(
     `${JSON.stringify({ day: new Date().toISOString().slice(0, 10), role, dir: path.relative(ROOT, dir), turns: r.turns, minutes: Math.round((Date.now() - started) / 60000), subtype: r.subtype })}\n`,
   );
   const limit = usageLimit(r, new Date());
-  if (limit)
+  if (limit) {
     control.saveMemory({
       ...control.memory(),
       backoffUntil: limit.until,
       backoffWhy: `the subscription's usage limit was reached (${limit.why}); research resumes after it resets`,
       limited: true,
     });
+    // Nothing the session did can be trusted to be whole, and nothing after it can run: the
+    // caller records a wait, not a failure.
+    throw new UsageLimited(limit.until, limit.why);
+  }
   return r;
 }

@@ -7,7 +7,7 @@ import { byNearness, type Claim, heldBack, namesPhrase, threatPhrases } from "@b
 import { loadStore } from "@blocklore/core/node";
 import { parse } from "yaml";
 import { z } from "zod";
-import { prepareContext, runRole } from "./agent.ts";
+import { prepareContext, runRole, UsageLimited } from "./agent.ts";
 import { type ChainSource, chainSource } from "./chain.ts";
 import { type ClaimReport, checkClaim, formatReport } from "./check.ts";
 import { type Current, controlStore, readSettings } from "./control.ts";
@@ -444,7 +444,8 @@ export async function researchRun(
     phase(code === 0 ? "done" : "failed", code === 0 ? "published" : `publish exited ${code}`);
     return { code, runId, passing };
   } catch (e) {
-    phase("failed", `failed: ${e instanceof Error ? e.message : String(e)}`);
+    if (e instanceof UsageLimited) phase("stopped", `paused: ${e.message}`);
+    else phase("failed", `failed: ${e instanceof Error ? e.message : String(e)}`);
     throw e;
   }
 }

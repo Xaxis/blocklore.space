@@ -479,7 +479,8 @@ export const RunSummary = z.object({
   topic: z.string(),
   started: iso,
   finished: iso.nullable(),
-  status: z.enum(["running", "done", "failed", "stopped"]),
+  /** limited: the subscription's usage limit stopped it before it could finish; not one of the day's. */
+  status: z.enum(["running", "done", "failed", "stopped", "limited"]),
   /** Wall-clock minutes the run's model sessions took on the subscription. */
   minutes: z.number(),
   published: z.number(),

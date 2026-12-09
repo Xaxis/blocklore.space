@@ -29,6 +29,7 @@ import {
   LIVE_KEEP,
   type LoopReviewView,
   type ReviewItem,
+  type RunSummary,
   type Settings,
   SyncRequest,
   SyncResponse,
@@ -60,7 +61,7 @@ import { choose } from "./review.ts";
 import { advisoryStamp, advisoryView } from "./security/advisorymap.ts";
 import { embargoView, listEmbargo } from "./security/embargo.ts";
 import { threatsStamp, threatView } from "./security/threatlinks.ts";
-import { NOTHING_TO_RESEARCH } from "./session.ts";
+import { NOTHING_TO_RESEARCH, USAGE_LIMITED } from "./session.ts";
 import {
   agendaStatus,
   nextTimer,
@@ -154,6 +155,17 @@ export function slotFor(i: {
   if (!i.evaluatorDue) return "research";
   if (i.researchNext === null) return "evaluate";
   return i.lastKind === "evaluate" ? "research" : "evaluate";
+}
+
+/**
+ * The sessions that count against the day's allowance: those started that day, except one the usage
+ * limit stopped, which never ran.
+ */
+export function sessionsOn(
+  sessions: readonly Pick<RunSummary, "started" | "status">[],
+  day: string,
+): number {
+  return sessions.filter((s) => s.started.slice(0, 10) === day && s.status !== "limited").length;
 }
 
 /** The subscription as the admin shows it: the token, and a usage limit still in force. */
@@ -569,6 +581,8 @@ export async function daemon(opts: { cycles?: number } = {}): Promise<number> {
       }
       if (job.type === "research.start") {
         const mem = control.memory();
+        // The agent saved the backoff until the reset; the session it stopped is not a failure.
+        if (code === USAGE_LIMITED) ok = true;
         if (code === NOTHING_TO_RESEARCH) {
           ok = true;
           control.saveMemory({
@@ -645,7 +659,7 @@ export async function daemon(opts: { cycles?: number } = {}): Promise<number> {
         .filter((x): x is string => !!x)
         .sort()
         .pop() ?? null;
-    const runsToday = sessions.filter((s) => s.started.slice(0, 10) === today).length;
+    const runsToday = sessionsOn(sessions, today);
     const memory = control.memory();
     const d = researchDecision({
       settings,

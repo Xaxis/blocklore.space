@@ -163,7 +163,8 @@ wrote into the review queue failed every sync of the old daemon until it was res
   session at the chosen UTC hour; `continuous` runs sessions back to back with a rest between,
   up to a number a day. Every session runs on the owner's Claude subscription; none starts
   until the devbox has its token, and when the plan's usage limit is reached, research waits for
-  the reset.
+  the reset. A session the limit stopped is listed as `limited`, not failed: it takes no reader
+  question, counts as none of the day's sessions, and leaves its topic where the planner had it.
 - **A research session** is the existing pipeline (ARCHITECTURE.md, "Data flow of one claim"):
   the gap planner picks the topic (`brain/src/plan.ts`) unless the owner named one; the research
   role (Claude Code, headless, boxed in, `brain/src/agent.ts`) drafts claims; code checks them;

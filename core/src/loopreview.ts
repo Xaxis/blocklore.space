@@ -332,7 +332,8 @@ const runCounts = (r: RunLine) => {
 function sessionsOf(i: Pick<LoopReviewInput, "runs" | "sessions">, research: boolean): Session[] {
   const by = new Map<string, Session>();
   for (const s of i.sessions) {
-    if ((s.kind === "evaluate") === research) continue;
+    // A session the usage limit stopped never ran: it is neither a session nor research on its topic.
+    if ((s.kind === "evaluate") === research || s.status === "limited") continue;
     const start = Date.parse(s.started);
     by.set(s.id, {
       id: s.id,

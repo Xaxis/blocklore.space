@@ -616,6 +616,8 @@ test("when research last started on each topic, from run logs and the session le
     sessions: [
       // A session that failed before it left a run log still started on its topic.
       { ...daily("2026-11-22-daily-taproot", "taproot", "2026-11-22T10:00:00Z"), status: "failed" },
+      // One the usage limit stopped never ran, so its topic is no fresher for it.
+      { ...daily("2026-11-24-daily-segwit", "segwit", "2026-11-24T10:00:00Z"), status: "limited" },
       evaluatorSession("2026-11-23-evaluate-bbbb", "2026-11-23T10:00:00Z"),
     ],
   });

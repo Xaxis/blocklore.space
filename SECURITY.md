@@ -112,7 +112,7 @@ Gated claims publish without a person in the loop, so the evaluator fails closed
   run has a turn ceiling and a wall-clock timeout from the owner's settings (`usage`), and appends
   its turns and minutes to `var/budget/runs.jsonl`. The daemon never starts more sessions a day
   than the owner allows, and starts none without the token. When the plan's usage limit stops a
-  session, model work waits until the reset (or an hour) and the admin says so. `pnpm brain usage`
+  session, model work waits until the reset the CLI gives (or an hour) and the admin says so. `pnpm brain usage`
   shows today's sessions.
 - The bench is retrieval only, deterministic and free; no model answers anything.
 - The site: no model runs for readers, so reader traffic spends no model money. A suggestion or a
