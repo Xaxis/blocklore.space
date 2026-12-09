@@ -1,0 +1,28 @@
+id: 2026-12-09-evaluate-e467df5f3e
+kind: review
+started:
+  time: 2026-12-09T01:06:27Z
+  height: 979353
+finished:
+  time: 2026-12-09T01:10:25Z
+  height: 979353
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 6 waiting claim(s): 1 published, 5 rejected, 0 held."
+read: []
+published:
+  - self-custody.seed-photo-malware
+revised: []
+rejected:
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: "rejected by the structural rules: independent sources, it has 1 (drops.dagstuhl.de)"
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: "rejected by the structural rules: independent sources, it has 1 (github.com/bitcoin)"
+gated: []
+open: []
+injections: []
