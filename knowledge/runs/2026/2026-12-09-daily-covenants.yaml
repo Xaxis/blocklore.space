@@ -1,0 +1,110 @@
+id: 2026-12-09-daily-covenants
+kind: daily
+started:
+  time: 2026-12-09T01:52:06Z
+  height: 979354
+finished:
+  time: 2026-12-09T02:07:50Z
+  height: 979356
+agent: Claude Code headless, research role and verifier role (opus)
+summary: Added 16 candidates to a topic that already had 44 published claims, aimed at the thin
+  Curious, User and Holder levels (vaults, presigned vaults, vault monitoring, LN-Symmetry, Ark) and
+  at gaps in equal coverage (BIP 346 and BIP 349 motivation sections). Redrafted the two drafts a
+  verifier had judged fixable (vault-purpose, argument-annex-concern) using only words in the quoted
+  passages. On the Researcher side, added the witness v0 and annex debate on OP_TEMPLATEHASH with
+  both sides attributed (James O'Beirne; Antoine Poinsot and Greg Maxwell), the May 2026 Core Dev
+  Tech session's arguments for and cautions, and an open question on demonstrated demand.
+read:
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0345.mediawiki
+    why: BIP 345 status, motivation, goals (ephemeral keys) and watchtowers passages
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0346.md
+    why: BIP 346 status and motivation
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0349.md
+    why: BIP 349 status and motivation
+  - url: https://bitcoinops.org/en/topics/vaults/
+    why: vault definition and presigned vault designs
+  - url: https://raw.githubusercontent.com/bitcoinops/bitcoinops.github.io/081aefed55b0c94069cf19c09519c075186bdb0a/_topics/en/vaults.md
+    why: confirmed the exact wording of the vaults topic (its first sentence begins "Vault are", so that
+      word was not quoted)
+  - url: https://bitcoinops.org/en/topics/eltoo/
+    why: LN-Symmetry definition for User level
+  - url: https://bitcoinops.org/en/topics/ark/
+    why: Ark definition and its relation to covenants
+  - url: https://bitcoinops.org/en/topics/covenants/
+    why: list of 2025 and 2026 newsletter mentions, to find new developments
+  - url: https://bitcoinops.org/en/newsletters/2026/11/06/
+    why: co-signer spending policy draft BIP
+  - url: https://delvingbitcoin.org/posts/by_number/2955/1.json
+    why: Luke Carriere's post on co-signer covenant emulation
+  - url: https://bitcoinops.org/en/newsletters/2026/09/04/
+    why: BIP 448 and CTV/CSFS demos (not used for a claim)
+  - url: https://bitcoinops.org/en/newsletters/2026/08/21/
+    why: OP_TEMPLATEHASH Ark demonstration on signet (not used, see skipped)
+  - url: https://templatehash.com
+    why: primary for the Ark demo; it names no author
+  - url: https://btctranscripts.com/bitcoin-core-dev-tech/2026-05/templatehash
+    why: Core Dev Tech May 2026 session on TemplateHash, arguments for and cautions
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/26b96fb1-d916-474a-bd23-920becc3412cn@googlegroups.com/
+    why: thread index of the OP_TEMPLATEHASH bundle proposal
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAPfvXf+E0YDzqY_jsGVoc4KKh_Kgsp-p20wNAD05tv_rMNG2sA@mail.gmail.com/
+    why: James O'Beirne on the annex, witness v0 and HSMs (raw message checked)
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/_POzkO7sHDURx6skGAWsrxN_UUtN_6Ak6donzVhmzYzAV6Ej22jBnE2baxM_WtqxW2RNvDjze72kOVgowNhqGSJ1dg5m_HTO3FuG6QM5daw=@protonmail.com/
+    why: Antoine Poinsot's reply on Tapscript-only and the annex (raw message checked)
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAAS2fgSh+W_zKigMJ147wJiS4eUxyLrqJi6qrnweTgH7G9jgoA@mail.gmail.com/
+    why: Greg Maxwell's reply on supporting opcodes in multiple script versions (raw message checked)
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/a86c2737-db79-4f54-9c1d-51beeb765163n@googlegroups.com/
+    why: CTV + CSFS letter, demand and CSFS-on-Elements passages (raw message checked)
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/n4MR-H83t3x3B5yI8tjdTXR21smp_Ur7fRpqk_4EOc_im_zu0-9GlqxC1wl-gEzS__TdJNrf6XsV4XXOzxWn4kpdUocR3Xp8d6Uwo1m4ILw=@protonmail.com/
+    why: Antoine Poinsot's reply to the letter on the flagship use case (raw message checked)
+published: []
+revised: []
+rejected:
+  - statement: "(covenants.open-demonstrated-demand: withheld, it touches a gated subject)"
+    reason: "verifier: All three quotes are found, but the claim restates two published claims. Its
+      letter quote (\"we believe that CTV and CSFS are uniquely well reviewed, simple, and have been
+      proven to be both safe and widely demanded\") is cited by covenants.stance-letter-activate.
+      Both Poinsot quotes (\"sympathetic ... LN-Symmetry\" and \"The flagship use case ... not been
+      properly demonstrated\") are cited by covenants.argument-premature-poinsot. The new part is
+      the question, and it misframes the sources. The letter claims the opcodes are proven safe and
+      widely demanded, not that their uses have been demonstrated. Pairing that with Poinsot's point
+      about demonstrating the use case sets up a disagreement neither source states in those terms.
+      The resolution sentence (\"Working implementations ... would inform the question\") has no
+      source. The question is also not dated, so it reads as open today without checking later work
+      on LN-Symmetry. A reader is better served by the two existing claims, linked."
+  - statement: Steven Roose launched a signet demonstration of Bark, Second's Ark implementation,
+      running against OP_TEMPLATEHASH (Optech, 21 August 2026).
+    reason: "research: Only Optech names Roose; templatehash.com names no author and no Delving or
+      mailing-list post by him was found, so the person-attribution rule could not be met with his
+      own words or a primary record."
+  - statement: Optech's 4 September 2026 newsletter says the full BIP 448 bundle will be usable on the
+      default signet with the next Bitcoin Inquisition release.
+    reason: "research: A stated plan with no confirming release found (no Inquisition release after 29.4
+      turned up in search); the existing signet claims already cover what is active."
+  - statement: BIP 349 says OP_INTERNALKEY saves about 8 vbytes for key spends with additional conditions.
+    reason: "research: The figure came from a fetch summary and was not confirmed verbatim, so it was
+      left out of the internalkey-proponents claim."
+  - statement: A curious-level claim that no covenant opcode is active on mainnet.
+    reason: "research: Existing claim bip-process.core-no-pending-deployment already covers it; it is
+      placed in the layout instead."
+gated:
+  - topic: covenants
+    count: 15
+    reasons:
+      - contested topic
+      - contested status
+      - an argument
+      - names James O'Beirne
+      - contested subject
+      - names Greg Maxwell
+      - names Antoine Poinsot, James O'Beirne
+      - names Luke Carriere
+open:
+  - Has a Bitcoin Inquisition release after 29.4 added BIP 443 (OP_CHECKCONTRACTVERIFY), BIP 346 or
+    BIP 442 on signet? Reading the Inquisition releases page or the 29.x branch's deployment list at
+    a newer commit would settle it.
+  - Whether the claim that custodian HSMs lack Schnorr support (James O'Beirne, 10 July 2025;
+    questioned by Greg Maxwell, 30 July 2025) holds is an empirical question; a survey of HSM
+    vendors' BIP 340 support would settle it.
+  - The Core Dev Tech transcript of 8 May 2026 names no speakers, so its arguments are attributed to
+    session participants only.
+injections: []

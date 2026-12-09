@@ -19,6 +19,12 @@ sections:
     depth: user
     claims:
       - covenants.signet-testing
+      - bip-process.core-no-pending-deployment
+  - id: what-they-would-change
+    title: What they would change for users
+    depth: user
+    claims:
+      - lightning.old-state-danger
   - id: vaults
     title: Vaults for self-custody
     depth: holder
