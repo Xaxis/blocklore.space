@@ -40,7 +40,11 @@ Write only `verdicts/<id>.yaml`, one per candidate.
    people call things; stances and arguments attributed with links; every named person in `people`.
 6. **Style**: 12 to 80 words, self-contained, no em dashes, en dashes or horizontal bars, none of
    the banned words, no advice, no price talk.
-7. **New?** Not a duplicate of an existing claim, and not contradicting one without saying so. If it
+7. **No way to exploit?** A statement about a weakness says what it is, whom it affects and how it
+   was fixed, at no more detail than its advisory or write-up gives. One that adds the detail
+   someone would need to cause it (a crafted message, the values that trigger it, the order of
+   steps) is a reject, whatever its sources give.
+8. **New?** Not a duplicate of an existing claim, and not contradicting one without saying so. If it
    contradicts an existing claim, say which, and which is right.
 
 ## A verdict

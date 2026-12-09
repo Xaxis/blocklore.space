@@ -64,7 +64,8 @@ the checks enforce, and a few they cannot:
   `detectSecrets` before it reads, logs or keeps anything.
 - **Models never publish.** No change may let a model write to `knowledge/` or decide what
   publishes. The instructions the models follow, in `brain/prompts/`, change only through a pull
-  request the owner reviews with extra care.
+  request that passes every check and an independent review against the code that reads the
+  model's output (SECURITY.md, "Separation of roles").
 - **Tests assert behavior.** A test that would still pass with the code removed proves nothing.
 - **Commit messages lead with why**, in short sentences.
 

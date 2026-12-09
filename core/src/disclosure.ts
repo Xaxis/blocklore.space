@@ -171,6 +171,11 @@ export function readsAsFinding(text: string): boolean {
   return SENSITIVE.test(text);
 }
 
+/** Whether a text says a weakness is unfixed, undisclosed or still exploitable. */
+export function saysUnfixed(text: string): boolean {
+  return UNPATCHED.test(text);
+}
+
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const names = (text: string, term: string) =>
   new RegExp(`(^|[^A-Za-z0-9_])${escapeRe(term)}($|[^A-Za-z0-9_])`, "i").test(text);

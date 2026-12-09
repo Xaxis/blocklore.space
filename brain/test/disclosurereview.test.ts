@@ -18,6 +18,14 @@ const { readPending } = await import("../src/store.ts");
 const dr = await import("../src/security/disclosurereview.ts");
 
 const NOW = "2026-12-09T12:00:00.000Z";
+const QUOTE =
+  "a quote from the paper that names the software and describes how the mechanism works in full";
+/** A published finding on another topic, whose statement the test claims borrow. */
+const FINDING = {
+  id: "p2p-network.eclipse",
+  statement: "An eclipse attack isolates a node from its honest peers.",
+  sources: [] as ReturnType<typeof plain>[],
+};
 const nowMs = Date.parse(NOW);
 
 const plain = (url: string) => ({
@@ -26,7 +34,8 @@ const plain = (url: string) => ({
   title: "A paper",
   url,
   locator: "section 1",
-  quote: "a quote from the paper",
+  quote:
+    "a quote from the paper that names the software and describes how the mechanism works in full",
   accessed: "2026-11-21",
   supports: "direct" as const,
 });
@@ -180,6 +189,7 @@ test("the review clears what both verifiers find described, refuses the rest, an
   const due = dr.disclosureDue(listEmbargo(), [], nowMs);
   assert.deepEqual(due.map((i) => i.id).sort(), [a.id, b.id].sort());
   const published = [
+    { ...FINDING, sources: [plain("https://example.org/eclipse")] },
     {
       id: "blocks.weight",
       statement: "A block may weigh 4 million weight units at most.",
@@ -203,7 +213,7 @@ test("the review clears what both verifiers find described, refuses the rest, an
       writeFileSync(
         path.join(dir, "verdicts", `${label}.yaml`),
         own
-          ? `claim: ${label}\npublic: yes\nsource: 1\npassage: a quote from the paper\nreason: the paper describes selfish mining\n`
+          ? `claim: ${label}\npublic: yes\nsource: 1\npassage: ${QUOTE}\nreason: the paper describes selfish mining\n`
           : `claim: ${label}\npublic: no\nreason: the sources describe something else\n`,
       );
     }
@@ -218,18 +228,28 @@ test("the review clears what both verifiers find described, refuses the rest, an
       now: NOW,
       find: async (url, passage) => {
         found.push(url);
-        return passage === "a quote from the paper";
+        return passage === QUOTE;
       },
     },
     due,
   );
   assert.equal(folders.length, 2, "one fresh folder per model");
   const files = readdirSync(path.join(folders[0] as string, "claims"));
-  assert.equal(files.length, 4, "two held claims and two test claims");
+  assert.equal(
+    files.length,
+    3,
+    "two held claims and one test claim, from the one published finding",
+  );
   const shown = files
     .map((f) => readFileSync(path.join(folders[0] as string, "claims", f), "utf8"))
     .join("\n");
   assert.doesNotMatch(shown, /^id:|blocks\.weight|blocks\.interval/m, "no id says which is a test");
+  assert.match(shown, /An eclipse attack isolates/, "a test states a published finding");
+  assert.equal(
+    (shown.match(/Selfish mining is an attack/g) ?? []).length,
+    1,
+    "no test repeats a held claim's words",
+  );
   assert.deepEqual(found, ["https://example.org/pow.selfish", "https://example.org/pow.selfish"]);
   const by = Object.fromEntries(lines.map((l) => [l.claim, l.outcome]));
   assert.deepEqual(by, { "pow.selfish": "clear", "p2p.stall": "refuse" });
@@ -251,6 +271,7 @@ test("a verifier that calls a test claim public holds the batch; the third hold 
     "2026-11-25T00:00:00Z",
   );
   const published = [
+    { ...FINDING, sources: [plain("https://example.org/eclipse")] },
     {
       id: "blocks.weight",
       statement: "A block may weigh 4 million weight units at most.",
@@ -263,7 +284,7 @@ test("a verifier that calls a test claim public holds the batch; the third hold 
       const label = f.replace(/\.yaml$/, "");
       writeFileSync(
         path.join(dir, "verdicts", `${label}.yaml`),
-        `claim: ${label}\npublic: true\nsource: 1\npassage: a quote from the paper\nreason: it is all described there\n`,
+        `claim: ${label}\npublic: true\nsource: 1\npassage: ${QUOTE}\nreason: it is all described there\n`,
       );
     }
     return { ok: true, result: "", turns: 3, denials: 0, subtype: "success" };

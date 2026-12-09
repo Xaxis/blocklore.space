@@ -110,7 +110,7 @@ export async function holdCandidate(input: {
     },
     at: input.now.time,
   });
-  console.log(`publish: ${c.id} is embargoed for the owner (${input.reasons.join("; ")})`);
+  console.log(`publish: ${c.id} is held for the disclosure review (${input.reasons.join("; ")})`);
 }
 
 /**
@@ -136,7 +136,7 @@ export function holdPending(p: Pending, reasons: string[], at: string): void {
     at,
   });
   removePending(c.id);
-  console.log(`evaluator: ${c.id} is embargoed for the owner (${reasons.join("; ")})`);
+  console.log(`evaluator: ${c.id} is held for the disclosure review (${reasons.join("; ")})`);
 }
 
 /**
@@ -155,7 +155,8 @@ export function publicNotes(
   );
   if (held > 0)
     return {
-      summary: "The notes of this run are withheld while the owner reviews part of it.",
+      summary:
+        "The notes of this run are withheld, since part of it was held as a possible security finding.",
       read: [],
       injections: [],
       skipped,

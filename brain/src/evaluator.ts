@@ -4,7 +4,7 @@
 //
 //   recheck      brain check again, now: every quote found at its URL, locators, code and chain
 //   rules        the structural rules each gate reason calls for (core/src/evaluate.ts)
-//   verifier a   the owner-reviewed verifier role (brain/prompts/verifier.md, unchanged), in a fresh
+//   verifier a   the verifier role (brain/prompts/verifier.md, unchanged), in a fresh
 //   verifier b   run folder each, knowing nothing of the other, on two models; both must accept
 //
 // It fails closed: a failed stage rejects, a stage that could not run holds, and a claim publishes

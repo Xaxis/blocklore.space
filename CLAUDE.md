@@ -56,8 +56,9 @@ port is 3721.
 ## Layout
 
 `knowledge/` the store, `core/` pure model (`core/src/node/` reads files), `brain/` devbox
-processes and role prompts (`brain/prompts/`, changed only by owner-reviewed PRs), `web/` the
-site, API and MCP, `tools/` deploy, env, style and screenshots, `var/` devbox state (gitignored).
+processes and role prompts (`brain/prompts/`, changed only by a PR that passes the gate and an
+independent review, SECURITY.md), `web/` the site, API and MCP, `tools/` deploy, env, style and
+screenshots, `var/` devbox state (gitignored).
 
 ## Commits and shipping
 

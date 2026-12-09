@@ -58,12 +58,13 @@ Separation of roles, enforced by the runner (`brain/src/agent.ts`), not by conve
 
 | Role | Runs as | Can read | Can write | Network | Secrets |
 |---|---|---|---|---|---|
-| research | `claude -p --restricted`, `brain/src/agent.ts` | copies the runner puts in its folder: rules, its task, published claims, inbox items | `<staging>/<run>/claims, topics, run.yaml` only | web fetch and search | none: started with a scrubbed environment |
+| research | `claude -p --restricted`, `brain/src/agent.ts` | copies the runner puts in its folder: rules, its task, published claims, inbox items | `<staging>/<run>/claims, topics, debates, run.yaml` only | web fetch and search | none: started with a scrubbed environment |
 | verifier | `claude -p --restricted`, fresh session | the candidate, its fetched evidence, `knowledge/` | `<staging>/<run>/verdicts/` only | web fetch | none |
 | framing | as the verifier, its own prompt (`brain/prompts/framing.md`) | a debate map, its test copy and the claims they use | `<staging>/<run>/verdicts/` only | web fetch | none |
+| disclosure | as the verifier, its own prompt (`brain/prompts/disclosure.md`) | up to 8 held candidates and 2 test claims, under neutral labels, with their sources | `<staging>/<date>-disclosure-<hash>-a, -b/verdicts/` only | web fetch | none |
 | checks, ingest, chain | Node, no model | sources | `var/` | registered hosts (robots.txt obeyed) and the chain source | none required; `GITHUB_TOKEN` only if set |
 | publisher, snapshot, Nostr channel | Node, no model | `<staging>/`, `knowledge/` | `knowledge/`, `var/review/`, `var/nostr/`, git | GitHub push, OpenTimestamps calendars, Nostr relays | git credentials, the publisher key |
-| evaluator | Node, no model; verifiers and framing as above | `var/review/`, `knowledge/`, both verifiers' verdicts | `<staging>/<batch>-a, -b`, `<staging>/<date>-framing-<id>-a, -b`, `var/evaluator/`; publishes through the publisher | none of its own | the publisher key, through the publisher's code, to sign each decision |
+| evaluator | Node, no model; verifiers and framing as above | `var/review/`, `knowledge/`, both verifiers' verdicts | `<staging>/<batch>-a, -b`, `<staging>/<date>-framing-<id>-a, -b`, `<staging>/<date>-disclosure-<hash>-a, -b`, `var/evaluator/`; publishes through the publisher | none of its own | the publisher key, through the publisher's code, to sign each decision |
 | owner | the admin's signed commands, `pnpm review` | everything | withdrawals, the evaluator's settings, approvals when holding | none | none |
 
 The site runs no model. Since 2026-11-21 a reader who wants written answers connects their own
@@ -78,8 +79,12 @@ assistant to `/mcp`, whose tools return published data and nothing else (T5).
   read the environment. These boundaries were tested on 2026-11-20: reading `.env` and writing
   outside the folder were refused.
 - Model roles cannot run shell commands, edit their own instructions (`brain/prompts/`), the
-  pipeline code or the source registry. Changes to any of those are pull requests the
-  owner reviews; the brain may draft them in `var/proposals/`.
+  pipeline code or the source registry. Changes to any of those are pull requests; the brain may
+  draft them in `var/proposals/`. A change to `brain/prompts/` merges only after the gate passes
+  and an independent review: a fresh reviewer that did not write it reads the prompt against the
+  code that parses its output and the rules it cites, and every defect it reports is fixed or
+  answered in the commit. The owner can revert any one. Until 2026-12-09 these waited for the
+  owner, and two (the debate map and framing prompts) waited 9 and 10 days.
 - Each role run has a turn ceiling and a wall-clock timeout.
 - Outputs are parsed and validated at the edge: a candidate that fails the schema is rejected, not
   repaired by a model.
@@ -385,18 +390,25 @@ The rule is absolute: nothing undisclosed ever publishes.
   - Code, each hour under the tick lock (`settleEmbargo`): it closes a research hold whose run's
     verifier or checks did not pass it, one a newer draft or a published claim has overtaken, and
     an older draft of the same claim; it refuses one that cites only code, since nothing it cites
-    can already describe it; and it closes a lab run no later run of its release answered within
+    can already describe it, and one that says a weakness is unfixed, undisclosed or still
+    exploitable while citing no published advisory; and it closes a lab run no later run of its release answered within
     28 days. Nothing it closes publishes, and the lab tries the release again on its schedule.
   - The disclosure review, in the evaluator's nightly session before its batches: two verifiers on
     different models (`brain/prompts/disclosure.md`), each in a fresh folder, read up to 8 held
-    candidates and 2 test claims under neutral labels. A test claim is a held statement with the
-    sources of an unrelated published claim that reads as no finding and cites no code, so its
-    sources describe none of it. For each claim a verifier says whether one source it cites that is
-    not code already describes every weakness it states, and copies that passage, which code then
-    finds at that source.
-  - The decision is code's and fails closed. A verifier that calls a test claim public, or gives
-    no verdict on one, decides nothing that night; a failed session, a missing verdict, a source
-    that is code or not there, or a passage not found at its source holds the candidate for
+    candidates and 2 test claims under neutral labels. A test claim is the statement of a published
+    claim that reads as a finding, with the titled sources of a published claim on another topic
+    that reads as none, shares no distinctive word with it and cites only pages about one subject
+    (a BIP, a BOLT, a paper, documentation), never code, an advisory or a page naming the
+    finding's CVE or BIP, so its sources describe none of it and it repeats no held claim's words. For each claim a verifier says whether one source it cites
+    already describes every weakness it states, its status and versions included, and copies that
+    passage (whole sentences, 15 to 80 words), which code then finds at that source. Code, commits,
+    and fixes or bugs described without who could trigger them and to what effect do not count. A
+    statement that gives steps, inputs or values someone could follow is refused whatever its
+    sources give. A verifier that could not read a source or cannot tell says `unknown`.
+  - The decision is code's and fails closed. A verifier that calls a test claim public, cannot
+    judge one, or gives no verdict on one, decides nothing that night; a failed session, a missing
+    verdict, `unknown`, a source that is code or not there, a passage under 15 words, or one not
+    found at its source holds the candidate for
     another review 12 hours on, and the third hold refuses it. A candidate either trusted verifier
     finds undescribed is refused and never publishes. One both clear goes to the review queue
     marked cleared (`CLEARED`), where the gate lets it through as it does a release and the

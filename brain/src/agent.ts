@@ -360,11 +360,15 @@ export async function runRole(
   const credential = roleCredential();
 
   const prompt = readFileSync(path.join(ROOT, "brain", "prompts", `${role}.md`), "utf8");
-  const tools = "Read,Write,Edit,Glob,Grep,WebFetch,WebSearch";
+  // Only research searches the web; the reviewing roles read what the claims cite, and no more.
+  const tools =
+    role === "research"
+      ? "Read,Write,Edit,Glob,Grep,WebFetch,WebSearch"
+      : "Read,Write,Edit,Glob,Grep,WebFetch";
   const allowed =
     role === "research"
-      ? "Read,Glob,Grep,WebFetch,WebSearch,Write(./claims/**),Edit(./claims/**),Write(./topics/**),Edit(./topics/**),Write(./run.yaml),Edit(./run.yaml)"
-      : "Read,Glob,Grep,WebFetch,WebSearch,Write(./verdicts/**),Edit(./verdicts/**)";
+      ? "Read,Glob,Grep,WebFetch,WebSearch,Write(./claims/**),Edit(./claims/**),Write(./topics/**),Edit(./topics/**),Write(./debates/**),Edit(./debates/**),Write(./run.yaml),Edit(./run.yaml)"
+      : "Read,Glob,Grep,WebFetch,Write(./verdicts/**),Edit(./verdicts/**)";
   const env = roleEnv(credential);
   mkdirSync(AGENT_HOME, { recursive: true });
   const run = path.basename(dir);

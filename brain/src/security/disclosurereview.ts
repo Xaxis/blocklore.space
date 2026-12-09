@@ -89,9 +89,9 @@ function heldPending(item: EmbargoItem): Pending | null {
   return (item.detail as { pending?: Pending | null } | null)?.pending ?? null;
 }
 
-const reviewClaim = (c: Candidate): ReviewClaim => ({
+const reviewClaim = (c: Pick<Candidate, "statement" | "sources">): ReviewClaim => ({
   statement: c.statement,
-  sources: c.sources.map((s) => ({ url: s.url, kind: s.kind, quote: s.quote })),
+  sources: c.sources.map((s) => ({ url: s.url, kind: s.kind, quote: s.quote, title: s.title })),
 });
 
 /** The review's last word on an item: its decision, and how many times it held it. */
@@ -256,13 +256,13 @@ export async function reviewDueHolds(o: {
 }
 
 /** A claim as a disclosure verifier sees it: a label, the statement and its numbered sources. */
-function claimFile(label: string, c: ReviewClaim & { titles?: (string | undefined)[] }): string {
+function claimFile(label: string, c: ReviewClaim): string {
   return toYaml({
     claim: label,
     statement: c.statement,
     sources: c.sources.map((s, i) => ({
       number: i + 1,
-      ...(c.titles?.[i] ? { title: c.titles[i] } : {}),
+      ...(s.title ? { title: s.title } : {}),
       kind: s.kind ?? "unknown",
       url: s.url ?? null,
       quote: s.quote ?? null,
@@ -315,12 +315,7 @@ export async function reviewDisclosure(
   if (held.length === 0) return [];
   const run = `${deps.now.slice(0, 10)}-disclosure-${sha256Hex(`${deps.now} ${held.map((h) => h.item.id).join(" ")}`).slice(0, 10)}`;
   const tests = testClaims(
-    held.map((h) => reviewClaim(h.c)),
-    deps.published.map((c) => ({
-      id: c.id,
-      statement: c.statement,
-      sources: c.sources.map((s): Cited => ({ url: s.url, kind: s.kind, quote: s.quote })),
-    })),
+    deps.published.map((c) => ({ id: c.id, ...reviewClaim(c) })),
     run,
     DISCLOSURE_TESTS,
   );
@@ -355,9 +350,7 @@ export async function reviewDisclosure(
       for (const { label, claim: e } of labeled)
         writeFileSync(
           path.join(dir, "claims", `${label}.yaml`),
-          e.kind === "held"
-            ? claimFile(label, { ...reviewClaim(e.c), titles: e.c.sources.map((s) => s.title) })
-            : claimFile(label, e.t),
+          e.kind === "held" ? claimFile(label, reviewClaim(e.c)) : claimFile(label, e.t),
         );
       const r = await deps.verify(dir, DISCLOSURE_TASK, model);
       if (r && !r.ok) problem = `the ${model} session ended ${r.subtype}`;
