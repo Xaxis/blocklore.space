@@ -1,0 +1,76 @@
+id: covenants.argument-v0-value-transfer
+statement: James O'Beirne, arguing on 10 July 2025 for witness version 0 support in OP_TEMPLATEHASH,
+  wrote that the overwhelming majority of value transfer in bitcoin was still happening in a
+  pre-Taproot script context, and named the lack of native HSM support for Schnorr signatures as one
+  concrete impediment to Taproot adoption among custodians.
+kind: argument
+topics:
+  - covenants
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - James O'Beirne
+attributed_to:
+  - name: James O'Beirne
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAPfvXf+E0YDzqY_jsGVoc4KKh_Kgsp-p20wNAD05tv_rMNG2sA@mail.gmail.com/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: "bitcoindev, James O'Beirne, Re: A Taproot-native (re-)bindable transaction bundle proposal"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAPfvXf+E0YDzqY_jsGVoc4KKh_Kgsp-p20wNAD05tv_rMNG2sA@mail.gmail.com/
+    locator: Message body, on witness v0 support
+    quote: reality is that the overwhelming majority of value transfer in bitcoin is still happening in
+      a pre-Taproot script context.
+    published: 2025-07-10
+    accessed: 2026-12-09
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: "bitcoindev, James O'Beirne, Re: A Taproot-native (re-)bindable transaction bundle proposal"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAPfvXf+E0YDzqY_jsGVoc4KKh_Kgsp-p20wNAD05tv_rMNG2sA@mail.gmail.com/
+    locator: Message body, on HSMs
+    quote: One concrete impediment to Taproot adoption among custodians is the lack of native HSM
+      support for the Schnorr signature scheme.
+    published: 2025-07-10
+    accessed: 2026-12-09
+    supports: direct
+first_seen:
+  time: 2026-12-09T02:46:36Z
+  height: 979359
+last_verified:
+  time: 2026-12-09T02:46:36Z
+  height: 979359
+  run: 2026-12-09-daily-covenants
+  method: quotes 2/2
+run: 2026-12-09-daily-covenants
+related:
+  - covenants.argument-annex-concern
+  - covenants.argument-tapscript-only
+  - covenants.argument-maxwell-tapscript
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: covenants"
+    - contested status
+    - an argument
+    - names James O'Beirne
+  at: 2026-12-09T02:42:07Z
+  batch: 2026-12-09-evaluate-4b55f7c789
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-09T02:46:36Z
+      height: 979359
+    run: 2026-12-09-daily-covenants
+    change: created

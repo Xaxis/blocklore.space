@@ -1,0 +1,82 @@
+id: covenants.argument-maxwell-tapscript
+statement: Greg Maxwell, posting on 30 July 2025 in the OP_TEMPLATEHASH bundle thread, wrote that
+  significant design went into tapscript to make it safer and easier to add opcodes, that supporting
+  an opcode in multiple places is larger and more complex, and that there ought to be a really clear
+  and non-speculative case made for doing so.
+kind: argument
+topics:
+  - covenants
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - Greg Maxwell
+attributed_to:
+  - name: Greg Maxwell
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAAS2fgSh+W_zKigMJ147wJiS4eUxyLrqJi6qrnweTgH7G9jgoA@mail.gmail.com/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: "bitcoindev, Greg Maxwell, Re: A Taproot-native (re-)bindable transaction bundle proposal"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAAS2fgSh+W_zKigMJ147wJiS4eUxyLrqJi6qrnweTgH7G9jgoA@mail.gmail.com/
+    locator: Message body, on tapscript
+    quote: Significant design went into tapscript to make it safer and easier to add opcodes,
+    published: 2025-07-30
+    accessed: 2026-12-09
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: "bitcoindev, Greg Maxwell, Re: A Taproot-native (re-)bindable transaction bundle proposal"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAAS2fgSh+W_zKigMJ147wJiS4eUxyLrqJi6qrnweTgH7G9jgoA@mail.gmail.com/
+    locator: Message body, on supporting multiple script versions
+    quote: Supporting it in multiple places is larger and more complex itself,
+    published: 2025-07-30
+    accessed: 2026-12-09
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: "bitcoindev, Greg Maxwell, Re: A Taproot-native (re-)bindable transaction bundle proposal"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAAS2fgSh+W_zKigMJ147wJiS4eUxyLrqJi6qrnweTgH7G9jgoA@mail.gmail.com/
+    locator: Message body, conclusion
+    quote: there ought to be a really clear and non-speculative case made for it.
+    published: 2025-07-30
+    accessed: 2026-12-09
+    supports: direct
+first_seen:
+  time: 2026-12-09T02:46:36Z
+  height: 979359
+last_verified:
+  time: 2026-12-09T02:46:36Z
+  height: 979359
+  run: 2026-12-09-daily-covenants
+  method: quotes 3/3
+run: 2026-12-09-daily-covenants
+related:
+  - covenants.argument-v0-value-transfer
+  - covenants.argument-tapscript-only
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: covenants"
+    - contested status
+    - an argument
+    - names Greg Maxwell
+  at: 2026-12-09T02:42:07Z
+  batch: 2026-12-09-evaluate-4b55f7c789
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-09T02:46:36Z
+      height: 979359
+    run: 2026-12-09-daily-covenants
+    change: created
