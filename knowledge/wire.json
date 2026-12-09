@@ -1,6 +1,27 @@
 {
- "updated": "2026-12-09T15:00:44Z",
+ "updated": "2026-12-09T16:04:48Z",
  "items": [
+  {
+   "source": "delving",
+   "title": "Design for a Bitcoin cryptography upgrade",
+   "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/99",
+   "published": "2026-12-09T15:43:04Z",
+   "tier": "T1"
+  },
+  {
+   "source": "delving",
+   "title": "Empirical Block-Space & Latency Benchmarks for Post-Quantum Signatures Under BIP-360 Depth-1 P2MR (Reproducible Offline Rust CLI)",
+   "url": "https://delvingbitcoin.org/t/empirical-block-space-latency-benchmarks-for-post-quantum-signatures-under-bip-360-depth-1-p2mr-reproducible-offline-rust-cli/3446/1",
+   "published": "2026-12-09T15:40:52Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bips",
+   "title": "Merge pull request #2388 from JeremyRubin/revert-bip360-depth-zero-auto-success",
+   "url": "https://github.com/bitcoin/bips/commit/c1adae92e056679a24d0849d46a9909e5f3cbf93",
+   "published": "2026-12-09T15:20:17Z",
+   "tier": "T1"
+  },
   {
    "source": "core",
    "title": "Merge bitcoin/bitcoin#37168: Update libmultiprocess subtree to fix IPC server crashes and disconnect races",
@@ -13,13 +34,6 @@
    "title": "Merge bitcoin/bitcoin#35774: ci: test cross-built macos arm64 binaries",
    "url": "https://github.com/bitcoin/bitcoin/commit/114b10ceb782719abfd856cc40161fe5c2a63041",
    "published": "2026-12-09T14:05:22Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "Design for a Bitcoin cryptography upgrade",
-   "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/96",
-   "published": "2026-12-09T14:04:15Z",
    "tier": "T1"
   },
   {
@@ -546,20 +560,6 @@
    "url": "https://bitcoin.stackexchange.com/questions/132216/i-bought-%c2%a3250-worth-of-bitcoin-many-years-ago-but-i-cant-find-anything-at-home",
    "published": "2026-12-06T14:11:09Z",
    "tier": "T2"
-  },
-  {
-   "source": "delving",
-   "title": "[Discussion] A pre-announced, opt-in chain split as the endgame for quantum-vulnerable legacy outputs",
-   "url": "https://delvingbitcoin.org/t/discussion-a-pre-announced-opt-in-chain-split-as-the-endgame-for-quantum-vulnerable-legacy-outputs/3265/2",
-   "published": "2026-12-06T12:56:52Z",
-   "tier": "T1"
-  },
-  {
-   "source": "core",
-   "title": "Merge bitcoin/bitcoin#36800: net: parse NAT-PMP result code as 16-bit BE in PCP fallback",
-   "url": "https://github.com/bitcoin/bitcoin/commit/f81190c0bed3584858c51a7c07588f1b8d5b3f10",
-   "published": "2026-12-06T12:50:35Z",
-   "tier": "T1"
   }
  ]
 }
