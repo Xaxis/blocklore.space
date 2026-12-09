@@ -33,7 +33,6 @@ import type {
   Debate,
   EvaluatorRecord,
   ImplBips,
-  Proposal,
   Recheck,
   Rechecks,
   ReviewCount,
@@ -83,7 +82,6 @@ export interface Store {
   bipLists?: Partial<Record<BipListId, ImplBips | null>>;
   claims: Claim[];
   topics: Topic[];
-  proposals: Proposal[];
   debates: Debate[];
   runs: Run[];
   snapshots: StoredSnapshot[];
@@ -129,8 +127,8 @@ export interface BundleClaim extends Claim {
    * passage is still there (core/src/athead.ts). Now, never as of a past moment.
    */
   at_head: AtHeadOf[];
-  /** Topics, proposals and debates that show this claim. */
-  shownIn: { kind: "topic" | "proposal" | "debate"; slug: string; title: string }[];
+  /** Topics and debates that show this claim. */
+  shownIn: { kind: "topic" | "debate"; slug: string; title: string }[];
   /** When, why and in which run the owner withdrew it; null for a current claim. */
   withdrawal: { at: Stamp; note: string; run: string } | null;
 }
@@ -154,11 +152,6 @@ export interface BundleTopic extends Topic {
   claimCount: number;
   updated: Stamp;
   pendingReview: number;
-}
-export interface BundleProposal extends Proposal {
-  ladder: Rung[];
-  claimCount: number;
-  updated: Stamp;
 }
 
 export interface Stats {
@@ -213,7 +206,6 @@ export interface Bundle {
   topics: BundleTopic[];
   /** Every topic as written in the store, withdrawn claims and all, for the time machine. */
   writtenTopics: Topic[];
-  proposals: BundleProposal[];
   /**
    * Debate maps as readers see them (core/src/debateview.ts): recomputed from the current claims,
    * a withdrawn claim's node left out, and a debate that then breaks a rule not here at all.
@@ -403,11 +395,6 @@ export function compile(store: Store, now: Stamp): { bundle: Bundle; issues: Fil
     const lede = withdrawn.has(t.lede) ? (sections[0]?.claims[0] as string) : t.lede;
     return [{ ...t, lede, sections }];
   });
-  const visibleProposals = store.proposals.map((p) => {
-    const sections = visibleSections(p.sections, withdrawn);
-    const lede = withdrawn.has(p.lede) ? (sections[0]?.claims[0] ?? p.lede) : p.lede;
-    return { ...p, lede, sections };
-  });
   for (const t of store.topics) {
     const file = `topic ${t.slug}`;
     show(t.lede, { kind: "topic", slug: t.slug, title: t.title }, file);
@@ -415,12 +402,6 @@ export function compile(store: Store, now: Stamp): { bundle: Bundle; issues: Fil
       for (const id of s.claims) show(id, { kind: "topic", slug: t.slug, title: t.title }, file);
     for (const r of t.related ?? [])
       if (!topics.has(r)) add(file, "warning", "related", `links to topic ${r}, not published`);
-  }
-  for (const p of store.proposals) {
-    const file = `proposal ${p.slug}`;
-    for (const s of p.sections)
-      for (const id of s.claims) show(id, { kind: "proposal", slug: p.slug, title: p.title }, file);
-    show(p.lede, { kind: "proposal", slug: p.slug, title: p.title }, file);
   }
   // A debate shows only while it keeps every rule against the published topics' flags; one that
   // stops (a node withdrawn, a topic no longer contested) stays in the store and leaves the site.
@@ -488,15 +469,6 @@ export function compile(store: Store, now: Stamp): { bundle: Bundle; issues: Fil
       claimCount: new Set(shown.map((c) => c.id)).size,
       updated: latest(shown, now),
       pendingReview: pendingByTopic.get(t.slug) ?? 0,
-    };
-  });
-  const bundleProposals: BundleProposal[] = visibleProposals.map((p) => {
-    const shown = sectionClaims(p.sections, current);
-    return {
-      ...p,
-      ladder: ladder(shown),
-      claimCount: new Set(shown.map((c) => c.id)).size,
-      updated: latest(shown, now),
     };
   });
 
@@ -607,7 +579,6 @@ export function compile(store: Store, now: Stamp): { bundle: Bundle; issues: Fil
       withdrawn: bundleWithdrawn,
       topics: bundleTopics,
       writtenTopics: store.topics,
-      proposals: bundleProposals,
       debates,
       withdrawnDebates,
       runs: [...store.runs].sort((a, b) => (a.started.time < b.started.time ? 1 : -1)),

@@ -19,9 +19,11 @@ export default async function GatePolicyPage() {
           sources, a primary one among them, and no advice voice.
         </p>
         <p className="measure">
-          A topic the file does not list counts as contested. Loosening the gate is your decision
-          and only yours: what you set decides whether the claims research drafts from now on wait,
-          and claims already waiting keep waiting for the evaluator. The brain writes
+          A topic the file does not list gets the gate&apos;s closer checks, as a contested one
+          does, and the evaluator decides its claims without you; readers are not told it is
+          contested and no debate map stands on it. Nothing here needs you. Loosening the gate stays
+          your decision alone: what you set decides whether the claims research drafts from now on
+          wait for the evaluator, and claims already waiting keep waiting for it. The brain writes
           brain/policy/topics.yaml, checks it, commits it as yours and ships it.
         </p>
         <div className="meta">

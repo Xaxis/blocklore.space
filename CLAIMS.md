@@ -233,8 +233,9 @@ sections:
 A topic has no prose beyond its titles; every sentence on the page is a claim. Its ladder (concept,
 BIP, code, review history, Optech coverage) is assembled from the sources of its claims.
 
-Proposals (`knowledge/proposals/`) and debates (`knowledge/debates/`) follow the same rule: their
-structure is fields, their sentences are claims. Their schemas live in `core/src/schema.ts` beside
+Debates (`knowledge/debates/`) follow the same rule: their structure is fields, their sentences
+are claims. A proposal's page is built from the BIP index and the claims citing it (`/proposals/<n>`),
+and a proposal that spans several BIPs is a topic (`segwit`, `taproot`, `covenants`). Their schemas live in `core/src/schema.ts` beside
 the claim's.
 
 ## Debate maps

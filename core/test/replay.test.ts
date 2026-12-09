@@ -232,7 +232,6 @@ test("a compiled claim at a moment carries its hash then, and only what had happ
     bips: null,
     claims: all,
     topics: [topic],
-    proposals: [],
     debates: [],
     runs: [],
     snapshots: [],

@@ -21,7 +21,7 @@ for (const i of [...errors, ...warnings])
 if (cmd === "validate") {
   const s = bundle.stats;
   console.log(
-    `knowledge: ${s.claims} claims, ${s.topics} topics, ${bundle.proposals.length} proposals, ${bundle.debates.length} debates, ${bundle.runs.length} runs; ${errors.length} errors, ${warnings.length} warnings`,
+    `knowledge: ${s.claims} claims, ${s.topics} topics, ${bundle.debates.length} debates, ${bundle.runs.length} runs; ${errors.length} errors, ${warnings.length} warnings`,
   );
   process.exit(errors.length > 0 ? 1 : 0);
 } else if (cmd === "bundle") {

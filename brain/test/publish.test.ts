@@ -3,7 +3,7 @@ import { test } from "node:test";
 import type { Claim, Topic } from "@blocklore/core";
 import { createClaim, updateClaim } from "../src/publish.ts";
 import type { Candidate } from "../src/staging.ts";
-import { publicTopic } from "../src/store.ts";
+import { listedFlags, policyFlags, publicTopic } from "../src/store.ts";
 
 const t0 = { time: "2026-11-20T12:00:00Z", height: 976700 };
 const t1 = { time: "2026-12-01T12:00:00Z", height: 978300 };
@@ -92,4 +92,30 @@ test("a topic shows only published claims, and waits when none are", () => {
     t.sections.map((s) => s.claims),
     [["covenants.b"]],
   );
+});
+
+test("a topic the policy does not list is checked closely but not called contested in public", () => {
+  const layout: Topic = {
+    slug: "transactions",
+    title: "Transactions",
+    lede: "transactions.txid",
+    group: "protocol",
+    contested: true,
+    safety: false,
+    sections: [{ id: "basics", title: "Basics", depth: "curious", claims: ["transactions.txid"] }],
+  };
+  const policy = { topics: { covenants: { contested: true, safety: false } }, contested_terms: [] };
+  const t = publicTopic(layout, new Set(["transactions.txid"]), policy);
+  assert.equal(
+    t?.contested,
+    false,
+    "no one decided it is contested, so readers are not told it is",
+  );
+  assert.equal(
+    policyFlags(policy, "transactions").contested,
+    true,
+    "the gate still checks it closely",
+  );
+  assert.equal(listedFlags(policy, "transactions").contested, false);
+  assert.equal(listedFlags(policy, "covenants").contested, true);
 });

@@ -53,7 +53,6 @@ const store = (): Store => {
         sections: [{ id: "main", title: "The main section", depth: "user", claims: [c.id] }],
       },
     ],
-    proposals: [],
     debates: [],
     runs: [],
     snapshots: [],

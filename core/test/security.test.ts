@@ -656,7 +656,6 @@ test("a claim the owner withdrew no longer explains a threat, on the security pa
         ],
       },
     ],
-    proposals: [],
     debates: [],
     runs: [],
     snapshots: [],

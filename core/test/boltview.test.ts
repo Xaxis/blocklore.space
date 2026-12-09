@@ -130,7 +130,6 @@ const store: Store = {
   bolts: index,
   claims,
   topics,
-  proposals: [],
   debates: [],
   runs: [],
   snapshots: [],

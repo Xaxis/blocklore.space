@@ -77,9 +77,24 @@ export function loadPolicy(): Policy {
 }
 
 /** The gate flags for a topic: the policy's, or contested when the policy does not list it. */
+/**
+ * The flags the gate applies to a topic's claims. A topic the policy does not list counts as
+ * contested here, so every claim on it gets the evaluator's closer checks until the owner lists it.
+ */
 export function policyFlags(policy: Policy, slug: string): GateTopic {
   const p = policy.topics[slug];
   return { slug, contested: p ? p.contested : true, safety: p ? p.safety : false };
+}
+
+/**
+ * The flags a topic shows readers and that decide where a debate map may stand: only what the policy
+ * lists. An unlisted topic gets the gate's closer checks (policyFlags) but is not called contested in
+ * public, since no one decided it is: on 2026-12-09 Transactions, Script and six more showed readers a
+ * "Contested topic" badge only because the policy did not name them.
+ */
+export function listedFlags(policy: Policy, slug: string): GateTopic {
+  const p = policy.topics[slug];
+  return { slug, contested: p?.contested ?? false, safety: p?.safety ?? false };
 }
 
 // --- the moment -----------------------------------------------------------------------------------
@@ -168,7 +183,7 @@ export function publicTopic(
     .filter((s) => s.claims.length > 0);
   if (sections.length === 0) return null;
   const lede = published.has(layout.lede) ? layout.lede : (sections[0]?.claims[0] as string);
-  const flags = policyFlags(policy, layout.slug);
+  const flags = listedFlags(policy, layout.slug);
   return { ...layout, lede, contested: flags.contested, safety: flags.safety, sections };
 }
 

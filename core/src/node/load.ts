@@ -23,7 +23,6 @@ import {
   Debate,
   EvaluatorRecord,
   ImplBips,
-  Proposal,
   Rechecks,
   ReviewCount,
   Run,
@@ -282,9 +281,6 @@ export function loadStore(knowledge = KNOWLEDGE): { store: Store; issues: FileIs
       bipLists,
       claims: claims.map((c) => c.value),
       topics: topics.map((t) => t.value),
-      proposals: loadDir(path.join(knowledge, "proposals"), Proposal, issues, root).map(
-        (p) => p.value,
-      ),
       debates: debates.map((d) => d.value),
       runs: loadDir(path.join(knowledge, "runs"), Run, issues, root).map((r) => r.value),
       snapshots: loadSnapshots(path.join(knowledge, "snapshots"), issues, root),

@@ -33,10 +33,10 @@ import { KNOWLEDGE, REVIEW } from "./env.ts";
 import { framingFor, framingLines } from "./framing.ts";
 import type { Candidate, StagedFile } from "./staging.ts";
 import {
+  listedFlags,
   loadPolicy,
   type Pending,
   type Policy,
-  policyFlags,
   readLayouts,
   readPending,
   toYaml,
@@ -103,16 +103,16 @@ export function withdrawnSlug(debates: readonly Debate[], slug: string): string 
 }
 
 /**
- * Gate flags for the topics that exist, from the owner's policy. A slug neither the policy nor any
- * topic knows is left out, so it never counts as contested (the gate treats an unknown topic as
- * contested to hold its claims; here that would let a made-up topic carry a debate).
+ * The flags of the topics that exist, as the owner's policy lists them (listedFlags). A topic the
+ * policy does not mark contested never carries a debate, even one the gate treats as contested to
+ * hold its claims, and a slug no topic knows is left out.
  */
 export function knownFlags(
   policy: Policy,
   topics: readonly Pick<Topic, "slug">[],
 ): Map<string, GateTopic> {
   const slugs = new Set([...Object.keys(policy.topics), ...topics.map((t) => t.slug)]);
-  return new Map([...slugs].map((s) => [s, policyFlags(policy, s)]));
+  return new Map([...slugs].map((s) => [s, listedFlags(policy, s)]));
 }
 
 /** What a debate's rules read of a candidate or a claim. */

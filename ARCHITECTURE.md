@@ -28,13 +28,13 @@ model in [SECURITY.md](SECURITY.md) and the order of work in [BACKLOG.md](BACKLO
 
 | # | Question | Default until answered |
 |---|---|---|
-| Q1 | Node access: an RPC URL and a read-only credential for Bitcoin Core (and an Electrum or Esplora index if there is one). | Two public explorers that must agree. |
+| Q1 | Node access: an RPC URL and a read-only credential for Bitcoin Core (and an Electrum or Esplora index if there is one). | Decided 2026-12-09: two public explorers that must agree, which has held since 2026-11-20 with every chain check reproducible against anyone's node. A node the owner runs replaces them by setting `BITCOIN_RPC_URL` and `BITCOIN_RPC_COOKIE_FILE` in `.env`; nothing waits for one. |
 | Q2 | Who signs snapshots? | Built 2026-11-21 (ORANGECHECK.md): a publisher key on the devbox signs every edition with an OC Stamp and every evaluator decision as an OC Agent action; the owner's own Bitcoin key, attested for `dns:blocklore.space`, delegates to it from the admin and can revoke it there. |
 | Q3 | Lightning backend for L402 and question boosts (a BTCPay store, LND, an Alby Hub, other). | Decided 2026-11-23, when the owner asked the work to stop waiting on them: no payments. Everything stays free for people and programs, with no account, and nobody can pay to move a question up, because money must not steer what an evenhanded record covers. Heavy automated use is asked to fetch the export. The owner can reopen this. |
 | Q4 | Budget: a daily ceiling for brain research runs. | Decided 2026-11-21: every model session runs on the owner's Claude subscription, never an API key, so nothing is billed per token. The owner sets sessions a day, minutes and turns per session in the admin. The site runs no model for readers. |
 | Q5 | Nostr identity for publishing digests and snapshots, and which relays. | Snapshot stamps, the attestation, the delegation and revocations publish on the OrangeCheck family's relays (nos.lol, relay.primal.net, nostr.mom, nostr.oxtr.dev, relay.ochk.io) under a Nostr key derived from the publisher key, from the hourly tick once the key exists. Built 2026-11-23: the channel people follow (ORANGECHECK.md, "The Nostr channel") posts the daily digest as a NIP-23 article, sealed editions and the security watch's changes under a sibling key, `_@blocklore.space` by NIP-05, on the same relays, while the owner's "Post to Nostr" switch in the admin is on (off by default). |
 | Q6 | License for Blocklore's own text (CC BY-SA 4.0 would match Stack Exchange and keep quotes simple) and code (MIT). | Chosen 2026-11-21: code MIT (LICENSE, as Bitcoin Core), the store CC BY 4.0 (knowledge/LICENSE) so agents, wallets and other references can reuse claims with credit; quotes stay their authors'. |
-| Q7 | The owner's own opinions: where and how they appear, labeled as the owner's. | Nowhere yet. |
+| Q7 | The owner's own opinions: where and how they appear, labeled as the owner's. | Decided 2026-12-09: nowhere. The record holds claims with sources, and the brain's voice never takes a side on a value question; an opinion of the owner's would be the one voice a reader could not check. If the owner states one in public, research may cite it as any person's stance, attributed and dated. |
 
 ## Risks
 
@@ -77,8 +77,6 @@ YAML files, one entity per file, validated by zod schemas in `core/`:
   height), the run that produced it and an append-only revision log. See CLAIMS.md.
 - `topics/<slug>.yaml`: a page. Sections, each with a depth level and an ordered list of claim ids.
   A topic holds no prose of its own beyond titles; every sentence a reader sees is a claim.
-- `proposals/<slug>.yaml`: a consensus or policy proposal: BIPs, deployment parameters,
-  implementations, and the claims that describe it, object to it and record stances on it.
 - `debates/<slug>.yaml`: a debate map, an argument graph over claims. A question, its positions'
   labels, nodes that are claims marked value, empirical or definitional, and edges that support or
   rebut. `core/src/debateview.ts` holds its rules and builds the view from the published claims

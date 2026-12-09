@@ -48,6 +48,7 @@ import { type Candidate, loadRun } from "./staging.ts";
 import {
   claimPath,
   claimYaml,
+  listedFlags,
   loadPolicy,
   nowStamp,
   type Pending,
@@ -433,7 +434,7 @@ export async function publish(
       );
       continue;
     }
-    const fl = policyFlags(policy, f.value.slug);
+    const fl = listedFlags(policy, f.value.slug);
     // Related topics are kept only when the owner's policy knows them; the rest are guesses.
     const related = f.value.related?.filter((r) => r in policy.topics && r !== f.value?.slug);
     writeLayout({ ...f.value, related, contested: fl.contested, safety: fl.safety });

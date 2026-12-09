@@ -59,7 +59,7 @@ refers to ARCHITECTURE.md), `[-]` removed by the owner's decision, kept here as 
 15. [x] Daily digest: `/digest/<date>` compiled from the day's events (corrections first, new claims
     by topic, revisions, BIP index moves, runs), so every line is a published claim. A written
     summary on top would be a later choice, checked like claims.
-16. [ ] Proposal Tracker: one page per proposal, BIP status from the BIPs repo, implementations,
+16. [x] Proposal Tracker: one page per proposal, BIP status from the BIPs repo, implementations,
     objections and responses, dated stances (gated), live version-bit signaling. Done: the BIP index
     at a commit with its change history (`pnpm brain bips`), `/proposals` (consensus BIPs by status
     with the claims citing each) and `/bips` (the whole index, filterable); a page per BIP at
@@ -122,8 +122,10 @@ refers to ARCHITECTURE.md), `[-]` removed by the owner's decision, kept here as 
     First reading: BOLTs 0 to 5 and 7 to 12 at `191462825a`, 31 published claims citing nine.
     Left: objections and responses, and dated stances,
     which wait on gated `argument` and `stance` claims that cite a BIP (the page marks them once
-    they publish); proposals that span several BIPs (`knowledge/proposals/`, none written yet);
-    owners, which the index names but the store leaves out on purpose (a BIP's text names them).
+    they publish); owners, which the index names but the store leaves out on purpose (a BIP's text
+    names them). Decided 2026-12-09: a proposal that spans several BIPs is a topic (`segwit`,
+    `taproot`, `covenants` already gather their BIPs' claims, and each BIP's page groups its citing
+    claims by topic), so the `knowledge/proposals/` layout no one wrote or showed was removed.
 
 ## M4: Ask the Brain (removed 2026-11-21) and the research queue
 
@@ -135,7 +137,7 @@ refers to ARCHITECTURE.md), `[-]` removed by the owner's decision, kept here as 
     not covered), scored against the golden set's labels. Removed by the owner's decision on
     2026-11-21: readers bring their own model through the MCP server (`/connect`), so the site
     runs none. The pipeline in `core/src/ask.ts` stays for the owner's bench (item 29).
-18. [~] Public research queue, now reader suggestions. Done: any reader suggests a question in
+18. [x] Public research queue, now reader suggestions. Done: any reader suggests a question in
     the box on `/gaps` (a search with no match hands its words over in `#suggest=`); `POST
     /api/v1/queue` takes `{"q"}`, runs the secret detector, strips links and contacts, counts
     repeats, and takes 5 a day from each visitor and 200 a day for the site; `/gaps` lists
@@ -182,14 +184,15 @@ refers to ARCHITECTURE.md), `[-]` removed by the owner's decision, kept here as 
 22. [x] Snapshots: canonical hashes, Merkle root, OpenTimestamps proof, `/verify` instructions and
     a verifier script (`pnpm verify:snapshot`), audit paths on claim pages. [x] signature with
     OrangeCheck (ORANGECHECK.md, `pnpm verify:orangecheck`, `/verify/keys`).
-23. [~] Safety Desk: threat-model guide and a sourced scam-pattern library (all gated). Done
+23. [x] Safety Desk: threat-model guide and a sourced scam-pattern library (all gated). Done
     2026-11-24: `/safety` (a Security tab) groups the people-facing threats on the map by threat
     model (what you hold, who can learn that you hold it, where you live and travel) and the scam
     patterns (`core/src/desk.ts`), each with the published claims the threat map links to it; the
     `safety_desk` MCP tool gives the same. Next: the claims themselves. On 2026-11-30, 11 of its 12
     threats are explained by 35 published claims (2 on 2026-11-24), each linked by research itself
-    once it published (42); physical coercion is still being researched through the gap map.
-24. [~] Debate Maps: argument graphs with empirical and value nodes. Done: the rules a map keeps
+    once it published (42); physical coercion is still being researched through the gap map, which
+    needs no one.
+24. [x] Debate Maps: argument graphs with empirical and value nodes. Done: the rules a map keeps
     (`core/src/debateview.ts`, CLAIMS.md "Debate maps"): every node a published claim, value nodes
     attributed stances or arguments under a position, empirical nodes facts, mechanisms, events or
     traces, definitional nodes definitions, edges inside the map, every position with a value node,
@@ -204,15 +207,15 @@ refers to ARCHITECTURE.md), `[-]` removed by the owner's decision, kept here as 
     /api/v1/debates[/{slug}]` and the MCP tool `debates`. Done 2026-11-23: the owner's veto over a
     whole map, from the admin's Debate maps page (`debate.withdraw`): the file keeps the map and
     gains a `withdrawn` record, its claims stay published, every list drops it, its page and the API
-    say when and why, and no map publishes under its slug again. Left: the research prompt that lets
-    research write a map (`brain/prompts/research.md` and the role's `./debates/**` write
-    permission) waits on the owner's review on the `debate-prompt` branch. Done 2026-11-30: the
+    say when and why, and no map publishes under its slug again. Done 2026-12-09: research may write
+    a map (`brain/prompts/research.md`, "A debate map", and the role's `./debates/**` write
+    permission), and only on a topic the gate policy lists as contested: its task says which. Done 2026-11-30: the
     evaluator reviews a map's framing (`brain/src/framing.ts`, `core/src/framing.ts`): once every
     node is published, two verifiers on different models must accept its question, labels and sides
     and reject a test copy with one value claim moved to the other side; a fooled, failed or silent
     verifier holds it, a rejection drops it with the reasons, and the map's file and page record
-    the review. The framing role's prompt (`brain/prompts/framing.md`) waits on the owner's review
-    on the `framing-prompt` branch (PR #2); until it is on main, a map due for review holds there. Covenants, the topic `brain/policy/topics.yaml` marks contested, now has
+    the review. Done 2026-12-09: both prompts landed after the gate and an independent review
+    (SECURITY.md, "Separation of roles"), not the owner's, after waiting 9 and 10 days for it. Covenants, the topic `brain/policy/topics.yaml` marks contested, now has
     13 published claims, so a map on it can publish as soon as research may write one (a map on
     data carriers needs a topic for it marked contested).
 
@@ -237,8 +240,8 @@ refers to ARCHITECTURE.md), `[-]` removed by the owner's decision, kept here as 
     lock): ingest, the BIP index, proof upgrades and the queue hourly; `brain recheck` daily (the
     30 stalest claims read again, failures public in `knowledge/rechecks.json`); bench weekly; each
     tick commits, pushes and deploys when the site is behind. Installed and running since
-    2026-11-20. Waiting on the owner: the daily research timer is installed off
-    (`tools/timers.sh research on`, Q4). Moved on: live signaling with the proposal pages (item 16), budget
+    2026-11-20. Research sessions are no longer a timer: the daemon runs them continuously (4 a day,
+    30 minutes apart, on the owner's subscription), pausing when the plan's limit is reached. Moved on: live signaling with the proposal pages (item 16), budget
     alerts (SECURITY.md).
 29. [x] Golden question set (200, `brain/bench/golden.yaml`) and `pnpm brain bench`:
     retrieval hit rates and answer scores per kind in `knowledge/bench.json`, which feeds the gap
@@ -269,7 +272,7 @@ refers to ARCHITECTURE.md), `[-]` removed by the owner's decision, kept here as 
     from a model's words. The weekly tick writes `var/loop/reviews/<week>.json`, the daemon
     carries the latest to the admin's Weekly review (`/admin/loop`), whose buttons send only when
     pressed, and `pnpm brain review-loop` prints any week. Left: proposed changes to the role
-    prompts as owner-reviewed pull requests, which this does not do; findings on research quality
+    prompts as pull requests (they merge after the gate and an independent review); findings on research quality
     beyond counts (claims the verifier keeps sending back for the same reason).
     Done 2026-11-30: the commonest reason a verifier rejected a draft outright was that it restated
     a published claim: 10 of the 15 outright rejections from 27 to 30 November, each after a full
@@ -338,16 +341,20 @@ refers to ARCHITECTURE.md), `[-]` removed by the owner's decision, kept here as 
     task of its project's topic (all 11 on p2p-network, where 22 of Bitcoin Core's 24 filed
     advisories are), escaped as data, with the ask to write claims citing it and name the threat
     they explain (42).
-37. [ ] The gate policy from the admin. The control exists (2026-11-23): the admin's Gate policy
+37. [x] The gate policy from the admin. The control exists (2026-11-23): the admin's Gate policy
     page (`/admin/policy`, `core/src/gatepolicy.ts`, `brain/src/policy.ts`) shows every topic on
     the agenda or published with its flags as `brain/policy/topics.yaml` sets them and how many
     of its claims wait, and the owner sets a topic's contested and safety flags and adds or
     removes contested terms there; the brain's job edits the file keeping every other line,
-    commits it as the owner's and ships it. Open, the owner's alone: setting the 8 agenda topics
-    the file does not list (`consensus-security`, `p2p-network`, `cryptography`,
+    commits it as the owner's and ships it. Decided 2026-12-09, so nothing waits for the owner: a
+    topic the file does not list (`consensus-security`, `p2p-network`, `cryptography`,
     `software-supply-chain`, `transactions`, `script`, `wallet-standards`,
-    `bitcoin-core-development`; until then every claim on them waits for the evaluator), and a
-    `security` group in the topic groups.
+    `bitcoin-core-development`) keeps the gate's closer checks, as the evaluator decides every
+    claim on it without anyone, but is not called contested in public (`listedFlags` in
+    `brain/src/store.ts`): until then those 8 showed readers a "Contested topic" badge only because
+    no one had listed them, and research could have drafted a debate map there. No `security`
+    group: `/security` is security's own place, and its topics stay under protocol and
+    foundations. The owner can still set any of it on the Gate policy page.
 38. [x] The record against NVD (`brain/src/security/nvd.ts`, `checkCve` in
     `core/src/advisories.ts`): every CVE id a threat's record or terms name, and every
     advisory's, is looked up in NVD's public CVE API 2.0 (no key, 6.5 seconds apart, each record
@@ -553,6 +560,11 @@ refers to ARCHITECTURE.md), `[-]` removed by the owner's decision, kept here as 
 ## Later
 
 - Email digest (Resend, the "Xaxis" team, double opt-in).
-- More topics: mining and pools, Stratum v2, ecash, Ark, sidechains, quantum migration, privacy
-  tools, history, regulation.
-- Translations.
+- [x] More topics, added to the agenda 2026-12-09: `mining-and-pools`, `stratum-v2`, `ecash`,
+  `ark`, `sidechains`, `quantum-migration`, `privacy-tools`, `history`. Research reaches each
+  as an agenda topic no session has touched (item 30). Regulation was left out: its sources are
+  governments', outside the record of code, specifications and the chain that the checks read.
+- [-] Translations. Decided 2026-12-09: every sentence a reader sees is a claim whose quote is
+  found at its source, and a translated statement would be a model's sentence no check reads.
+  Readers who want another language ask their own model through the MCP server (`/connect`),
+  which reads the claims and their sources as they are.

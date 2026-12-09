@@ -1,5 +1,6 @@
-# The founding research agenda: the ten M1 topics from the brief, with the scope each research run
-# is given. The owner's file; the brain proposes changes as pull requests.
+# The research agenda: the topics research works on, with the scope each run is given. The owner
+# edits it from the admin's Agenda page; the brain may add a topic as a pull request that passes the
+# gate (2026-12-09: the Later list's topics).
 topics:
   - slug: utxo-model
     title: The UTXO model
@@ -98,15 +99,15 @@ topics:
     title: Self-custody basics
     group: custody
     scope: >-
-      Safety advice, every claim reviewed by a person before it publishes. Curious: what holding
-      your own keys means and what it protects against. User: what a seed phrase is (BIP 39) and
-      that anyone who has it controls the coins, never typing it into a website. Holder: backups and
-      where they fail (fire, theft, discovery), BIP 39 passphrases and their risks, hardware
-      signers, multisignature setups and their tradeoffs, inheritance planning, physical threat
-      awareness (cite incident data, for example jlopp/physical-bitcoin-attacks, with dates).
-      Builder: BIP 32 derivation, descriptors, PSBT (BIP 174 and 370). Researcher: open questions in
-      key management. Calm and specific: each recommendation names the threat it addresses and its
-      cost. No product endorsements, no financial advice.
+      Safety advice: every claim gets the evaluator's safety checks before it publishes. Curious:
+      what holding your own keys means and what it protects against. User: what a seed phrase is
+      (BIP 39) and that anyone who has it controls the coins, never typing it into a website.
+      Holder: backups and where they fail (fire, theft, discovery), BIP 39 passphrases and their
+      risks, hardware signers, multisignature setups and their tradeoffs, inheritance planning,
+      physical threat awareness (cite incident data, for example jlopp/physical-bitcoin-attacks,
+      with dates). Builder: BIP 32 derivation, descriptors, PSBT (BIP 174 and 370). Researcher: open
+      questions in key management. Calm and specific: each recommendation names the threat it
+      addresses and its cost. No product endorsements, no financial advice.
 
   - slug: bip-process
     title: The BIP process
@@ -125,20 +126,20 @@ topics:
     title: Covenant proposals
     group: governance
     scope: >-
-      A contested topic: every claim is reviewed by a person. Curious: what a covenant is (rules on
-      how coins may be spent next). Builder: each proposal with equal care and the same structure,
-      from its BIP at a commit: OP_CHECKTEMPLATEVERIFY (BIP 119), OP_CHECKSIGFROMSTACK (BIP 348),
-      OP_INTERNALKEY (BIP 349) and the LNHANCE bundle, OP_CAT (BIP 347), OP_CHECKCONTRACTVERIFY and
-      OP_VAULT (BIP 345 and related), SIGHASH_ANYPREVOUT (BIP 118), and TXHASH if it has a BIP. For
-      each: what it does, what its proponents say it enables (attributed), its BIP status (bip.field
-      check), whether it runs on signet via Bitcoin Inquisition. Researcher: the arguments for and
-      against activating covenants, each attributed with a link to where it was made (mailing list,
-      Delving, Optech), the empirical questions separated from the value questions. No predictions
-      about activation, no verdicts.
+      A contested topic: every claim gets the evaluator's closer checks. Curious: what a covenant is
+      (rules on how coins may be spent next). Builder: each proposal with equal care and the same
+      structure, from its BIP at a commit: OP_CHECKTEMPLATEVERIFY (BIP 119), OP_CHECKSIGFROMSTACK
+      (BIP 348), OP_INTERNALKEY (BIP 349) and the LNHANCE bundle, OP_CAT (BIP 347),
+      OP_CHECKCONTRACTVERIFY and OP_VAULT (BIP 345 and related), SIGHASH_ANYPREVOUT (BIP 118), and
+      TXHASH if it has a BIP. For each: what it does, what its proponents say it enables
+      (attributed), its BIP status (bip.field check), whether it runs on signet via Bitcoin
+      Inquisition. Researcher: the arguments for and against activating covenants, each attributed
+      with a link to where it was made (mailing list, Delving, Optech), the empirical questions
+      separated from the value questions. No predictions about activation, no verdicts.
 
   # The security watch's topics (ARCHITECTURE.md, "The security watch"; knowledge/security/threats/
-  # files each threat under one of these or an older topic). Until the owner lists them in
-  # brain/policy/topics.yaml they count as contested, so every claim on them waits for review.
+  # files each threat under one of these or an older topic). Unlisted in
+  # brain/policy/topics.yaml, they get the evaluator's closer checks, as contested topics do.
   - slug: consensus-security
     title: Consensus bugs and validation
     group: protocol
@@ -256,3 +257,109 @@ topics:
       advisories it has published. Researcher: counts of contributors or pull requests only from
       dated primary sources such as release notes. Cite the repository at a commit and
       bitcoincore.org."
+
+  # The Later list's topics (BACKLOG.md), added 2026-12-09 so research reaches them without waiting
+  # for anyone. Unlisted in brain/policy/topics.yaml, every claim on them gets the evaluator's
+  # closer checks. Regulation was left out: its sources are governments', outside the record of
+  # code, specifications and the chain this site checks.
+  - slug: mining-and-pools
+    title: Mining pools and block templates
+    group: mining
+    scope: >-
+      How mining is organized today. Curious: why most miners join pools, and what a pool does.
+      User: how pools share rewards (PPS, FPPS, PPLNS) as each pool's own documentation states them.
+      Holder: why pool concentration matters for censorship resistance, without a verdict. Builder:
+      who builds the block template (getblocktemplate, BIP 22 and BIP 23), the coinbase transaction
+      and its witness commitment (BIP 141), extranonce and version rolling (BIP 320), how Bitcoin
+      Core selects transactions (src/node/miner.cpp at a commit). Researcher: pool shares of recent
+      blocks only from a dated, named source with its method (coinbase tags read from the chain),
+      and the published research on pool centralization, attributed. Add chain.block checks for any
+      block named.
+
+  - slug: stratum-v2
+    title: Stratum V2
+    group: mining
+    scope: >-
+      The mining protocol that succeeds Stratum V1. Curious: the protocol pools and miners speak.
+      Builder: from the Stratum V2 specification at a commit (github.com/stratum-mining/sv2-spec):
+      its binary framing and encryption (the Noise protocol), the Mining, Job Declaration and
+      Template Distribution protocols, and which party chooses the transactions in each mode; what
+      Stratum V1 lacks that it adds, as the specification states it. Researcher: the reference
+      implementation (SRI) and Bitcoin Core's work on a template provider, each as dated facts from
+      their repositories and Optech; adoption only from named, dated sources.
+
+  - slug: ecash
+    title: Chaumian ecash mints
+    group: layers
+    scope: >-
+      Custodial ecash built on Bitcoin and Lightning. Curious: a mint issues tokens that stand for
+      bitcoin it holds, and blind signatures keep it from linking who spends them. User: why ecash
+      is custodial, and what a mint can and cannot see. Holder: the risk that a mint fails or
+      refuses to redeem, as the protocols' own documentation states it. Builder: Chaum's blind
+      signatures (1982), Cashu's NUTs specifications and Fedimint's federated mints with their
+      threshold of guardians, each at a commit. Researcher: open problems the projects themselves
+      list. Name no mint as safe; no advice on which to use.
+
+  - slug: ark
+    title: Ark
+    group: layers
+    scope: >-
+      A protocol for sharing UTXOs among many users through an operator. Curious: what Ark is for,
+      in its authors' words. Builder: virtual UTXOs, rounds, the operator's role, connector outputs,
+      and how a user exits unilaterally, from the protocol's own documentation and the
+      implementations' repositories at a commit; how it works today with pre-signed transactions and
+      what covenant proposals would change (link the covenants topic, never restate it). Researcher:
+      trust assumptions and liveness requirements as its authors and its critics state them,
+      attributed and dated. No claims about adoption without a dated, named source.
+
+  - slug: sidechains
+    title: Sidechains and drivechains
+    group: layers
+    scope: >-
+      Chains that move bitcoin away from the main chain and back. Curious: what a two-way peg is.
+      Builder: federated pegs (Liquid's functionary federation and its peg-in and peg-out, from
+      Blockstream's documentation and the Elements code at a commit), Rootstock's peg as its own
+      documentation describes it, and the drivechain proposals BIP 300 and BIP 301 at a commit: what
+      each would change in consensus. Researcher: drivechains are contested: each side's arguments
+      attributed to the people who made them, linked and dated, with the empirical questions kept
+      apart from the value questions. No predictions about activation, no verdicts.
+
+  - slug: quantum-migration
+    title: Quantum computing and Bitcoin's signatures
+    group: governance
+    scope: >-
+      A contested topic: every claim gets the evaluator's closer checks. Curious: why quantum
+      computers matter to digital signatures. Builder: which outputs expose a public key on chain
+      (pay-to-pubkey, reused addresses, Taproot key paths) and which hide it until spent, from the
+      BIPs and the code; Shor's algorithm as its paper states it; the proposals to migrate (BIP 360
+      and BIP 361 at a commit, and others with a BIP or a mailing list thread), each with the same
+      structure and care. Researcher: estimates of when such a computer could exist only attributed
+      to their authors and dated, never Blocklore's own; the arguments about migrating or freezing
+      exposed coins, attributed, empirical questions apart from value questions. No predictions, no
+      verdicts.
+
+  - slug: privacy-tools
+    title: Privacy techniques for payments
+    group: custody
+    scope: >-
+      How Bitcoin users reduce what the chain reveals about them. Curious: every transaction is
+      public, and why that links payments. User: address reuse and why wallets avoid it. Holder:
+      coin control, labeling, and what each technique hides and does not, from its own
+      specification. Builder: CoinJoin (Maxwell's 2013 post), PayJoin (BIP 78, and BIP 77 at a
+      commit), silent payments (BIP 352, link wallet-standards), Lightning's onion routing (link
+      lightning), BIP 324 encrypted transport (link p2p-network); the chain-analysis heuristics the
+      techniques answer (common-input-ownership, change detection) as published papers describe
+      them. Researcher: published research on their limits, attributed. No legal claims, no advice
+      on evading anyone.
+  - slug: history
+    title: Bitcoin's history
+    group: history
+    scope:
+      "Dated events, each with a primary source. Curious: the white paper (31 October 2008) and the
+      genesis block (3 January 2009). User: the first known transaction to Hal Finney (block 170),
+      the 2010 value overflow incident (CVE-2010-5139) and its fix, the 2013 chain split (BIP 50).
+      Builder: each from the chain (chain.block checks on every block named), the mailing list
+      archives, the BIPs and the code at a commit; the soft forks in order with their activation
+      heights from Bitcoin Core's chainparams (BIP 34, 65, 66, CSV, segwit, taproot). Researcher:
+      the block size dispute of 2015 to 2017, each side attributed and dated in its own words, no
+      verdict. Never speculate on who Satoshi Nakamoto is."

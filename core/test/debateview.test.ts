@@ -320,7 +320,6 @@ const store = (claims: Claim[], debates: Debate[], contested = true): Store => (
       CLAIMS.map((c) => c.id),
     ),
   ],
-  proposals: [],
   debates,
   runs: [],
   snapshots: [],

@@ -201,7 +201,6 @@ const store: Store = {
   bips: index,
   claims,
   topics,
-  proposals: [],
   debates: [],
   runs: [],
   snapshots: [],

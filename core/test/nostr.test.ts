@@ -158,7 +158,6 @@ function store(claims: Claim[] = [fourth, tapr, corrected, resourced, withdrawn]
         .map((c) => c.id);
       return ids.length ? [topic(slug, title, ids)] : [];
     }),
-    proposals: [],
     debates: [],
     runs: [],
     snapshots: [],

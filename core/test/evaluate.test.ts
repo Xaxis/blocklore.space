@@ -409,7 +409,6 @@ test("a withdrawn claim leaves every topic, list and search, and keeps its page 
     bips: null,
     claims: [gone, kept],
     topics: [topic],
-    proposals: [],
     debates: [],
     runs: [],
     snapshots: [],

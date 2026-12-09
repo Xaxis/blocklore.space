@@ -241,20 +241,6 @@ export const Topic = z.strictObject({
 });
 export type Topic = z.infer<typeof Topic>;
 
-export const Proposal = z.strictObject({
-  slug,
-  title: z.string().min(2).max(80),
-  aka: z.array(z.string()).optional(),
-  kind: z.enum(["consensus", "policy", "p2p", "wallet"]),
-  bips: z.array(z.number().int().nonnegative()),
-  lede: claimId,
-  signal_bit: z.number().int().min(0).max(28).optional(),
-  topics: z.array(slug).min(1),
-  related: z.array(slug).optional(),
-  sections: z.array(Section).min(1),
-});
-export type Proposal = z.infer<typeof Proposal>;
-
 export const Debate = z.strictObject({
   slug,
   question: z.string().min(10).max(200),
