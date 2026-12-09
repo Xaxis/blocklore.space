@@ -1,0 +1,90 @@
+id: 2026-12-09-reverify
+kind: reverify
+started:
+  time: 2026-12-09T04:20:19Z
+  height: 979364
+finished:
+  time: 2026-12-09T04:21:46Z
+  height: 979364
+agent: "Deterministic recheck (no model): the same checks a claim passed to publish"
+summary: Checked the 30 least recently verified claims again against their sources and the chain.
+  All still hold as cited.
+read:
+  - url: https://bitcoincore.org/en/download/
+    why: recheck of software-supply-chain.reproduce-yourself
+  - url: https://bitcoinops.org/en/topics/reproducible-builds/
+    why: recheck of software-supply-chain.reproduce-yourself
+  - url: https://bitcoinops.org/en/newsletters/2021/08/18/#bitcoin-core-22642
+    why: recheck of software-supply-chain.signature-step
+  - url: https://github.com/bitcoin/bitcoin/blob/3e4c803da8b5b63eda5791be869cff4bc18f1c2c/doc/release-process.md
+    why: recheck of software-supply-chain.signed-tag
+  - url: https://bitcoinops.org/en/newsletters/2020/11/18/#backdoored-vm-images
+    why: recheck of software-supply-chain.why-verify
+  - url: https://www.openwall.com/lists/oss-security/2024/03/29/4
+    why: recheck of software-supply-chain.xz-backdoor
+  - url: https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2024-3094
+    why: recheck of software-supply-chain.xz-backdoor
+  - url: https://www.cisa.gov/news-events/alerts/2024/03/29/reported-supply-chain-compromise-affecting-xz-utils-data-compression-library-cve-2024-3094
+    why: recheck of software-supply-chain.xz-backdoor
+  - url: https://github.com/bitcoin-inquisition/bitcoin/blob/3db09a1b5821b049af295091055c39e0f80846c7/src/script/interpreter.cpp
+    why: recheck of covenants.inquisition-code
+  - url: https://arxiv.org/abs/1507.06183
+    why: recheck of proof-of-work.selfish-mining-countermeasure-weaker
+  - url: https://arxiv.org/abs/1311.0243
+    why: recheck of proof-of-work.selfish-mining-countermeasure-weaker
+  - url: https://ar5iv.labs.arxiv.org/html/1311.0243
+    why: recheck of proof-of-work.selfish-mining-eyal-sirer
+  - url: https://bitcoinops.org/en/topics/selfish-mining/
+    why: recheck of proof-of-work.selfish-mining-eyal-sirer
+  - url: https://delvingbitcoin.org/t/lnds-deadline-aware-budget-sweeper/1512/1
+    why: recheck of lightning.replacement-cycling-lnd-sweeper
+  - url: https://bitcoinops.org/en/newsletters/2025/03/21/#discussion-of-lnd-s-dynamic-feerate-adjustment-system
+    why: recheck of lightning.replacement-cycling-lnd-sweeper
+  - url: https://bitcoinops.org/en/topics/responsible-disclosures/
+    why: recheck of lightning.software-bugs
+  - url: https://delvingbitcoin.org/t/disclosure-lnd-excessive-failback-exploit/1493/1
+    why: recheck of lightning.software-bugs
+  - url: https://github.com/bitcoin/bitcoin/blob/dbe9eacd17ae1cc24581081613123a40b44a9f31/doc/release-notes/release-notes-0.20.0.md
+    why: recheck of p2p-network.asmap-option
+  - url: https://github.com/bitcoin/bitcoin/blob/dbe9eacd17ae1cc24581081613123a40b44a9f31/src/netgroup.h
+    why: recheck of p2p-network.asmap-option
+  - url: https://github.com/bitcoin/bips/blob/0d99ffd39fdaf75209c43b1f8ec3fbbc23f10814/bip-0324.mediawiki
+    why: recheck of p2p-network.bip324-what
+  - url: https://bitcoinops.org/en/topics/v2-p2p-transport/
+    why: recheck of p2p-network.bip324-what
+  - url: https://bitcoincore.org/en/2024/11/05/cb-stall-hindering-propagation/
+    why: recheck of p2p-network.block-stalling-fix
+  - url: https://github.com/bitcoin/bitcoin/pull/27626
+    why: recheck of p2p-network.block-stalling-fix
+  - url: https://github.com/bitcoin/bitcoin/blob/dbe9eacd17ae1cc24581081613123a40b44a9f31/src/node/eviction.cpp
+    why: recheck of p2p-network.eviction-netgroup
+  - url: https://github.com/bitcoin/bitcoin/blob/dd96035e031edf56fcf66a09d443f257a346af1f/doc/AI_POLICY.md
+    why: recheck of bitcoin-core-development.ai-policy
+  - url: https://github.com/bitcoin/bitcoin/blob/dd96035e031edf56fcf66a09d443f257a346af1f/CONTRIBUTING.md
+    why: recheck of bitcoin-core-development.ai-policy
+  - url: https://github.com/bitcoin/bitcoin/blob/dd96035e031edf56fcf66a09d443f257a346af1f/.github/workflows/ci.yml
+    why: recheck of bitcoin-core-development.ci-sanitizers
+  - url: https://github.com/bitcoin/bitcoin/blob/dd96035e031edf56fcf66a09d443f257a346af1f/ci/README.md
+    why: recheck of bitcoin-core-development.ci-sanitizers
+  - url: https://github.com/bitcoin/bitcoin/blob/dd96035e031edf56fcf66a09d443f257a346af1f/doc/release-notes/release-notes-30.0.md
+    why: recheck of bitcoin-core-development.credits-30-0
+  - url: https://bitcoincore.org/en/2018/09/20/notice/
+    why: recheck of bitcoin-core-development.cve-2018-17144
+  - url: https://bitcoincore.org/en/security-advisories/
+    why: recheck of bitcoin-core-development.disclosure-easily-discoverable
+  - url: https://github.com/bitcoin/bitcoin/blob/dd96035e031edf56fcf66a09d443f257a346af1f/doc/release-notes/release-notes-22.0.md
+    why: recheck of bitcoin-core-development.dropped-leading-zero
+  - url: https://bitcoincore.org/en/lifecycle/
+    why: recheck of bitcoin-core-development.end-of-life
+  - url: https://github.com/bitcoin/bitcoin/blob/dd96035e031edf56fcf66a09d443f257a346af1f/doc/fuzzing.md
+    why: recheck of bitcoin-core-development.fuzz-corpora-oss-fuzz
+  - url: https://github.com/bitcoin/bips/blob/a7f91321f25b5be8d93e901775621c21519e80b7/bip-0003.md
+    why: recheck of bip-process.editors-role
+  - url: https://github.com/bitcoin/bips/blob/a7f91321f25b5be8d93e901775621c21519e80b7/README.mediawiki
+    why: recheck of bip-process.editors-role
+published: []
+revised: []
+rejected: []
+gated: []
+open: []
+injections: []
