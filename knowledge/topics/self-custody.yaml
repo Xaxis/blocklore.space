@@ -11,6 +11,7 @@ sections:
     depth: curious
     claims:
       - self-custody.what-it-is
+      - self-custody.custodian-target
   - id: investment-scams
     title: Investment and romance scams
     depth: curious
@@ -37,6 +38,7 @@ sections:
     title: Backups and where they fail
     depth: holder
     claims:
+      - self-custody.backup-discovery
       - self-custody.passphrase
       - self-custody.passphrase-tradeoff
       - wallet-standards.passphrase-deniability
@@ -68,6 +70,7 @@ sections:
     claims:
       - self-custody.bip32-tree
       - wallet-standards.bip32-master-key
+      - self-custody.core-bip32-derive
       - wallet-standards.hardened-derivation
       - wallet-standards.xpub-plus-child-key
       - self-custody.bip39-seed-derivation
@@ -95,6 +98,8 @@ sections:
     depth: researcher
     claims:
       - self-custody.musig-descriptor
+      - self-custody.frost-keygen-question
       - self-custody.codex32
+      - self-custody.coercion-threat-models
       - cryptography.key-exfiltration-dark-skippy
       - cryptography.optech-exfiltration-defenses

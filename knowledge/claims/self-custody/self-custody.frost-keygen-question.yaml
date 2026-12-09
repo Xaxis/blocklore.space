@@ -1,0 +1,78 @@
+id: self-custody.frost-keygen-question
+statement: How will FROST threshold wallets generate their shared keys in a standard way? BIP 445, a
+  Draft as of bips commit 0eb2775, puts key generation out of scope. ChillDKG, a distributed key
+  generation draft for FROST that Optech reported on 19 July 2024 and again, updated, on 3 January
+  2025, is one proposal. A reviewed key generation BIP would settle the question.
+kind: open-question
+topics:
+  - self-custody
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 445, FROST Signing Protocol for BIP340 Signatures
+    url: https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0445.md
+    locator: Key generation
+    quote: Key generation for FROST signing is out of scope for this document.
+    accessed: 2026-12-09
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter of 19 July 2024, Distributed key generation protocol for FROST
+    url: https://bitcoinops.org/en/newsletters/2024/07/19/#distributed-key-generation-protocol-for-frost
+    locator: News
+    quote: a protocol for securely generating keys to be used with FROST-style scriptless threshold
+      signatures
+    published: 2024-07-19
+    accessed: 2026-12-09
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter of 3 January 2025, Updated ChillDKG draft
+    url: https://bitcoinops.org/en/newsletters/2025/01/03/#updated-chilldkg-draft
+    locator: News
+    quote: added an investigation phase that makes it possible to identify faulty participants
+    published: 2025-01-03
+    accessed: 2026-12-09
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 445
+    field: Status
+    expect: Draft
+first_seen:
+  time: 2026-12-09T00:59:39Z
+  height: 979352
+last_verified:
+  time: 2026-12-09T00:59:39Z
+  height: 979352
+  run: 2026-12-09-daily-self-custody
+  method: quotes 3/3, code 1/1
+run: 2026-12-09-daily-self-custody
+related:
+  - self-custody.threshold-signatures
+  - self-custody.codex32
+review:
+  by: evaluator
+  reasons:
+    - "safety topic: self-custody"
+  at: 2026-12-09T00:54:36Z
+  batch: 2026-12-09-evaluate-38f2337b42
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, independent sources, no advice voice, no accusation"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-09T00:59:39Z
+      height: 979352
+    run: 2026-12-09-daily-self-custody
+    change: created

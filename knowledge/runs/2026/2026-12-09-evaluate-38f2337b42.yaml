@@ -1,0 +1,28 @@
+id: 2026-12-09-evaluate-38f2337b42
+kind: review
+started:
+  time: 2026-12-09T00:54:36Z
+  height: 979351
+finished:
+  time: 2026-12-09T00:59:39Z
+  height: 979352
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 5 published, 3 rejected, 0 held."
+read: []
+published:
+  - self-custody.frost-keygen-question
+  - self-custody.custodian-target
+  - self-custody.coercion-threat-models
+  - self-custody.core-bip32-derive
+  - self-custody.backup-discovery
+revised: []
+rejected:
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

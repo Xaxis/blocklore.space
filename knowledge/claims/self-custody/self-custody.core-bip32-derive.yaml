@@ -1,0 +1,108 @@
+id: self-custody.core-bip32-derive
+statement: 'As of commit aa38c39, Bitcoin Core implements BIP 32 in src/key.cpp: CExtKey::SetSeed
+  accepts a seed of 16 to 64 bytes and computes HMAC-SHA512 keyed with the characters of "Bitcoin
+  seed", and CKey::Derive hashes the parent public key for a normal child but the parent private key
+  when the child index has its top bit set, which BIP 32 calls a hardened child.'
+kind: trace
+topics:
+  - self-custody
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/key.cpp, CExtKey::SetSeed
+    url: https://github.com/bitcoin/bitcoin/blob/aa38c399a16365a2728a9879f65f8eb63674d3a9/src/key.cpp
+    locator: CExtKey::SetSeed
+    quote: Assert(16 <= seed.size() && seed.size() <= 64);
+    accessed: 2026-12-09
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/key.cpp, CExtKey::SetSeed
+    url: https://github.com/bitcoin/bitcoin/blob/aa38c399a16365a2728a9879f65f8eb63674d3a9/src/key.cpp
+    locator: CExtKey::SetSeed
+    quote: static const unsigned char hashkey[] = {'B','i','t','c','o','i','n',' ','s','e','e','d'};
+    accessed: 2026-12-09
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/key.cpp, CKey::Derive
+    url: https://github.com/bitcoin/bitcoin/blob/aa38c399a16365a2728a9879f65f8eb63674d3a9/src/key.cpp
+    locator: CKey::Derive
+    quote: BIP32Hash(cc, nChild, 0, UCharCast(begin()), vout.data());
+    accessed: 2026-12-09
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 32, Hierarchical Deterministic Wallets
+    url: https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0032.mediawiki
+    locator: Specification, Master key generation
+    quote: Calculate I = HMAC-SHA512(Key = "Bitcoin seed", Data = S)
+    accessed: 2026-12-09
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Learn Me A Bitcoin, Extended Keys
+    url: https://learnmeabitcoin.com/technical/keys/hd-wallets/extended-keys/
+    locator: Master Extended Key
+    quote: A master extended key is created by putting a seed through the HMAC along with the arbitrary
+      string "Bitcoin seed".
+    accessed: 2026-12-09
+    supports: partial
+  - tier: T2
+    kind: docs
+    title: Learn Me A Bitcoin, Extended Keys
+    url: https://learnmeabitcoin.com/technical/keys/hd-wallets/extended-keys/
+    locator: Child Key Derivation, Extended Private Key (Hardened Child)
+    quote: putting the parent private key (instead of the parent public key) into the HMAC function
+    accessed: 2026-12-09
+    supports: partial
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: aa38c399a16365a2728a9879f65f8eb63674d3a9
+    path: src/key.cpp
+    text: static const unsigned char hashkey[] = {'B','i','t','c','o','i','n',' ','s','e','e','d'};
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: aa38c399a16365a2728a9879f65f8eb63674d3a9
+    path: src/key.cpp
+    text: if ((nChild >> 31) == 0) {
+first_seen:
+  time: 2026-12-09T00:59:39Z
+  height: 979352
+last_verified:
+  time: 2026-12-09T00:59:39Z
+  height: 979352
+  run: 2026-12-09-daily-self-custody
+  method: quotes 6/6, code 2/2
+run: 2026-12-09-daily-self-custody
+related:
+  - self-custody.bip32-tree
+  - wallet-standards.bip32-master-key
+  - wallet-standards.hardened-derivation
+review:
+  by: evaluator
+  reasons:
+    - "safety topic: self-custody"
+  at: 2026-12-09T00:54:36Z
+  batch: 2026-12-09-evaluate-38f2337b42
+  checks:
+    - every quote and check confirmed again (quotes 6/6, code 2/2)
+    - "structural rules held: primary evidence, independent sources, no advice voice, no accusation"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-09T00:59:39Z
+      height: 979352
+    run: 2026-12-09-daily-self-custody
+    change: created

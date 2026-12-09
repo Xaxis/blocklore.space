@@ -1,0 +1,93 @@
+id: self-custody.backup-discovery
+statement: "Extra copies of a seed phrase backup in other locations guard against one disaster, such
+  as a fire or flood, destroying the only copy. Their cost is exposure: the Bitcoin Design Guide
+  says the risk of discovery increases as backups multiply and pairs them with a protection against
+  theft, such as a passphrase, and Trezor's backup guide says anyone with the wallet backup can
+  steal the funds."
+kind: mechanism
+topics:
+  - self-custody
+depth: holder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Bitcoin Design Guide, Backups
+    url: https://bitcoin.design/guide/how-it-works/backups/
+    locator: Multiple backups
+    quote: This could be a fire, flood, earthquake or similar, all more or less likely depending on
+      where you live.
+    accessed: 2026-12-09
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Design Guide, Backups
+    url: https://bitcoin.design/guide/how-it-works/backups/
+    locator: Multiple backups
+    quote: To protect against such a catastrophic event we can create multiple backups and distribute
+      them to other locations.
+    accessed: 2026-12-09
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Design Guide, Backups
+    url: https://bitcoin.design/guide/how-it-works/backups/
+    locator: Multiple backups
+    quote: As the risk of discovery increases with the multiplying backups, it's best to maintain the
+      protection against theft
+    accessed: 2026-12-09
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Trezor Blog, Best practices for securing your wallet backup
+    url: https://trezor.io/blog/security/best-practices-for-securing-your-wallet-backup
+    locator: Protecting the backup
+    quote: Anyone with your wallet backup can access and steal your funds.
+    published: 2025-01-08
+    accessed: 2026-12-09
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Trezor Blog, Best practices for securing your wallet backup
+    url: https://trezor.io/blog/security/best-practices-for-securing-your-wallet-backup
+    locator: Multiple copies
+    quote: Consider making multiple copies and storing them in separate secure locations.
+    published: 2025-01-08
+    accessed: 2026-12-09
+    supports: direct
+first_seen:
+  time: 2026-12-09T00:59:39Z
+  height: 979352
+last_verified:
+  time: 2026-12-09T00:59:39Z
+  height: 979352
+  run: 2026-12-09-daily-self-custody
+  method: quotes 5/5
+run: 2026-12-09-daily-self-custody
+related:
+  - self-custody.backup-fire-water
+  - self-custody.passphrase-tradeoff
+  - self-custody.seed-is-control
+review:
+  by: evaluator
+  reasons:
+    - "safety topic: self-custody"
+  at: 2026-12-09T00:54:36Z
+  batch: 2026-12-09-evaluate-38f2337b42
+  checks:
+    - every quote and check confirmed again (quotes 5/5)
+    - "structural rules held: primary evidence, independent sources, no advice voice, no accusation"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-09T00:59:39Z
+      height: 979352
+    run: 2026-12-09-daily-self-custody
+    change: created
