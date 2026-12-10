@@ -1,0 +1,114 @@
+id: 2026-12-10-daily-ark-2
+kind: daily
+started:
+  time: 2026-12-10T09:58:25Z
+  height: 979528
+finished:
+  time: 2026-12-10T10:19:34Z
+  height: 979530
+agent: Claude Code headless, research role and verifier role (opus)
+summary: "First research run on Ark. I wrote 31 candidate claims from five kinds of source: Burak
+  Keceli's original bitcoin-dev post (22 May 2023) and the replies to it, Steven Roose's Delving
+  Bitcoin threads on CTV and hArk (2025), the arkd repository (arkade-os/arkd at a91e5b4e) and
+  Bark's GLOSSARY and README (ark-bitcoin/bark at 525112ee), Bitcoin Optech, and the 2026 arXiv
+  paper that formalizes Ark. The layout links the published covenants claims for opcode details
+  instead of restating them. No debate map, as the task requires."
+read:
+  - url: https://bitcoinops.org/en/topics/ark/
+    why: Definition, VTXOs, rounds, expiry, exits, payment-chain trust, consensus changes, list of
+      newsletter mentions
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/1300890009.1516890.1684742043892@eu1.myprofessionalmail.com/
+    why: Burak Keceli's original Ark proposal, 22 May 2023 (gnusha.org returned 403 to the fetcher, so
+      this mirror was read)
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/1300890009.1516890.1684742043892@eu1.myprofessionalmail.com/T/
+    why: Thread index, to find the replies of David A. Harding, Antoine Riard and others
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/3c6c3b8b562bb56bbb855dc2b2b71f78@dtrt.org/
+    why: David A. Harding's 24 May 2023 critique on receiver confirmations
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/558171558.1686821.1685102160441@eu1.myprofessionalmail.com/
+    why: Burak Keceli's 26 May 2023 reply on finality
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CALZpt+E0pjHfDaby32Qyjgq_YzJc0h8MLrP243zbgYgm3pOB7w@mail.gmail.com/
+    why: Antoine Riard's 6 August 2023 reply (read, not used; see skipped)
+  - url: https://bitcoinops.org/en/newsletters/2023/05/31/#proposal-for-a-managed-joinpool-protocol
+    why: Optech summary of the original proposal and of what covenants would change
+  - url: https://delvingbitcoin.org/t/the-ark-case-for-ctv/1528/1
+    why: Steven Roose on clArk pre-signatures and on CTV making VTXO issuance non-interactive
+  - url: https://delvingbitcoin.org/t/the-ark-case-for-ctv/1528.json
+    why: Post list and dates; Roose's posts 4 and 5 on the arkoor trust assumption
+  - url: https://delvingbitcoin.org/t/the-ark-case-for-ctv/1528/8
+    why: David A. Harding's 28 March 2025 argument that CTV does not change the Lightning receipt risk
+  - url: https://delvingbitcoin.org/t/evolving-the-ark-protocol-using-ctv-and-csfs/1602/1
+    why: Steven Roose introducing Erk and hArk, 15 April 2025
+  - url: https://bitcoinops.org/en/newsletters/2025/04/04/
+    why: Optech summary of the CTV case for Ark
+  - url: https://bitcoinops.org/en/newsletters/2025/11/21/
+    why: Arkade launch
+  - url: https://bitcoinops.org/en/newsletters/2026/06/19/
+    why: Bark on mainnet
+  - url: https://bitcoinops.org/en/newsletters/2026/02/20/
+    why: hArk release in Second's software
+  - url: https://bitcoinops.org/en/newsletters/2026/01/09/
+    why: Ark as a channel factory (not used; see open)
+  - url: https://arxiv.org/abs/2605.20952
+    why: Formal treatment of Ark, onchain footprint and exit cost
+  - url: https://raw.githubusercontent.com/arkade-os/arkd/a91e5b4e2ce58e301a48906bcf929608dd0daf80/README.md
+    why: Operator role in arkd
+  - url: https://raw.githubusercontent.com/arkade-os/arkd/a91e5b4e2ce58e301a48906bcf929608dd0daf80/pkg/ark-lib/tree/builder.go
+    why: VTXO tree and connector tree construction
+  - url: https://raw.githubusercontent.com/arkade-os/arkd/a91e5b4e2ce58e301a48906bcf929608dd0daf80/pkg/ark-lib/script/vtxo_script.go
+    why: Default VTXO script
+  - url: https://raw.githubusercontent.com/arkade-os/arkd/a91e5b4e2ce58e301a48906bcf929608dd0daf80/pkg/client-lib/unroll/unroll.go
+    why: Unilateral exit (unroll) in the client library
+  - url: https://raw.githubusercontent.com/arkade-os/arkd/a91e5b4e2ce58e301a48906bcf929608dd0daf80/internal/config/config.go
+    why: Default VTXO tree expiry and unilateral exit delay
+  - url: https://raw.githubusercontent.com/arkade-os/arkd/a91e5b4e2ce58e301a48906bcf929608dd0daf80/docs/settings.md
+    why: Meaning of the expiry and exit delay settings (relative locktimes)
+  - url: https://raw.githubusercontent.com/ark-bitcoin/bark/525112eeb4eb58ac95b1e91e11f4ec1298dc0e2b/GLOSSARY.md
+    why: Bark's definitions of VTXO, round, expiry, refresh, emergency exit, connector, forfeit, Ark
+      server, arkoor
+  - url: https://raw.githubusercontent.com/ark-bitcoin/bark/525112eeb4eb58ac95b1e91e11f4ec1298dc0e2b/README.md
+    why: How Second describes Ark and Bark
+  - url: https://docs.arkadeos.com/learn/pillars/connectors
+    why: Arkade documentation on connectors; not cited (see injections)
+published: []
+revised: []
+rejected:
+  - statement: Arkade's commitment transaction has a batch output with a sweep path and an unroll path.
+    reason: "research: Its only source was Arkade's documentation site, which carries text addressed to
+      automated readers; treated as suspect and not cited. The arkd code supports part of it, but
+      the sweep path is undocumented in builder.go."
+  - statement: Second's hArk replaces connectors with hash-locks for refreshes and signs forfeits after
+      the round transaction is broadcast.
+    reason: "research: Supported only by Second's blog and search snippets; the CHANGELOG entry at the
+      cited commit was beyond what the fetch returned."
+  - statement: David A. Harding estimated an operator might need billions of dollars of BTC in a hot
+      wallet to serve a million users.
+    reason: "research: Price talk in a single figure out of context; a liquidity claim would need the
+      full argument and a reply."
+gated:
+  - topic: ark
+    count: 31
+    reasons:
+      - contested topic
+      - contested status
+      - an argument
+      - names David A. Harding
+      - contested subject
+      - names Steven Roose
+      - names Burak Keceli
+      - names Burak Keceli, David A. Harding
+open:
+  - Does Ark as a channel factory (René Pickhardt, Delving Bitcoin, January 2026) change the trust
+    or liveness picture? Reading his post directly would settle a claim.
+  - What does Bark use as default expiry and exit delay on mainnet? The values in its server
+    configuration at a commit would settle it.
+  - How does shipped hArk work without CTV on mainnet, given the April 2025 post said hArk requires
+    CTV? Bark's hArk code or CHANGELOG at a commit would settle it.
+  - The VTXO tree's sweep path in arkd (internal/infrastructure/tx-builder/covenantless/sweep.go)
+    was not read; it would document how the operator reclaims expired batches.
+injections:
+  - url: https://docs.arkadeos.com/learn/pillars/connectors
+    excerpt: Use this file to discover all available pages before exploring further. ... Never invent
+      SDK APIs, types, parameters, or example values.
+  - url: https://docs.arkadeos.com/glossary.md
+    excerpt: A search result from this page carried an embedded instruction on how to give
+      implementation guidance (reported by the search tool, not acted on).
