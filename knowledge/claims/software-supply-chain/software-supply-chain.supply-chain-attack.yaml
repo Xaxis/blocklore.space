@@ -1,0 +1,57 @@
+id: software-supply-chain.supply-chain-attack
+statement: A software supply chain attack, as a CISA alert of 26 April 2021 describes it, happens
+  when an attacker gets into a software vendor's network and uses malicious code to compromise the
+  software before the vendor sends it to customers.
+kind: definition
+topics:
+  - software-supply-chain
+depth: curious
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: CISA alert, CISA and NIST Release New Interagency Resource, Defending Against Software Supply
+      Chain Attacks (26 April 2021)
+    url: https://www.cisa.gov/news-events/alerts/2021/04/26/cisa-and-nist-release-new-interagency-resource-defending-against
+    locator: Alert text, first paragraph
+    quote: occurs when a cyber threat actor infiltrates a software vendor’s network and employs
+      malicious code to compromise the software before the vendor sends it to their customers.
+    published: 2021-04-26
+    accessed: 2026-11-30
+    supports: direct
+first_seen:
+  time: 2026-12-10T09:12:23Z
+  height: 979527
+last_verified:
+  time: 2026-12-10T09:12:23Z
+  height: 979527
+  run: 2026-11-30-daily-software-supply-chain
+  method: quotes 1/1
+run: 2026-11-30-daily-software-supply-chain
+related:
+  - software-supply-chain.why-verify
+  - software-supply-chain.malicious-dependency
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: software-supply-chain"
+  at: 2026-12-10T09:06:33Z
+  batch: 2026-12-10-evaluate-00a34fb234
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-10T09:12:23Z
+      height: 979527
+    run: 2026-11-30-daily-software-supply-chain
+    change: created

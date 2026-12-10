@@ -2,7 +2,7 @@ slug: script
 title: Bitcoin Script
 lede: script.what-it-is
 group: protocol
-contested: true
+contested: false
 safety: false
 related:
   - segwit
@@ -68,6 +68,7 @@ sections:
     claims:
       - script.legacy-size-and-op-limits
       - script.element-and-stack-limits
+      - script.p2sh-520-p2wsh-10000
       - script.block-sigops
       - script.policy-script-sizes
       - script.policy-sigops

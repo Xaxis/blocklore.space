@@ -2,7 +2,7 @@ slug: software-supply-chain
 title: Software supply chain
 lede: software-supply-chain.why-verify
 group: protocol
-contested: true
+contested: false
 safety: false
 related:
   - self-custody
@@ -12,6 +12,7 @@ sections:
     depth: curious
     claims:
       - software-supply-chain.why-verify
+      - software-supply-chain.supply-chain-attack
       - software-supply-chain.tampered-binaries
       - software-supply-chain.fake-wallet-apps
   - id: verifying-a-download
