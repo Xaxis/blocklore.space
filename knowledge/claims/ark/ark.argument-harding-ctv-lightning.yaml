@@ -1,0 +1,85 @@
+id: ark.argument-harding-ctv-lightning
+statement: "David A. Harding, replying on Delving Bitcoin on 28 March 2025 to the case for CTV in
+  Ark, wrote that it seemed to him CTV does not change how Ark handles the risk of a Lightning
+  payment receiver withholding the preimage: the trust-based methods usable today work the same with
+  CTV, and with CTV but no such method, a receiver who withholds a preimage can lock up server
+  liquidity for the round."
+kind: argument
+topics:
+  - ark
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - David A. Harding
+attributed_to:
+  - name: David A. Harding
+    url: https://delvingbitcoin.org/t/the-ark-case-for-ctv/1528/8
+sources:
+  - tier: T1
+    kind: delving
+    title: David A. Harding, The Ark case for CTV, post 8 (Delving Bitcoin, 28 March 2025)
+    url: https://delvingbitcoin.org/t/the-ark-case-for-ctv/1528/8
+    locator: Post 8, Lightning receipts
+    quote: an abuser who fails to disclose a preimage can lock up server liquidity for the duration of
+      the round.
+    published: 2025-03-28
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T1
+    kind: delving
+    title: David A. Harding, The Ark case for CTV, post 8 (Delving Bitcoin, 28 March 2025)
+    url: https://delvingbitcoin.org/t/the-ark-case-for-ctv/1528/8
+    locator: Post 8, effect of CTV
+    quote: It seems to me that CTV doesn’t change that situation for Ark.
+    published: 2025-03-28
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T1
+    kind: delving
+    title: David A. Harding, The Ark case for CTV, post 8 (Delving Bitcoin, 28 March 2025)
+    url: https://delvingbitcoin.org/t/the-ark-case-for-ctv/1528/8
+    locator: Post 8, methods with CTV
+    quote: Either method can also be used with CTV (with the same trust tradeoffs).
+    published: 2025-03-28
+    accessed: 2026-12-10
+    supports: direct
+first_seen:
+  time: 2026-12-10T11:08:56Z
+  height: 979535
+last_verified:
+  time: 2026-12-10T11:08:56Z
+  height: 979535
+  run: 2026-12-10-daily-ark-2
+  method: quotes 3/3
+run: 2026-12-10-daily-ark-2
+related:
+  - ark.argument-roose-ctv
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: CTV"
+    - "contested topic: ark"
+    - contested status
+    - an argument
+    - names David A. Harding
+  at: 2026-12-10T11:05:46Z
+  batch: 2026-12-10-evaluate-fdeaa32c16
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-10-evaluate-bfd5ff9fc5, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-10T11:08:56Z
+      height: 979535
+    run: 2026-12-10-daily-ark-2
+    change: created

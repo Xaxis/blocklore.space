@@ -1,0 +1,63 @@
+id: ark.refresh-before-expiry
+statement: "An Ark user who wants to stay in sole control of their bitcoin must come online before
+  each VTXO expires and refresh it: forfeit the VTXO in a round and receive a new VTXO with a later
+  expiry, or else exit onchain."
+kind: mechanism
+topics:
+  - ark
+depth: holder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech, Ark protocol topic
+    url: https://bitcoinops.org/en/topics/ark/
+    locator: Topic description, expiry
+    quote: To maintain trustlessness, users must ensure their VTXOs are spent into a new transaction
+      tree before expiry.
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bark GLOSSARY.md, refresh
+    url: https://github.com/ark-bitcoin/bark/blob/525112eeb4eb58ac95b1e91e11f4ec1298dc0e2b/GLOSSARY.md#L17-L18
+    locator: Entry "refresh"
+    quote: The user forfeits VTXOs in a round and receives new VTXOs with a later expiry.
+    accessed: 2026-12-10
+    supports: direct
+first_seen:
+  time: 2026-12-10T11:08:56Z
+  height: 979535
+last_verified:
+  time: 2026-12-10T11:08:56Z
+  height: 979535
+  run: 2026-12-10-daily-ark-2
+  method: quotes 2/2
+run: 2026-12-10-daily-ark-2
+related:
+  - ark.vtxo-expiry
+  - ark.rounds
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ark"
+  at: 2026-12-10T11:05:46Z
+  batch: 2026-12-10-evaluate-fdeaa32c16
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-10T11:08:56Z
+      height: 979535
+    run: 2026-12-10-daily-ark-2
+    change: created

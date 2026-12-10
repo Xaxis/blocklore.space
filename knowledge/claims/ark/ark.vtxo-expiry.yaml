@@ -1,0 +1,63 @@
+id: ark.vtxo-expiry
+statement: Ark VTXOs expire. After a VTXO's expiry the Ark operator can spend (sweep) the bitcoin
+  backing it on its own, so a VTXO holder keeps sole control only until expiry. Bark's glossary
+  defines the expiry as a block height.
+kind: mechanism
+topics:
+  - ark
+depth: holder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech, Ark protocol topic
+    url: https://bitcoinops.org/en/topics/ark/
+    locator: Topic description, expiry
+    quote: After this timelock expires, both the Ark operator and users can unilaterally spend the
+      bitcoin.
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bark GLOSSARY.md, expiry
+    url: https://github.com/ark-bitcoin/bark/blob/525112eeb4eb58ac95b1e91e11f4ec1298dc0e2b/GLOSSARY.md#L38-L39
+    locator: Entry "expiry"
+    quote: The block height after which the Ark server can sweep a VTXO. The user must refresh before it.
+    accessed: 2026-12-10
+    supports: direct
+first_seen:
+  time: 2026-12-10T11:08:56Z
+  height: 979535
+last_verified:
+  time: 2026-12-10T11:08:56Z
+  height: 979535
+  run: 2026-12-10-daily-ark-2
+  method: quotes 2/2
+run: 2026-12-10-daily-ark-2
+related:
+  - ark.refresh-before-expiry
+  - ark.arkd-default-timelocks
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ark"
+  at: 2026-12-10T11:05:46Z
+  batch: 2026-12-10-evaluate-fdeaa32c16
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-10T11:08:56Z
+      height: 979535
+    run: 2026-12-10-daily-ark-2
+    change: created

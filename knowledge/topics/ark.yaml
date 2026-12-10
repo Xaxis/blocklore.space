@@ -1,6 +1,6 @@
 slug: ark
 title: Ark
-lede: ark.keceli-introduction
+lede: ark.what-it-is
 group: layers
 contested: false
 safety: false
@@ -13,11 +13,24 @@ sections:
     title: What it is
     depth: curious
     claims:
+      - ark.what-it-is
       - ark.keceli-introduction
+  - id: using-ark
+    title: Holding and leaving
+    depth: user
+    claims:
+      - ark.vtxo
+  - id: expiry-and-trust
+    title: Expiry and trust
+    depth: holder
+    claims:
+      - ark.vtxo-expiry
+      - ark.refresh-before-expiry
   - id: how-it-works
     title: How it works
     depth: builder
     claims:
+      - ark.rounds
       - ark.clark-presigned
   - id: covenants
     title: What covenants would change
@@ -51,7 +64,9 @@ sections:
     title: Trust and liveness
     depth: researcher
     claims:
+      - ark.roose-out-of-round-trust
       - ark.argument-roose-ctv
+      - ark.argument-harding-ctv-lightning
       - ark.hark-proposal
       - ark.hark-server-refuses
       - ark.paper-footprint

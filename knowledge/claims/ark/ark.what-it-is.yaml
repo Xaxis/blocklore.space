@@ -1,0 +1,63 @@
+id: ark.what-it-is
+statement: Ark is a protocol in which Bitcoin users share onchain outputs (UTXOs) through an
+  operator. Each user's share is held as a chain of pre-signed transactions kept offchain, which the
+  user can broadcast to take their bitcoin onchain without the operator.
+kind: definition
+topics:
+  - ark
+depth: curious
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech, Ark protocol topic
+    url: https://bitcoinops.org/en/topics/ark/
+    locator: Topic description, first sentence
+    quote: In the Ark protocol, a large number of users trustlessly share onchain UTXOs
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bark GLOSSARY.md, VTXO
+    url: https://github.com/ark-bitcoin/bark/blob/525112eeb4eb58ac95b1e91e11f4ec1298dc0e2b/GLOSSARY.md#L9-L11
+    locator: Entry "VTXO"
+    quote: An off-chain bitcoin output that its owner can take on-chain without the Ark server, through
+      a chain of pre-signed transactions back to an on-chain funding output.
+    accessed: 2026-12-10
+    supports: direct
+first_seen:
+  time: 2026-12-10T11:08:56Z
+  height: 979535
+last_verified:
+  time: 2026-12-10T11:08:56Z
+  height: 979535
+  run: 2026-12-10-daily-ark-2
+  method: quotes 2/2
+run: 2026-12-10-daily-ark-2
+related:
+  - ark.vtxo
+  - ark.keceli-introduction
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ark"
+  at: 2026-12-10T11:05:46Z
+  batch: 2026-12-10-evaluate-fdeaa32c16
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-10T11:08:56Z
+      height: 979535
+    run: 2026-12-10-daily-ark-2
+    change: created

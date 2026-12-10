@@ -1,0 +1,64 @@
+id: ark.vtxo
+statement: "In Ark, a VTXO (virtual UTXO) is the unit of value a user holds: an offchain bitcoin
+  output backed by a package of pre-signed transactions leading back to an onchain output, which its
+  owner can broadcast to take the bitcoin onchain without the Ark server."
+kind: definition
+topics:
+  - ark
+depth: user
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech, Ark protocol topic
+    url: https://bitcoinops.org/en/topics/ark/
+    locator: Topic description, VTXOs
+    quote: This package of offchain transactions is known as a VTXO (virtual UTXO), which serves as the
+      core unit of value on Ark.
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bark GLOSSARY.md, VTXO
+    url: https://github.com/ark-bitcoin/bark/blob/525112eeb4eb58ac95b1e91e11f4ec1298dc0e2b/GLOSSARY.md#L9-L11
+    locator: Entry "VTXO"
+    quote: An off-chain bitcoin output that its owner can take on-chain without the Ark server, through
+      a chain of pre-signed transactions back to an on-chain funding output.
+    accessed: 2026-12-10
+    supports: direct
+first_seen:
+  time: 2026-12-10T11:08:56Z
+  height: 979535
+last_verified:
+  time: 2026-12-10T11:08:56Z
+  height: 979535
+  run: 2026-12-10-daily-ark-2
+  method: quotes 2/2
+run: 2026-12-10-daily-ark-2
+related:
+  - ark.exits
+  - ark.vtxo-expiry
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ark"
+  at: 2026-12-10T11:05:46Z
+  batch: 2026-12-10-evaluate-fdeaa32c16
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-10T11:08:56Z
+      height: 979535
+    run: 2026-12-10-daily-ark-2
+    change: created

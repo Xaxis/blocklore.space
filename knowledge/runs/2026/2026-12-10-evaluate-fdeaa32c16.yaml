@@ -1,0 +1,26 @@
+id: 2026-12-10-evaluate-fdeaa32c16
+kind: review
+started:
+  time: 2026-12-10T11:05:46Z
+  height: 979535
+finished:
+  time: 2026-12-10T11:08:56Z
+  height: 979535
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 7 published, 1 rejected, 0 held."
+read: []
+published:
+  - ark.refresh-before-expiry
+  - ark.rounds
+  - ark.vtxo
+  - ark.roose-out-of-round-trust
+  - ark.argument-harding-ctv-lightning
+  - ark.what-it-is
+  - ark.vtxo-expiry
+revised: []
+rejected:
+  - statement: "(ark: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []
