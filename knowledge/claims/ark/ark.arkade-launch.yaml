@@ -1,0 +1,55 @@
+id: ark.arkade-launch
+statement: Bitcoin Optech's newsletter of 21 November 2025 reported the launch of Arkade, an Ark
+  protocol implementation that also includes SDKs in multiple programming languages, a wallet and a
+  BTCPay Server plugin.
+kind: event
+topics:
+  - ark
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter of 21 November 2025, Arkade launches
+    url: https://bitcoinops.org/en/newsletters/2025/11/21/#arkade-launches
+    locator: Arkade launches
+    quote: Arkade is an Ark protocol implementation which also includes multiple programming language
+      SDKs,
+    accessed: 2026-12-10
+    supports: direct
+first_seen:
+  time: 2026-12-10T10:57:19Z
+  height: 979535
+last_verified:
+  time: 2026-12-10T10:57:19Z
+  height: 979535
+  run: 2026-12-10-daily-ark-2
+  method: quotes 1/1
+run: 2026-12-10-daily-ark-2
+related:
+  - ark.bark-mainnet
+  - ark.server-role
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ark"
+  at: 2026-12-10T10:53:58Z
+  batch: 2026-12-10-evaluate-bfd5ff9fc5
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-10T10:57:19Z
+      height: 979535
+    run: 2026-12-10-daily-ark-2
+    change: created

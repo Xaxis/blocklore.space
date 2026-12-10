@@ -1,0 +1,75 @@
+id: ark.argument-roose-ctv
+statement: Steven Roose, making the case for OP_CHECKTEMPLATEVERIFY on Delving Bitcoin on 17 March
+  2025, argued that with CTV the tree of transactions behind Ark VTXOs could be built entirely
+  non-interactively, so anyone knowing an Ark's parameters could issue a VTXO without the receiver
+  being present to sign.
+kind: argument
+topics:
+  - ark
+depth: researcher
+status: speculative
+confidence: medium
+people:
+  - Steven Roose
+attributed_to:
+  - name: Steven Roose
+    url: https://delvingbitcoin.org/t/the-ark-case-for-ctv/1528/1
+sources:
+  - tier: T1
+    kind: delving
+    title: Steven Roose, The Ark case for CTV (Delving Bitcoin, 17 March 2025)
+    url: https://delvingbitcoin.org/t/the-ark-case-for-ctv/1528/1
+    locator: Post 1, CTV construction
+    quote: Using CTV, this construction can be constructed entirely non-interactively, meaning that
+      knowing the Ark's parameters
+    published: 2025-03-17
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter of 4 April 2025, benefit of CTV to Ark users
+    url: https://bitcoinops.org/en/newsletters/2025/04/04/#ark
+    locator: Changing consensus, Ark and CTV
+    quote: This allows the creation of transactions even for participants who aren’t available
+    accessed: 2026-12-10
+    supports: direct
+first_seen:
+  time: 2026-12-10T10:57:19Z
+  height: 979535
+last_verified:
+  time: 2026-12-10T10:57:19Z
+  height: 979535
+  run: 2026-12-10-daily-ark-2
+  method: quotes 2/2
+run: 2026-12-10-daily-ark-2
+related:
+  - ark.argument-harding-ctv-lightning
+  - ark.clark-presigned
+  - covenants.ctv-what-it-does
+  - covenants.templatehash-proponents
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: CTV"
+    - "contested topic: ark"
+    - an argument
+    - names Steven Roose
+  at: 2026-12-10T10:53:58Z
+  batch: 2026-12-10-evaluate-bfd5ff9fc5
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, attributed
+      with a link, in their own words, dated, not settled, named as listed, person attributed, their
+      words or a p"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-10T10:57:19Z
+      height: 979535
+    run: 2026-12-10-daily-ark-2
+    change: created

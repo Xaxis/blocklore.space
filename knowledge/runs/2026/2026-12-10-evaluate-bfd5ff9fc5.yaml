@@ -1,0 +1,26 @@
+id: 2026-12-10-evaluate-bfd5ff9fc5
+kind: review
+started:
+  time: 2026-12-10T10:53:58Z
+  height: 979533
+finished:
+  time: 2026-12-10T10:57:19Z
+  height: 979535
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 7 published, 1 rejected, 0 held."
+read: []
+published:
+  - ark.argument-roose-ctv
+  - ark.arkd-trees
+  - ark.arkd-unroll
+  - ark.arkd-default-timelocks
+  - ark.arkade-launch
+  - ark.argument-harding-confirmations
+  - ark.arkd-default-vtxo-script
+revised: []
+rejected:
+  - statement: "(ark: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

@@ -1,0 +1,77 @@
+id: ark.argument-harding-confirmations
+statement: David A. Harding, replying to the original Ark proposal on the bitcoin-dev mailing list
+  on 24 May 2023, raised the concern that receiving a payment in Ark, including conditional payments
+  using HTLCs or PTLCs, seemed to him to require waiting for the transaction containing it to
+  confirm to a sufficient depth, and asked whether he was missing something.
+kind: argument
+topics:
+  - ark
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - David A. Harding
+attributed_to:
+  - name: David A. Harding
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/3c6c3b8b562bb56bbb855dc2b2b71f78@dtrt.org/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: "David A. Harding, Re: Ark: An Alternative Privacy-preserving Second Layer Solution
+      (bitcoin-dev, 24 May 2023)"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/3c6c3b8b562bb56bbb855dc2b2b71f78@dtrt.org/
+    locator: Reply to Burak Keceli, receiving payments
+    quote: receiving a payment on the protocol, including conditional payments using HTLC, PTLC, or
+      Anchor-TLC, requires waiting for the transaction containing that payment to confirm to a
+      sufficient depth
+    published: 2023-05-24
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: "David A. Harding, Re: Ark: An Alternative Privacy-preserving Second Layer Solution
+      (bitcoin-dev, 24 May 2023)"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/3c6c3b8b562bb56bbb855dc2b2b71f78@dtrt.org/
+    locator: Reply to Burak Keceli, his question after the concern
+    quote: Am I missing something?
+    published: 2023-05-24
+    accessed: 2026-12-10
+    supports: direct
+first_seen:
+  time: 2026-12-10T10:57:19Z
+  height: 979535
+last_verified:
+  time: 2026-12-10T10:57:19Z
+  height: 979535
+  run: 2026-12-10-daily-ark-2
+  method: quotes 2/2
+run: 2026-12-10-daily-ark-2
+related:
+  - ark.keceli-reply-finality
+  - ark.out-of-round-payments
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ark"
+    - contested status
+    - an argument
+    - names David A. Harding
+  at: 2026-12-10T10:53:58Z
+  batch: 2026-12-10-evaluate-bfd5ff9fc5
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-10T10:57:19Z
+      height: 979535
+    run: 2026-12-10-daily-ark-2
+    change: created

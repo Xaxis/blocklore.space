@@ -1,0 +1,75 @@
+id: ark.arkd-trees
+statement: "In arkd at commit a91e5b4e (30 November 2026), pkg/ark-lib/tree/builder.go builds two
+  trees of transactions per batch: the VTXO tree, from the transaction spending the batch output
+  down to those creating VTXOs, with radix 2 (BuildVtxoTree), and the connector tree used to forfeit
+  VTXOs, with radix 4 (BuildConnectorTree)."
+kind: trace
+topics:
+  - ark
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: arkd pkg/ark-lib/tree/builder.go, BuildVtxoTree
+    url: https://github.com/arkade-os/arkd/blob/a91e5b4e2ce58e301a48906bcf929608dd0daf80/pkg/ark-lib/tree/builder.go#L47-L60
+    locator: Doc comment of BuildVtxoTree
+    quote: BuildVtxoTree creates the vtxo tree, ie. the tree of transactions from the one spending the
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T1
+    kind: code
+    title: arkd pkg/ark-lib/tree/builder.go, BuildConnectorTree
+    url: https://github.com/arkade-os/arkd/blob/a91e5b4e2ce58e301a48906bcf929608dd0daf80/pkg/ark-lib/tree/builder.go#L86-L89
+    locator: Doc comment of BuildConnectorTree
+    quote: BuildConnectorTree creates the connector tree, ie the tree of transactions from the one
+      spending
+    accessed: 2026-12-10
+    supports: direct
+checks:
+  - type: code.contains
+    repo: arkade-os/arkd
+    ref: a91e5b4e2ce58e301a48906bcf929608dd0daf80
+    path: pkg/ark-lib/tree/builder.go
+    text: func BuildVtxoTree(
+  - type: code.contains
+    repo: arkade-os/arkd
+    ref: a91e5b4e2ce58e301a48906bcf929608dd0daf80
+    path: pkg/ark-lib/tree/builder.go
+    text: connectorsTreeRadix = 4
+first_seen:
+  time: 2026-12-10T10:57:19Z
+  height: 979535
+last_verified:
+  time: 2026-12-10T10:57:19Z
+  height: 979535
+  run: 2026-12-10-daily-ark-2
+  method: quotes 2/2, code 2/2
+run: 2026-12-10-daily-ark-2
+related:
+  - ark.rounds
+  - ark.forfeit-and-connector
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ark"
+  at: 2026-12-10T10:53:58Z
+  batch: 2026-12-10-evaluate-bfd5ff9fc5
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-10T10:57:19Z
+      height: 979535
+    run: 2026-12-10-daily-ark-2
+    change: created

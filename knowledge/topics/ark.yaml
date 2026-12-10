@@ -17,3 +17,22 @@ sections:
       - covenants.ctv-what-it-does
       - covenants.templatehash-proponents
       - covenants.ccv-proponents
+  - id: implementations
+    title: Implementations
+    depth: builder
+    claims:
+      - ark.arkd-trees
+      - ark.arkd-default-vtxo-script
+      - ark.arkd-default-timelocks
+      - ark.arkd-unroll
+      - ark.arkade-launch
+  - id: history
+    title: The original proposal
+    depth: researcher
+    claims:
+      - ark.argument-harding-confirmations
+  - id: trust-and-liveness
+    title: Trust and liveness
+    depth: researcher
+    claims:
+      - ark.argument-roose-ctv

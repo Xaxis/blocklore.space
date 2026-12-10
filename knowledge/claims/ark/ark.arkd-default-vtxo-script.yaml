@@ -1,0 +1,69 @@
+id: ark.arkd-default-vtxo-script
+statement: "In arkd at commit a91e5b4e (30 November 2026), NewDefaultVtxoScript in
+  pkg/ark-lib/script/vtxo_script.go gives a VTXO two spending paths: the owner and the operator's
+  signer together, or the owner alone after a relative timelock, the exit delay the owner must wait
+  once the VTXO is unrolled onchain."
+kind: trace
+topics:
+  - ark
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: arkd pkg/ark-lib/script/vtxo_script.go, NewDefaultVtxoScript
+    url: https://github.com/arkade-os/arkd/blob/a91e5b4e2ce58e301a48906bcf929608dd0daf80/pkg/ark-lib/script/vtxo_script.go#L18-L34
+    locator: Doc comment of NewDefaultVtxoScript
+    quote: "NewDefaultVtxoScript returns the common VTXO script: A + S | A after T with:"
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T1
+    kind: code
+    title: arkd pkg/ark-lib/script/vtxo_script.go, NewDefaultVtxoScript
+    url: https://github.com/arkade-os/arkd/blob/a91e5b4e2ce58e301a48906bcf929608dd0daf80/pkg/ark-lib/script/vtxo_script.go#L18-L34
+    locator: Doc comment of NewDefaultVtxoScript, T
+    quote: "T: exit delay that must be waited by alice to spend the VTXO once unrolled onchain."
+    accessed: 2026-12-10
+    supports: direct
+checks:
+  - type: code.contains
+    repo: arkade-os/arkd
+    ref: a91e5b4e2ce58e301a48906bcf929608dd0daf80
+    path: pkg/ark-lib/script/vtxo_script.go
+    text: func NewDefaultVtxoScript(
+first_seen:
+  time: 2026-12-10T10:57:19Z
+  height: 979535
+last_verified:
+  time: 2026-12-10T10:57:19Z
+  height: 979535
+  run: 2026-12-10-daily-ark-2
+  method: quotes 2/2, code 1/1
+run: 2026-12-10-daily-ark-2
+related:
+  - ark.arkd-default-timelocks
+  - ark.exits
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ark"
+  at: 2026-12-10T10:53:58Z
+  batch: 2026-12-10-evaluate-bfd5ff9fc5
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-10T10:57:19Z
+      height: 979535
+    run: 2026-12-10-daily-ark-2
+    change: created
