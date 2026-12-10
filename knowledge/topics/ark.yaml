@@ -15,6 +15,7 @@ sections:
     claims:
       - ark.what-it-is
       - ark.keceli-introduction
+      - ark.bark-description
   - id: using-ark
     title: Holding and leaving
     depth: user
@@ -26,11 +27,13 @@ sections:
     claims:
       - ark.vtxo-expiry
       - ark.refresh-before-expiry
+      - ark.out-of-round-payments
   - id: how-it-works
     title: How it works
     depth: builder
     claims:
       - ark.rounds
+      - ark.server-role
       - ark.clark-presigned
   - id: covenants
     title: What covenants would change

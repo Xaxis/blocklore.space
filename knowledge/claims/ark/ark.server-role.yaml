@@ -1,0 +1,54 @@
+id: ark.server-role
+statement: According to the glossary of Second's Bark implementation of Ark at commit 525112ee, the
+  Ark server is the service that co-signs VTXOs and runs rounds, and it is a party to every VTXO.
+kind: fact
+topics:
+  - ark
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Bark GLOSSARY.md, Ark server
+    url: https://github.com/ark-bitcoin/bark/blob/525112eeb4eb58ac95b1e91e11f4ec1298dc0e2b/GLOSSARY.md#L64-L66
+    locator: Entry "Ark server"
+    quote: The service that co-signs VTXOs and runs rounds. It is a party to every VTXO.
+    accessed: 2026-12-10
+    supports: direct
+first_seen:
+  time: 2026-12-10T11:11:56Z
+  height: 979536
+last_verified:
+  time: 2026-12-10T11:11:56Z
+  height: 979536
+  run: 2026-12-10-daily-ark-2
+  method: quotes 1/1
+run: 2026-12-10-daily-ark-2
+related:
+  - ark.rounds
+  - ark.keceli-introduction
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ark"
+  at: 2026-12-10T11:08:57Z
+  batch: 2026-12-10-evaluate-01283fb260
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-10-evaluate-fdeaa32c16, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-10T11:11:56Z
+      height: 979536
+    run: 2026-12-10-daily-ark-2
+    change: created

@@ -1,0 +1,26 @@
+id: 2026-12-10-evaluate-01283fb260
+kind: review
+started:
+  time: 2026-12-10T11:08:57Z
+  height: 979535
+finished:
+  time: 2026-12-10T11:11:56Z
+  height: 979536
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 6 waiting claim(s): 3 published, 3 rejected, 0 held."
+read: []
+published:
+  - ark.out-of-round-payments
+  - ark.server-role
+  - ark.bark-description
+revised: []
+rejected:
+  - statement: "(ark: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise
+  - statement: "(ark: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise
+  - statement: "(ark: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise
+gated: []
+open: []
+injections: []
