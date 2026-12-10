@@ -1,11 +1,32 @@
 {
- "updated": "2026-12-10T20:00:56Z",
+ "updated": "2026-12-10T21:02:30Z",
  "items": [
   {
    "source": "delving",
+   "title": "The need for an expectation of ECC disabling in new output types",
+   "url": "https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/54",
+   "published": "2026-12-10T21:00:32Z",
+   "tier": "T1"
+  },
+  {
+   "source": "delving",
    "title": "Design for a Bitcoin cryptography upgrade",
-   "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/177",
-   "published": "2026-12-10T19:58:41Z",
+   "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/179",
+   "published": "2026-12-10T20:59:28Z",
+   "tier": "T1"
+  },
+  {
+   "source": "delving",
+   "title": "Back of the Clanker Math: Attacking EEC takes how long and costs how much?",
+   "url": "https://delvingbitcoin.org/t/back-of-the-clanker-math-attacking-eec-takes-how-long-and-costs-how-much/3508/1",
+   "published": "2026-12-10T20:40:57Z",
+   "tier": "T1"
+  },
+  {
+   "source": "delving",
+   "title": "A two phases approach to the potential cryptography upgrade",
+   "url": "https://delvingbitcoin.org/t/a-two-phases-approach-to-the-potential-cryptography-upgrade/3495/2",
+   "published": "2026-12-10T20:37:10Z",
    "tier": "T1"
   },
   {
@@ -31,16 +52,16 @@
   },
   {
    "source": "delving",
-   "title": "The need for an expectation of ECC disabling in new output types",
-   "url": "https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/50",
-   "published": "2026-12-10T19:38:39Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
    "title": "Empirical Block-Space & Latency Benchmarks for Post-Quantum Signatures Under BIP-360 Depth-1 P2MR (Reproducible Offline Rust CLI)",
    "url": "https://delvingbitcoin.org/t/empirical-block-space-latency-benchmarks-for-post-quantum-signatures-under-bip-360-depth-1-p2mr-reproducible-offline-rust-cli/3446/8",
    "published": "2026-12-10T19:36:33Z",
+   "tier": "T1"
+  },
+  {
+   "source": "core-releases",
+   "title": "bitcoin/bitcoin v32.2rc1",
+   "url": "https://github.com/bitcoin/bitcoin/releases/tag/v32.2rc1",
+   "published": "2026-12-10T19:10:42Z",
    "tier": "T1"
   },
   {
@@ -48,6 +69,13 @@
    "title": "A static page that tells if an address's key is already public, and about 130,000 BTC behind keys shown only on Bitcoin Cash and other chains",
    "url": "https://delvingbitcoin.org/t/a-static-page-that-tells-if-an-addresss-key-is-already-public-and-about-130-000-btc-behind-keys-shown-only-on-bitcoin-cash-and-other-chains/3255/13",
    "published": "2026-12-10T19:06:08Z",
+   "tier": "T1"
+  },
+  {
+   "source": "core-releases",
+   "title": "bitcoin/bitcoin v31.4rc1",
+   "url": "https://github.com/bitcoin/bitcoin/releases/tag/v31.4rc1",
+   "published": "2026-12-10T18:59:44Z",
    "tier": "T1"
   },
   {
@@ -76,6 +104,13 @@
    "title": "Shorter combined secp256k1+p-521 signatures",
    "url": "https://delvingbitcoin.org/t/shorter-combined-secp256k1-p-521-signatures/3493/4",
    "published": "2026-12-10T18:46:54Z",
+   "tier": "T1"
+  },
+  {
+   "source": "core-releases",
+   "title": "bitcoin/bitcoin v30.6rc1",
+   "url": "https://github.com/bitcoin/bitcoin/releases/tag/v30.6rc1",
+   "published": "2026-12-10T18:46:34Z",
    "tier": "T1"
   },
   {
@@ -118,13 +153,6 @@
    "title": "Merge bitcoin/bitcoin#37135: bench: construct transactions declaratively",
    "url": "https://github.com/bitcoin/bitcoin/commit/68982b0d2b1ee02d12c8c0fda1ab6d45d6e479c8",
    "published": "2026-12-10T18:01:08Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "A two phases approach to the potential cryptography upgrade",
-   "url": "https://delvingbitcoin.org/t/a-two-phases-approach-to-the-potential-cryptography-upgrade/3495/1",
-   "published": "2026-12-10T17:11:44Z",
    "tier": "T1"
   },
   {
@@ -531,34 +559,6 @@
    "title": "Merge bitcoin/bitcoin#37162: depends: don't use glibc FPE extensions in Boost.Test on RISC-V",
    "url": "https://github.com/bitcoin/bitcoin/commit/da2bdc812a3067c44f8ed73eb8d1a6defe43c571",
    "published": "2026-12-08T16:02:08Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "Exploiting Wallet Rebroadcast to Link Addresses to Node IPs and More",
-   "url": "https://delvingbitcoin.org/t/exploiting-wallet-rebroadcast-to-link-addresses-to-node-ips-and-more/3123/6",
-   "published": "2026-12-08T15:31:43Z",
-   "tier": "T1"
-  },
-  {
-   "source": "core",
-   "title": "guix: use --fatal-warnings on riscv64-linux-gnu",
-   "url": "https://github.com/bitcoin/bitcoin/commit/09640992a75f14845296975625b74d946cc51f57",
-   "published": "2026-12-08T14:01:42Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "Handling PQ signatures on the stack",
-   "url": "https://delvingbitcoin.org/t/handling-pq-signatures-on-the-stack/3128/17",
-   "published": "2026-12-08T13:44:26Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "Post-quantum succession for outputs that cannot migrate: heirs, delegates and the BIP-361 cutoff",
-   "url": "https://delvingbitcoin.org/t/post-quantum-succession-for-outputs-that-cannot-migrate-heirs-delegates-and-the-bip-361-cutoff/3261/2",
-   "published": "2026-12-08T13:30:02Z",
    "tier": "T1"
   }
  ]
