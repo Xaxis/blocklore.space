@@ -1,11 +1,39 @@
 {
- "updated": "2026-12-09T23:01:52Z",
+ "updated": "2026-12-10T00:05:03Z",
  "items": [
   {
    "source": "delving",
    "title": "Design for a Bitcoin cryptography upgrade",
-   "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/124",
-   "published": "2026-12-09T22:52:06Z",
+   "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/125",
+   "published": "2026-12-10T00:03:32Z",
+   "tier": "T1"
+  },
+  {
+   "source": "core",
+   "title": "Merge bitcoin/bitcoin#34879: wallet, test: remove unnecessary node restart from wallet_reindex",
+   "url": "https://github.com/bitcoin/bitcoin/commit/75d50cb2ccbd501881a88bf527fcb6dc0a050877",
+   "published": "2026-12-09T23:45:29Z",
+   "tier": "T1"
+  },
+  {
+   "source": "core",
+   "title": "Merge bitcoin/bitcoin#35433: wallet: deprecate replaceable argument from transaction (and psbt) creation (and modification) RPCs",
+   "url": "https://github.com/bitcoin/bitcoin/commit/5f17fe5bb50cac48c6f2daeabf7f1a49e8512acc",
+   "published": "2026-12-09T23:39:39Z",
+   "tier": "T1"
+  },
+  {
+   "source": "core",
+   "title": "Merge bitcoin/bitcoin#35918: descriptor: Expose key expression parsing",
+   "url": "https://github.com/bitcoin/bitcoin/commit/70b590308d8a4d57919dea20e418199bab2d8dc2",
+   "published": "2026-12-09T23:34:29Z",
+   "tier": "T1"
+  },
+  {
+   "source": "core",
+   "title": "Merge bitcoin/bitcoin#37100: fuzz: skip oversized scripts and transactions in ipc target",
+   "url": "https://github.com/bitcoin/bitcoin/commit/e9d6e51b9648ffd67da0449d0760f7f405b92662",
+   "published": "2026-12-09T23:18:06Z",
    "tier": "T1"
   },
   {
@@ -531,34 +559,6 @@
    "title": "ci: Alpine 3.25",
    "url": "https://github.com/bitcoin/bitcoin/commit/17e52b596c43dd64f5cb28f7274fb60ac67bd56a",
    "published": "2026-12-07T19:09:56Z",
-   "tier": "T1"
-  },
-  {
-   "source": "core",
-   "title": "Merge bitcoin/bitcoin#36506: p2p: plug \"tier 1\" 1p1c liveness holes",
-   "url": "https://github.com/bitcoin/bitcoin/commit/feb599cfa88791732f4ca5111c1a260ba8692b97",
-   "published": "2026-12-07T19:08:47Z",
-   "tier": "T1"
-  },
-  {
-   "source": "bitcoindev",
-   "title": "Re: [bitcoindev] RFC: Two years of BIP Editing, time for some new faces?",
-   "url": "https://gnusha.org/pi/bitcoindev/CAOjL2FsKBpkgFZuHXxQNtY_FopoxR5Jw8t1gYSdrcfaUrdvGng@mail.gmail.com/",
-   "published": "2026-12-07T18:19:44Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "We made the bitcoin-dev mailing list readable: 15 years, 24,699 messages",
-   "url": "https://delvingbitcoin.org/t/we-made-the-bitcoin-dev-mailing-list-readable-15-years-24-699-messages/2985/9",
-   "published": "2026-12-07T17:46:30Z",
-   "tier": "T1"
-  },
-  {
-   "source": "core",
-   "title": "Merge bitcoin/bitcoin#36870: mining: use steady clock for waitNext timeout",
-   "url": "https://github.com/bitcoin/bitcoin/commit/650aed2cdaa9f9ac3a7bb4456074977726ee155a",
-   "published": "2026-12-07T16:52:09Z",
    "tier": "T1"
   }
  ]
