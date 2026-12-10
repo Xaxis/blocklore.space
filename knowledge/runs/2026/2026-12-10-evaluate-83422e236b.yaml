@@ -1,0 +1,28 @@
+id: 2026-12-10-evaluate-83422e236b
+kind: review
+started:
+  time: 2026-12-10T10:57:21Z
+  height: 979535
+finished:
+  time: 2026-12-10T11:01:09Z
+  height: 979535
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 5 published, 3 rejected, 0 held."
+read: []
+published:
+  - ark.hark-proposal
+  - ark.clark-presigned
+  - ark.bark-mainnet
+  - ark.covenants-reduce-interaction
+  - ark.hark-release
+revised: []
+rejected:
+  - statement: "(ark: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(ark: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(ark: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

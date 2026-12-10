@@ -1,0 +1,70 @@
+id: ark.clark-presigned
+statement: Steven Roose wrote on Delving Bitcoin on 17 March 2025 that covenant-less Ark (clArk)
+  replaces each OP_CHECKTEMPLATEVERIFY commitment in the VTXO tree with a MuSig2 pre-signature, so
+  such VTXOs cannot be issued safely without the eventual owner present to sign.
+kind: mechanism
+topics:
+  - ark
+depth: builder
+status: established
+confidence: medium
+people:
+  - Steven Roose
+attributed_to:
+  - name: Steven Roose
+    url: https://delvingbitcoin.org/t/the-ark-case-for-ctv/1528/1
+sources:
+  - tier: T1
+    kind: delving
+    title: Steven Roose, The Ark case for CTV (Delving Bitcoin, 17 March 2025)
+    url: https://delvingbitcoin.org/t/the-ark-case-for-ctv/1528/1
+    locator: Post 1, covenant-less Ark
+    quote: vtxos cannot be issued without the presence of the eventual owner, otherwise the construction
+      is not safe.
+    published: 2025-03-17
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter of 4 April 2025, benefit of CTV to Ark users
+    url: https://bitcoinops.org/en/newsletters/2025/04/04/#ark
+    locator: Changing consensus, Ark and CTV
+    quote: This allows the creation of transactions even for participants who aren’t available
+    accessed: 2026-12-10
+    supports: partial
+first_seen:
+  time: 2026-12-10T11:01:09Z
+  height: 979535
+last_verified:
+  time: 2026-12-10T11:01:09Z
+  height: 979535
+  run: 2026-12-10-daily-ark-2
+  method: quotes 2/2
+run: 2026-12-10-daily-ark-2
+related:
+  - ark.argument-roose-ctv
+  - ark.no-consensus-change
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: covenant"
+    - "contested topic: ark"
+    - names Steven Roose
+  at: 2026-12-10T10:57:21Z
+  batch: 2026-12-10-evaluate-83422e236b
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-10T11:01:09Z
+      height: 979535
+    run: 2026-12-10-daily-ark-2
+    change: created

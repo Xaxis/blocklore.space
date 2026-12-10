@@ -1,0 +1,55 @@
+id: ark.hark-release
+statement: Bitcoin Optech's newsletter of 20 February 2026 reported that Second's Ark libraries
+  adopted hArk (hash-lock Ark) in version 0.1.0-beta.6, a protocol change Optech says eliminates the
+  synchronous interactivity requirement for users during rounds, with its own set of tradeoffs.
+kind: event
+topics:
+  - ark
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter of 20 February 2026, Second releases hArk-based Ark software
+    url: https://bitcoinops.org/en/newsletters/2026/02/20/#second-releases-hark-based-ark-software
+    locator: Second releases hArk-based Ark software
+    quote: eliminates the synchronous interactivity requirement for users during rounds, with its own
+      set of tradeoffs.
+    accessed: 2026-12-10
+    supports: direct
+first_seen:
+  time: 2026-12-10T11:01:09Z
+  height: 979535
+last_verified:
+  time: 2026-12-10T11:01:09Z
+  height: 979535
+  run: 2026-12-10-daily-ark-2
+  method: quotes 1/1
+run: 2026-12-10-daily-ark-2
+related:
+  - ark.hark-proposal
+  - ark.hark-server-refuses
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ark"
+  at: 2026-12-10T10:57:21Z
+  batch: 2026-12-10-evaluate-83422e236b
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-10T11:01:09Z
+      height: 979535
+    run: 2026-12-10-daily-ark-2
+    change: created

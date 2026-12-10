@@ -1,0 +1,73 @@
+id: ark.hark-proposal
+statement: Steven Roose, in the Delving Bitcoin thread "Evolving the Ark protocol using CTV and
+  CSFS" opened on 15 April 2025, proposed hArk, an entirely different variant of Ark built on CTV,
+  which he said requires no user interaction for rounds.
+kind: event
+topics:
+  - ark
+depth: researcher
+status: established
+confidence: medium
+people:
+  - Steven Roose
+attributed_to:
+  - name: Steven Roose
+    url: https://delvingbitcoin.org/t/evolving-the-ark-protocol-using-ctv-and-csfs/1602/1
+sources:
+  - tier: T1
+    kind: delving
+    title: Steven Roose, Evolving the Ark protocol using CTV and CSFS (Delving Bitcoin, 15 April 2025)
+    url: https://delvingbitcoin.org/t/evolving-the-ark-protocol-using-ctv-and-csfs/1602/1
+    locator: Post 1, hArk
+    quote: hArk is not a variation of Erk, but an entirely different variant of Ark.
+    published: 2025-04-15
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T1
+    kind: delving
+    title: Steven Roose, Evolving the Ark protocol using CTV and CSFS (Delving Bitcoin, 15 April 2025)
+    url: https://delvingbitcoin.org/t/evolving-the-ark-protocol-using-ctv-and-csfs/1602/1
+    locator: Post 1, hArk interactivity
+    quote: It also doesn't require any user interaction for rounds, it's footprint-minimal and works
+      perfectly for multiple inputs.
+    published: 2025-04-15
+    accessed: 2026-12-10
+    supports: direct
+first_seen:
+  time: 2026-12-10T11:01:09Z
+  height: 979535
+last_verified:
+  time: 2026-12-10T11:01:09Z
+  height: 979535
+  run: 2026-12-10-daily-ark-2
+  method: quotes 2/2
+run: 2026-12-10-daily-ark-2
+related:
+  - ark.hark-release
+  - ark.hark-server-refuses
+  - covenants.ctv-what-it-does
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: CTV"
+    - "contested subject: CSFS"
+    - "contested topic: ark"
+    - names Steven Roose
+  at: 2026-12-10T10:57:21Z
+  batch: 2026-12-10-evaluate-83422e236b
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-10T11:01:09Z
+      height: 979535
+    run: 2026-12-10-daily-ark-2
+    change: created

@@ -1,6 +1,6 @@
 slug: ark
 title: Ark
-lede: covenants.what-a-covenant-is
+lede: ark.clark-presigned
 group: layers
 contested: false
 safety: false
@@ -9,10 +9,16 @@ related:
   - lightning
   - self-custody
 sections:
+  - id: how-it-works
+    title: How it works
+    depth: builder
+    claims:
+      - ark.clark-presigned
   - id: covenants
     title: What covenants would change
     depth: builder
     claims:
+      - ark.covenants-reduce-interaction
       - covenants.what-a-covenant-is
       - covenants.ctv-what-it-does
       - covenants.templatehash-proponents
@@ -26,6 +32,8 @@ sections:
       - ark.arkd-default-timelocks
       - ark.arkd-unroll
       - ark.arkade-launch
+      - ark.bark-mainnet
+      - ark.hark-release
   - id: history
     title: The original proposal
     depth: researcher
@@ -36,3 +44,4 @@ sections:
     depth: researcher
     claims:
       - ark.argument-roose-ctv
+      - ark.hark-proposal
