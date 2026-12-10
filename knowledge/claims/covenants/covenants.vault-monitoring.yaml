@@ -1,0 +1,57 @@
+id: covenants.vault-monitoring
+statement: BIP 345, the OP_VAULT proposal, states under its Watchtowers heading that the value of
+  vaults is contingent upon having monitoring in place that will alert the owner when unexpected
+  spends are taking place.
+kind: fact
+topics:
+  - covenants
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 345, OP_VAULT
+    url: https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0345.mediawiki
+    locator: Watchtowers
+    quote: The value of vaults is contingent upon having monitoring in place that will alert the owner
+      when unexpected spends are taking place.
+    accessed: 2026-12-09
+    supports: direct
+first_seen:
+  time: 2026-12-10T09:19:53Z
+  height: 979527
+last_verified:
+  time: 2026-12-10T09:19:53Z
+  height: 979527
+  run: 2026-12-09-daily-covenants
+  method: quotes 1/1
+run: 2026-12-09-daily-covenants
+related:
+  - covenants.vault-purpose
+  - covenants.vault-presigned
+  - lightning.watchtowers
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: covenants"
+  at: 2026-12-10T09:17:12Z
+  batch: 2026-12-10-evaluate-5f8b292b7d
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-09-evaluate-7d20a98685, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-10T09:19:53Z
+      height: 979527
+    run: 2026-12-09-daily-covenants
+    change: created

@@ -1,0 +1,55 @@
+id: bitcoin-core-development.maintenance-releases
+statement: The bitcoincore.org lifecycle page, as read on 27 November 2026, says the Bitcoin Core
+  project will provide minor, or maintenance, releases that fix bugs, security bugs among them, for
+  each major release.
+kind: fact
+topics:
+  - bitcoin-core-development
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: bitcoincore.org, Software life cycle
+    url: https://bitcoincore.org/en/lifecycle/
+    locator: Maintenance releases
+    quote: We will provide minor (“maintenance”) releases that fix bugs (security and otherwise) for
+      each major release.
+    accessed: 2026-11-27
+    supports: direct
+first_seen:
+  time: 2026-12-10T09:19:53Z
+  height: 979527
+last_verified:
+  time: 2026-12-10T09:19:53Z
+  height: 979527
+  run: 2026-11-27-daily-bitcoin-core-development
+  method: quotes 1/1
+run: 2026-11-27-daily-bitcoin-core-development
+related:
+  - bitcoin-core-development.three-majors-maintained
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: bitcoin-core-development"
+  at: 2026-12-10T09:17:12Z
+  batch: 2026-12-10-evaluate-5f8b292b7d
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-10-evaluate-00a34fb234, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-10T09:19:53Z
+      height: 979527
+    run: 2026-11-27-daily-bitcoin-core-development
+    change: created

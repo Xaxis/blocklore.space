@@ -1,0 +1,26 @@
+id: 2026-12-10-evaluate-5f8b292b7d
+kind: review
+started:
+  time: 2026-12-10T09:17:12Z
+  height: 979527
+finished:
+  time: 2026-12-10T09:19:53Z
+  height: 979527
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 7 published, 1 rejected, 0 held."
+read: []
+published:
+  - script.bip441-restoration
+  - script.checkmultisig-dummy
+  - covenants.vault-purpose
+  - bitcoin-core-development.maintenance-releases
+  - consensus-security.chain-split-plain
+  - p2p-network.block-relay-only
+  - covenants.vault-monitoring
+revised: []
+rejected:
+  - statement: "(covenants: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise
+gated: []
+open: []
+injections: []

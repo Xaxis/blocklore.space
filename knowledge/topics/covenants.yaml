@@ -13,6 +13,7 @@ sections:
     depth: curious
     claims:
       - covenants.what-a-covenant-is
+      - covenants.vault-purpose
       - covenants.covenant-example
   - id: trying-them
     title: Where you can try them
@@ -30,6 +31,7 @@ sections:
     title: Vaults for self-custody
     depth: holder
     claims:
+      - covenants.vault-monitoring
       - covenants.vault-what-it-does
       - covenants.cosigner-emulation
   - id: ctv

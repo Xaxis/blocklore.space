@@ -1,6 +1,6 @@
 slug: consensus-security
 title: Consensus bugs and validation
-lede: consensus-security.chain-split-definition
+lede: consensus-security.chain-split-plain
 group: protocol
 contested: false
 safety: false
@@ -10,6 +10,7 @@ sections:
     title: What it is
     depth: curious
     claims:
+      - consensus-security.chain-split-plain
       - consensus-security.chain-split-definition
       - consensus-security.value-overflow-2010
   - id: threats-in-plain-words

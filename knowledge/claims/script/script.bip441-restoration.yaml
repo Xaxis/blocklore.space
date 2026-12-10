@@ -1,0 +1,87 @@
+id: script.bip441-restoration
+statement: BIP 441, a Draft as of December 2026, specifies a new Tapscript leaf version, 0xc2, that
+  would re-enable disabled opcodes and raise the maximum stack object size from 520 bytes to
+  4,000,000 bytes, relying on the BIP 440 varops budget to prevent the excessive computational time
+  behind CVE-2010-5137.
+kind: fact
+topics:
+  - script
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 441, Restoration of disabled script (Tapleaf 0xC2)
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0441.mediawiki
+    locator: Abstract
+    quote: This BIP introduces a new tapleaf version (0xc2) which restores Bitcoin script to its
+      pre-0.3.1 capability, relying on the Varops Budget in
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 441, Restoration of disabled script (Tapleaf 0xC2)
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0441.mediawiki
+    locator: Abstract, list of changes
+    quote: Increases the maximum stack object size from 520 bytes to 4,000,000 bytes.
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 441, Restoration of disabled script (Tapleaf 0xC2)
+    url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0441.mediawiki
+    locator: Abstract
+    quote: computational time which caused CVE-2010-5137.
+    accessed: 2026-12-01
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 10 April 2026, BIPs
+    url: https://bitcoinops.org/en/newsletters/2026/04/10/#bips-2118
+    locator: Notable code and documentation changes, BIPs
+    quote: BIP441 describes a new tapscript version that restores opcodes disabled in 2010 such as OP_CAT
+    accessed: 2026-12-01
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 441
+    field: Status
+    expect: Draft
+first_seen:
+  time: 2026-12-10T09:19:53Z
+  height: 979527
+last_verified:
+  time: 2026-12-10T09:19:53Z
+  height: 979527
+  run: 2026-12-01-daily-script
+  method: quotes 4/4, code 1/1
+run: 2026-12-01-daily-script
+related:
+  - script.bip440-varops
+  - script.disabled-opcodes-2010
+  - script.bip347-op-cat
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2026-12-10T09:17:12Z
+  batch: 2026-12-10-evaluate-5f8b292b7d
+  checks:
+    - every quote and check confirmed again (quotes 4/4, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-10-evaluate-00a34fb234, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-10T09:19:53Z
+      height: 979527
+    run: 2026-12-01-daily-script
+    change: created

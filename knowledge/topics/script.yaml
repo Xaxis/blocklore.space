@@ -40,6 +40,7 @@ sections:
       - script.stack-machine
       - script.opcodes-enum
       - script.op-checksig
+      - script.checkmultisig-dummy
       - script.nulldummy
       - script.multisig-max-keys
   - id: output-types
@@ -101,3 +102,4 @@ sections:
       - covenants.internalkey-what-it-does
       - covenants.txhash-what-it-does
       - covenants.apo-what-it-does
+      - script.bip441-restoration
