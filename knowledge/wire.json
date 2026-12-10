@@ -1,6 +1,83 @@
 {
- "updated": "2026-12-10T18:03:59Z",
+ "updated": "2026-12-10T19:04:44Z",
  "items": [
+  {
+   "source": "delving",
+   "title": "Design for a Bitcoin cryptography upgrade",
+   "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/173",
+   "published": "2026-12-10T19:03:21Z",
+   "tier": "T1"
+  },
+  {
+   "source": "delving",
+   "title": "SHRINCS: 324-byte stateful post-quantum signatures with static backups",
+   "url": "https://delvingbitcoin.org/t/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/2158/26",
+   "published": "2026-12-10T18:54:03Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bitcoindev",
+   "title": "Re: [bitcoindev] Re: Joint statement on post-quantum signature prioritization",
+   "url": "https://gnusha.org/pi/bitcoindev/20261210050332.CC90756ABC3@mail.lnemail.net/",
+   "published": "2026-12-10T18:52:30Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bitcoindev",
+   "title": "Re: [bitcoindev] Giving teeth to expected EC disabling: P2XX(-T)(-ML)",
+   "url": "https://gnusha.org/pi/bitcoindev/CAJowKgKiav8KTDZXoBjNCooXW5Ff8frzjWe9z+L1MOdmDhCeCg@mail.gmail.com/",
+   "published": "2026-12-10T18:52:23Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bitcoindev",
+   "title": "Re: [bitcoindev] Re: SHRINCS: an efficient hash-based signature scheme for Bitcoin (first draft)",
+   "url": "https://gnusha.org/pi/bitcoindev/676dbb3a-c4c8-42ba-942f-8858fd5924fdn@googlegroups.com/",
+   "published": "2026-12-10T18:51:48Z",
+   "tier": "T1"
+  },
+  {
+   "source": "delving",
+   "title": "Shorter combined secp256k1+p-521 signatures",
+   "url": "https://delvingbitcoin.org/t/shorter-combined-secp256k1-p-521-signatures/3493/4",
+   "published": "2026-12-10T18:46:54Z",
+   "tier": "T1"
+  },
+  {
+   "source": "delving",
+   "title": "How much BTC sits behind keys or scripts already on chain (block 975,019)",
+   "url": "https://delvingbitcoin.org/t/how-much-btc-sits-behind-keys-or-scripts-already-on-chain-block-975-019/3088/5",
+   "published": "2026-12-10T18:36:09Z",
+   "tier": "T1"
+  },
+  {
+   "source": "core",
+   "title": "Merge bitcoin/bitcoin#37188: ci: runs-on: macos-26",
+   "url": "https://github.com/bitcoin/bitcoin/commit/7cdfbb552462decba38f8f97c6a01cd4d1e5757d",
+   "published": "2026-12-10T18:27:10Z",
+   "tier": "T1"
+  },
+  {
+   "source": "core",
+   "title": "Merge bitcoin/bitcoin#36481: wallet, rpc, gui: Allow users to manually rebroadcast a wallet transaction",
+   "url": "https://github.com/bitcoin/bitcoin/commit/753a55f0ac8dc3addea7c74e5c0e6ef0f4edb7f9",
+   "published": "2026-12-10T18:16:25Z",
+   "tier": "T1"
+  },
+  {
+   "source": "core",
+   "title": "Merge bitcoin/bitcoin#37184: refactor: Remove some redundant/outdated Python (2) code",
+   "url": "https://github.com/bitcoin/bitcoin/commit/6d6ef4d8842da3fba46f95dba71a3f0bdda316c8",
+   "published": "2026-12-10T18:12:56Z",
+   "tier": "T1"
+  },
+  {
+   "source": "delving",
+   "title": "Separate leaf types for ECC and PQC scripts",
+   "url": "https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288/22",
+   "published": "2026-12-10T18:09:07Z",
+   "tier": "T1"
+  },
   {
    "source": "core",
    "title": "Merge bitcoin/bitcoin#37135: bench: construct transactions declaratively",
@@ -17,23 +94,9 @@
   },
   {
    "source": "delving",
-   "title": "Design for a Bitcoin cryptography upgrade",
-   "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/169",
-   "published": "2026-12-10T17:23:17Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
    "title": "A two phases approach to the potential cryptography upgrade",
    "url": "https://delvingbitcoin.org/t/a-two-phases-approach-to-the-potential-cryptography-upgrade/3495/1",
    "published": "2026-12-10T17:11:44Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "Shorter combined secp256k1+p-521 signatures",
-   "url": "https://delvingbitcoin.org/t/shorter-combined-secp256k1-p-521-signatures/3493/1",
-   "published": "2026-12-10T16:52:05Z",
    "tier": "T1"
   },
   {
@@ -90,13 +153,6 @@
    "title": "ci: install pycapnp in macOS cross-built test job",
    "url": "https://github.com/bitcoin/bitcoin/commit/e94539d327cf48565ae78da6985043131627a3c0",
    "published": "2026-12-10T11:01:46Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "Separate leaf types for ECC and PQC scripts",
-   "url": "https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288/21",
-   "published": "2026-12-10T10:43:10Z",
    "tier": "T1"
   },
   {
@@ -230,13 +286,6 @@
    "title": "[bitcoindev] [Discussion] The migration after PQC: a bounded algorithm registry",
    "url": "https://gnusha.org/pi/bitcoindev/CAGsW_23MVOEqiW56kTRD7-WVH=0Uhr9J9s22gwL_xUrPUQWKOA@mail.gmail.com/",
    "published": "2026-12-09T17:38:53Z",
-   "tier": "T1"
-  },
-  {
-   "source": "bitcoindev",
-   "title": "Re: [bitcoindev] Re: Joint statement on post-quantum signature prioritization",
-   "url": "https://gnusha.org/pi/bitcoindev/e896019f-5ac6-4092-9388-02b5d7ab3685n@googlegroups.com/",
-   "published": "2026-12-09T17:38:33Z",
    "tier": "T1"
   },
   {
@@ -394,13 +443,6 @@
    "tier": "T1"
   },
   {
-   "source": "bitcoindev",
-   "title": "Re: [bitcoindev] Giving teeth to expected EC disabling: P2XX(-T)(-ML)",
-   "url": "https://gnusha.org/pi/bitcoindev/82f48461-e221-4f88-81de-1842a5ba674bn@googlegroups.com/",
-   "published": "2026-12-09T00:31:02Z",
-   "tier": "T1"
-  },
-  {
    "source": "delving",
    "title": "On muscling the crypto-agility IQ of the community",
    "url": "https://delvingbitcoin.org/t/on-muscling-the-crypto-agility-iq-of-the-community/3186/7",
@@ -517,48 +559,6 @@
    "title": "depends: don't use glibc FPE extensions in Boost.Test on RISC-V",
    "url": "https://github.com/bitcoin/bitcoin/commit/8edce42540fb19c76dd98928bc0a8067acecafcd",
    "published": "2026-12-08T12:53:57Z",
-   "tier": "T1"
-  },
-  {
-   "source": "core",
-   "title": "Merge bitcoin/bitcoin#37054: lint: more copyright lint",
-   "url": "https://github.com/bitcoin/bitcoin/commit/d5e98500f50d1e80c0052dfa5c7b3920447fbf4d",
-   "published": "2026-12-08T12:32:51Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "After the joint statement: what wallets should tell everyday users about quantum exposure right now",
-   "url": "https://delvingbitcoin.org/t/after-the-joint-statement-what-wallets-should-tell-everyday-users-about-quantum-exposure-right-now/3197/9",
-   "published": "2026-12-08T11:06:36Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "Contested Recovery: Protecting Vulnerable Bitcoin Without Freezing It",
-   "url": "https://delvingbitcoin.org/t/contested-recovery-protecting-vulnerable-bitcoin-without-freezing-it/3374/1",
-   "published": "2026-12-08T11:01:53Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "End-to-End Encrypted Payer Notes for LNURL-pay and BOLT12",
-   "url": "https://delvingbitcoin.org/t/end-to-end-encrypted-payer-notes-for-lnurl-pay-and-bolt12/3368/1",
-   "published": "2026-12-08T09:52:43Z",
-   "tier": "T1"
-  },
-  {
-   "source": "core",
-   "title": "Merge bitcoin/bitcoin#36948: indexes: Save progress on early flushes",
-   "url": "https://github.com/bitcoin/bitcoin/commit/697fde2811074d479f806db609404b8317beaa29",
-   "published": "2026-12-08T09:45:42Z",
-   "tier": "T1"
-  },
-  {
-   "source": "core",
-   "title": "Merge bitcoin/bitcoin#37123: doc: fix pre-push-hook reference in verify-commits",
-   "url": "https://github.com/bitcoin/bitcoin/commit/a898aee700b4a5e69fa32b8eadf70c2e5777f3b3",
-   "published": "2026-12-08T09:18:55Z",
    "tier": "T1"
   }
  ]
