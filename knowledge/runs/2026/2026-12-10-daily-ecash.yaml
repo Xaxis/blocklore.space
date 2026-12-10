@@ -1,0 +1,126 @@
+id: 2026-12-10-daily-ecash
+kind: daily
+started:
+  time: 2026-12-10T11:50:28Z
+  height: 979539
+finished:
+  time: 2026-12-10T12:15:02Z
+  height: 979543
+agent: Claude Code headless, research role and verifier role (opus)
+summary: "Wrote 35 candidate claims and the layout for the new ecash topic, from Bitcoin Optech's
+  ecash topic, the Cashu NUTs (cashubtc/nuts at be719fb), Cashu's Nutshell code and FAQ, the
+  Fedimint code and docs (fedimint/fedimint at 5b83066, fedimint/fedimint.org at 1d8aa77), Delving
+  Bitcoin threads and Chaum's blind signature patent. The main finding is that Cashu's spec moved to
+  blind BLS signatures on BLS12-381 for v3 keysets on 5 December 2026 (nuts PR #443), so the
+  secp256k1 BDHKE scheme is now documented as legacy. No mint is named or rated, and no debate map
+  was written because the topic is not contested."
+read:
+  - url: https://raw.githubusercontent.com/bitcoinops/bitcoinops.github.io/7e359de1b8b3f58d0128194bbf1d2ea5031f9b07/_topics/en/ecash.md
+    why: Optech ecash topic text (definition, deposit, double spend, trust, Chaum credit)
+  - url: https://bitcoinops.org/en/topics/ecash/
+    why: rendered Optech topic cited by the claims
+  - url: https://raw.githubusercontent.com/cashubtc/nuts/be719fba0d1d687a9dbe64e4ef8d56774b04f899/README.md
+    why: NUT index, mandatory list, payment methods
+  - url: https://raw.githubusercontent.com/cashubtc/nuts/be719fba0d1d687a9dbe64e4ef8d56774b04f899/00.md
+    why: current NUT-00 (BLS12-381 v3), pairing verification, no DLEQ on v3
+  - url: https://raw.githubusercontent.com/cashubtc/nuts/be719fba0d1d687a9dbe64e4ef8d56774b04f899/legacy/00.md
+    why: legacy BDHKE on secp256k1
+  - url: https://raw.githubusercontent.com/cashubtc/nuts/be719fba0d1d687a9dbe64e4ef8d56774b04f899/legacy/12.md
+    why: DLEQ proof purpose for pre-v3 keysets
+  - url: https://raw.githubusercontent.com/cashubtc/nuts/be719fba0d1d687a9dbe64e4ef8d56774b04f899/02.md
+    why: keysets and input_fee_ppk
+  - url: https://raw.githubusercontent.com/cashubtc/nuts/be719fba0d1d687a9dbe64e4ef8d56774b04f899/03.md
+    why: swap operation
+  - url: https://raw.githubusercontent.com/cashubtc/nuts/be719fba0d1d687a9dbe64e4ef8d56774b04f899/04.md
+    why: minting
+  - url: https://raw.githubusercontent.com/cashubtc/nuts/be719fba0d1d687a9dbe64e4ef8d56774b04f899/05.md
+    why: melting
+  - url: https://raw.githubusercontent.com/cashubtc/nuts/be719fba0d1d687a9dbe64e4ef8d56774b04f899/07.md
+    why: token state check and its privacy note
+  - url: https://api.github.com/repos/cashubtc/nuts/pulls/443
+    why: v3 keysets PR, merged 5 December 2026
+  - url: https://api.github.com/repos/cashubtc/nuts/pulls/371
+    why: earlier BLS PR, superseded by
+  - url: https://raw.githubusercontent.com/cashubtc/nutshell/818d640da606db75f179e3c508e78233587cafb0/cashu/core/crypto/b_dhke.py
+    why: Nutshell BDHKE implementation
+  - url: https://api.github.com/repos/cashubtc/nutshell/pulls/999
+    why: Nutshell v3 PR (closed, not merged; not cited)
+  - url: https://docs.cashu.space/
+    why: Cashu definition
+  - url: https://docs.cashu.space/faq
+    why: custody, trust, risks and what the mint sees, in Cashu's own words
+  - url: https://raw.githubusercontent.com/fedimint/fedimint/5b83066e7ca690a4a5bbf7fee91db85d83a49724/README.md
+    why: Fedimint modules and cryptography links
+  - url: https://raw.githubusercontent.com/fedimint/fedimint/5b83066e7ca690a4a5bbf7fee91db85d83a49724/fedimint-core/src/peer_id.rs
+    why: NumPeers threshold and max_evil
+  - url: https://raw.githubusercontent.com/fedimint/fedimint/5b83066e7ca690a4a5bbf7fee91db85d83a49724/docs/architecture.md
+    why: AlephBFT, LnGateway
+  - url: https://raw.githubusercontent.com/fedimint/fedimint/5b83066e7ca690a4a5bbf7fee91db85d83a49724/docs/crypto/tbs.html
+    why: threshold blind signatures and the hash-to-group caveat
+  - url: https://raw.githubusercontent.com/fedimint/fedimint/5b83066e7ca690a4a5bbf7fee91db85d83a49724/docs/crypto/dkg.html
+    why: dealer-free DKG
+  - url: https://raw.githubusercontent.com/fedimint/fedimint/5b83066e7ca690a4a5bbf7fee91db85d83a49724/docs/gateway.md
+    why: Lightning gateway
+  - url: https://raw.githubusercontent.com/fedimint/fedimint/5b83066e7ca690a4a5bbf7fee91db85d83a49724/docs/recoverable_e-cash.md
+    why: seed-based ecash recovery
+  - url: https://raw.githubusercontent.com/fedimint/fedimint.org/1d8aa77b5b54dad2ad35d8561f6caa93c945d4de/users/privacy-and-trust.md
+    why: Fedimint's own statement of collusion, debasement, availability and privacy limits
+  - url: https://raw.githubusercontent.com/fedimint/fedimint.org/1d8aa77b5b54dad2ad35d8561f6caa93c945d4de/guardians/how-federations-work.md
+    why: multisig, AlephBFT, recovery requirements
+  - url: https://raw.githubusercontent.com/fedimint/fedimint.org/1d8aa77b5b54dad2ad35d8561f6caa93c945d4de/users/how-it-works.md
+    why: deposits and gateways for users
+  - url: https://raw.githubusercontent.com/fedimint/fedimint.org/1d8aa77b5b54dad2ad35d8561f6caa93c945d4de/users/faq.md
+    why: checked for custody and offline statements (not cited)
+  - url: https://delvingbitcoin.org/t/building-intuition-for-the-cashu-blind-signature-scheme/506/1
+    why: Cashu scheme explainer citing Somsen's write-up
+  - url: https://delvingbitcoin.org/t/ecash-and-lightning-via-zkcp/586/1
+    why: ajtowns on mint trust and the ZKCP proposal
+  - url: https://bitcoinops.org/en/newsletters/2024/02/28/
+    why: Optech coverage of the ZKCP proposal
+  - url: https://bitcoinops.org/en/newsletters/2024/02/21/
+    why: Optech coverage of the Cashu design discussion (not cited)
+  - url: https://gist.github.com/RubenSomsen/be7a4760dd4596d06963d67baf140406
+    why: origin of the BDHKE scheme
+  - url: https://patents.google.com/patent/US4759063
+    why: Chaum's blind signature patent, abstract
+  - url: https://api.semanticscholar.org/graph/v1/paper/DOI:10.1007/978-1-4757-0602-4_18?fields=title,abstract,year,authors,venue
+    why: bibliographic record of Chaum's 1982 paper
+published: []
+revised: []
+rejected:
+  - statement: Quotes from the text of Chaum's 1982 paper "Blind Signatures for Untraceable Payments".
+    reason: "research: The PDF Optech links (hit.bme.hu) is a scanned image with no text layer, Springer
+      redirects to a login, and the uhcl.edu copy timed out; the patent abstract and Optech were
+      used instead."
+  - statement: Cashu's BDHKE comes from a 1996 cypherpunks post by David Wagner, named in the statement.
+    reason: "research: The cypherpunks archive (cypherpunks.venona.com) returned HTTP 522 twice, so
+      Wagner could not be attributed with a fetched link; the claim names only Ruben Somsen, whose
+      write-up credits the 1996 post."
+  - statement: Fedimint federations tolerate a minority of guardians offline.
+    reason: "research: Fedimint's own pages disagree (users/faq.md and guardians/how-federations-work.md
+      say minority or majority; users/privacy-and-trust.md and the NumPeers code say fewer than one
+      third). Claims follow the code and the page that matches it."
+  - statement: Nutshell, Cashu's reference implementation, supports v3 keysets.
+    reason: "research: Nutshell PR"
+  - statement: Ecash for mining pool shares (Hashpool).
+    reason: "research: Out of the scope set for this run."
+gated:
+  - topic: ecash
+    count: 35
+    reasons:
+      - contested topic
+      - names Ruben Somsen
+      - names David Chaum
+      - a security subject in its sources' own words
+      - names ajtowns
+open:
+  - Do Fedimint's docs intend t to be a simple majority or n minus floor((n-1)/3)? A fix to
+    guardians/how-federations-work.md and users/faq.md, or a maintainer statement, would settle the
+    inconsistency with peer_id.rs.
+  - Which Cashu wallets and mints have shipped v3 (BLS12-381) keysets? Merged implementation PRs in
+    cdk, cashu-ts and Nutshell would settle it.
+  - Has any Cashu or Fedimint specification adopted the ZKCP approach to Lightning that ajtowns
+    proposed in February 2024? A NUT or Fedimint module citing it would settle it.
+  - A text copy of Chaum's 1982 paper readable by the checker would let a claim quote its stated
+    goals directly.
+injections: []
