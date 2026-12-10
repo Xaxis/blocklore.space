@@ -31,6 +31,7 @@ sections:
     depth: holder
     claims:
       - covenants.vault-what-it-does
+      - covenants.cosigner-emulation
   - id: ctv
     title: OP_CHECKTEMPLATEVERIFY (BIP 119)
     depth: builder
@@ -45,6 +46,7 @@ sections:
       - covenants.csfs-what-it-does
       - covenants.csfs-proponents
       - covenants.internalkey-what-it-does
+      - covenants.internalkey-proponents
       - covenants.signet-csfs-internalkey
       - covenants.lnhance-bundle
       - covenants.paircommit-what-it-does
@@ -84,6 +86,7 @@ sections:
     depth: builder
     claims:
       - covenants.txhash-what-it-does
+      - covenants.txhash-proponents
       - covenants.signet-not-included
   - id: code
     title: Code and review history
@@ -96,6 +99,7 @@ sections:
     depth: researcher
     claims:
       - covenants.stance-letter-activate
+      - covenants.argument-csfs-elements
       - covenants.argument-roose-first-step
       - covenants.argument-poelstra-good-enough
       - covenants.argument-stopping-point

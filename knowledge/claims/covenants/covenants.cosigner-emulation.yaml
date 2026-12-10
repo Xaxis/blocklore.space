@@ -1,0 +1,82 @@
+id: covenants.cosigner-emulation
+statement: Luke Carriere, posting to Delving Bitcoin on 10 October 2026, called a co-signer that
+  signs only when a predicate holds a known way to emulate covenants today, and asked for feedback
+  on a draft BIP that standardizes the policy such a co-signer enforces, not the co-signer itself.
+kind: event
+topics:
+  - covenants
+depth: builder
+status: established
+confidence: medium
+people:
+  - Luke Carriere
+attributed_to:
+  - name: Luke Carriere
+    url: https://delvingbitcoin.org/t/bip-draft-co-signer-spending-policies/2955/1
+sources:
+  - tier: T1
+    kind: delving
+    title: Delving Bitcoin, BIP draft, co-signer spending policies
+    url: https://delvingbitcoin.org/t/bip-draft-co-signer-spending-policies/2955/1
+    locator: Post 1, opening paragraph
+    quote: A co-signer that signs only when a predicate holds is a known way to emulate covenants today.
+    published: 2026-10-10
+    accessed: 2026-12-09
+    supports: direct
+  - tier: T1
+    kind: delving
+    title: Delving Bitcoin, BIP draft, co-signer spending policies
+    url: https://delvingbitcoin.org/t/bip-draft-co-signer-spending-policies/2955/1
+    locator: Post 1, opening paragraph
+    quote: I'd like feedback on a draft that standardizes the policy a co-signer enforces, not the
+      co-signer itself.
+    published: 2026-10-10
+    accessed: 2026-12-09
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 6 November 2026, BIP draft for standardized co-signer spending
+      policies
+    url: https://bitcoinops.org/en/newsletters/2026/11/06/#bip-draft-for-standardized-co-signer-spending-policies
+    locator: News, BIP draft for standardized co-signer spending policies
+    quote: posted to Delving Bitcoin about his proposal for standardizing the spending policies enforced
+      by co-signers when emulating
+    accessed: 2026-12-09
+    supports: partial
+first_seen:
+  time: 2026-12-10T09:17:09Z
+  height: 979527
+last_verified:
+  time: 2026-12-10T09:17:09Z
+  height: 979527
+  run: 2026-12-09-daily-covenants
+  method: quotes 3/3
+run: 2026-12-09-daily-covenants
+related:
+  - covenants.vault-presigned
+  - covenants.what-a-covenant-is
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: covenants"
+    - "contested topic: covenants"
+    - names Luke Carriere
+  at: 2026-12-10T09:12:27Z
+  batch: 2026-12-10-evaluate-498cd51248
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-09-evaluate-7d20a98685, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-10T09:17:09Z
+      height: 979527
+    run: 2026-12-09-daily-covenants
+    change: created

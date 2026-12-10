@@ -1,0 +1,31 @@
+id: 2026-12-10-evaluate-498cd51248
+kind: review
+started:
+  time: 2026-12-10T09:12:27Z
+  height: 979527
+finished:
+  time: 2026-12-10T09:17:09Z
+  height: 979527
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 9 waiting claim(s): 4 published, 5 rejected, 0 held."
+read: []
+published:
+  - covenants.cosigner-emulation
+  - covenants.txhash-proponents
+  - covenants.argument-csfs-elements
+  - covenants.internalkey-proponents
+revised: []
+rejected:
+  - statement: "(lightning: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(covenants: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise
+  - statement: "(covenants: withheld, rejected by the evaluator)"
+    reason: "rejected by the structural rules: in their own words"
+  - statement: "(covenants: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise
+  - statement: "(covenants: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise
+gated: []
+open: []
+injections: []
