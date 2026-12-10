@@ -1,0 +1,27 @@
+id: 2026-12-10-evaluate-f72ae79b24
+kind: review
+started:
+  time: 2026-12-10T11:01:12Z
+  height: 979535
+finished:
+  time: 2026-12-10T11:05:44Z
+  height: 979535
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 6 published, 2 rejected, 0 held."
+read: []
+published:
+  - ark.paper-footprint
+  - ark.keceli-introduction
+  - ark.keceli-reply-finality
+  - ark.hark-server-refuses
+  - ark.keceli-recipients-online
+  - ark.keceli-original-expiry
+revised: []
+rejected:
+  - statement: "(ark: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(ark: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

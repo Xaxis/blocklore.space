@@ -1,6 +1,6 @@
 slug: ark
 title: Ark
-lede: ark.clark-presigned
+lede: ark.keceli-introduction
 group: layers
 contested: false
 safety: false
@@ -9,6 +9,11 @@ related:
   - lightning
   - self-custody
 sections:
+  - id: what-it-is
+    title: What it is
+    depth: curious
+    claims:
+      - ark.keceli-introduction
   - id: how-it-works
     title: How it works
     depth: builder
@@ -38,10 +43,15 @@ sections:
     title: The original proposal
     depth: researcher
     claims:
+      - ark.keceli-original-expiry
+      - ark.keceli-recipients-online
       - ark.argument-harding-confirmations
+      - ark.keceli-reply-finality
   - id: trust-and-liveness
     title: Trust and liveness
     depth: researcher
     claims:
       - ark.argument-roose-ctv
       - ark.hark-proposal
+      - ark.hark-server-refuses
+      - ark.paper-footprint

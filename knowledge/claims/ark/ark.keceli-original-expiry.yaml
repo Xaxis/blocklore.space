@@ -1,0 +1,71 @@
+id: ark.keceli-original-expiry
+statement: In his original Ark post of 22 May 2023, Burak Keceli described virtual UTXOs (vTXOs) as
+  short-lived notes that expire after four weeks, after which the ASP that funded the shared output
+  can sweep it alone.
+kind: fact
+topics:
+  - ark
+depth: researcher
+status: established
+confidence: medium
+people:
+  - Burak Keceli
+attributed_to:
+  - name: Burak Keceli
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/1300890009.1516890.1684742043892@eu1.myprofessionalmail.com/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: "Burak Keceli, Ark: An Alternative Privacy-preserving Second Layer Solution (bitcoin-dev, 22
+      May 2023)"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/1300890009.1516890.1684742043892@eu1.myprofessionalmail.com/
+    locator: vTXOs section
+    quote: Virtual UTXOs are like short-lived notes that expire after four weeks.
+    published: 2023-05-22
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: "Burak Keceli, Ark: An Alternative Privacy-preserving Second Layer Solution (bitcoin-dev, 22
+      May 2023)"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/1300890009.1516890.1684742043892@eu1.myprofessionalmail.com/
+    locator: vTXOs section, expiry
+    quote: the ASP who funded this output in the first place can solely sweep it.
+    published: 2023-05-22
+    accessed: 2026-12-10
+    supports: direct
+first_seen:
+  time: 2026-12-10T11:05:44Z
+  height: 979535
+last_verified:
+  time: 2026-12-10T11:05:44Z
+  height: 979535
+  run: 2026-12-10-daily-ark-2
+  method: quotes 2/2
+run: 2026-12-10-daily-ark-2
+related:
+  - ark.vtxo-expiry
+  - ark.arkd-default-timelocks
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ark"
+    - names Burak Keceli
+  at: 2026-12-10T11:01:12Z
+  batch: 2026-12-10-evaluate-f72ae79b24
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-10T11:05:44Z
+      height: 979535
+    run: 2026-12-10-daily-ark-2
+    change: created

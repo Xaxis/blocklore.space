@@ -1,0 +1,89 @@
+id: ark.keceli-reply-finality
+statement: Burak Keceli, answering David A. Harding on the bitcoin-dev mailing list on 26 May 2023,
+  wrote that the recipient of an internal Ark transfer has to wait for several onchain confirmations
+  to consider the payment final, and argued that the payment is nonetheless immediately available
+  for the recipient to spend.
+kind: argument
+topics:
+  - ark
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - Burak Keceli
+  - David A. Harding
+attributed_to:
+  - name: Burak Keceli
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/558171558.1686821.1685102160441@eu1.myprofessionalmail.com/
+  - name: David A. Harding
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/3c6c3b8b562bb56bbb855dc2b2b71f78@dtrt.org/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: "Burak Keceli, Re: Ark: An Alternative Privacy-preserving Second Layer Solution (bitcoin-dev,
+      26 May 2023)"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/558171558.1686821.1685102160441@eu1.myprofessionalmail.com/
+    locator: Reply to David A. Harding, "3. Making internal transfers", finality
+    quote: The recipient-end has to wait for several on-chain confirmations to consider their payment
+      “final”
+    published: 2023-05-26
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: "Burak Keceli, Re: Ark: An Alternative Privacy-preserving Second Layer Solution (bitcoin-dev,
+      26 May 2023)"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/558171558.1686821.1685102160441@eu1.myprofessionalmail.com/
+    locator: Reply to David A. Harding, "3. Making internal transfers", availability
+    quote: their payment has immediate availability to them.
+    published: 2023-05-26
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: "David A. Harding, Re: Ark: An Alternative Privacy-preserving Second Layer Solution
+      (bitcoin-dev, 24 May 2023)"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/3c6c3b8b562bb56bbb855dc2b2b71f78@dtrt.org/
+    locator: Reply to Burak Keceli, receiving payments
+    quote: But how can a receiver of funds be assured that they will actually get those funds unless
+      there's already a timelock and cooperative spend path placed on those funds?
+    published: 2023-05-24
+    accessed: 2026-12-10
+    supports: background
+first_seen:
+  time: 2026-12-10T11:05:44Z
+  height: 979535
+last_verified:
+  time: 2026-12-10T11:05:44Z
+  height: 979535
+  run: 2026-12-10-daily-ark-2
+  method: quotes 3/3
+run: 2026-12-10-daily-ark-2
+related:
+  - ark.argument-harding-confirmations
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ark"
+    - contested status
+    - an argument
+    - names Burak Keceli, David A. Harding
+  at: 2026-12-10T11:01:12Z
+  batch: 2026-12-10-evaluate-f72ae79b24
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-10T11:05:44Z
+      height: 979535
+    run: 2026-12-10-daily-ark-2
+    change: created

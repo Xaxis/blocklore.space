@@ -1,0 +1,61 @@
+id: ark.hark-server-refuses
+statement: Steven Roose wrote on 15 April 2025 that in hArk, if the Ark server refuses to hand over
+  the secret after a user has signed the forfeit transaction, the user must attempt a unilateral
+  exit, which either returns the user's money or forces the server to reveal the secret onchain.
+kind: mechanism
+topics:
+  - ark
+depth: researcher
+status: established
+confidence: medium
+people:
+  - Steven Roose
+attributed_to:
+  - name: Steven Roose
+    url: https://delvingbitcoin.org/t/evolving-the-ark-protocol-using-ctv-and-csfs/1602/1
+sources:
+  - tier: T1
+    kind: delving
+    title: Steven Roose, Evolving the Ark protocol using CTV and CSFS (Delving Bitcoin, 15 April 2025)
+    url: https://delvingbitcoin.org/t/evolving-the-ark-protocol-using-ctv-and-csfs/1602/1
+    locator: Post 1, hArk, server refusing the secret
+    quote: perform a unilateral exit attempt, which either gives it its money back or forces the server
+      to reveal the secret onchain.
+    published: 2025-04-15
+    accessed: 2026-12-10
+    supports: direct
+first_seen:
+  time: 2026-12-10T11:05:44Z
+  height: 979535
+last_verified:
+  time: 2026-12-10T11:05:44Z
+  height: 979535
+  run: 2026-12-10-daily-ark-2
+  method: quotes 1/1
+run: 2026-12-10-daily-ark-2
+related:
+  - ark.hark-proposal
+  - ark.exits
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ark"
+    - names Steven Roose
+  at: 2026-12-10T11:01:12Z
+  batch: 2026-12-10-evaluate-f72ae79b24
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-10T11:05:44Z
+      height: 979535
+    run: 2026-12-10-daily-ark-2
+    change: created

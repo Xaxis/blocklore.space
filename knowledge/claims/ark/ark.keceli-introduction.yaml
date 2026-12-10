@@ -1,0 +1,81 @@
+id: ark.keceli-introduction
+statement: Burak Keceli introduced Ark on the bitcoin-dev mailing list on 22 May 2023 as an
+  alternative second-layer scaling approach for sending and receiving funds, with payments made
+  through an untrusted intermediary he called the Ark Service Provider (ASP).
+kind: event
+topics:
+  - ark
+depth: curious
+status: established
+confidence: medium
+people:
+  - Burak Keceli
+attributed_to:
+  - name: Burak Keceli
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/1300890009.1516890.1684742043892@eu1.myprofessionalmail.com/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: "Burak Keceli, Ark: An Alternative Privacy-preserving Second Layer Solution (bitcoin-dev, 22
+      May 2023)"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/1300890009.1516890.1684742043892@eu1.myprofessionalmail.com/
+    locator: Opening paragraph
+    quote: Ark is an alternative second-layer scaling approach that allows the protocol users to send
+    published: 2023-05-22
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: "Burak Keceli, Ark: An Alternative Privacy-preserving Second Layer Solution (bitcoin-dev, 22
+      May 2023)"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/1300890009.1516890.1684742043892@eu1.myprofessionalmail.com/
+    locator: Description of the ASP
+    quote: Ark enables anonymous, off-chain payments through an untrusted intermediary called the Ark
+      Service Provider (ASP).
+    published: 2023-05-22
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter of 31 May 2023, Proposal for a managed joinpool protocol
+    url: https://bitcoinops.org/en/newsletters/2023/05/31/#proposal-for-a-managed-joinpool-protocol
+    locator: News, Proposal for a managed joinpool protocol
+    quote: Burak Keceli posted to the Bitcoin-Dev mailing list an idea for Ark, a new joinpool-style
+      protocol
+    accessed: 2026-12-10
+    supports: partial
+first_seen:
+  time: 2026-12-10T11:05:44Z
+  height: 979535
+last_verified:
+  time: 2026-12-10T11:05:44Z
+  height: 979535
+  run: 2026-12-10-daily-ark-2
+  method: quotes 3/3
+run: 2026-12-10-daily-ark-2
+related:
+  - ark.what-it-is
+  - ark.keceli-original-expiry
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ark"
+    - names Burak Keceli
+  at: 2026-12-10T11:01:12Z
+  batch: 2026-12-10-evaluate-f72ae79b24
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-10T11:05:44Z
+      height: 979535
+    run: 2026-12-10-daily-ark-2
+    change: created
