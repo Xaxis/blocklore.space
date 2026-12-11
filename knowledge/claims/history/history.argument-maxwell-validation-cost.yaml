@@ -1,0 +1,65 @@
+id: history.argument-maxwell-validation-cost
+statement: On 7 December 2015, Gregory Maxwell argued on the bitcoin-dev mailing list that if the
+  Bitcoin blockchain's resource usage is too great relative to available technology, validation
+  becomes too costly for users, forcing trust back into the system, so that Bitcoin loses its
+  competitive advantages over legacy systems.
+kind: argument
+topics:
+  - history
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - Gregory Maxwell
+attributed_to:
+  - name: Gregory Maxwell
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAAS2fgQyVs1fAEj+vqp8E2=FRnqsgs7VUKqALNBHNxRMDsHdVg@mail.gmail.com/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: Gregory Maxwell, "Capacity increases for the Bitcoin system", bitcoin-dev
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAAS2fgQyVs1fAEj+vqp8E2=FRnqsgs7VUKqALNBHNxRMDsHdVg@mail.gmail.com/
+    locator: Message of Mon, 7 Dec 2015 22:02:17 +0000, on resource usage
+    quote: Bitcoin loses its competitive advantages compared to legacy systems because validation will
+      be too costly (pricing out many users), forcing trust back into the system.
+    published: 2015-12-07
+    accessed: 2026-12-11
+    supports: direct
+first_seen:
+  time: 2026-12-11T02:10:02Z
+  height: 979628
+last_verified:
+  time: 2026-12-11T02:10:02Z
+  height: 979628
+  run: 2026-12-11-daily-history
+  method: quotes 1/1
+run: 2026-12-11-daily-history
+related:
+  - history.maxwell-capacity-roadmap
+  - history.argument-bip101-growth
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: history"
+    - contested status
+    - an argument
+    - names Gregory Maxwell
+  at: 2026-12-11T02:06:49Z
+  batch: 2026-12-11-evaluate-6f80f28e73
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-11T02:10:02Z
+      height: 979628
+    run: 2026-12-11-daily-history
+    change: created

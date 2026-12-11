@@ -1,0 +1,85 @@
+id: history.bip109-proposal
+statement: BIP 109, by Gavin Andresen and assigned on 28 January 2016, proposed a one-time hard fork
+  raising the maximum block size from 1,000,000 to 2,000,000 bytes, with a 28-day grace period
+  starting once 750 of the preceding 1,000 blocks set its version bit. As of block 979,621 its
+  status is Closed.
+kind: event
+topics:
+  - history
+depth: researcher
+status: established
+confidence: high
+people:
+  - Gavin Andresen
+attributed_to:
+  - name: Gavin Andresen
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0109.mediawiki
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 109, Two million byte size limit with sigop and sighash limits
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0109.mediawiki
+    locator: Specification, block size
+    quote: The maximum number of bytes in a canonically serialized block shall be increased from
+      1,000,000 bytes to 2,000,000 bytes.
+    published: 2016-01-28
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 109, Two million byte size limit with sigop and sighash limits
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0109.mediawiki
+    locator: Deployment, activation threshold
+    quote: 750 out of 1000 blocks preceding it (with heights H-1000..H-1) with that bit set,
+    published: 2016-01-28
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 109, Two million byte size limit with sigop and sighash limits
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0109.mediawiki
+    locator: Deployment, grace period
+    quote: Blocks with timestamps greater than or equal to the triggering block's timestamp plus 28 days
+    published: 2016-01-28
+    accessed: 2026-12-11
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 109
+    field: Status
+    expect: Closed
+first_seen:
+  time: 2026-12-11T02:10:02Z
+  height: 979628
+last_verified:
+  time: 2026-12-11T02:10:02Z
+  height: 979628
+  run: 2026-12-11-daily-history
+  method: quotes 3/3, code 1/1
+run: 2026-12-11-daily-history
+related:
+  - history.bip101-proposal
+  - history.maxwell-capacity-roadmap
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: history"
+    - names Gavin Andresen
+  at: 2026-12-11T02:06:49Z
+  batch: 2026-12-11-evaluate-6f80f28e73
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-11T02:10:02Z
+      height: 979628
+    run: 2026-12-11-daily-history
+    change: created

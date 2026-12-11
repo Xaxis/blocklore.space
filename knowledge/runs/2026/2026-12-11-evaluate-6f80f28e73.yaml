@@ -1,0 +1,26 @@
+id: 2026-12-11-evaluate-6f80f28e73
+kind: review
+started:
+  time: 2026-12-11T02:06:49Z
+  height: 979628
+finished:
+  time: 2026-12-11T02:10:02Z
+  height: 979628
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 7 published, 1 rejected, 0 held."
+read: []
+published:
+  - history.bip50-temporary-rules
+  - history.bip66-enforced-date
+  - history.bip34-enforced-date
+  - history.argument-bip101-growth
+  - history.bip101-proposal
+  - history.argument-maxwell-validation-cost
+  - history.bip109-proposal
+revised: []
+rejected:
+  - statement: "(history: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

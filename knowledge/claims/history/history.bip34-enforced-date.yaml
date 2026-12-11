@@ -1,0 +1,80 @@
+id: history.bip34-enforced-date
+statement: Block 227,931, the height from which Bitcoin Core enforces BIP 34 (block height in the
+  coinbase) on mainnet, is a version 2 block with the header timestamp 1364196609, which is 25 March
+  2013 at 07:30:09 UTC.
+kind: event
+topics:
+  - history
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/kernel/chainparams.cpp, CMainParams
+    url: https://github.com/bitcoin/bitcoin/blob/f3136990412781b6d7e95ee34d405712fe6559a8/src/kernel/chainparams.cpp
+    locator: CMainParams, consensus.BIP34Hash
+    quote: consensus.BIP34Hash =
+      uint256{"000000000000024b89b42a942fe0d9fea3bb44ab7bd1b19115dd6a759c0808b8"};
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: chain
+    title: Block 227,931 on mempool.space
+    url: https://mempool.space/block/000000000000024b89b42a942fe0d9fea3bb44ab7bd1b19115dd6a759c0808b8
+    locator: Block 227,931 header
+    accessed: 2026-12-11
+    supports: direct
+checks:
+  - type: chain.block-hash
+    height: 227931
+    expect: 000000000000024b89b42a942fe0d9fea3bb44ab7bd1b19115dd6a759c0808b8
+  - type: chain.header
+    height: 227931
+    field: time
+    expect: 1364196609
+  - type: chain.header
+    height: 227931
+    field: version
+    expect: 2
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f3136990412781b6d7e95ee34d405712fe6559a8
+    path: src/kernel/chainparams.cpp
+    text: consensus.BIP34Height = 227931;
+    live: true
+first_seen:
+  time: 2026-12-11T02:10:02Z
+  height: 979628
+last_verified:
+  time: 2026-12-11T02:10:02Z
+  height: 979628
+  run: 2026-12-11-daily-history
+  method: quotes 2/2, code 1/1, chain 3/3 (esplora pair agreed)
+run: 2026-12-11-daily-history
+related:
+  - consensus-security.bip34-height-in-coinbase
+  - history.soft-fork-sequence
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: history"
+  at: 2026-12-11T02:06:49Z
+  batch: 2026-12-11-evaluate-6f80f28e73
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1, chain 3/3 (esplora pair agreed))
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-11T02:10:02Z
+      height: 979628
+    run: 2026-12-11-daily-history
+    change: created

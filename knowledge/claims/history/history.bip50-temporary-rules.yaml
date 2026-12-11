@@ -1,0 +1,62 @@
+id: history.bip50-temporary-rules
+statement: Among the action items in BIP 50, the post-mortem of the March 2013 chain split, was a
+  Bitcoin 0.8.1 release, forked directly from 0.8.0, that would apply a set of new, temporary rules
+  for the following two months.
+kind: event
+topics:
+  - history
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 50, March 2013 Chain Fork Post-Mortem
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0050.mediawiki
+    locator: Action items
+    quote: "Release a version 0.8.1, forked directly from 0.8.0, that, for the next two months has the
+      following new rules:"
+    accessed: 2026-12-11
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 50
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-12-11T02:10:02Z
+  height: 979628
+last_verified:
+  time: 2026-12-11T02:10:02Z
+  height: 979628
+  run: 2026-12-11-daily-history
+  method: quotes 1/1, code 1/1
+run: 2026-12-11-daily-history
+related:
+  - consensus-security.chain-split-definition
+  - consensus-security.bip50-root-cause
+  - history.bip50-block-252451
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: chain split"
+    - "contested topic: history"
+  at: 2026-12-11T02:06:49Z
+  batch: 2026-12-11-evaluate-6f80f28e73
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-11T02:10:02Z
+      height: 979628
+    run: 2026-12-11-daily-history
+    change: created

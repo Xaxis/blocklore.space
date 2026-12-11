@@ -1,0 +1,87 @@
+id: history.bip101-proposal
+statement: BIP 101, by Gavin Andresen and assigned on 22 June 2015, proposed a hard fork replacing
+  the fixed one megabyte maximum block size with one starting at 8,000,000 bytes on 11 January 2016
+  and doubling every two years until 2036. As of block 979,621 its status is Closed.
+kind: event
+topics:
+  - history
+depth: researcher
+status: established
+confidence: high
+people:
+  - Gavin Andresen
+attributed_to:
+  - name: Gavin Andresen
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0101.mediawiki
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 101, Increase maximum block size
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0101.mediawiki
+    locator: Abstract
+    quote: This BIP proposes replacing the fixed one megabyte maximum block size with a maximum size
+      that grows over time
+    published: 2015-06-22
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 101, Increase maximum block size
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0101.mediawiki
+    locator: Specification, initial size
+    quote: The maximum size shall be 8,000,000 bytes at a timestamp of 2016-01-11 00:00:00 UTC
+      (timestamp 1452470400)
+    published: 2015-06-22
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 101, Increase maximum block size
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0101.mediawiki
+    locator: Specification, doubling schedule
+    quote: shall double every 63,072,000 seconds (two years, ignoring leap years), until 2036-01-06
+      00:00:00 UTC
+    published: 2015-06-22
+    accessed: 2026-12-11
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 101
+    field: Status
+    expect: Closed
+first_seen:
+  time: 2026-12-11T02:10:02Z
+  height: 979628
+last_verified:
+  time: 2026-12-11T02:10:02Z
+  height: 979628
+  run: 2026-12-11-daily-history
+  method: quotes 3/3, code 1/1
+run: 2026-12-11-daily-history
+related:
+  - history.argument-bip101-growth
+  - history.bip109-proposal
+  - history.maxwell-capacity-roadmap
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: history"
+    - names Gavin Andresen
+  at: 2026-12-11T02:06:49Z
+  batch: 2026-12-11-evaluate-6f80f28e73
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-11T02:10:02Z
+      height: 979628
+    run: 2026-12-11-daily-history
+    change: created

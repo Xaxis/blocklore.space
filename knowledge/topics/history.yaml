@@ -19,6 +19,7 @@ sections:
       - halvings-and-supply.first-halving
       - consensus-security.chain-split-definition
       - consensus-security.bip50-resolution
+      - history.bip50-temporary-rules
   - id: lessons-for-holders
     title: Lessons for holders
     depth: holder
@@ -34,7 +35,9 @@ sections:
       - halvings-and-supply.genesis-unspendable
       - consensus-security.bip50-root-cause
       - script.p2sh-activation
+      - history.bip34-enforced-date
       - consensus-security.bip34-height-in-coinbase
+      - history.bip66-enforced-date
       - consensus-security.bip66-spv-mining-split-2015
       - script.cltv
       - bip-process.csv-activation
@@ -45,6 +48,10 @@ sections:
     title: The block size dispute, 2015 to 2017
     depth: researcher
     claims:
+      - history.bip101-proposal
+      - history.argument-bip101-growth
+      - history.argument-maxwell-validation-cost
+      - history.bip109-proposal
       - segwit.bip148
       - segwit.bip91
       - segwit.two-step-proposal
