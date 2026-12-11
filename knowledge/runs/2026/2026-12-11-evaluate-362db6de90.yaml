@@ -1,0 +1,28 @@
+id: 2026-12-11-evaluate-362db6de90
+kind: review
+started:
+  time: 2026-12-11T00:13:46Z
+  height: 979619
+finished:
+  time: 2026-12-11T00:17:33Z
+  height: 979619
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 5 published, 3 rejected, 0 held."
+read: []
+published:
+  - ecash.fedimint-threshold-code
+  - ecash.mint-cannot-link
+  - ecash.fedimint-threshold-blind-signatures
+  - ecash.mint-sees-lightning-receiver
+  - ecash.mint-sees-ip
+revised: []
+rejected:
+  - statement: "(ecash: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(ecash: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(ecash: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

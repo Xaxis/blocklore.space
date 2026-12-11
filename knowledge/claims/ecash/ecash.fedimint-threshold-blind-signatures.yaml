@@ -1,0 +1,78 @@
+id: ecash.fedimint-threshold-blind-signatures
+statement: "Fedimint issues ecash with a threshold blind signature built from BLS signatures on the
+  BLS12-381 curve: the signing key is split among the guardians by Shamir secret sharing, so a
+  t-of-n federation signs together and fewer than t guardians learn nothing about the key, as
+  Fedimint's docs/crypto/tbs.html describes at commit 5b83066 (9 December 2026)."
+kind: mechanism
+topics:
+  - ecash
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Fedimint docs/crypto/tbs.html, threshold blind signatures (fedimint/fedimint at 5b83066)
+    url: https://github.com/fedimint/fedimint/blob/5b83066e7ca690a4a5bbf7fee91db85d83a49724/docs/crypto/tbs.html
+    locator: Threshold signing
+    quote: $t$-of-$n$ federation via Shamir secret sharing plus Lagrange interpolation
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Fedimint docs/crypto/tbs.html, threshold blind signatures (fedimint/fedimint at 5b83066)
+    url: https://github.com/fedimint/fedimint/blob/5b83066e7ca690a4a5bbf7fee91db85d83a49724/docs/crypto/tbs.html
+    locator: Security
+    quote: Fewer than $t$ guardians learn nothing about $x$ and cannot assemble a valid
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Fedimint README (fedimint/fedimint at 5b83066)
+    url: https://github.com/fedimint/fedimint/blob/5b83066e7ca690a4a5bbf7fee91db85d83a49724/README.md
+    locator: Cryptography
+    quote: cryptography behind Chaumian e-cash ([threshold blind
+      signatures](https://docs.fedimint.org/crypto/tbs.html)),
+    accessed: 2026-12-10
+    supports: partial
+checks:
+  - type: code.contains
+    repo: fedimint/fedimint
+    ref: 5b83066e7ca690a4a5bbf7fee91db85d83a49724
+    path: docs/crypto/tbs.html
+    text: Shamir secret sharing plus Lagrange interpolation
+first_seen:
+  time: 2026-12-11T00:17:33Z
+  height: 979619
+last_verified:
+  time: 2026-12-11T00:17:33Z
+  height: 979619
+  run: 2026-12-10-daily-ecash
+  method: quotes 3/3, code 1/1
+run: 2026-12-10-daily-ecash
+related:
+  - ecash.fedimint-dkg
+  - ecash.fedimint-hash-to-group-caveat
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+  at: 2026-12-11T00:13:46Z
+  batch: 2026-12-11-evaluate-362db6de90
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-11T00:17:33Z
+      height: 979619
+    run: 2026-12-10-daily-ecash
+    change: created

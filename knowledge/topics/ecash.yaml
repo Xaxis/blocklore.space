@@ -17,6 +17,9 @@ sections:
     depth: user
     claims:
       - lightning.custodial-wallets
+      - ecash.mint-cannot-link
+      - ecash.mint-sees-lightning-receiver
+      - ecash.mint-sees-ip
       - ecash.fedimint-guardians-multisig
       - ecash.fedimint-guardians-see
   - id: risks
@@ -35,8 +38,10 @@ sections:
     title: Fedimint federations
     depth: builder
     claims:
+      - ecash.fedimint-threshold-code
       - ecash.fedimint-alephbft
       - ecash.fedimint-dkg
+      - ecash.fedimint-threshold-blind-signatures
   - id: open-problems
     title: Open problems and review
     depth: researcher

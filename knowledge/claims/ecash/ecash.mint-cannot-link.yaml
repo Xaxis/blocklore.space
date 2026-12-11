@@ -1,0 +1,73 @@
+id: ecash.mint-cannot-link
+statement: Blind signing keeps an ecash mint from using the signature to link a token it later
+  redeems to the request in which it signed that token. Cashu's FAQ says the mint does not know the
+  ecash secret or the unblinded signature. Fedimint's documentation says guardians cannot link
+  signed notes to redeemed ones, but that unusual amounts or redeeming right after receiving make
+  links easier to guess.
+kind: mechanism
+topics:
+  - ecash
+depth: user
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Cashu documentation, FAQ
+    url: https://docs.cashu.space/faq
+    locator: Are mints able to track ecash wallets by storing the payment_hash when a user receives a
+      Lightning payment?
+    quote: No, the mint does not know the Cashu ecash secret or unblinded signature (see NUT-00).
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Fedimint documentation, Privacy and trust (fedimint/fedimint.org at 1d8aa77)
+    url: https://github.com/fedimint/fedimint.org/blob/1d8aa77b5b54dad2ad35d8561f6caa93c945d4de/users/privacy-and-trust.md
+    locator: The Privacy Model
+    quote: cannot link the eCash notes they sign to the notes that are later redeemed
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Fedimint documentation, Privacy and trust (fedimint/fedimint.org at 1d8aa77)
+    url: https://github.com/fedimint/fedimint.org/blob/1d8aa77b5b54dad2ad35d8561f6caa93c945d4de/users/privacy-and-trust.md
+    locator: The Privacy Model
+    quote: Unusual amounts, or redeeming right after receiving, make links easier to guess.
+    accessed: 2026-12-10
+    supports: direct
+first_seen:
+  time: 2026-12-11T00:17:33Z
+  height: 979619
+last_verified:
+  time: 2026-12-11T00:17:33Z
+  height: 979619
+  run: 2026-12-10-daily-ecash
+  method: quotes 3/3
+run: 2026-12-10-daily-ecash
+related:
+  - ecash.mint-sees-lightning-receiver
+  - ecash.mint-sees-ip
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+  at: 2026-12-11T00:13:46Z
+  batch: 2026-12-11-evaluate-362db6de90
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-11T00:17:33Z
+      height: 979619
+    run: 2026-12-10-daily-ecash
+    change: created

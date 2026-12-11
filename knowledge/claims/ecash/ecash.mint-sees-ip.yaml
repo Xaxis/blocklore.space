@@ -1,0 +1,61 @@
+id: ecash.mint-sees-ip
+statement: A Cashu mint can see network metadata that blind signatures do not cover. Cashu's FAQ, as
+  read on 10 December 2026, says a mint could see a wallet's IP address when the user is not using a
+  VPN, Tor or a mixnet, and that mints may try to collect access times and other metadata.
+kind: fact
+topics:
+  - ecash
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Cashu documentation, FAQ
+    url: https://docs.cashu.space/faq
+    locator: Can the mint see my IP address when I use wallets?
+    quote: If you are not using a VPN/Tor/mixnet, etc, then the Mint could see your IP address.
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Cashu documentation, FAQ
+    url: https://docs.cashu.space/faq
+    locator: How much privacy does Cashu provide?, Inter-protocol privacy
+    quote: mints may try to collect network data such as access time, IP addresses and or other metadata
+    accessed: 2026-12-10
+    supports: direct
+first_seen:
+  time: 2026-12-11T00:17:33Z
+  height: 979619
+last_verified:
+  time: 2026-12-11T00:17:33Z
+  height: 979619
+  run: 2026-12-10-daily-ecash
+  method: quotes 2/2
+run: 2026-12-10-daily-ecash
+related:
+  - ecash.mint-cannot-link
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+  at: 2026-12-11T00:13:46Z
+  batch: 2026-12-11-evaluate-362db6de90
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-11T00:17:33Z
+      height: 979619
+    run: 2026-12-10-daily-ecash
+    change: created

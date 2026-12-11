@@ -1,0 +1,54 @@
+id: ecash.mint-sees-lightning-receiver
+statement: Blind signatures do not hide everything from a Cashu mint. Cashu's FAQ, as read on 10
+  December 2026, says that sender privacy is fairly good when paying over Lightning, but that the
+  mint will almost certainly be able to identify a receiver who is paid through the mint.
+kind: fact
+topics:
+  - ecash
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Cashu documentation, FAQ
+    url: https://docs.cashu.space/faq
+    locator: How much privacy does Cashu provide?, Privacy chokepoints
+    quote: the mint will almost certainly be able to identify a receiver that is getting paid through
+      the mint
+    accessed: 2026-12-10
+    supports: direct
+first_seen:
+  time: 2026-12-11T00:17:33Z
+  height: 979619
+last_verified:
+  time: 2026-12-11T00:17:33Z
+  height: 979619
+  run: 2026-12-10-daily-ecash
+  method: quotes 1/1
+run: 2026-12-10-daily-ecash
+related:
+  - ecash.mint-sees-ip
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+  at: 2026-12-11T00:13:46Z
+  batch: 2026-12-11-evaluate-362db6de90
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-11T00:17:33Z
+      height: 979619
+    run: 2026-12-10-daily-ecash
+    change: created
