@@ -1,0 +1,60 @@
+id: ecash.cashu-input-fees
+statement: "A Cashu mint can charge a fee each time a token is spent: under NUT-02, each keyset
+  states an input_fee_ppk, a fee in parts per thousand per input measured in the keyset's unit,
+  taken as 0 when the keyset does not give it (as of NUTs commit be719fb)."
+kind: fact
+topics:
+  - ecash
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Cashu NUT-02, Keysets and fees (cashubtc/nuts at be719fb)
+    url: https://github.com/cashubtc/nuts/blob/be719fba0d1d687a9dbe64e4ef8d56774b04f899/02.md
+    locator: Fees
+    quote: The fee is given in parts per thousand (ppk) per input measured in the `unit` of the keyset.
+    accessed: 2026-12-10
+    supports: direct
+checks:
+  - type: code.contains
+    repo: cashubtc/nuts
+    ref: be719fba0d1d687a9dbe64e4ef8d56774b04f899
+    path: 02.md
+    text: If `input_fee_ppk` is not given, we assume it to be `0`.
+first_seen:
+  time: 2026-12-11T00:24:59Z
+  height: 979619
+last_verified:
+  time: 2026-12-11T00:24:59Z
+  height: 979619
+  run: 2026-12-10-daily-ecash
+  method: quotes 1/1, code 1/1
+run: 2026-12-10-daily-ecash
+related:
+  - ecash.cashu-nuts
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+  at: 2026-12-11T00:21:33Z
+  batch: 2026-12-11-evaluate-4053ae443f
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-11-evaluate-4b4db57153, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-11T00:24:59Z
+      height: 979619
+    run: 2026-12-10-daily-ecash
+    change: created

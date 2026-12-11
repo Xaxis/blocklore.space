@@ -1,0 +1,79 @@
+id: ecash.cashu-mint-melt
+statement: "Cashu moves value in and out of a mint in two operations, each in two steps: minting
+  (NUT-04), where a wallet requests a mint quote, pays its payment request and then receives new
+  tokens, and melting (NUT-05), where a wallet requests a melt quote and hands in tokens for the
+  mint to make a payment. NUT-23 defines BOLT11 Lightning invoices as one payment method (as of NUTs
+  commit be719fb, 9 December 2026)."
+kind: mechanism
+topics:
+  - ecash
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Cashu NUT-04, Mint tokens (cashubtc/nuts at be719fb)
+    url: https://github.com/cashubtc/nuts/blob/be719fba0d1d687a9dbe64e4ef8d56774b04f899/04.md
+    locator: Introduction
+    quote: "Minting tokens is a two-step process: requesting a mint quote and minting new tokens."
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Cashu NUT-05, Melting tokens (cashubtc/nuts at be719fb)
+    url: https://github.com/cashubtc/nuts/blob/be719fba0d1d687a9dbe64e4ef8d56774b04f899/05.md
+    locator: Introduction
+    quote: "Like minting tokens, melting is a two-step process: requesting a melt quote and melting
+      tokens."
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Cashu NUTs README (cashubtc/nuts at be719fb)
+    url: https://github.com/cashubtc/nuts/blob/be719fba0d1d687a9dbe64e4ef8d56774b04f899/README.md
+    locator: Optional specifications, NUT-23
+    quote: "| [23][23] | Payment Method: BOLT11"
+    accessed: 2026-12-10
+    supports: partial
+checks:
+  - type: code.contains
+    repo: cashubtc/nuts
+    ref: be719fba0d1d687a9dbe64e4ef8d56774b04f899
+    path: 04.md
+    text: "Minting tokens is a two-step process: requesting a mint quote and minting new tokens."
+first_seen:
+  time: 2026-12-11T00:24:59Z
+  height: 979619
+last_verified:
+  time: 2026-12-11T00:24:59Z
+  height: 979619
+  run: 2026-12-10-daily-ecash
+  method: quotes 3/3, code 1/1
+run: 2026-12-10-daily-ecash
+related:
+  - ecash.mint-sees-lightning-receiver
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+  at: 2026-12-11T00:21:33Z
+  batch: 2026-12-11-evaluate-4053ae443f
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-11-evaluate-4b4db57153, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-11T00:24:59Z
+      height: 979619
+    run: 2026-12-10-daily-ecash
+    change: created

@@ -1,0 +1,76 @@
+id: ecash.cashu-nuts
+statement: Cashu is specified in documents called NUTs (Notation, Usage, and Terminology) in the
+  cashubtc/nuts repository. As of commit be719fb, wallets and mints that support v3 keysets must
+  implement every mandatory NUT, including NUT-00 (cryptography), NUT-03 (swap), NUT-04 (mint) and
+  NUT-05 (melt), and can implement the optional ones.
+kind: fact
+topics:
+  - ecash
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Cashu NUTs README (cashubtc/nuts at be719fb)
+    url: https://github.com/cashubtc/nuts/blob/be719fba0d1d687a9dbe64e4ef8d56774b04f899/README.md
+    locator: Introduction and Specifications
+    quote: These documents each specify parts of the Cashu protocol.
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Cashu NUTs README (cashubtc/nuts at be719fb)
+    url: https://github.com/cashubtc/nuts/blob/be719fba0d1d687a9dbe64e4ef8d56774b04f899/README.md
+    locator: Specifications, mandatory
+    quote: Wallets and mints that support [v3 keysets](02.md#keyset-id-v3) `MUST` implement all
+      mandatory specs
+    accessed: 2026-12-10
+    supports: direct
+checks:
+  - type: code.contains
+    repo: cashubtc/nuts
+    ref: be719fba0d1d687a9dbe64e4ef8d56774b04f899
+    path: README.md
+    text: "# Cashu NUTs (Notation, Usage, and Terminology)"
+  - type: code.contains
+    repo: cashubtc/nuts
+    ref: be719fba0d1d687a9dbe64e4ef8d56774b04f899
+    path: README.md
+    text: "| [04][04] | Minting tokens"
+first_seen:
+  time: 2026-12-11T00:24:59Z
+  height: 979619
+last_verified:
+  time: 2026-12-11T00:24:59Z
+  height: 979619
+  run: 2026-12-10-daily-ecash
+  method: quotes 2/2, code 2/2
+run: 2026-12-10-daily-ecash
+related:
+  - ecash.cashu-swap
+  - ecash.cashu-mint-melt
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+  at: 2026-12-11T00:21:33Z
+  batch: 2026-12-11-evaluate-4053ae443f
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-11-evaluate-4b4db57153, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-11T00:24:59Z
+      height: 979619
+    run: 2026-12-10-daily-ecash
+    change: created

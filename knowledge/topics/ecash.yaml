@@ -38,8 +38,13 @@ sections:
     title: Cashu and its NUTs
     depth: builder
     claims:
+      - ecash.cashu-nuts
       - ecash.cashu-bdhke-legacy
       - ecash.cashu-bdhke-origin
+      - ecash.cashu-v3-bls
+      - ecash.cashu-swap
+      - ecash.cashu-mint-melt
+      - ecash.cashu-input-fees
   - id: fedimint
     title: Fedimint federations
     depth: builder

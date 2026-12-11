@@ -1,0 +1,28 @@
+id: 2026-12-11-evaluate-4053ae443f
+kind: review
+started:
+  time: 2026-12-11T00:21:33Z
+  height: 979619
+finished:
+  time: 2026-12-11T00:24:59Z
+  height: 979619
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 5 published, 3 rejected, 0 held."
+read: []
+published:
+  - ecash.cashu-input-fees
+  - ecash.cashu-swap
+  - ecash.cashu-mint-melt
+  - ecash.cashu-v3-bls
+  - ecash.cashu-nuts
+revised: []
+rejected:
+  - statement: "(ecash: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise
+  - statement: "(ecash: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise
+  - statement: "(ecash: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise
+gated: []
+open: []
+injections: []

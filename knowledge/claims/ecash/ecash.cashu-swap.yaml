@@ -1,0 +1,70 @@
+id: ecash.cashu-swap
+statement: "In Cashu, a receiver can settle a payment of tokens through the swap operation of
+  NUT-03: the receiver sends the tokens to the mint as inputs, the mint verifies and invalidates
+  them and issues new signatures on the receiver's outputs, and after that the sender can no longer
+  spend the copies it kept."
+kind: mechanism
+topics:
+  - ecash
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Cashu NUT-03, Swap tokens (cashubtc/nuts at be719fb)
+    url: https://github.com/cashubtc/nuts/blob/be719fba0d1d687a9dbe64e4ef8d56774b04f899/03.md
+    locator: Introduction
+    quote: Mints verify and invalidate the inputs and issue new promises
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Cashu NUT-03, Swap tokens (cashubtc/nuts at be719fb)
+    url: https://github.com/cashubtc/nuts/blob/be719fba0d1d687a9dbe64e4ef8d56774b04f899/03.md
+    locator: Swap to receive
+    quote: can receive these `Proofs` using the same operation by using them as inputs to invalidate them
+    accessed: 2026-12-10
+    supports: direct
+checks:
+  - type: code.contains
+    repo: cashubtc/nuts
+    ref: be719fba0d1d687a9dbe64e4ef8d56774b04f899
+    path: 03.md
+    text: The swap operation is the most important component of the Cashu system.
+first_seen:
+  time: 2026-12-11T00:24:59Z
+  height: 979619
+last_verified:
+  time: 2026-12-11T00:24:59Z
+  height: 979619
+  run: 2026-12-10-daily-ecash
+  method: quotes 2/2, code 1/1
+run: 2026-12-10-daily-ecash
+related:
+  - ecash.double-spend-check
+  - ecash.state-check-correlation
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+  at: 2026-12-11T00:21:33Z
+  batch: 2026-12-11-evaluate-4053ae443f
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-11-evaluate-3d6f231cd2, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-11T00:24:59Z
+      height: 979619
+    run: 2026-12-10-daily-ecash
+    change: created
