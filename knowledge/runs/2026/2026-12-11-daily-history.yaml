@@ -1,0 +1,61 @@
+id: 2026-12-11-daily-history
+kind: daily
+started:
+  time: 2026-12-11T01:09:42Z
+  height: 979621
+finished:
+  time: 2026-12-11T01:31:39Z
+  height: 979622
+agent: Claude Code headless, research role and verifier role (opus)
+summary: The notes of this run are withheld, since part of it was held as a possible security finding.
+read: []
+published: []
+revised: []
+rejected:
+  - statement: "(history.finney-first-transaction: withheld, it touches a gated subject)"
+    reason: "verifier: checks.json reports ok: false. The evaluator's primary-evidence rule fails
+      because the claim names Hal Finney and its only direct sources are two T4 Bitcointalk quotes.
+      The chain source is only partial: block 170 shows a 10 BTC payment, but it cannot show who
+      received it or that it was the first. The statement also drops a hedge. Finney wrote \"I think
+      I was the first person besides Satoshi to run bitcoin\", but the statement presents this as
+      plain fact (\"that he was the first person\"). The ten-coin quote is found and matches. A
+      version that keeps his hedge and rests on a T1 or T2 source would need to be researched
+      again."
+  - statement: Hal Finney wrote on Bitcointalk on 19 March 2013 that he was the recipient of the first
+      bitcoin transaction, ten coins sent to him as a test (history.finney-first-transaction).
+    reason: "research: Its only direct support is his forum post (T4); no T1 or T2 source naming him as
+      the block 170 recipient was found (his January 2009 cryptography list replies do not say it,
+      and two web searches on 2026-12-10 for a Bitcoin Stack Exchange answer found none; the Stack
+      Exchange API could not be fetched). The check report of the second attempt failed it again for
+      the same reason. Dropped and absent from the layout; the file
+      claims/history.finney-first-transaction.yaml must be deleted by the publisher, as the research
+      role has no tool that deletes files."
+  - statement: Satoshi Nakamoto sent Hal Finney 10 BTC in block 170.
+    reason: "research: The chain shows a 10 BTC payment but not who held the keys; only Hal Finney's own
+      forum post (T4) names the parties. Only the chain-only claim (history.block-170-transactions)
+      remains."
+  - statement: The SegWit2x hard fork was suspended on 8 November 2017.
+    reason: "research: The bitcoin-segwit2x list archive redirects to gnusha.org, which refused the
+      fetch (HTTP 403), so the announcement could not be read and quoted this run."
+  - statement: BIP 50 placed the forking block at height 225,430 on 11 March 2013.
+    reason: "research: BIP 50 gives neither the height nor the date of the forking block; no primary
+      source fetched."
+  - statement: Activation dates for SegWit and Taproot.
+    reason: "research: Already published (segwit.activation-height, taproot.activation-height); linked
+      in the layout."
+  - statement: Value overflow event, its fix, and BIP 50's root cause, resolution and double spend.
+    reason: "research: Already published in consensus-security; linked in the layout instead of restated."
+gated:
+  - topic: history
+    count: 24
+    reasons:
+      - contested topic
+      - contested status
+      - an argument
+      - names Gavin Andresen
+      - names Gregory Maxwell
+      - contested subject
+      - a stance
+      - names Satoshi Nakamoto
+open: []
+injections: []

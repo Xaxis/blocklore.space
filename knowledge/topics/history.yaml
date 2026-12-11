@@ -1,0 +1,52 @@
+slug: history
+title: Bitcoin's history
+lede: consensus-security.value-overflow-2010
+group: history
+contested: false
+safety: false
+related:
+  - bip-process
+  - segwit
+  - taproot
+  - halvings-and-supply
+sections:
+  - id: early-years
+    title: Early years and incidents
+    depth: user
+    claims:
+      - consensus-security.value-overflow-2010
+      - consensus-security.value-overflow-fix-2010
+      - halvings-and-supply.first-halving
+      - consensus-security.chain-split-definition
+      - consensus-security.bip50-resolution
+  - id: lessons-for-holders
+    title: Lessons for holders
+    depth: holder
+    claims:
+      - consensus-security.bip50-double-spend
+      - cryptography.android-securerandom-2013
+      - cryptography.android-2013-key-rotation
+  - id: in-the-chain-and-code
+    title: In the chain and the code
+    depth: builder
+    claims:
+      - proof-of-work.genesis-bits
+      - halvings-and-supply.genesis-unspendable
+      - consensus-security.bip50-root-cause
+      - script.p2sh-activation
+      - consensus-security.bip34-height-in-coinbase
+      - consensus-security.bip66-spv-mining-split-2015
+      - script.cltv
+      - bip-process.csv-activation
+      - segwit.activation-height
+      - taproot.activation-height
+      - taproot.bip9-deployment-removed
+  - id: block-size-dispute
+    title: The block size dispute, 2015 to 2017
+    depth: researcher
+    claims:
+      - segwit.bip148
+      - segwit.bip91
+      - segwit.two-step-proposal
+      - segwit.bip91-outcome
+      - segwit.activation-causes-debated
