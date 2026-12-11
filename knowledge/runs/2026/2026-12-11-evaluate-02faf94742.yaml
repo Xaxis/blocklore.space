@@ -1,0 +1,35 @@
+id: 2026-12-11-evaluate-02faf94742
+kind: review
+started:
+  time: 2026-12-11T02:15:06Z
+  height: 979628
+finished:
+  time: 2026-12-11T02:19:30Z
+  height: 979629
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 0 published, 6 rejected, 2 held. Automatic
+  publishing was paused: 1 test claim in this batch passed every check, so nothing from it
+  publishes."
+read: []
+published: []
+revised: []
+rejected:
+  - statement: "(history: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(history: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(history: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(history: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(history: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(history: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated:
+  - topic: history
+    count: 2
+    reasons:
+      - publishing paused by calibration
+open: []
+injections: []
