@@ -3,7 +3,7 @@ title: "Merkle tree tricks that make a valid block look invalid"
 layer: consensus
 status: watching
 topic: consensus-security
-claims: [consensus-security.cve-2012-2459-mechanism, consensus-security.cve-2017-12842-what, consensus-security.mutated-blocks-advisory-2024, consensus-security.cve-2012-2459-reintroduced]
+claims: [consensus-security.cve-2012-2459-mechanism, consensus-security.cve-2017-12842-what, consensus-security.mutated-blocks-advisory-2024, consensus-security.cve-2012-2459-reintroduced, consensus-security.merkle-malleability-plain]
 mitigations: [consensus-security.cve-2012-2459-defense, consensus-security.cve-2012-2459-test, consensus-security.mutated-blocks-early-check, consensus-security.bip54-64-byte-transactions, consensus-security.block-malleability-not-cached, consensus-security.min-relay-size-65]
 history:
   - ref: "CVE-2012-2459"
