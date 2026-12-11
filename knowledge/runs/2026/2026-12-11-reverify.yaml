@@ -1,0 +1,92 @@
+id: 2026-12-11-reverify
+kind: reverify
+started:
+  time: 2026-12-11T04:24:26Z
+  height: 979641
+finished:
+  time: 2026-12-11T04:25:41Z
+  height: 979641
+agent: "Deterministic recheck (no model): the same checks a claim passed to publish"
+summary: Checked the 30 least recently verified claims again against their sources and the chain.
+  All still hold as cited.
+read:
+  - url: https://github.com/bitcoin/bitcoin/blob/dd96035e031edf56fcf66a09d443f257a346af1f/doc/release-process.md
+    why: recheck of bitcoin-core-development.sha256sums-six-builders
+  - url: https://bitcoincore.org/en/lifecycle/
+    why: recheck of bitcoin-core-development.three-majors-maintained
+  - url: https://bitcoincore.org/en/download/
+    why: recheck of bitcoin-core-development.verify-download
+  - url: https://github.com/bitcoin/bitcoin/blob/dd96035e031edf56fcf66a09d443f257a346af1f/COPYING
+    why: recheck of bitcoin-core-development.what-it-is
+  - url: https://developer.bitcoin.org/devguide/p2p_network.html
+    why: recheck of p2p-network.finding-peers
+  - url: https://github.com/bitcoin/bitcoin/blob/dbe9eacd17ae1cc24581081613123a40b44a9f31/src/kernel/chainparams.cpp
+    why: recheck of p2p-network.finding-peers
+  - url: https://github.com/bitcoin/bitcoin/blob/dbe9eacd17ae1cc24581081613123a40b44a9f31/src/net.cpp
+    why: recheck of p2p-network.netgroup-diversity
+  - url: https://github.com/bitcoin/bitcoin/blob/dbe9eacd17ae1cc24581081613123a40b44a9f31/src/netgroup.h
+    why: recheck of p2p-network.netgroup-diversity
+  - url: https://github.com/bitcoin/bips/blob/0d99ffd39fdaf75209c43b1f8ec3fbbc23f10814/bip-0054.md
+    why: recheck of consensus-security.bip54-64-byte-transactions
+  - url: https://bitcoinops.org/en/topics/merkle-tree-vulnerabilities/
+    why: recheck of consensus-security.bip54-64-byte-transactions
+  - url: https://github.com/bitcoin/bitcoin/blob/dbe9eacd17ae1cc24581081613123a40b44a9f31/test/functional/feature_dersig.py
+    why: recheck of consensus-security.bip66-test
+  - url: https://bitcoinops.org/en/topics/transaction-origin-privacy/
+    why: recheck of p2p-network.transaction-origin-what
+  - url: https://github.com/bitcoin/bips/blob/0d99ffd39fdaf75209c43b1f8ec3fbbc23f10814/bip-0050.mediawiki
+    why: recheck of consensus-security.chain-split-definition
+  - url: https://github.com/bitcoin/bitcoin/blob/dbe9eacd17ae1cc24581081613123a40b44a9f31/src/consensus/merkle.cpp
+    why: recheck of consensus-security.cve-2012-2459-mechanism
+  - url: https://github.com/bitcoin/bitcoin/blob/dbe9eacd17ae1cc24581081613123a40b44a9f31/src/consensus/tx_verify.cpp
+    why: recheck of consensus-security.full-nodes-check-value
+  - url: https://github.com/bitcoin/bitcoin/blob/dbe9eacd17ae1cc24581081613123a40b44a9f31/src/policy/policy.h
+    why: recheck of consensus-security.legacy-sigops-policy
+  - url: https://bitcoinops.org/en/topics/consensus-cleanup-soft-fork/
+    why: recheck of consensus-security.legacy-sigops-policy
+  - url: https://bitcoin.org/en/alert/2013-08-11-android
+    why: recheck of cryptography.android-securerandom-2013
+  - url: https://android-developers.googleblog.com/2013/08/some-securerandom-thoughts.html
+    why: recheck of cryptography.android-securerandom-2013
+  - url: https://github.com/bitcoin/bips/blob/0d99ffd39fdaf75209c43b1f8ec3fbbc23f10814/bip-0340.mediawiki
+    why: recheck of cryptography.bip340-rfc6979-warning
+  - url: https://github.com/bitcoin/bips/blob/0d99ffd39fdaf75209c43b1f8ec3fbbc23f10814/bip-0360.mediawiki
+    why: recheck of cryptography.bip360-p2mr
+  - url: https://bitcoinops.org/en/newsletters/2026/02/20/#bips-1670
+    why: recheck of cryptography.bip360-p2mr
+  - url: https://github.com/bitcoin/bips/blob/0d99ffd39fdaf75209c43b1f8ec3fbbc23f10814/bip-0361.mediawiki
+    why: recheck of cryptography.bip361-phase-a-timing
+  - url: https://bitcoincore.org/en/releases/0.12.0/
+    why: recheck of cryptography.core-0-12-libsecp256k1-validation
+  - url: https://github.com/bitcoin/bitcoin/blob/3e4c803da8b5b63eda5791be869cff4bc18f1c2c/doc/release-notes/release-notes-0.12.0.md
+    why: recheck of cryptography.core-0-12-libsecp256k1-validation
+  - url: https://bitcoinops.org/en/topics/quantum-resistance/
+    why: recheck of cryptography.grover-weakens-hashes
+  - url: https://github.com/bitcoin/bitcoin/blob/3e4c803da8b5b63eda5791be869cff4bc18f1c2c/src/script/interpreter.cpp
+    why: recheck of cryptography.script-hash-opcodes
+  - url: https://blog.lopp.net/bitcoin-address-poisoning-attacks/
+    why: recheck of self-custody.address-poisoning
+  - url: https://arxiv.org/abs/2501.16681v3
+    why: recheck of self-custody.address-poisoning
+  - url: https://arxiv.org/html/2501.16681v3
+    why: recheck of self-custody.address-poisoning-defense
+  - url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0039.mediawiki
+    why: recheck of self-custody.bip39-seed-derivation
+  - url: https://learnmeabitcoin.com/technical/keys/hd-wallets/mnemonic-seed/
+    why: recheck of self-custody.bip39-seed-derivation
+  - url: https://github.com/bitcoin/bitcoin/blob/3e4c803da8b5b63eda5791be869cff4bc18f1c2c/doc/release-process.md
+    why: recheck of software-supply-chain.combined-signatures
+  - url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0093.mediawiki
+    why: recheck of self-custody.codex32
+  - url: https://secretcodex32.com/
+    why: recheck of self-custody.codex32
+  - url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0341.mediawiki
+    why: recheck of self-custody.fee-overpayment-taproot
+  - url: https://bitcoinops.org/en/newsletters/2020/06/10/#fee-overpayment-attack-on-multi-input-segwit-transactions
+    why: recheck of self-custody.fee-overpayment-taproot
+published: []
+revised: []
+rejected: []
+gated: []
+open: []
+injections: []
