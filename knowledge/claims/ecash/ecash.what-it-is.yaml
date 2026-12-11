@@ -1,0 +1,56 @@
+id: ecash.what-it-is
+statement: Ecash is a type of centralized digital money in which the controlling party, called the
+  mint, uses blind signatures meant to keep it from learning any one user's balance or which users
+  took part in a payment, as Bitcoin Optech's ecash topic defines it.
+kind: definition
+topics:
+  - ecash
+depth: curious
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech, Ecash topic
+    url: https://bitcoinops.org/en/topics/ecash/
+    locator: Topic excerpt
+    quote: uses blind signatures to prevent the centralized controlling party (the mint) from knowing
+      the balance of any particular user or from learning which users were involved in any
+      transactions
+    accessed: 2026-12-10
+    supports: direct
+first_seen:
+  time: 2026-12-11T00:29:31Z
+  height: 979619
+last_verified:
+  time: 2026-12-11T00:29:31Z
+  height: 979619
+  run: 2026-12-10-daily-ecash
+  method: quotes 1/1
+run: 2026-12-10-daily-ecash
+related:
+  - ecash.deposit-for-tokens
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+  at: 2026-12-11T00:25:03Z
+  batch: 2026-12-11-evaluate-1ca294d04c
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-11-evaluate-5cd68a83df, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-11T00:29:31Z
+      height: 979619
+    run: 2026-12-10-daily-ecash
+    change: created

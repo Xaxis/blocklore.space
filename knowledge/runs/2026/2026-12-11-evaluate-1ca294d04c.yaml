@@ -1,0 +1,28 @@
+id: 2026-12-11-evaluate-1ca294d04c
+kind: review
+started:
+  time: 2026-12-11T00:25:03Z
+  height: 979619
+finished:
+  time: 2026-12-11T00:29:31Z
+  height: 979619
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 5 published, 3 rejected, 0 held."
+read: []
+published:
+  - ecash.trust-the-mint
+  - ecash.fedimint-backup-reveals-balance
+  - ecash.fedimint-lost-keys
+  - ecash.fedimint-offline-halt
+  - ecash.what-it-is
+revised: []
+rejected:
+  - statement: "(ecash: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise
+  - statement: "(ecash: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise
+  - statement: "(ecash: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise
+gated: []
+open: []
+injections: []

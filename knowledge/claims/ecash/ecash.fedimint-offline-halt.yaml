@@ -1,0 +1,78 @@
+id: ecash.fedimint-offline-halt
+statement: A Fedimint federation keeps operating while fewer than one third of its guardians are
+  offline (1 of 4, 2 of 7, 3 of 10) and stops until enough return when more are offline, according
+  to Fedimint's documentation at fedimint.org commit 1d8aa77 (7 December 2026).
+kind: fact
+topics:
+  - ecash
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Fedimint documentation, Privacy and trust (fedimint/fedimint.org at 1d8aa77)
+    url: https://github.com/fedimint/fedimint.org/blob/1d8aa77b5b54dad2ad35d8561f6caa93c945d4de/users/privacy-and-trust.md
+    locator: Availability
+    quote: "The federation keeps working while fewer than one third of its guardians are offline: 1 of
+      4, 2 of 7, 3 of 10."
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Fedimint documentation, Privacy and trust (fedimint/fedimint.org at 1d8aa77)
+    url: https://github.com/fedimint/fedimint.org/blob/1d8aa77b5b54dad2ad35d8561f6caa93c945d4de/users/privacy-and-trust.md
+    locator: Availability
+    quote: If more are offline, it stops until enough come back.
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T1
+    kind: code
+    title: fedimint-core/src/peer_id.rs, NumPeers::max_evil (fedimint/fedimint at 5b83066)
+    url: https://github.com/fedimint/fedimint/blob/5b83066e7ca690a4a5bbf7fee91db85d83a49724/fedimint-core/src/peer_id.rs
+    locator: impl NumPeers, max_evil
+    quote: Returns the number of guardians that can be evil without disrupting the
+    accessed: 2026-12-10
+    supports: partial
+checks:
+  - type: code.contains
+    repo: fedimint/fedimint
+    ref: 5b83066e7ca690a4a5bbf7fee91db85d83a49724
+    path: fedimint-core/src/peer_id.rs
+    text: (self.total() - 1) / 3
+first_seen:
+  time: 2026-12-11T00:29:31Z
+  height: 979619
+last_verified:
+  time: 2026-12-11T00:29:31Z
+  height: 979619
+  run: 2026-12-10-daily-ecash
+  method: quotes 3/3, code 1/1
+run: 2026-12-10-daily-ecash
+related:
+  - ecash.fedimint-lost-keys
+  - ecash.fedimint-threshold-code
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+  at: 2026-12-11T00:25:03Z
+  batch: 2026-12-11-evaluate-1ca294d04c
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-11-evaluate-362db6de90, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-11T00:29:31Z
+      height: 979619
+    run: 2026-12-10-daily-ecash
+    change: created

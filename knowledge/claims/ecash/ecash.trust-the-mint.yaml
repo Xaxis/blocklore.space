@@ -1,0 +1,63 @@
+id: ecash.trust-the-mint
+statement: "Bitcoin Optech's ecash topic says users of an ecash mint need to trust the mint in three
+  ways: to store their money, to give them legitimately signed tokens, and to accept honest
+  redemptions of those tokens."
+kind: fact
+topics:
+  - ecash
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech, Ecash topic
+    url: https://bitcoinops.org/en/topics/ecash/
+    locator: Topic body, third paragraph
+    quote: Alice and Bob both need to trust the mint to store their money, provide them with
+      legitimately signed tokens, and accept honest redemptions of tokens.
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Cashu documentation, FAQ
+    url: https://docs.cashu.space/faq
+    locator: Are there any risks when using Cashu and associated wallets and tools?
+    quote: Users must trust the mint to redeem their ecash once they want to swap out to Lightning.
+    accessed: 2026-12-10
+    supports: partial
+first_seen:
+  time: 2026-12-11T00:29:31Z
+  height: 979619
+last_verified:
+  time: 2026-12-11T00:29:31Z
+  height: 979619
+  run: 2026-12-10-daily-ecash
+  method: quotes 2/2
+run: 2026-12-10-daily-ecash
+related:
+  - ecash.three-trusts-ajtowns
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+  at: 2026-12-11T00:25:03Z
+  batch: 2026-12-11-evaluate-1ca294d04c
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-11-evaluate-5cd68a83df, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-11T00:29:31Z
+      height: 979619
+    run: 2026-12-10-daily-ecash
+    change: created

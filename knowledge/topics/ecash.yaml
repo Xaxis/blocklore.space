@@ -1,6 +1,6 @@
 slug: ecash
 title: Chaumian ecash mints
-lede: ecash.deposit-for-tokens
+lede: ecash.what-it-is
 group: layers
 contested: false
 safety: false
@@ -11,12 +11,14 @@ sections:
     title: What it is
     depth: curious
     claims:
+      - ecash.what-it-is
       - ecash.deposit-for-tokens
   - id: custody-and-privacy
     title: Custody and what the mint sees
     depth: user
     claims:
       - lightning.custodial-wallets
+      - ecash.trust-the-mint
       - ecash.mint-cannot-link
       - ecash.mint-sees-lightning-receiver
       - ecash.mint-sees-ip
@@ -29,6 +31,9 @@ sections:
       - ecash.cashu-loss-risk
       - ecash.fedimint-collusion-risk
       - ecash.fedimint-debasement-risk
+      - ecash.fedimint-offline-halt
+      - ecash.fedimint-lost-keys
+      - ecash.fedimint-backup-reveals-balance
   - id: blind-signatures
     title: Blind signatures
     depth: builder

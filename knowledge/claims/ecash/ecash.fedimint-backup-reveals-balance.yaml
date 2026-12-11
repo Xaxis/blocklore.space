@@ -1,0 +1,55 @@
+id: ecash.fedimint-backup-reveals-balance
+statement: Fedimint's documentation, at fedimint.org commit 1d8aa77 (7 December 2026), says that
+  restoring a wallet from a backup can reveal the user's remaining ecash notes, and so the user's
+  balance, to the guardians the wallet contacts.
+kind: fact
+topics:
+  - ecash
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Fedimint documentation, Privacy and trust (fedimint/fedimint.org at 1d8aa77)
+    url: https://github.com/fedimint/fedimint.org/blob/1d8aa77b5b54dad2ad35d8561f6caa93c945d4de/users/privacy-and-trust.md
+    locator: The Privacy Model
+    quote: Restoring a wallet from a backup can reveal your remaining notes, and so your balance, to the
+      guardians it contacts.
+    accessed: 2026-12-10
+    supports: direct
+first_seen:
+  time: 2026-12-11T00:29:31Z
+  height: 979619
+last_verified:
+  time: 2026-12-11T00:29:31Z
+  height: 979619
+  run: 2026-12-10-daily-ecash
+  method: quotes 1/1
+run: 2026-12-10-daily-ecash
+related:
+  - ecash.fedimint-guardians-see
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+  at: 2026-12-11T00:25:03Z
+  batch: 2026-12-11-evaluate-1ca294d04c
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-11-evaluate-90a5c54fde, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-11T00:29:31Z
+      height: 979619
+    run: 2026-12-10-daily-ecash
+    change: created

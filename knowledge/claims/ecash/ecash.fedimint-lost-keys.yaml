@@ -1,0 +1,63 @@
+id: ecash.fedimint-lost-keys
+statement: If more than the tolerated number of a Fedimint federation's guardians lose their keys
+  permanently, the federation's bitcoin cannot be moved, Fedimint's documentation states at
+  fedimint.org commit 1d8aa77 (7 December 2026). Recovering a federation's funds needs at least the
+  threshold number of its guardians' keys and at least one guardian database.
+kind: fact
+topics:
+  - ecash
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Fedimint documentation, Privacy and trust (fedimint/fedimint.org at 1d8aa77)
+    url: https://github.com/fedimint/fedimint.org/blob/1d8aa77b5b54dad2ad35d8561f6caa93c945d4de/users/privacy-and-trust.md
+    locator: Availability
+    quote: If more than that lose their keys for good, the federation's Bitcoin can't be moved
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Fedimint documentation, How federations work (fedimint/fedimint.org at 1d8aa77)
+    url: https://github.com/fedimint/fedimint.org/blob/1d8aa77b5b54dad2ad35d8561f6caa93c945d4de/guardians/how-federations-work.md
+    locator: Backups and recovery
+    quote: keys and at least one of the guardian databases need to be available.
+    accessed: 2026-12-10
+    supports: direct
+first_seen:
+  time: 2026-12-11T00:29:31Z
+  height: 979619
+last_verified:
+  time: 2026-12-11T00:29:31Z
+  height: 979619
+  run: 2026-12-10-daily-ecash
+  method: quotes 2/2
+run: 2026-12-10-daily-ecash
+related:
+  - ecash.fedimint-offline-halt
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+  at: 2026-12-11T00:25:03Z
+  batch: 2026-12-11-evaluate-1ca294d04c
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-11-evaluate-362db6de90, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-11T00:29:31Z
+      height: 979619
+    run: 2026-12-10-daily-ecash
+    change: created
