@@ -1,0 +1,28 @@
+id: 2026-12-11-evaluate-d638811059
+kind: review
+started:
+  time: 2026-12-11T02:10:05Z
+  height: 979628
+finished:
+  time: 2026-12-11T02:15:03Z
+  height: 979628
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 5 published, 3 rejected, 0 held."
+read: []
+published:
+  - history.block-170-transactions
+  - history.genesis-block
+  - history.csv-enforced-date
+  - history.genesis-times-headline
+  - history.cve-2010-5139-record
+revised: []
+rejected:
+  - statement: "(history: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said reject
+  - statement: "(history: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(history: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

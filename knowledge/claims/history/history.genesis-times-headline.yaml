@@ -1,0 +1,72 @@
+id: history.genesis-times-headline
+statement: The coinbase of Bitcoin's genesis block embeds the text "The Times 03/Jan/2009 Chancellor
+  on brink of second bailout for banks"; Bitcoin Core rebuilds the genesis block from this string in
+  the CreateGenesisBlock function of its chain parameters code.
+kind: fact
+topics:
+  - history
+depth: curious
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/kernel/chainparams.cpp, CreateGenesisBlock
+    url: https://github.com/bitcoin/bitcoin/blob/f3136990412781b6d7e95ee34d405712fe6559a8/src/kernel/chainparams.cpp
+    locator: CreateGenesisBlock (the overload without a timestamp string), pszTimestamp
+    quote: const char* pszTimestamp = "The Times 03/Jan/2009 Chancellor on brink of second bailout for
+      banks";
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/kernel/chainparams.cpp, comment describing the genesis block
+    url: https://github.com/bitcoin/bitcoin/blob/f3136990412781b6d7e95ee34d405712fe6559a8/src/kernel/chainparams.cpp
+    locator: Comment above CreateGenesisBlock, "Build the genesis block"
+    quote: Build the genesis block. Note that the output of its generation
+    accessed: 2026-12-11
+    supports: partial
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f3136990412781b6d7e95ee34d405712fe6559a8
+    path: src/kernel/chainparams.cpp
+    text: The Times 03/Jan/2009 Chancellor on brink of second bailout for banks
+    live: true
+  - type: chain.block-hash
+    height: 0
+    expect: 000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f
+first_seen:
+  time: 2026-12-11T02:15:03Z
+  height: 979628
+last_verified:
+  time: 2026-12-11T02:15:03Z
+  height: 979628
+  run: 2026-12-11-daily-history
+  method: quotes 2/2, code 1/1, chain 1/1 (esplora pair agreed)
+run: 2026-12-11-daily-history
+related:
+  - history.genesis-block
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: history"
+  at: 2026-12-11T02:10:05Z
+  batch: 2026-12-11-evaluate-d638811059
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1, chain 1/1 (esplora pair agreed))
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-11T02:15:03Z
+      height: 979628
+    run: 2026-12-11-daily-history
+    change: created

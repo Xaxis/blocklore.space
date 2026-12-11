@@ -1,6 +1,6 @@
 slug: history
 title: Bitcoin's history
-lede: consensus-security.value-overflow-2010
+lede: history.genesis-block
 group: history
 contested: false
 safety: false
@@ -10,11 +10,19 @@ related:
   - taproot
   - halvings-and-supply
 sections:
+  - id: beginnings
+    title: How it began
+    depth: curious
+    claims:
+      - history.genesis-block
+      - history.genesis-times-headline
   - id: early-years
     title: Early years and incidents
     depth: user
     claims:
+      - history.block-170-transactions
       - consensus-security.value-overflow-2010
+      - history.cve-2010-5139-record
       - consensus-security.value-overflow-fix-2010
       - halvings-and-supply.first-halving
       - consensus-security.chain-split-definition
@@ -40,6 +48,7 @@ sections:
       - history.bip66-enforced-date
       - consensus-security.bip66-spv-mining-split-2015
       - script.cltv
+      - history.csv-enforced-date
       - bip-process.csv-activation
       - segwit.activation-height
       - taproot.activation-height

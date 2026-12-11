@@ -1,0 +1,86 @@
+id: history.genesis-block
+statement: Bitcoin's first block, the genesis block (block 0), carries the timestamp 3 January 2009
+  at 18:15:05 UTC and the hash 000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f,
+  which Bitcoin Core hardcodes in its mainnet parameters.
+kind: event
+topics:
+  - history
+depth: curious
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/kernel/chainparams.cpp, CMainParams genesis block
+    url: https://github.com/bitcoin/bitcoin/blob/f3136990412781b6d7e95ee34d405712fe6559a8/src/kernel/chainparams.cpp
+    locator: CMainParams, hashGenesisBlock assertion
+    quote: assert(consensus.hashGenesisBlock ==
+      uint256{"000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f"});
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/kernel/chainparams.cpp, CMainParams genesis block
+    url: https://github.com/bitcoin/bitcoin/blob/f3136990412781b6d7e95ee34d405712fe6559a8/src/kernel/chainparams.cpp
+    locator: CMainParams, CreateGenesisBlock call (time 1231006505)
+    quote: genesis = CreateGenesisBlock(1231006505, 2083236893, 0x1d00ffff, 1, 50 * COIN);
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: chain
+    title: Block 0 on mempool.space
+    url: https://mempool.space/block/000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f
+    locator: Block 0 header
+    accessed: 2026-12-11
+    supports: direct
+checks:
+  - type: chain.block-hash
+    height: 0
+    expect: 000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f
+  - type: chain.header
+    height: 0
+    field: time
+    expect: 1231006505
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f3136990412781b6d7e95ee34d405712fe6559a8
+    path: src/kernel/chainparams.cpp
+    text: assert(consensus.hashGenesisBlock ==
+      uint256{"000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f"});
+    live: true
+first_seen:
+  time: 2026-12-11T02:15:03Z
+  height: 979628
+last_verified:
+  time: 2026-12-11T02:15:03Z
+  height: 979628
+  run: 2026-12-11-daily-history
+  method: quotes 3/3, code 1/1, chain 2/2 (esplora pair agreed)
+run: 2026-12-11-daily-history
+related:
+  - history.genesis-times-headline
+  - proof-of-work.genesis-bits
+  - halvings-and-supply.genesis-unspendable
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: history"
+  at: 2026-12-11T02:10:05Z
+  batch: 2026-12-11-evaluate-d638811059
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1, chain 2/2 (esplora pair agreed))
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-11T02:15:03Z
+      height: 979628
+    run: 2026-12-11-daily-history
+    change: created

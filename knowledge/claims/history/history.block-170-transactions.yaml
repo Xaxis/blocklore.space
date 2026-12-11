@@ -1,0 +1,69 @@
+id: history.block-170-transactions
+statement: "Block 170, timestamped 12 January 2009 at 03:30:25 UTC, holds two transactions: its
+  coinbase and transaction f4184fc596403b9d638783cf57adfe4c75c605f6356fbc91338530e9831e9e16, which
+  spends a 50 BTC coinbase output from block 9 and pays 10 BTC to one public key and 40 BTC to
+  another."
+kind: event
+topics:
+  - history
+depth: user
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: chain
+    title: Block 170 on mempool.space
+    url: https://mempool.space/block/00000000d1145790a8694403d4063f323d499e655c83426834d4ce2f8dd4a2ee
+    locator: Block 170, transaction list (2 transactions)
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: chain
+    title: Transaction f4184fc5... on mempool.space
+    url: https://mempool.space/tx/f4184fc596403b9d638783cf57adfe4c75c605f6356fbc91338530e9831e9e16
+    locator: Input spending 0437cd7f...a597c9 output 0 (confirmed in block 9); outputs of 1,000,000,000
+      and 4,000,000,000 sats
+    accessed: 2026-12-11
+    supports: direct
+checks:
+  - type: chain.block-hash
+    height: 170
+    expect: 00000000d1145790a8694403d4063f323d499e655c83426834d4ce2f8dd4a2ee
+  - type: chain.header
+    height: 170
+    field: time
+    expect: 1231731025
+first_seen:
+  time: 2026-12-11T02:15:03Z
+  height: 979628
+last_verified:
+  time: 2026-12-11T02:15:03Z
+  height: 979628
+  run: 2026-12-11-daily-history
+  method: quotes 2/2, chain 2/2 (esplora pair agreed)
+run: 2026-12-11-daily-history
+related:
+  - history.v01-release
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: history"
+  at: 2026-12-11T02:10:05Z
+  batch: 2026-12-11-evaluate-d638811059
+  checks:
+    - every quote and check confirmed again (quotes 2/2, chain 2/2 (esplora pair agreed))
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-11T02:15:03Z
+      height: 979628
+    run: 2026-12-11-daily-history
+    change: created
