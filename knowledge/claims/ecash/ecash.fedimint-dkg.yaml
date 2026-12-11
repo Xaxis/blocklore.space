@@ -1,0 +1,77 @@
+id: ecash.fedimint-dkg
+statement: A Fedimint federation's threshold keys are created once, when the federation is set up,
+  by a Pedersen distributed key generation over BLS12-381 with no trusted dealer, so no single
+  guardian ever holds the whole secret key, as Fedimint's docs/crypto/dkg.html describes at commit
+  5b83066 (9 December 2026).
+kind: mechanism
+topics:
+  - ecash
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Fedimint README (fedimint/fedimint at 5b83066)
+    url: https://github.com/fedimint/fedimint/blob/5b83066e7ca690a4a5bbf7fee91db85d83a49724/README.md
+    locator: Cryptography
+    quote: dealer-free [distributed key generation](https://docs.fedimint.org/crypto/dkg.html) that sets
+      up a federation's keys.
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Fedimint docs/crypto/dkg.html, distributed key generation (fedimint/fedimint at 5b83066)
+    url: https://github.com/fedimint/fedimint/blob/5b83066e7ca690a4a5bbf7fee91db85d83a49724/docs/crypto/dkg.html
+    locator: Introduction
+    quote: It is run once, when a federation is created, to
+    accessed: 2026-12-10
+    supports: partial
+  - tier: T1
+    kind: code
+    title: Fedimint docs/crypto/dkg.html, distributed key generation (fedimint/fedimint at 5b83066)
+    url: https://github.com/fedimint/fedimint/blob/5b83066e7ca690a4a5bbf7fee91db85d83a49724/docs/crypto/dkg.html
+    locator: Introduction
+    quote: no single party ever holds the secret key
+    accessed: 2026-12-10
+    supports: direct
+checks:
+  - type: code.contains
+    repo: fedimint/fedimint
+    ref: 5b83066e7ca690a4a5bbf7fee91db85d83a49724
+    path: docs/crypto/dkg.html
+    text: Pedersen distributed key
+first_seen:
+  time: 2026-12-11T00:13:42Z
+  height: 979619
+last_verified:
+  time: 2026-12-11T00:13:42Z
+  height: 979619
+  run: 2026-12-10-daily-ecash
+  method: quotes 3/3, code 1/1
+run: 2026-12-10-daily-ecash
+related:
+  - ecash.fedimint-threshold-blind-signatures
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+  at: 2026-12-11T00:10:40Z
+  batch: 2026-12-11-evaluate-90a5c54fde
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-11T00:13:42Z
+      height: 979619
+    run: 2026-12-10-daily-ecash
+    change: created

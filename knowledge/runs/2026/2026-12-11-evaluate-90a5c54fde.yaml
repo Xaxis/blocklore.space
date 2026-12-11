@@ -1,0 +1,26 @@
+id: 2026-12-11-evaluate-90a5c54fde
+kind: review
+started:
+  time: 2026-12-11T00:10:40Z
+  height: 979619
+finished:
+  time: 2026-12-11T00:13:42Z
+  height: 979619
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 7 published, 1 rejected, 0 held."
+read: []
+published:
+  - ecash.fedimint-alephbft
+  - ecash.fedimint-guardians-multisig
+  - ecash.fedimint-hash-to-group-caveat
+  - ecash.fedimint-guardians-see
+  - ecash.fedimint-dkg
+  - ecash.fedimint-collusion-risk
+  - ecash.fedimint-debasement-risk
+revised: []
+rejected:
+  - statement: "(ecash: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

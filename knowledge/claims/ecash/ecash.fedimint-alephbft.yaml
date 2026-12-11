@@ -1,0 +1,69 @@
+id: ecash.fedimint-alephbft
+statement: "Fedimint guardians agree on the federation's state with AlephBFT, a distributed
+  consensus protocol: each guardian runs an AlephBFT task that combines the proposals from every
+  guardian into an identical outcome during each epoch, as Fedimint's docs/architecture.md describes
+  at commit 5b83066 (9 December 2026)."
+kind: mechanism
+topics:
+  - ecash
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Fedimint docs/architecture.md (fedimint/fedimint at 5b83066)
+    url: https://github.com/fedimint/fedimint/blob/5b83066e7ca690a4a5bbf7fee91db85d83a49724/docs/architecture.md
+    locator: Federation Nodes
+    quote: The AlephBFT protocol task handles communication between federation nodes
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Fedimint docs/architecture.md (fedimint/fedimint at 5b83066)
+    url: https://github.com/fedimint/fedimint/blob/5b83066e7ca690a4a5bbf7fee91db85d83a49724/docs/architecture.md
+    locator: Federation Nodes
+    quote: combining different `ConsensusItem` proposals from each node into an identical
+      `ConsensusOutcome` during an epoch
+    accessed: 2026-12-10
+    supports: direct
+checks:
+  - type: code.contains
+    repo: fedimint/fedimint
+    ref: 5b83066e7ca690a4a5bbf7fee91db85d83a49724
+    path: docs/architecture.md
+    text: The AlephBFT protocol task handles communication between federation nodes
+first_seen:
+  time: 2026-12-11T00:13:42Z
+  height: 979619
+last_verified:
+  time: 2026-12-11T00:13:42Z
+  height: 979619
+  run: 2026-12-10-daily-ecash
+  method: quotes 2/2, code 1/1
+run: 2026-12-10-daily-ecash
+related:
+  - ecash.fedimint-threshold-code
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+  at: 2026-12-11T00:10:40Z
+  batch: 2026-12-11-evaluate-90a5c54fde
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-11T00:13:42Z
+      height: 979619
+    run: 2026-12-10-daily-ecash
+    change: created

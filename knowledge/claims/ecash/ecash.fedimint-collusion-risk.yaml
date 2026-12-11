@@ -1,0 +1,71 @@
+id: ecash.fedimint-collusion-risk
+statement: Fedimint's documentation, at fedimint.org commit 1d8aa77 (7 December 2026), states that a
+  threshold of more than two thirds of a federation's guardians (3 of 4, 5 of 7 or 7 of 10) could in
+  theory collude to steal the federation's bitcoin, and that users trust the guardians not to
+  collude.
+kind: fact
+topics:
+  - ecash
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Fedimint documentation, Privacy and trust (fedimint/fedimint.org at 1d8aa77)
+    url: https://github.com/fedimint/fedimint.org/blob/1d8aa77b5b54dad2ad35d8561f6caa93c945d4de/users/privacy-and-trust.md
+    locator: Trust
+    quote: A threshold of more than two thirds of the guardians (3 of 4, 5 of 7, 7 of 10)
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Fedimint documentation, Privacy and trust (fedimint/fedimint.org at 1d8aa77)
+    url: https://github.com/fedimint/fedimint.org/blob/1d8aa77b5b54dad2ad35d8561f6caa93c945d4de/users/privacy-and-trust.md
+    locator: Trust
+    quote: could theoretically collude to steal the federation's Bitcoin
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Fedimint documentation, Privacy and trust (fedimint/fedimint.org at 1d8aa77)
+    url: https://github.com/fedimint/fedimint.org/blob/1d8aa77b5b54dad2ad35d8561f6caa93c945d4de/users/privacy-and-trust.md
+    locator: Trust
+    quote: You are trusting the guardians of your federation not to collude.
+    accessed: 2026-12-10
+    supports: direct
+first_seen:
+  time: 2026-12-11T00:13:42Z
+  height: 979619
+last_verified:
+  time: 2026-12-11T00:13:42Z
+  height: 979619
+  run: 2026-12-10-daily-ecash
+  method: quotes 3/3
+run: 2026-12-10-daily-ecash
+related:
+  - ecash.fedimint-threshold-code
+  - ecash.fedimint-debasement-risk
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+  at: 2026-12-11T00:10:40Z
+  batch: 2026-12-11-evaluate-90a5c54fde
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-11T00:13:42Z
+      height: 979619
+    run: 2026-12-10-daily-ecash
+    change: created

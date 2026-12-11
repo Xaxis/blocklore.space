@@ -1,0 +1,68 @@
+id: ecash.fedimint-hash-to-group-caveat
+statement: "Fedimint's description of its threshold blind signatures, docs/crypto/tbs.html at commit
+  5b83066 (9 December 2026), flags a prototype implementation caveat: hashing to the group seeds a
+  ChaCha random number generator with SHA-256 instead of a standard hash_to_curve ciphersuite, which
+  the document calls fine as a random oracle but not interoperable with other BLS implementations."
+kind: fact
+topics:
+  - ecash
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Fedimint docs/crypto/tbs.html, Share signing and aggregation (fedimint/fedimint at 5b83066)
+    url: https://github.com/fedimint/fedimint/blob/5b83066e7ca690a4a5bbf7fee91db85d83a49724/docs/crypto/tbs.html
+    locator: 5.2 Share signing and aggregation, implementation caveat box
+    quote: Hash-to-group is implemented by seeding a ChaCha RNG with SHA-256 rather than a
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Fedimint docs/crypto/tbs.html, Share signing and aggregation (fedimint/fedimint at 5b83066)
+    url: https://github.com/fedimint/fedimint/blob/5b83066e7ca690a4a5bbf7fee91db85d83a49724/docs/crypto/tbs.html
+    locator: 5.2 Share signing and aggregation, implementation caveat box
+    quote: fine as a random oracle into the group, but non-interoperable with other BLS implementations.
+    accessed: 2026-12-10
+    supports: direct
+checks:
+  - type: code.contains
+    repo: fedimint/fedimint
+    ref: 5b83066e7ca690a4a5bbf7fee91db85d83a49724
+    path: docs/crypto/tbs.html
+    text: Implementation caveat (prototype).
+first_seen:
+  time: 2026-12-11T00:13:42Z
+  height: 979619
+last_verified:
+  time: 2026-12-11T00:13:42Z
+  height: 979619
+  run: 2026-12-10-daily-ecash
+  method: quotes 2/2, code 1/1
+run: 2026-12-10-daily-ecash
+related:
+  - ecash.fedimint-threshold-blind-signatures
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+  at: 2026-12-11T00:10:40Z
+  batch: 2026-12-11-evaluate-90a5c54fde
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-11T00:13:42Z
+      height: 979619
+    run: 2026-12-10-daily-ecash
+    change: created

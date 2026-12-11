@@ -17,18 +17,29 @@ sections:
     depth: user
     claims:
       - lightning.custodial-wallets
+      - ecash.fedimint-guardians-multisig
+      - ecash.fedimint-guardians-see
   - id: risks
     title: Risks the projects document
     depth: holder
     claims:
       - ecash.cashu-loss-risk
+      - ecash.fedimint-collusion-risk
+      - ecash.fedimint-debasement-risk
   - id: blind-signatures
     title: Blind signatures
     depth: builder
     claims:
       - ecash.chaum-blind-signature-property
+  - id: fedimint
+    title: Fedimint federations
+    depth: builder
+    claims:
+      - ecash.fedimint-alephbft
+      - ecash.fedimint-dkg
   - id: open-problems
     title: Open problems and review
     depth: researcher
     claims:
       - ecash.cashu-v3-public-verification
+      - ecash.fedimint-hash-to-group-caveat
