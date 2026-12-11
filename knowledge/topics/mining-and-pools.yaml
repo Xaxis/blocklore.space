@@ -1,0 +1,37 @@
+slug: mining-and-pools
+title: Mining pools and block templates
+lede: proof-of-work.mining-pools
+group: mining
+contested: false
+safety: false
+related:
+  - proof-of-work
+  - fees-and-mempool
+  - segwit
+  - halvings-and-supply
+sections:
+  - id: what-it-is
+    title: What a pool does
+    depth: curious
+    claims:
+      - proof-of-work.mining-pools
+  - id: concentration
+    title: Who chooses the transactions
+    depth: holder
+    claims:
+      - proof-of-work.stratum-v2-transaction-selection
+      - proof-of-work.selfish-mining-no-practical-fix
+  - id: templates
+    title: Building a block template
+    depth: builder
+    claims:
+      - proof-of-work.getblocktemplate-audit
+      - segwit.witness-commitment
+      - halvings-and-supply.miner-template-subsidy
+      - fees-and-mempool.blockmintxfee-core30
+      - proof-of-work.core-ipc-mining-interface
+  - id: research
+    title: Measurements and research
+    depth: researcher
+    claims:
+      - proof-of-work.selfish-mining-eyal-sirer

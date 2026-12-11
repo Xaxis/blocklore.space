@@ -1,0 +1,132 @@
+id: 2026-12-11-daily-mining-and-pools
+kind: daily
+started:
+  time: 2026-12-11T02:56:23Z
+  height: 979633
+finished:
+  time: 2026-12-11T03:17:32Z
+  height: 979635
+agent: Claude Code headless, research role and verifier role (opus)
+summary: Drafted 32 candidate claims on mining pools and block templates, from pool payout methods
+  (Optech's PPS and PPLNS, and the pools' own documentation from Braiins, ViaBTC and OCEAN) through
+  getblocktemplate (BIP 22, BIP 23), the witness commitment format (BIP 141), Bitcoin Core's
+  template code at commit f313699 (coinbase construction, addChunks selection, reserved weight), and
+  version rolling (BIP 310, BIP 320, BIP 323). On check failures, re-fetched the Braiins and Optech
+  pages to correct two quotes, reworded one claim, and dropped the DMND block 955,318 announcement
+  claim for lack of a T1 or T2 source. For concentration and transaction selection I relied on
+  0xB10C's dated measurements (template similarity 2024, centralization 2025, missing
+  OFAC-sanctioned transactions 2023 and 2025), each attributed and backed by chain checks for named
+  blocks. Published claims already covering pools, getblocktemplate auditing, Stratum v2 and the
+  witness commitment are reused in the layout rather than restated.
+read:
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/f3136990412781b6d7e95ee34d405712fe6559a8/src/node/miner.cpp
+    why: CreateNewBlock coinbase construction and addChunks transaction selection
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/f3136990412781b6d7e95ee34d405712fe6559a8/src/policy/policy.h
+    why: default block max weight, reserved weight and minimum reserved weight
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/f3136990412781b6d7e95ee34d405712fe6559a8/src/rpc/mining.cpp
+    why: getblocktemplate fields coinbasevalue and default_witness_commitment
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0022.mediawiki
+    why: getblocktemplate fundamentals, submitblock, coinbasevalue
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0023.mediawiki
+    why: block proposals and coinbase/append mutation
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0141.mediawiki
+    why: witness commitment structure
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0054.md
+    why: coinbase nLockTime rule, compared with Core's template code
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0310.mediawiki
+    why: Stratum version-rolling extension
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0320.mediawiki
+    why: reserved nVersion bits and nonce exhaustion motivation
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0323.mediawiki
+    why: proposed 24-bit replacement for BIP 320
+  - url: https://bitcoinops.org/en/topics/pooled-mining/
+    why: shares, PPS and PPLNS definitions
+  - url: https://bitcoinops.org/en/topics/asicboost/
+    why: overt ASICBoost and BIP 320 (background, not cited)
+  - url: https://academy.braiins.com/braiins-pool/rewards-and-payouts
+    why: Braiins Pool FPPS rules in the pool's own words
+  - url: https://www.viabtc.net/en/blog/Features-how-does-viabtc-pay-miners-pps-and-pplns-explained-688?category=0
+    why: ViaBTC PPS+ and PPLNS in the pool's own words
+  - url: https://ocean.xyz/docs/tides
+    why: OCEAN TIDES payout window and coinbase payouts
+  - url: https://b10c.me/blog/015-bitcoin-mining-centralization/
+    why: pool concentration, proxy pooling, attribution method
+  - url: https://b10c.me/observations/12-template-similarity/
+    why: template similarity method and results
+  - url: https://b10c.me/observations/08-missing-sanctioned-transactions/
+    why: F2Pool filtering finding, November 2023
+  - url: https://b10c.me/observations/13-missing-sanctioned-transactions-2024-12/
+    why: follow-up finding, January 2025
+  - url: https://raw.githubusercontent.com/mempool/mining-pools/51347ee21f813d0a46f61b341f240f5ea00e83f3/README.md
+    why: how mempool.space attributes blocks to pools
+  - url: https://raw.githubusercontent.com/stratum-mining/sv2-spec/c972f874d79c6d2410fff820dceedfa19b99598b/06-Job-Declaration-Protocol.md
+    why: Stratum V2 Job Declaration roles
+  - url: https://blog.dmnd.work/dmnd-mines-the-first-known-bitcoin-block-using-stratum-v2-job-declaration/
+    why: block 955,318 announcement
+  - url: https://mempool.space/api/v1/block/00000000000000000001a5bae00659902a120ea02bed9046aaf56651f673d5f6
+    why: block 955,318 timestamp, pool and coinbase
+  - url: https://blockstream.info/api/block/00000000000000000001a5bae00659902a120ea02bed9046aaf56651f673d5f6
+    why: block 955,318 version and time, second explorer
+  - url: https://mempool.space/api/block-height/810727
+    why: block hash check (also blockstream.info, agreed)
+  - url: https://mempool.space/api/block-height/813357
+    why: block hash check (also blockstream.info, agreed)
+  - url: https://mempool.space/api/v1/mining/pools/1w
+    why: one-week pool block counts (not cited, see skipped)
+published: []
+revised: []
+rejected:
+  - statement: "(mining-and-pools.dmnd-job-declaration-block: withheld, it touches a gated subject)"
+    reason: "verifier: The check report has ok false. Source 0's quote, \"Block 955,318 was mined on
+      mainnet for GoMining.\", is not on the page, which reads \"for GoMining, who became the
+      first...\". The evaluator's primary evidence rule also fails, because no T1 or T2 source
+      supports the claim directly. The chain checks pass: the block hash matches, and the time
+      1782383588 is 25 June 2026 at about 10:33 UTC. But the chain cannot show that the block was
+      mined through DMND, for GoMining, or with a miner-declared Stratum V2 template. Those facts
+      rest only on DMND's own announcement, a T3 source, yet the statement gives the mining
+      arrangement in Blocklore's voice and attributes only the \"first known\" label. With every key
+      fact resting on the company's own post, the claim cannot be published. A version that
+      attributes everything to DMND would still need a T1 or T2 record, for example Optech
+      coverage."
+  - statement: Pool shares of the last week of blocks from mempool.space's mining API (933 blocks,
+      Foundry USA 206, AntPool 198, F2Pool 147 as read on 11 December 2026).
+    reason: "research: The API is live and changes hourly, so no quote would be found at the URL when
+      checked later; a dated static snapshot with its method is needed."
+  - statement: Proxy-pool shares of AntPool's effective template control estimated at 37 to 50% of hashrate.
+    reason: "research: Found only in a vendor research blog without a primary measurement."
+  - statement: The share of hashrate running Stratum V2 Job Declaration in production (reported as about
+      3 to 5%).
+    reason: "research: Only secondary, unsourced estimates found."
+  - statement: BitMEX Research's argument that a few pool operators could censor transactions without
+      owning hardware.
+    reason: "research: The article URL redirected and then returned 404; could not fetch it to quote."
+  - statement: The coinbase tag of block 955,318 decodes to /DMND/GM/.
+    reason: "research: The decoding was my own reading of the raw coinbase hex, with no source stating it."
+  - statement: Block 955,318 (25 June 2026) was mined through DMND for GoMining with a miner-declared
+      template, which DMND calls the first known Stratum V2 Job Declaration block.
+    reason: "research: Only DMND's own blog and media coverage (Bitcoin Magazine, TFTC, Crypto Briefing)
+      state it; searches found no Optech, Delving, mailing-list or SRI record, so no T1 or T2 source
+      supports it directly. A second search on 10 December 2026 (Optech, Delving, Stack Exchange)
+      again found none; Optech Newsletter"
+  - statement: Which Bitcoin Core release first set the template coinbase nLockTime to height minus 1.
+    reason: "research: Did not find the PR or release note; the claim is anchored to commit f313699
+      instead."
+gated:
+  - topic: mining-and-pools
+    count: 32
+    reasons:
+      - contested topic
+      - names 0xB10C
+open:
+  - A T1 or T2 record of block 955,318 as a Job Declaration block (an Optech newsletter item, a
+    Delving post or an SRI release note) would restore the DMND claim.
+  - A dated, static report of pool shares by block count with a stated coinbase-tag method for late
+    2026 (for example a new 0xB10C post or a mempool.space research note) would support a
+    current-share claim.
+  - Whether the version-rolling pattern of block 955,318 is typical of recent blocks would need a
+    count of header versions over a range of recent blocks.
+  - A primary source (PR or release notes) for when Bitcoin Core's template code adopted the BIP 54
+    coinbase form.
+  - Pool documentation for an FPPS or PPLNS pool among the largest by block count (Foundry USA,
+    AntPool, F2Pool) was not fetched; F2Pool's help center was found only through a search snippet.
+injections: []
