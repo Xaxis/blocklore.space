@@ -1,0 +1,62 @@
+id: ecash.cashu-loss-risk
+statement: Cashu's own FAQ, as read on 10 December 2026, warns that funds held as Cashu ecash might
+  be lost forever because of bugs in the software or the protocol, and describes Cashu as being in
+  early development.
+kind: fact
+topics:
+  - ecash
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Cashu documentation, FAQ
+    url: https://docs.cashu.space/faq
+    locator: Are there any risks when using Cashu and associated wallets and tools?
+    quote: Funds might be lost forever due to bugs in the software or the protocol.
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Cashu documentation, FAQ
+    url: https://docs.cashu.space/faq
+    locator: Is there a list of mints? Which mint should I run?
+    quote: Cashu is in early development; only use it with small amounts.
+    accessed: 2026-12-10
+    supports: direct
+first_seen:
+  time: 2026-12-11T00:06:38Z
+  height: 979619
+last_verified:
+  time: 2026-12-11T00:06:38Z
+  height: 979619
+  run: 2026-12-10-daily-ecash
+  method: quotes 2/2
+run: 2026-12-10-daily-ecash
+related:
+  - ecash.trust-the-mint
+  - ecash.three-trusts-ajtowns
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+  at: 2026-12-11T00:02:01Z
+  batch: 2026-12-11-evaluate-4b4db57153
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-11T00:06:38Z
+      height: 979619
+    run: 2026-12-10-daily-ecash
+    change: created
