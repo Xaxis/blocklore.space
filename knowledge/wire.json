@@ -1,6 +1,27 @@
 {
- "updated": "2026-12-11T22:02:50Z",
+ "updated": "2026-12-11T23:00:41Z",
  "items": [
+  {
+   "source": "delving",
+   "title": "Hashcover: safeguard ECC break with mimimal change",
+   "url": "https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/10",
+   "published": "2026-12-11T22:50:13Z",
+   "tier": "T1"
+  },
+  {
+   "source": "delving",
+   "title": "Hashcover and beyond: a three-tier path with SHRINCS, bigger curves, and tripwires",
+   "url": "https://delvingbitcoin.org/t/hashcover-and-beyond-a-three-tier-path-with-shrincs-bigger-curves-and-tripwires/3567/1",
+   "published": "2026-12-11T22:23:27Z",
+   "tier": "T1"
+  },
+  {
+   "source": "core",
+   "title": "Merge bitcoin/bitcoin#36962: wallet/feebumper: reject an `original_change_index` output without a destination",
+   "url": "https://github.com/bitcoin/bitcoin/commit/b8194dafb098c6f3bb850e38a8d3b603f3e5c225",
+   "published": "2026-12-11T22:05:29Z",
+   "tier": "T1"
+  },
   {
    "source": "delving",
    "title": "Shorter combined secp256k1+p-521 signatures",
@@ -13,13 +34,6 @@
    "title": "Design for a Bitcoin cryptography upgrade",
    "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/208",
    "published": "2026-12-11T21:54:48Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "Hashcover: safeguard ECC break with mimimal change",
-   "url": "https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/7",
-   "published": "2026-12-11T21:35:27Z",
    "tier": "T1"
   },
   {
@@ -545,20 +559,6 @@
    "title": "[bitcoindev] RegScript: Flexible PQ Script Successor",
    "url": "https://gnusha.org/pi/bitcoindev/51d28938-a759-4d76-885c-c3c0959adc70n@googlegroups.com/",
    "published": "2026-12-09T10:00:09Z",
-   "tier": "T1"
-  },
-  {
-   "source": "bitcoindev",
-   "title": "[bitcoindev] CISA for PQ: Scoped Authorization Delegation",
-   "url": "https://gnusha.org/pi/bitcoindev/61bae6d7-c880-4856-a15e-db0b88b2d4a2n@googlegroups.com/",
-   "published": "2026-12-09T09:59:40Z",
-   "tier": "T1"
-  },
-  {
-   "source": "bitcoindev",
-   "title": "[bitcoindev] [RFC] Privacy-Preserving Proof of Prior Ownership and Equal Treatment in Bitcoin's Post-Quantum Transition",
-   "url": "https://gnusha.org/pi/bitcoindev/a65fad24-c6f2-4d03-beca-dfd4bed5ee01n@googlegroups.com/",
-   "published": "2026-12-09T02:47:46Z",
    "tier": "T1"
   }
  ]
