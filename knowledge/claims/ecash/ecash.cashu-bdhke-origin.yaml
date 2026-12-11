@@ -1,0 +1,69 @@
+id: ecash.cashu-bdhke-origin
+statement: A Delving Bitcoin post of 31 January 2024 explaining the blind signature scheme used in
+  Cashu cites a write-up by Ruben Somsen, "Blind Diffie-Hellman Key Exchange (blind ecash)", in
+  which Somsen says he unearthed the protocol from a 1996 post to the cypherpunks mailing list.
+kind: trace
+topics:
+  - ecash
+depth: builder
+status: established
+confidence: medium
+people:
+  - Ruben Somsen
+attributed_to:
+  - name: Ruben Somsen
+    url: https://gist.github.com/RubenSomsen/be7a4760dd4596d06963d67baf140406
+sources:
+  - tier: T2
+    kind: docs
+    title: Ruben Somsen, Blind Diffie-Hellman Key Exchange (blind ecash), GitHub gist
+    url: https://gist.github.com/RubenSomsen/be7a4760dd4596d06963d67baf140406
+    locator: Introduction
+    quote: I unearthed this protocol from a seemingly long forgotten cypherpunk mailing list post by
+      David Wagner from 1996
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T1
+    kind: delving
+    title: Delving Bitcoin, Building intuition for the Cashu blind signature scheme, post 1
+    url: https://delvingbitcoin.org/t/building-intuition-for-the-cashu-blind-signature-scheme/506/1
+    locator: Post 1, opening paragraph
+    quote: This post unpacks the workflow of the ecash blind signature scheme used in Cashu
+    published: 2024-01-31
+    accessed: 2026-12-10
+    supports: direct
+first_seen:
+  time: 2026-12-11T00:21:30Z
+  height: 979619
+last_verified:
+  time: 2026-12-11T00:21:30Z
+  height: 979619
+  run: 2026-12-10-daily-ecash
+  method: quotes 2/2
+run: 2026-12-10-daily-ecash
+related:
+  - ecash.cashu-bdhke-legacy
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+    - names Ruben Somsen
+  at: 2026-12-11T00:17:36Z
+  batch: 2026-12-11-evaluate-5cd68a83df
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-11-evaluate-4b4db57153, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-11T00:21:30Z
+      height: 979619
+    run: 2026-12-10-daily-ecash
+    change: created

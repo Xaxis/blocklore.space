@@ -34,6 +34,12 @@ sections:
     depth: builder
     claims:
       - ecash.chaum-blind-signature-property
+  - id: cashu
+    title: Cashu and its NUTs
+    depth: builder
+    claims:
+      - ecash.cashu-bdhke-legacy
+      - ecash.cashu-bdhke-origin
   - id: fedimint
     title: Fedimint federations
     depth: builder
@@ -48,3 +54,4 @@ sections:
     claims:
       - ecash.cashu-v3-public-verification
       - ecash.fedimint-hash-to-group-caveat
+      - ecash.zkcp-lightning-proposal

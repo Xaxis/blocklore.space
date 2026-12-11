@@ -1,0 +1,29 @@
+id: 2026-12-11-evaluate-5cd68a83df
+kind: review
+started:
+  time: 2026-12-11T00:17:36Z
+  height: 979619
+finished:
+  time: 2026-12-11T00:21:30Z
+  height: 979619
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 4 published, 4 rejected, 0 held."
+read: []
+published:
+  - ecash.cashu-bdhke-legacy
+  - consensus-security.merkle-malleability-plain
+  - ecash.zkcp-lightning-proposal
+  - ecash.cashu-bdhke-origin
+revised: []
+rejected:
+  - statement: "(ecash: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(ecash: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(ecash: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(ecash: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

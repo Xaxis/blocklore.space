@@ -1,0 +1,80 @@
+id: ecash.zkcp-lightning-proposal
+statement: On 19 February 2024, ajtowns asked on Delving Bitcoin whether ecash mints can be linked
+  to the Lightning Network without losing ecash's anonymity or adding trust, and proposed a
+  zero-knowledge contingent payment (ZKCP) to bridge Lightning's hash locks and ecash's blind
+  signatures. Bitcoin Optech's newsletter of 28 February 2024 covered the proposal.
+kind: event
+topics:
+  - ecash
+depth: researcher
+status: established
+confidence: high
+people:
+  - ajtowns
+attributed_to:
+  - name: ajtowns
+    url: https://delvingbitcoin.org/t/ecash-and-lightning-via-zkcp/586/1
+sources:
+  - tier: T1
+    kind: delving
+    title: Delving Bitcoin, Ecash and lightning via ZKCP, post 1 (ajtowns)
+    url: https://delvingbitcoin.org/t/ecash-and-lightning-via-zkcp/586/1
+    locator: Opening paragraph
+    quote: Is it possible to link ecash mints to the lightning network without losing ecash’s anonymity
+      or adding any additional trust?
+    published: 2024-02-19
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T1
+    kind: delving
+    title: Delving Bitcoin, Ecash and lightning via ZKCP, post 1 (ajtowns)
+    url: https://delvingbitcoin.org/t/ecash-and-lightning-via-zkcp/586/1
+    locator: Proposal
+    quote: we use a zero-knowledge contingent payment
+    published: 2024-02-19
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 28 February 2024, Sending and receiving ecash using LN and ZKCPs
+    url: https://bitcoinops.org/en/newsletters/2024/02/28/#sending-and-receiving-ecash-using-ln-and-zkcps
+    locator: News, Sending and receiving ecash using LN and ZKCPs
+    quote: ecash mints to the lightning network without losing ecash’s anonymity or adding any
+      additional trust
+    published: 2024-02-28
+    accessed: 2026-12-10
+    supports: direct
+first_seen:
+  time: 2026-12-11T00:21:30Z
+  height: 979619
+last_verified:
+  time: 2026-12-11T00:21:30Z
+  height: 979619
+  run: 2026-12-10-daily-ecash
+  method: quotes 3/3
+run: 2026-12-10-daily-ecash
+related:
+  - ecash.three-trusts-ajtowns
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+    - names ajtowns
+  at: 2026-12-11T00:17:36Z
+  batch: 2026-12-11-evaluate-5cd68a83df
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-11T00:21:30Z
+      height: 979619
+    run: 2026-12-10-daily-ecash
+    change: created
