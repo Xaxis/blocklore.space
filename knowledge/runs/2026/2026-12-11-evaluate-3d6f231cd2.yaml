@@ -1,0 +1,30 @@
+id: 2026-12-11-evaluate-3d6f231cd2
+kind: review
+started:
+  time: 2026-12-11T00:06:42Z
+  height: 979619
+finished:
+  time: 2026-12-11T00:10:36Z
+  height: 979619
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 3 published, 5 rejected, 0 held."
+read: []
+published:
+  - ecash.deposit-for-tokens
+  - ecash.chaum-blind-signature-property
+  - ecash.cashu-v3-public-verification
+revised: []
+rejected:
+  - statement: "(ecash: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(ecash: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(ecash: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(ecash: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(ecash: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

@@ -1,12 +1,17 @@
 slug: ecash
 title: Chaumian ecash mints
-lede: lightning.custodial-wallets
+lede: ecash.deposit-for-tokens
 group: layers
 contested: false
 safety: false
 related:
   - lightning
 sections:
+  - id: what-it-is
+    title: What it is
+    depth: curious
+    claims:
+      - ecash.deposit-for-tokens
   - id: custody-and-privacy
     title: Custody and what the mint sees
     depth: user
@@ -17,3 +22,13 @@ sections:
     depth: holder
     claims:
       - ecash.cashu-loss-risk
+  - id: blind-signatures
+    title: Blind signatures
+    depth: builder
+    claims:
+      - ecash.chaum-blind-signature-property
+  - id: open-problems
+    title: Open problems and review
+    depth: researcher
+    claims:
+      - ecash.cashu-v3-public-verification

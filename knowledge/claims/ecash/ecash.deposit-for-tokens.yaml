@@ -1,0 +1,64 @@
+id: ecash.deposit-for-tokens
+statement: In a typical ecash system a user gives the mint collateral such as bitcoin and receives
+  tokens in return. The tokens stand for that deposit and can be handed to someone else, who can
+  present them to the same mint to redeem the bitcoin they represent, if the mint honors the
+  redemption.
+kind: mechanism
+topics:
+  - ecash
+depth: curious
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech, Ecash topic
+    url: https://bitcoinops.org/en/topics/ecash/
+    locator: Topic body, first paragraph
+    quote: a user requests some number of tokens from a mint, usually after providing the mint with
+      collateral such as bitcoins
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Fedimint documentation, How it works (fedimint/fedimint.org at 1d8aa77)
+    url: https://github.com/fedimint/fedimint.org/blob/1d8aa77b5b54dad2ad35d8561f6caa93c945d4de/users/how-it-works.md
+    locator: Deposits
+    quote: When you deposit Bitcoin into your federation, the guardians collectively hold it in a
+      multi-signature wallet.
+    accessed: 2026-12-10
+    supports: partial
+first_seen:
+  time: 2026-12-11T00:10:36Z
+  height: 979619
+last_verified:
+  time: 2026-12-11T00:10:36Z
+  height: 979619
+  run: 2026-12-10-daily-ecash
+  method: quotes 2/2
+run: 2026-12-10-daily-ecash
+related:
+  - ecash.double-spend-check
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+  at: 2026-12-11T00:06:42Z
+  batch: 2026-12-11-evaluate-3d6f231cd2
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-11T00:10:36Z
+      height: 979619
+    run: 2026-12-10-daily-ecash
+    change: created

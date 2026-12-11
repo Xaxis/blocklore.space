@@ -1,0 +1,78 @@
+id: ecash.cashu-v3-public-verification
+statement: As of Cashu NUTs commit be719fb (9 December 2026), NUT-00 requires wallets to verify a v3
+  signature C with a pairing equality against the mint's public key, and forbids mints from
+  including a dleq field on v3 keysets. For pre-v3 keysets, the optional legacy NUT-12 defines a
+  DLEQ proof that the mint signed with the private key behind its published public key.
+kind: mechanism
+topics:
+  - ecash
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Cashu NUT-00 (cashubtc/nuts at be719fb)
+    url: https://github.com/cashubtc/nuts/blob/be719fba0d1d687a9dbe64e4ef8d56774b04f899/00.md
+    locator: Pairing-based BLS blind signatures; BlindSignature
+    quote: Wallets **MUST** verify `C` by the [pairing equality](#pairing-based-bls-blind-signatures)
+      when unblinding and on receive.
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Cashu NUT-00 (cashubtc/nuts at be719fb)
+    url: https://github.com/cashubtc/nuts/blob/be719fba0d1d687a9dbe64e4ef8d56774b04f899/00.md
+    locator: BlindSignature
+    quote: On v3 keysets, mints **MUST NOT** include a `dleq` field in a `BlindSignature`
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Cashu legacy NUT-12, Offline ecash signature validation (cashubtc/nuts at be719fb)
+    url: https://github.com/cashubtc/nuts/blob/be719fba0d1d687a9dbe64e4ef8d56774b04f899/legacy/12.md
+    locator: DLEQ proof
+    quote: The purpose of this DLEQ is to prove that the mint has used the same private key `a` for
+      creating its public key `A`
+    accessed: 2026-12-10
+    supports: direct
+checks:
+  - type: code.contains
+    repo: cashubtc/nuts
+    ref: be719fba0d1d687a9dbe64e4ef8d56774b04f899
+    path: legacy/12.md
+    text: "# NUT-12: Offline ecash signature validation"
+first_seen:
+  time: 2026-12-11T00:10:36Z
+  height: 979619
+last_verified:
+  time: 2026-12-11T00:10:36Z
+  height: 979619
+  run: 2026-12-10-daily-ecash
+  method: quotes 3/3, code 1/1
+run: 2026-12-10-daily-ecash
+related:
+  - ecash.cashu-v3-bls
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+  at: 2026-12-11T00:06:42Z
+  batch: 2026-12-11-evaluate-3d6f231cd2
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-11T00:10:36Z
+      height: 979619
+    run: 2026-12-10-daily-ecash
+    change: created
