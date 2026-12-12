@@ -1,0 +1,56 @@
+id: privacy-tools.coinjoin-coordinator-learns
+statement: "A coinjoin coordinator can see more than outside observers: the Bitcoin Wiki's CoinJoin
+  page says that in a simple server-based implementation the server learns which inputs map to which
+  outputs, though no one else does, and cannot steal the coins, while more complicated designs, such
+  as ones using blind signatures, keep even the server from learning it."
+kind: mechanism
+topics:
+  - privacy-tools
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Bitcoin Wiki, CoinJoin
+    url: https://en.bitcoin.it/wiki/CoinJoin
+    locator: FAQ, whether users learn which inputs match which outputs
+    quote: The server learns the mapping, but no one else does, and the server still can't steal the
+      coins.
+    accessed: 2026-12-12
+    supports: direct
+first_seen:
+  time: 2026-12-12T02:12:19Z
+  height: 979741
+last_verified:
+  time: 2026-12-12T02:12:19Z
+  height: 979741
+  run: 2026-12-12-daily-privacy-tools
+  method: quotes 1/1
+run: 2026-12-12-daily-privacy-tools
+related:
+  - utxo-model.coinjoin
+  - privacy-tools.coinjoin-signatures
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: privacy-tools"
+  at: 2026-12-12T02:09:14Z
+  batch: 2026-12-12-evaluate-a8ac5696a1
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T02:12:19Z
+      height: 979741
+    run: 2026-12-12-daily-privacy-tools
+    change: created

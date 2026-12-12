@@ -1,0 +1,69 @@
+id: privacy-tools.coinjoin-maxwell-2013
+statement: "Gregory Maxwell proposed CoinJoin in a Bitcointalk post of 22 August 2013 titled
+  \"CoinJoin: Bitcoin privacy for the real world\"; Bitcoin Optech's coinjoin topic page says the
+  concept was named coinjoin after that 2013 proposal by Gregory Maxwell."
+kind: event
+topics:
+  - privacy-tools
+depth: builder
+status: established
+confidence: medium
+people:
+  - Gregory Maxwell
+attributed_to:
+  - name: Gregory Maxwell
+    url: https://bitcointalk.org/index.php?topic=279249.0
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, Coinjoin
+    url: https://bitcoinops.org/en/topics/coinjoin/
+    locator: History
+    quote: Later in 2013, the concept was named coinjoin after a proposal by Gregory Maxwell.
+    accessed: 2026-12-12
+    supports: direct
+  - tier: T4
+    kind: social
+    title: "Gregory Maxwell, CoinJoin: Bitcoin privacy for the real world (Bitcointalk)"
+    url: https://bitcointalk.org/index.php?topic=279249.0
+    locator: First post, 22 August 2013
+    quote: Such a transaction is externally indistinguishable from a transaction created through
+      conventional use.
+    published: 2013-08-22
+    accessed: 2026-12-12
+    supports: direct
+first_seen:
+  time: 2026-12-12T02:12:19Z
+  height: 979741
+last_verified:
+  time: 2026-12-12T02:12:19Z
+  height: 979741
+  run: 2026-12-12-daily-privacy-tools
+  method: quotes 2/2
+run: 2026-12-12-daily-privacy-tools
+related:
+  - utxo-model.coinjoin
+  - privacy-tools.coinjoin-signatures
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: privacy-tools"
+    - names Gregory Maxwell
+  at: 2026-12-12T02:09:14Z
+  batch: 2026-12-12-evaluate-a8ac5696a1
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T02:12:19Z
+      height: 979741
+    run: 2026-12-12-daily-privacy-tools
+    change: created

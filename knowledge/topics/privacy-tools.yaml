@@ -35,6 +35,7 @@ sections:
     depth: holder
     claims:
       - utxo-model.coinjoin
+      - privacy-tools.coinjoin-coordinator-learns
       - utxo-model.payjoin-breaks-heuristic
       - wallet-standards.silent-payments
       - wallet-standards.silent-payments-labels
@@ -48,6 +49,8 @@ sections:
     title: CoinJoin, payjoin and silent payments
     depth: builder
     claims:
+      - privacy-tools.coinjoin-maxwell-2013
+      - privacy-tools.coinjoin-signatures
       - wallet-standards.silent-payments-scanning
   - id: beyond-the-chain
     title: Lightning and the network layer
@@ -58,3 +61,8 @@ sections:
       - p2p-network.bip324-passive-observers
       - p2p-network.transaction-origin-what
       - p2p-network.tor-support
+  - id: research
+    title: Research on the limits
+    depth: researcher
+    claims:
+      - privacy-tools.cookie-meets-blockchain

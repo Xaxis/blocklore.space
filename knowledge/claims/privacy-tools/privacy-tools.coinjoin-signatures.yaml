@@ -1,0 +1,64 @@
+id: privacy-tools.coinjoin-signatures
+statement: "A coinjoin does not require participants to trust each other with their coins: each
+  input's signature is independent, the joint transaction is not valid until every input is signed,
+  and no participant has to sign a version that does not pay them as agreed, as the 2013 CoinJoin
+  proposal explains."
+kind: mechanism
+topics:
+  - privacy-tools
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Bitcoin Wiki, CoinJoin
+    url: https://en.bitcoin.it/wiki/CoinJoin
+    locator: Introduction
+    quote: The signatures, one per input, inside a transaction are completely independent of each other.
+    accessed: 2026-12-12
+    supports: direct
+  - tier: T4
+    kind: social
+    title: "CoinJoin: Bitcoin privacy for the real world (Bitcointalk, 22 August 2013)"
+    url: https://bitcointalk.org/index.php?topic=279249.0
+    locator: First post
+    quote: no one will sign a transaction which is not to their liking.
+    published: 2013-08-22
+    accessed: 2026-12-12
+    supports: direct
+first_seen:
+  time: 2026-12-12T02:12:19Z
+  height: 979741
+last_verified:
+  time: 2026-12-12T02:12:19Z
+  height: 979741
+  run: 2026-12-12-daily-privacy-tools
+  method: quotes 2/2
+run: 2026-12-12-daily-privacy-tools
+related:
+  - utxo-model.coinjoin
+  - privacy-tools.coinjoin-maxwell-2013
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: privacy-tools"
+  at: 2026-12-12T02:09:14Z
+  batch: 2026-12-12-evaluate-a8ac5696a1
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T02:12:19Z
+      height: 979741
+    run: 2026-12-12-daily-privacy-tools
+    change: created
