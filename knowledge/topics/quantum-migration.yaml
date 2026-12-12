@@ -1,0 +1,55 @@
+slug: quantum-migration
+title: Quantum computing and Bitcoin's signatures
+lede: cryptography.whitepaper-chain-of-signatures
+group: governance
+contested: false
+safety: false
+related:
+  - taproot
+  - segwit
+  - self-custody
+sections:
+  - id: what-it-is
+    title: What it is
+    depth: curious
+    claims:
+      - cryptography.whitepaper-chain-of-signatures
+      - cryptography.shor-breaks-signatures
+  - id: what-you-see
+    title: Addresses and exposed keys
+    depth: user
+    claims:
+      - script.address-bc1p
+      - cryptography.bip360-vulnerable-output-types
+      - cryptography.bip360-bc1z-addresses
+  - id: holders
+    title: What holders face
+    depth: holder
+    claims:
+      - utxo-model.address-reuse
+  - id: exposure-mechanics
+    title: Which outputs show a key
+    depth: builder
+    claims:
+      - script.p2pk
+      - taproot.key-path-witness
+      - cryptography.long-and-short-exposure
+  - id: bip-360
+    title: BIP 360 (P2MR)
+    depth: builder
+    claims:
+      - cryptography.bip360-p2mr
+      - cryptography.bip360-short-exposure-limit
+      - cryptography.bip360-hash-security
+  - id: bip-361
+    title: BIP 361 (legacy signature sunset)
+    depth: builder
+    claims:
+      - cryptography.bip361-phases
+      - cryptography.bip361-phase-a-timing
+      - cryptography.bip361-hardened-rescue
+  - id: other-proposals
+    title: Other proposals
+    depth: researcher
+    claims:
+      - cryptography.qsave-alternative

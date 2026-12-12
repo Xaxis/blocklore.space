@@ -1,0 +1,70 @@
+id: 2026-12-12-daily-quantum-migration
+kind: daily
+started:
+  time: 2026-12-12T03:03:07Z
+  height: 979745
+finished:
+  time: 2026-12-12T03:29:47Z
+  height: 979746
+agent: Claude Code headless, research role and verifier role (opus)
+summary: The notes of this run are withheld, since part of it was held as a possible security finding.
+read: []
+published: []
+revised: []
+rejected:
+  - statement: "(quantum-migration.gri-timeline-2026: withheld, it touches a gated subject)"
+    reason: "verifier: checks.json reports ok false with three evaluator errors. All three sources are
+      the same T3 media article on postquantum.com, so no T1 or T2 source supports this gated stance
+      directly. The named authors, Michele Mosca and Marco Piani, are attributed to a
+      globalriskinstitute.org URL that is not cited as a source and has no quote, so their own words
+      are not shown. The article's figures (26 experts, 28% to 49%, dated 9 March 2026) match the
+      quotes, but only as a secondary report of the report. The page title also says \"2025\" while
+      the report is dated 2026, which the claim does not explain. To pass, the claim needs the GRI
+      report itself, fetched and quoted, as a direct T2 source."
+  - statement: BIP 361 cites a 2025 McKinsey quantum report for its 2027 to 2030 estimate.
+    reason: "research: the citation sits inside a raw mediawiki link whose URL-encoded text did not
+      match as a quote; the claim now states only the estimate"
+  - statement: Bitcoin Optech's topic page argues quantum capability will likely grow gradually, so
+      Bitcoin can keep its cryptography until an upgrade looks soon necessary.
+    reason: "research: the page is undated, so the position cannot be dated as the evaluator's \"dated\"
+      rule requires; a dated Optech or author source would allow it"
+  - statement: Roetteler et al.'s qubit bound of 9n + 2 log2(n) + 10 qubits, and its value for a 256-bit
+      curve.
+    reason: "research: the abstract renders it in LaTeX, which makes an exact quote fragile, and the
+      256-bit figure would be my own arithmetic"
+  - statement: Optech's report of the US government's 2 December 2026 references cited in the joint statement.
+    reason: "research: no primary government source read; outside what I could verify this run"
+  - statement: Sjors Provoost's hypothetical burn rule listing pk(), bare multisig, pkh(), wpkh() and
+      tr() key path outputs.
+    reason: "research: the post frames it as \"Let's say\", a hypothetical, so stating it as his
+      proposal would overstate it"
+  - statement: The Global Risk Institute's 2026 report judges a cryptographically relevant quantum
+      computer likely (51-70%) within 15 years.
+    reason: "research: only the GRI page states it, and that page is unreachable to the checker; the
+      reachable secondary source does not give the figure"
+  - statement: Hunter Beast's quoted "I don't see why old coins should be confiscated."
+    reason: "research: only seen quoted inside Lopp's post, not at its original place"
+gated:
+  - topic: quantum-migration
+    count: 25
+    reasons:
+      - contested subject
+      - contested topic
+      - contested status
+      - an argument
+      - a stance
+      - names duncan0k
+      - names Clara Shikhelman, Anthony Milton
+      - names Martin Habovštiak
+      - safety topic
+      - names Hunter Beast
+      - names Pieter Wuille
+      - a security subject in its sources' own words
+      - names Jameson Lopp
+      - names Antoine Poinsot
+      - names Francis Pouliot
+      - names Agustin Cruz
+      - names Martin Roetteler, Michael Naehrig, Krysta Svore, Kristin Lauter
+      - names Peter Shor
+open: []
+injections: []
