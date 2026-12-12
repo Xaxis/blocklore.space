@@ -48,12 +48,20 @@ sections:
       - utxo-model.common-input-heuristic
       - privacy-tools.multi-input-heuristic-paper
       - utxo-model.change
+      - privacy-tools.bip78-round-amount
+  - id: wallet-code
+    title: Change handling in Bitcoin Core
+    depth: builder
+    claims:
+      - privacy-tools.core-change-type-match
   - id: protocols
     title: CoinJoin, payjoin and silent payments
     depth: builder
     claims:
       - privacy-tools.coinjoin-maxwell-2013
       - privacy-tools.coinjoin-signatures
+      - privacy-tools.bip77-async-payjoin
+      - privacy-tools.bip77-ohttp
       - privacy-tools.sp-no-notifications
       - wallet-standards.silent-payments-scanning
   - id: beyond-the-chain
@@ -69,6 +77,7 @@ sections:
     title: Research on the limits
     depth: researcher
     claims:
+      - privacy-tools.cluster-collapse
       - privacy-tools.cookie-meets-blockchain
       - privacy-tools.lightning-privacy-analysis
       - privacy-tools.sp-collaborative-inputs

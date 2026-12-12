@@ -1,0 +1,69 @@
+id: privacy-tools.bip77-async-payjoin
+statement: "BIP 77, a Draft as of block 979,737, specifies an asynchronous version of payjoin:
+  sender and receiver exchange end-to-end encrypted messages through an untrusted directory server
+  that stores and forwards them, replacing BIP 78's requirements that the receiver host a secure
+  public endpoint and that both parties be online at once."
+kind: mechanism
+topics:
+  - privacy-tools
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 77, payjoin version 2
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0077.md
+    locator: Abstract
+    quote: An untrusted third-party "directory server" replaces the requirement
+    accessed: 2026-12-12
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 77, payjoin version 2, Motivation
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0077.md
+    locator: Motivation, on version 1
+    quote: Both sender and receiver must be online simultaneously.
+    accessed: 2026-12-12
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 77
+    field: Status
+    expect: Draft
+first_seen:
+  time: 2026-12-12T02:19:00Z
+  height: 979741
+last_verified:
+  time: 2026-12-12T02:19:00Z
+  height: 979741
+  run: 2026-12-12-daily-privacy-tools
+  method: quotes 2/2, code 1/1
+run: 2026-12-12-daily-privacy-tools
+related:
+  - utxo-model.payjoin-breaks-heuristic
+  - privacy-tools.bip77-ohttp
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: privacy-tools"
+  at: 2026-12-12T02:15:41Z
+  batch: 2026-12-12-evaluate-4656415123
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-12-evaluate-ed790e32de, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T02:19:00Z
+      height: 979741
+    run: 2026-12-12-daily-privacy-tools
+    change: created

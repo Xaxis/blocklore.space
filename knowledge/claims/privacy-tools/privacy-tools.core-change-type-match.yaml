@@ -1,0 +1,80 @@
+id: privacy-tools.core-change-type-match
+statement: "Since Bitcoin Core PR #23789, merged on 20 December 2021, the wallet picks a change
+  output type matching one of the payment outputs, such as Taproot change when paying a Taproot
+  address, if it has change keys of that type, unless -changetype is set or the default address type
+  is legacy. The PR said that before it, the change type matched a destination only by accident,
+  which made the change easier to determine."
+kind: trace
+topics:
+  - privacy-tools
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: pr
+    title: "Bitcoin Core PR #23789, wallet: Strictly match tx change type to improve privacy"
+    url: https://github.com/bitcoin/bitcoin/pull/23789
+    locator: PR description
+    quote: Currently the change type will only match a destination by accident, making it easier to
+      determine the change.
+    published: 2021-12-15
+    accessed: 2026-12-12
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/wallet/wallet.cpp, CWallet::TransactionChangeType
+    url: https://github.com/bitcoin/bitcoin/blob/8880d6f58d2684f1f7ac8f425dee8a17dfd75e7d/src/wallet/wallet.cpp
+    locator: CWallet::TransactionChangeType
+    quote: if (has_bech32m_spkman && any_tr) {
+    accessed: 2026-12-12
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 8880d6f58d2684f1f7ac8f425dee8a17dfd75e7d
+    path: src/wallet/wallet.cpp
+    text: if (has_bech32m_spkman && any_tr) {
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 8880d6f58d2684f1f7ac8f425dee8a17dfd75e7d
+    path: src/wallet/wallet.cpp
+    text: // If -changetype is specified, always use that change type.
+    live: true
+first_seen:
+  time: 2026-12-12T02:19:00Z
+  height: 979741
+last_verified:
+  time: 2026-12-12T02:19:00Z
+  height: 979741
+  run: 2026-12-12-daily-privacy-tools
+  method: quotes 2/2, code 2/2
+run: 2026-12-12-daily-privacy-tools
+related:
+  - privacy-tools.change-heuristics
+  - privacy-tools.core-new-change-key
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: privacy-tools"
+  at: 2026-12-12T02:15:41Z
+  batch: 2026-12-12-evaluate-4656415123
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-12-evaluate-a8ac5696a1, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T02:19:00Z
+      height: 979741
+    run: 2026-12-12-daily-privacy-tools
+    change: created

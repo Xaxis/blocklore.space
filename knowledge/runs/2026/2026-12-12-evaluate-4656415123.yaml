@@ -1,0 +1,27 @@
+id: 2026-12-12-evaluate-4656415123
+kind: review
+started:
+  time: 2026-12-12T02:15:41Z
+  height: 979741
+finished:
+  time: 2026-12-12T02:19:00Z
+  height: 979741
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 6 published, 2 rejected, 0 held."
+read: []
+published:
+  - privacy-tools.bip77-async-payjoin
+  - privacy-tools.bip78-round-amount
+  - mining-and-pools.viabtc-pps-plus
+  - privacy-tools.cluster-collapse
+  - privacy-tools.core-change-type-match
+  - privacy-tools.bip77-ohttp
+revised: []
+rejected:
+  - statement: "(privacy-tools: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise
+  - statement: "(privacy-tools: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise
+gated: []
+open: []
+injections: []

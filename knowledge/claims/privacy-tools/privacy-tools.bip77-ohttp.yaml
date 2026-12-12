@@ -1,0 +1,55 @@
+id: privacy-tools.bip77-ohttp
+statement: BIP 77 payjoin clients reach the directory server through Oblivious HTTP (OHTTP), which
+  the BIP says protects sender and receiver IP addresses both from one another and from the
+  directory.
+kind: mechanism
+topics:
+  - privacy-tools
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 77, payjoin version 2
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0077.md
+    locator: Specification, OHTTP
+    quote: OHTTP protects sender and receiver IP addresses both from one another and from the directory.
+    accessed: 2026-12-12
+    supports: direct
+first_seen:
+  time: 2026-12-12T02:19:00Z
+  height: 979741
+last_verified:
+  time: 2026-12-12T02:19:00Z
+  height: 979741
+  run: 2026-12-12-daily-privacy-tools
+  method: quotes 1/1
+run: 2026-12-12-daily-privacy-tools
+related:
+  - privacy-tools.bip77-async-payjoin
+  - privacy-tools.ip-logging
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: privacy-tools"
+  at: 2026-12-12T02:15:41Z
+  batch: 2026-12-12-evaluate-4656415123
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-12-evaluate-ed790e32de, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T02:19:00Z
+      height: 979741
+    run: 2026-12-12-daily-privacy-tools
+    change: created
