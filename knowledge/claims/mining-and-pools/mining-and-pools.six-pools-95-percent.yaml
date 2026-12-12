@@ -1,0 +1,61 @@
+id: mining-and-pools.six-pools-95-percent
+statement: 0xB10C's analysis "Bitcoin Mining Centralization in 2025", published on 15 April 2025,
+  reported that only six mining pools were mining more than 95% of Bitcoin blocks, and concluded
+  that Bitcoin mining was highly centralized at that time.
+kind: fact
+topics:
+  - mining-and-pools
+depth: holder
+status: established
+confidence: medium
+people:
+  - "0xB10C"
+attributed_to:
+  - name: "0xB10C"
+    url: https://b10c.me/blog/015-bitcoin-mining-centralization/
+sources:
+  - tier: T2
+    kind: paper
+    title: 0xB10C, Bitcoin Mining Centralization in 2025
+    url: https://b10c.me/blog/015-bitcoin-mining-centralization/
+    locator: Introduction and conclusion
+    quote: It shows that Bitcoin mining is highly centralized today, with only six pools mining more
+      than 95% of the blocks.
+    published: 2025-04-15
+    accessed: 2026-12-11
+    supports: direct
+first_seen:
+  time: 2026-12-12T02:00:32Z
+  height: 979740
+last_verified:
+  time: 2026-12-12T02:00:32Z
+  height: 979740
+  run: 2026-12-11-daily-mining-and-pools
+  method: quotes 1/1
+run: 2026-12-11-daily-mining-and-pools
+related:
+  - mining-and-pools.proxy-pooling
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: mining-and-pools"
+    - names 0xB10C
+  at: 2026-12-12T01:57:16Z
+  batch: 2026-12-12-evaluate-c92a5f2549
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-12-evaluate-27a38ccaaa, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T02:00:32Z
+      height: 979740
+    run: 2026-12-11-daily-mining-and-pools
+    change: created

@@ -1,0 +1,81 @@
+id: mining-and-pools.pools-choose-transactions
+statement: In a post of 15 April 2025 on mining centralization, 0xB10C wrote that a few large mining
+  pools control nearly all mining hashrate and produce the block templates, controlling which
+  transactions they include in or exclude from their blocks, which raises the question of how many
+  distinct block template producers exist.
+kind: fact
+topics:
+  - mining-and-pools
+depth: holder
+status: established
+confidence: medium
+people:
+  - "0xB10C"
+attributed_to:
+  - name: "0xB10C"
+    url: https://b10c.me/blog/015-bitcoin-mining-centralization/
+sources:
+  - tier: T2
+    kind: paper
+    title: 0xB10C, Bitcoin Mining Centralization in 2025
+    url: https://b10c.me/blog/015-bitcoin-mining-centralization/
+    locator: Section on block template producers
+    quote: nearly the complete mining hashrate is controlled by a few large mining pools, which produce
+      the templates for the blocks.
+    published: 2025-04-15
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T2
+    kind: paper
+    title: 0xB10C, Bitcoin Mining Centralization in 2025
+    url: https://b10c.me/blog/015-bitcoin-mining-centralization/
+    locator: Section on block template producers
+    quote: These pools control which transactions they include in or exclude from their blocks.
+    published: 2025-04-15
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T2
+    kind: paper
+    title: 0xB10C, Bitcoin Mining Centralization in 2025
+    url: https://b10c.me/blog/015-bitcoin-mining-centralization/
+    locator: Section on block template producers
+    quote: However, it raises the question of how many distinct block template producers exist.
+    published: 2025-04-15
+    accessed: 2026-12-11
+    supports: direct
+first_seen:
+  time: 2026-12-12T02:00:32Z
+  height: 979740
+last_verified:
+  time: 2026-12-12T02:00:32Z
+  height: 979740
+  run: 2026-12-11-daily-mining-and-pools
+  method: quotes 3/3
+run: 2026-12-11-daily-mining-and-pools
+related:
+  - proof-of-work.stratum-v2-transaction-selection
+  - mining-and-pools.six-pools-95-percent
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: mining-and-pools"
+    - names 0xB10C
+  at: 2026-12-12T01:57:16Z
+  batch: 2026-12-12-evaluate-c92a5f2549
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-12-evaluate-22d109af92, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T02:00:32Z
+      height: 979740
+    run: 2026-12-11-daily-mining-and-pools
+    change: created

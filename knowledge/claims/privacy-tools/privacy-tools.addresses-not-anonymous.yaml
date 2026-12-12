@@ -1,0 +1,53 @@
+id: privacy-tools.addresses-not-anonymous
+statement: "Bitcoin addresses are not fully anonymous: Bitcoin.org's privacy page, read on 12
+  December 2026, says that because users usually have to reveal their identity to receive services
+  or goods, Bitcoin addresses cannot remain fully anonymous."
+kind: fact
+topics:
+  - privacy-tools
+depth: curious
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Bitcoin.org, Protect your privacy
+    url: https://bitcoin.org/en/protect-your-privacy
+    locator: Understanding Bitcoin traceability
+    quote: Bitcoin addresses cannot remain fully anonymous
+    accessed: 2026-12-12
+    supports: direct
+first_seen:
+  time: 2026-12-12T02:00:32Z
+  height: 979740
+last_verified:
+  time: 2026-12-12T02:00:32Z
+  height: 979740
+  run: 2026-12-12-daily-privacy-tools
+  method: quotes 1/1
+run: 2026-12-12-daily-privacy-tools
+related:
+  - privacy-tools.identity-spreads
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: privacy-tools"
+  at: 2026-12-12T01:57:16Z
+  batch: 2026-12-12-evaluate-c92a5f2549
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T02:00:32Z
+      height: 979740
+    run: 2026-12-12-daily-privacy-tools
+    change: created

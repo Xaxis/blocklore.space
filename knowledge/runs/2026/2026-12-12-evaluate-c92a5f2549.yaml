@@ -1,0 +1,27 @@
+id: 2026-12-12-evaluate-c92a5f2549
+kind: review
+started:
+  time: 2026-12-12T01:57:16Z
+  height: 979740
+finished:
+  time: 2026-12-12T02:00:32Z
+  height: 979740
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 6 published, 2 rejected, 0 held."
+read: []
+published:
+  - mining-and-pools.sv2-job-declaration
+  - mining-and-pools.six-pools-95-percent
+  - mining-and-pools.share-definition
+  - mining-and-pools.pools-choose-transactions
+  - mining-and-pools.template-similarity-2024
+  - privacy-tools.addresses-not-anonymous
+revised: []
+rejected:
+  - statement: "(mining-and-pools: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise
+  - statement: "(mining-and-pools: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise
+gated: []
+open: []
+injections: []

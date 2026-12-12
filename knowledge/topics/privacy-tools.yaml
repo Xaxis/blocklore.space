@@ -1,6 +1,6 @@
 slug: privacy-tools
 title: Privacy techniques for payments
-lede: utxo-model.input-linking
+lede: privacy-tools.addresses-not-anonymous
 group: custody
 contested: false
 safety: false
@@ -12,6 +12,7 @@ sections:
     title: Why payments can be linked
     depth: curious
     claims:
+      - privacy-tools.addresses-not-anonymous
       - utxo-model.input-linking
   - id: addresses
     title: Addresses and reuse

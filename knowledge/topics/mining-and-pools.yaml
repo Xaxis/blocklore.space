@@ -19,6 +19,7 @@ sections:
     title: How pools pay miners
     depth: user
     claims:
+      - mining-and-pools.share-definition
       - mining-and-pools.braiins-fpps
       - mining-and-pools.ocean-tides-window
       - mining-and-pools.ocean-tides-coinbase
@@ -27,6 +28,8 @@ sections:
     depth: holder
     claims:
       - proof-of-work.stratum-v2-transaction-selection
+      - mining-and-pools.pools-choose-transactions
+      - mining-and-pools.six-pools-95-percent
       - mining-and-pools.f2pool-filtering-2023
       - proof-of-work.selfish-mining-no-practical-fix
   - id: templates
@@ -46,6 +49,7 @@ sections:
       - mining-and-pools.core-reserved-weight
       - fees-and-mempool.blockmintxfee-core30
       - mining-and-pools.coinbase-tags
+      - mining-and-pools.sv2-job-declaration
       - proof-of-work.core-ipc-mining-interface
   - id: rolling
     title: Extra nonce and version rolling
@@ -58,6 +62,7 @@ sections:
     title: Measurements and research
     depth: researcher
     claims:
+      - mining-and-pools.template-similarity-2024
       - mining-and-pools.f2pool-filtering-2025
       - mining-and-pools.block-955318-version
       - proof-of-work.selfish-mining-eyal-sirer
