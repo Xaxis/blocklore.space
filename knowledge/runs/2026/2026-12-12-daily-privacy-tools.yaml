@@ -1,0 +1,48 @@
+id: 2026-12-12-daily-privacy-tools
+kind: daily
+started:
+  time: 2026-12-12T01:01:29Z
+  height: 979737
+finished:
+  time: 2026-12-12T01:15:46Z
+  height: 979737
+agent: Claude Code headless, research role and verifier role (opus)
+summary: The notes of this run are withheld, since part of it was held as a possible security finding.
+read: []
+published: []
+revised: []
+rejected:
+  - statement: "(privacy-tools.new-address-per-payment: withheld, it touches a gated subject)"
+    reason: "verifier: The quote was found and the wording is accurate to Bitcoin.org. But the substance
+      is already published: utxo-model.new-key-per-transaction says the white paper recommends a new
+      key pair for each transaction so transactions are not linked to a common owner, and
+      utxo-model.address-reuse says what observers infer from reuse. The reason clause (a used
+      address carries its transaction history) is the same point privacy-tools.identity-spreads
+      makes. The only new element is a second website giving the same recommendation, which is a
+      restatement, not a new claim. The topic layout can link the existing claims for the User level
+      instead."
+  - statement: Meiklejohn et al. (2013) defined the one-time change address heuristic and used it to
+      collapse addresses into clusters.
+    reason: "research: Could not read the paper's text (core.ac.uk returned 403; the author's PDF was
+      unreadable); not cited from memory."
+  - statement: Bitcointalk user Hashcoin first described collaborative transactions on 2 July 2011.
+    reason: "research: Only Optech supports it and the primary post was not fetched; left for a later run."
+  - statement: Centralized coinjoin coordinators (Wasabi, Whirlpool) could deanonymize users, per a
+      December 2024 bitcoindev thread.
+    reason: "research: Disputed by the projects' developers; would need both sides fetched and
+      attributed, beyond this run."
+  - statement: Bitcoin Core's AutomaticCoinSelection shuffles outputs before grouping to avoid
+      deterministic-ordering privacy leaks.
+    reason: "research: Valid code trace but minor; left out to keep the claim set focused."
+gated:
+  - topic: privacy-tools
+    count: 25
+    reasons:
+      - contested topic
+      - names Malte Möser, Arvind Narayanan
+      - a security subject in its sources' own words
+      - names Gregory Maxwell
+      - names Steven Goldfeder, Harry Kalodner, Dillon Reisman, Arvind Narayanan
+      - names George Kappos
+open: []
+injections: []

@@ -1,0 +1,56 @@
+slug: privacy-tools
+title: Privacy techniques for payments
+lede: utxo-model.input-linking
+group: custody
+contested: false
+safety: false
+related:
+  - utxo-model
+  - lightning
+sections:
+  - id: what-it-is
+    title: Why payments can be linked
+    depth: curious
+    claims:
+      - utxo-model.input-linking
+  - id: addresses
+    title: Addresses and reuse
+    depth: user
+    claims:
+      - utxo-model.address-reuse
+      - utxo-model.new-key-per-transaction
+      - utxo-model.dust-attack
+  - id: coin-control-and-labels
+    title: Coin control and labels
+    depth: holder
+    claims:
+      - utxo-model.coin-control
+      - utxo-model.avoid-partial-spends
+  - id: what-techniques-hide
+    title: What each technique hides and does not
+    depth: holder
+    claims:
+      - utxo-model.coinjoin
+      - utxo-model.payjoin-breaks-heuristic
+      - wallet-standards.silent-payments
+      - wallet-standards.silent-payments-labels
+  - id: heuristics
+    title: The heuristics chain analysis uses
+    depth: builder
+    claims:
+      - utxo-model.common-input-heuristic
+      - utxo-model.change
+  - id: protocols
+    title: CoinJoin, payjoin and silent payments
+    depth: builder
+    claims:
+      - wallet-standards.silent-payments-scanning
+  - id: beyond-the-chain
+    title: Lightning and the network layer
+    depth: builder
+    claims:
+      - lightning.onion-routing
+      - p2p-network.bip324-what
+      - p2p-network.bip324-passive-observers
+      - p2p-network.transaction-origin-what
+      - p2p-network.tor-support
