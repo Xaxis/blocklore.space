@@ -1,0 +1,98 @@
+id: history.max-block-size-consensus-2010
+statement: From commit 172f006, dated 19 September 2010 (svn trunk revision 156), Bitcoin's
+  CheckBlock rejected any block whose serialized size exceeded MAX_BLOCK_SIZE, 1,000,000 bytes. In
+  the parent commit, efae3da, block validation checked that limit only in AcceptBlock and only for
+  blocks above height 79,400.
+kind: trace
+topics:
+  - history
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin main.cpp at commit 172f006 (19 September 2010)
+    url: https://github.com/bitcoin/bitcoin/blob/172f006020965ae8763a0610845c051ed1e3b522/main.cpp
+    locator: CBlock::CheckBlock, size check
+    quote: if (vtx.empty() || vtx.size() > MAX_BLOCK_SIZE || ::GetSerializeSize(*this, SER_NETWORK) >
+      MAX_BLOCK_SIZE)
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin main.h at commit 172f006 (19 September 2010)
+    url: https://github.com/bitcoin/bitcoin/blob/172f006020965ae8763a0610845c051ed1e3b522/main.h
+    locator: Constant definitions
+    quote: static const unsigned int MAX_BLOCK_SIZE = 1000000;
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin main.cpp at commit efae3da, the parent of 172f006
+    url: https://github.com/bitcoin/bitcoin/blob/efae3da41d821b12d1481de8b8e0b2e105d36ae3/main.cpp
+    locator: CBlock::AcceptBlock, height-gated size check
+    quote: if (nHeight > 79400 && ::GetSerializeSize(*this, SER_NETWORK) > MAX_BLOCK_SIZE)
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: commit
+    title: Bitcoin commit 172f006
+    url: https://github.com/bitcoin/bitcoin/commit/172f006020965ae8763a0610845c051ed1e3b522
+    locator: Commit message and metadata (author date 2010-09-19T21:20:34Z, parent efae3da)
+    quote: only accept transactions sent by IP address if -allowreceivebyip is specified
+    accessed: 2026-12-11
+    supports: partial
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 172f006020965ae8763a0610845c051ed1e3b522
+    path: main.cpp
+    text: vtx.size() > MAX_BLOCK_SIZE || ::GetSerializeSize(*this, SER_NETWORK) > MAX_BLOCK_SIZE)
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 172f006020965ae8763a0610845c051ed1e3b522
+    path: main.h
+    text: static const unsigned int MAX_BLOCK_SIZE = 1000000;
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: efae3da41d821b12d1481de8b8e0b2e105d36ae3
+    path: main.cpp
+    text: if (nHeight > 79400 && ::GetSerializeSize(*this, SER_NETWORK) > MAX_BLOCK_SIZE)
+first_seen:
+  time: 2026-12-12T00:04:04Z
+  height: 979733
+last_verified:
+  time: 2026-12-12T00:04:04Z
+  height: 979733
+  run: 2026-12-11-daily-history
+  method: quotes 4/4, code 3/3
+run: 2026-12-11-daily-history
+related:
+  - history.max-block-size-constant-2010
+  - history.bip101-proposal
+  - segwit.block-weight
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: history"
+  at: 2026-12-12T00:00:16Z
+  batch: 2026-12-12-evaluate-d2eda7f7ec
+  checks:
+    - every quote and check confirmed again (quotes 4/4, code 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-11-evaluate-d638811059, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T00:04:04Z
+      height: 979733
+    run: 2026-12-11-daily-history
+    change: created

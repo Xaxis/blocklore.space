@@ -1,6 +1,6 @@
 slug: history
 title: Bitcoin's history
-lede: history.genesis-block
+lede: history.whitepaper-aim
 group: history
 contested: false
 safety: false
@@ -14,6 +14,7 @@ sections:
     title: How it began
     depth: curious
     claims:
+      - history.whitepaper-aim
       - history.genesis-block
       - history.genesis-times-headline
   - id: early-years
@@ -41,12 +42,15 @@ sections:
     claims:
       - proof-of-work.genesis-bits
       - halvings-and-supply.genesis-unspendable
+      - history.overflow-block-replaced
       - consensus-security.bip50-root-cause
+      - history.soft-fork-sequence
       - script.p2sh-activation
       - history.bip34-enforced-date
       - consensus-security.bip34-height-in-coinbase
       - history.bip66-enforced-date
       - consensus-security.bip66-spv-mining-split-2015
+      - history.bip65-enforced-date
       - script.cltv
       - history.csv-enforced-date
       - bip-process.csv-activation
@@ -57,12 +61,16 @@ sections:
     title: The block size dispute, 2015 to 2017
     depth: researcher
     claims:
+      - history.max-block-size-consensus-2010
       - history.bip101-proposal
       - history.argument-bip101-growth
+      - history.maxwell-capacity-roadmap
       - history.argument-maxwell-validation-cost
       - history.bip109-proposal
       - segwit.bip148
       - segwit.bip91
       - segwit.two-step-proposal
+      - history.uahf-fork-block
+      - history.bitcoin-cash-split-block
       - segwit.bip91-outcome
       - segwit.activation-causes-debated

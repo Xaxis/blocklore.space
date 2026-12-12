@@ -1,0 +1,57 @@
+id: history.whitepaper-aim
+statement: The abstract of the Bitcoin white paper, published in 2008, begins by saying that a
+  purely peer-to-peer version of electronic cash would allow online payments to be sent directly
+  from one party to another without going through a financial institution.
+kind: fact
+topics:
+  - history
+depth: curious
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: paper
+    title: "Bitcoin: A Peer-to-Peer Electronic Cash System (white paper)"
+    url: https://bitcoin.org/bitcoin.pdf
+    locator: Abstract, first sentence (page 1)
+    quote: A purely peer-to-peer version of electronic cash would allow online payments to be sent
+      directly from one party to another without going through a financial institution.
+    published: 2008-10-31
+    accessed: 2026-12-11
+    supports: direct
+first_seen:
+  time: 2026-12-12T00:04:04Z
+  height: 979733
+last_verified:
+  time: 2026-12-12T00:04:04Z
+  height: 979733
+  run: 2026-12-11-daily-history
+  method: quotes 1/1
+run: 2026-12-11-daily-history
+related:
+  - history.whitepaper-announced
+  - utxo-model.chain-of-signatures
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: history"
+  at: 2026-12-12T00:00:16Z
+  batch: 2026-12-12-evaluate-d2eda7f7ec
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-11-evaluate-02faf94742, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T00:04:04Z
+      height: 979733
+    run: 2026-12-11-daily-history
+    change: created

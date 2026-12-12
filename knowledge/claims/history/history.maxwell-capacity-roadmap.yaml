@@ -1,0 +1,87 @@
+id: history.maxwell-capacity-roadmap
+statement: On 7 December 2015, in a bitcoin-dev post titled "Capacity increases for the Bitcoin
+  system", Gregory Maxwell proposed working immediately towards a segwit soft fork, described as
+  giving a 2x capacity increase if widely used, and wrote that Bitcoin will be able to move forward
+  with moderate block size increases when their risks are widely acceptable relative to the risks of
+  not deploying them.
+kind: stance
+topics:
+  - history
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - Gregory Maxwell
+attributed_to:
+  - name: Gregory Maxwell
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAAS2fgQyVs1fAEj+vqp8E2=FRnqsgs7VUKqALNBHNxRMDsHdVg@mail.gmail.com/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: Gregory Maxwell, "Capacity increases for the Bitcoin system", bitcoin-dev
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAAS2fgQyVs1fAEj+vqp8E2=FRnqsgs7VUKqALNBHNxRMDsHdVg@mail.gmail.com/
+    locator: TL;DR, message of Mon, 7 Dec 2015 22:02:17 +0000
+    quote: I propose we work immediately towards the segwit 4MB block soft-fork which increases capacity
+      and scalability,
+    published: 2015-12-07
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: Gregory Maxwell, "Capacity increases for the Bitcoin system", bitcoin-dev
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAAS2fgQyVs1fAEj+vqp8E2=FRnqsgs7VUKqALNBHNxRMDsHdVg@mail.gmail.com/
+    locator: Segregated witness section
+    quote: If widely used this proposal gives a 2x capacity increase (more if multisig is widely used)
+    published: 2015-12-07
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: Gregory Maxwell, "Capacity increases for the Bitcoin system", bitcoin-dev
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAAS2fgQyVs1fAEj+vqp8E2=FRnqsgs7VUKqALNBHNxRMDsHdVg@mail.gmail.com/
+    locator: On further increases
+    quote: Bitcoin will be able to move forward with these increases when improvements and understanding
+      render their risks widely acceptable relative to the risks of not deploying them.
+    published: 2015-12-07
+    accessed: 2026-12-11
+    supports: direct
+first_seen:
+  time: 2026-12-12T00:04:04Z
+  height: 979733
+last_verified:
+  time: 2026-12-12T00:04:04Z
+  height: 979733
+  run: 2026-12-11-daily-history
+  method: quotes 3/3
+run: 2026-12-11-daily-history
+related:
+  - history.argument-maxwell-validation-cost
+  - history.core-capacity-statement
+  - history.bip101-proposal
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: history"
+    - contested status
+    - a stance
+    - names Gregory Maxwell
+  at: 2026-12-12T00:00:16Z
+  batch: 2026-12-12-evaluate-d2eda7f7ec
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-11-evaluate-02faf94742, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T00:04:04Z
+      height: 979733
+    run: 2026-12-11-daily-history
+    change: created

@@ -1,0 +1,116 @@
+id: history.soft-fork-sequence
+statement: As of Bitcoin Core master commit f313699, read on 11 December 2026, the mainnet chain
+  parameters hardcode soft fork activation heights that include, in height order, BIP 34 (block
+  227,931), BIP 66 (block 363,725), BIP 65 (block 388,381), CSV (block 419,328) and SegWit (block
+  481,824).
+kind: trace
+topics:
+  - history
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/kernel/chainparams.cpp, CMainParams
+    url: https://github.com/bitcoin/bitcoin/blob/f3136990412781b6d7e95ee34d405712fe6559a8/src/kernel/chainparams.cpp
+    locator: CMainParams, consensus.BIP34Height
+    quote: consensus.BIP34Height = 227931;
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/kernel/chainparams.cpp, CMainParams
+    url: https://github.com/bitcoin/bitcoin/blob/f3136990412781b6d7e95ee34d405712fe6559a8/src/kernel/chainparams.cpp
+    locator: CMainParams, consensus.BIP66Height
+    quote: consensus.BIP66Height = 363725;
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/kernel/chainparams.cpp, CMainParams
+    url: https://github.com/bitcoin/bitcoin/blob/f3136990412781b6d7e95ee34d405712fe6559a8/src/kernel/chainparams.cpp
+    locator: CMainParams, consensus.BIP65Height
+    quote: consensus.BIP65Height = 388381;
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/kernel/chainparams.cpp, CMainParams
+    url: https://github.com/bitcoin/bitcoin/blob/f3136990412781b6d7e95ee34d405712fe6559a8/src/kernel/chainparams.cpp
+    locator: CMainParams, consensus.CSVHeight
+    quote: consensus.CSVHeight = 419328;
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/kernel/chainparams.cpp, CMainParams
+    url: https://github.com/bitcoin/bitcoin/blob/f3136990412781b6d7e95ee34d405712fe6559a8/src/kernel/chainparams.cpp
+    locator: CMainParams, consensus.SegwitHeight
+    quote: consensus.SegwitHeight = 481824;
+    accessed: 2026-12-11
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f3136990412781b6d7e95ee34d405712fe6559a8
+    path: src/kernel/chainparams.cpp
+    text: consensus.BIP34Height = 227931;
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f3136990412781b6d7e95ee34d405712fe6559a8
+    path: src/kernel/chainparams.cpp
+    text: consensus.BIP66Height = 363725;
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f3136990412781b6d7e95ee34d405712fe6559a8
+    path: src/kernel/chainparams.cpp
+    text: consensus.BIP65Height = 388381;
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f3136990412781b6d7e95ee34d405712fe6559a8
+    path: src/kernel/chainparams.cpp
+    text: consensus.CSVHeight = 419328;
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f3136990412781b6d7e95ee34d405712fe6559a8
+    path: src/kernel/chainparams.cpp
+    text: consensus.SegwitHeight = 481824;
+first_seen:
+  time: 2026-12-12T00:04:04Z
+  height: 979733
+last_verified:
+  time: 2026-12-12T00:04:04Z
+  height: 979733
+  run: 2026-12-11-daily-history
+  method: quotes 5/5, code 5/5
+run: 2026-12-11-daily-history
+related:
+  - bip-process.buried-deployments
+  - taproot.bip9-deployment-removed
+  - taproot.activation-height
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: soft fork activation"
+    - "contested topic: history"
+  at: 2026-12-12T00:00:16Z
+  batch: 2026-12-12-evaluate-d2eda7f7ec
+  checks:
+    - every quote and check confirmed again (quotes 5/5, code 5/5)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-11-evaluate-02faf94742, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T00:04:04Z
+      height: 979733
+    run: 2026-12-11-daily-history
+    change: created

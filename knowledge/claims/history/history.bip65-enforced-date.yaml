@@ -1,0 +1,82 @@
+id: history.bip65-enforced-date
+statement: Block 388,381, the height from which Bitcoin Core enforces BIP 65
+  (OP_CHECKLOCKTIMEVERIFY) on mainnet, is a version 4 block with the header timestamp 1450113884,
+  which is 14 December 2015 at 17:24:44 UTC.
+kind: event
+topics:
+  - history
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/kernel/chainparams.cpp, CMainParams
+    url: https://github.com/bitcoin/bitcoin/blob/f3136990412781b6d7e95ee34d405712fe6559a8/src/kernel/chainparams.cpp
+    locator: CMainParams, consensus.BIP65Height and its hash comment
+    quote: consensus.BIP65Height = 388381; //
+      000000000000000004c2b624ed5d7756c508d90fd0da2c7c679febfa6c4735f0
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: chain
+    title: Block 388,381 on mempool.space
+    url: https://mempool.space/block/000000000000000004c2b624ed5d7756c508d90fd0da2c7c679febfa6c4735f0
+    locator: Block 388,381 header
+    accessed: 2026-12-11
+    supports: direct
+checks:
+  - type: chain.block-hash
+    height: 388381
+    expect: 000000000000000004c2b624ed5d7756c508d90fd0da2c7c679febfa6c4735f0
+  - type: chain.header
+    height: 388381
+    field: time
+    expect: 1450113884
+  - type: chain.header
+    height: 388381
+    field: version
+    expect: 4
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f3136990412781b6d7e95ee34d405712fe6559a8
+    path: src/kernel/chainparams.cpp
+    text: consensus.BIP65Height = 388381;
+    live: true
+first_seen:
+  time: 2026-12-12T00:04:04Z
+  height: 979733
+last_verified:
+  time: 2026-12-12T00:04:04Z
+  height: 979733
+  run: 2026-12-11-daily-history
+  method: quotes 2/2, code 1/1, chain 3/3 (esplora pair agreed)
+run: 2026-12-11-daily-history
+related:
+  - script.cltv
+  - history.bip66-enforced-date
+  - history.soft-fork-sequence
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: history"
+  at: 2026-12-12T00:00:16Z
+  batch: 2026-12-12-evaluate-d2eda7f7ec
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1, chain 3/3 (esplora pair agreed))
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-11-evaluate-6f80f28e73, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T00:04:04Z
+      height: 979733
+    run: 2026-12-11-daily-history
+    change: created

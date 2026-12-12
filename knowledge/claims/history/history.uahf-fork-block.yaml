@@ -1,0 +1,72 @@
+id: history.uahf-fork-block
+statement: The UAHF technical specification behind Bitcoin Cash required that, once the median time
+  past of the chain tip reached the activation time, by default 1501590000 (1 August 2017 at 12:20
+  UTC), the next block be a fork block larger than 1,000,000 bytes.
+kind: mechanism
+topics:
+  - history
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: UAHF Technical Specification, bitcoincashorg/bitcoincash.org repository
+    url: https://github.com/bitcoincashorg/bitcoincash.org/blob/fd304d1612a8495631cc1cfc118119c4e19a4175/spec/uahf-technical-spec.md
+    locator: REQ-2, activation time
+    quote: with a default value of 1501590000 (epoch time corresponding to Tue 1 Aug 2017 12:20:00 UTC)
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: UAHF Technical Specification, bitcoincashorg/bitcoincash.org repository
+    url: https://github.com/bitcoincashorg/bitcoincash.org/blob/fd304d1612a8495631cc1cfc118119c4e19a4175/spec/uahf-technical-spec.md
+    locator: Definitions, fork block
+    quote: once the MTP of the chain tip is equal to or greater than this time, the next block must be a
+      valid fork block.
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: UAHF Technical Specification, bitcoincashorg/bitcoincash.org repository
+    url: https://github.com/bitcoincashorg/bitcoincash.org/blob/fd304d1612a8495631cc1cfc118119c4e19a4175/spec/uahf-technical-spec.md
+    locator: REQ-3, fork block size
+    quote: The client shall enforce a block size larger than 1,000,000 bytes for the fork block.
+    accessed: 2026-12-11
+    supports: direct
+first_seen:
+  time: 2026-12-12T00:04:04Z
+  height: 979733
+last_verified:
+  time: 2026-12-12T00:04:04Z
+  height: 979733
+  run: 2026-12-11-daily-history
+  method: quotes 3/3
+run: 2026-12-11-daily-history
+related:
+  - history.bitcoin-cash-split-block
+  - history.max-block-size-consensus-2010
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: history"
+  at: 2026-12-12T00:00:16Z
+  batch: 2026-12-12-evaluate-d2eda7f7ec
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-11-evaluate-02faf94742, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T00:04:04Z
+      height: 979733
+    run: 2026-12-11-daily-history
+    change: created

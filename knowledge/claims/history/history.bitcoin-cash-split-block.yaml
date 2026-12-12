@@ -1,0 +1,87 @@
+id: history.bitcoin-cash-split-block
+statement: Bitcoin ABC's mainnet parameters set uahfHeight, the height of the August 2017 hard fork,
+  to 478,558, and its code applies the fork rules to every block whose parent is at that height or
+  above, so block 478,559 was the first Bitcoin Cash block.
+kind: event
+topics:
+  - history
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin ABC src/kernel/chainparams.cpp, mainnet parameters
+    url: https://github.com/Bitcoin-ABC/bitcoin-abc/blob/c396ee1fc18d67a80306d7d9fa8f2e149b3834a4/src/kernel/chainparams.cpp
+    locator: CMainParams, uahfHeight
+    quote: consensus.uahfHeight = 478558;
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin ABC src/consensus/activation.cpp, IsUAHFenabled
+    url: https://github.com/Bitcoin-ABC/bitcoin-abc/blob/c396ee1fc18d67a80306d7d9fa8f2e149b3834a4/src/consensus/activation.cpp#L11-L22
+    locator: IsUAHFenabled, both overloads
+    quote: return IsUAHFenabled(params, pindexPrev->nHeight);
+    accessed: 2026-12-10
+    supports: direct
+  - tier: T3
+    kind: media
+    title: 'News.Bitcoin.com, "Fork Watch: First Bitcoin Cash Block Mined"'
+    url: https://news.bitcoin.com/fork-watch-first-bitcoin-cash-block-mined
+    locator: Article body; dated 1 August 2017
+    quote: Block 478558 was the last common block found
+    published: 2017-08-01
+    accessed: 2026-12-11
+    supports: partial
+checks:
+  - type: code.contains
+    repo: Bitcoin-ABC/bitcoin-abc
+    ref: c396ee1fc18d67a80306d7d9fa8f2e149b3834a4
+    path: src/kernel/chainparams.cpp
+    text: consensus.uahfHeight = 478558;
+    live: true
+  - type: code.contains
+    repo: Bitcoin-ABC/bitcoin-abc
+    ref: c396ee1fc18d67a80306d7d9fa8f2e149b3834a4
+    path: src/consensus/activation.cpp
+    text: return nHeight >= params.uahfHeight;
+    live: true
+  - type: chain.block-hash
+    height: 478558
+    expect: 0000000000000000011865af4122fe3b144e2cbeea86142e8ff2fb4107352d43
+first_seen:
+  time: 2026-12-12T00:04:04Z
+  height: 979733
+last_verified:
+  time: 2026-12-12T00:04:04Z
+  height: 979733
+  run: 2026-12-11-daily-history
+  method: quotes 3/3, code 2/2, chain 1/1 (esplora pair agreed)
+run: 2026-12-11-daily-history
+related:
+  - history.uahf-fork-block
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: history"
+  at: 2026-12-12T00:00:16Z
+  batch: 2026-12-12-evaluate-d2eda7f7ec
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 2/2, chain 1/1 (esplora pair agreed))
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-11-evaluate-d638811059, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T00:04:04Z
+      height: 979733
+    run: 2026-12-11-daily-history
+    change: created
