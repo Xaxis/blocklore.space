@@ -1,0 +1,75 @@
+id: mining-and-pools.ocean-tides-window
+statement: OCEAN's TIDES payout documentation, dated 29 February 2024, divides each block reward
+  among miners in proportion to their shares in a share log window that it sets at eight times the
+  found block's difficulty, a value it says a pool can change depending on the variance it
+  tolerates.
+kind: fact
+topics:
+  - mining-and-pools
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: OCEAN, TIDES Technical Documentation
+    url: https://ocean.xyz/docs/tides
+    locator: Share log window
+    quote: share_log_window is eight times the block’s difficulty worth of shares.
+    published: 2024-02-29
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: OCEAN, TIDES Technical Documentation
+    url: https://ocean.xyz/docs/tides
+    locator: Reward distribution
+    quote: The reward is then split up proportionally based on their percentage of the shares in the top
+      of the share log window.
+    published: 2024-02-29
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: OCEAN, TIDES Technical Documentation
+    url: https://ocean.xyz/docs/tides
+    locator: Share log window, pool-set value
+    quote: A pool can set this to a different value, depending on the amount of variance tolerated.
+    published: 2024-02-29
+    accessed: 2026-12-11
+    supports: direct
+first_seen:
+  time: 2026-12-12T00:18:26Z
+  height: 979733
+last_verified:
+  time: 2026-12-12T00:18:26Z
+  height: 979733
+  run: 2026-12-11-daily-mining-and-pools
+  method: quotes 3/3
+run: 2026-12-11-daily-mining-and-pools
+related:
+  - mining-and-pools.pplns-definition
+  - mining-and-pools.ocean-tides-coinbase
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: mining-and-pools"
+  at: 2026-12-12T00:13:51Z
+  batch: 2026-12-12-evaluate-22d109af92
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T00:18:26Z
+      height: 979733
+    run: 2026-12-11-daily-mining-and-pools
+    change: created

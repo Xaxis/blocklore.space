@@ -1,0 +1,65 @@
+id: mining-and-pools.ocean-tides-coinbase
+statement: OCEAN's TIDES documentation, dated 29 February 2024, says a pool using TIDES can pay
+  miners directly from each found block's generation (coinbase) transaction, and recommends that
+  TIDES implementations generate block rewards to miners wherever possible instead of the pool
+  holding them first.
+kind: fact
+topics:
+  - mining-and-pools
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: OCEAN, TIDES Technical Documentation
+    url: https://ocean.xyz/docs/tides
+    locator: Payouts from the generation transaction
+    quote: Implementations of TIDES should be implemented with block rewards generated to miners
+      wherever possible.
+    published: 2024-02-29
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: OCEAN, TIDES Technical Documentation
+    url: https://ocean.xyz/docs/tides
+    locator: Payouts from the generation transaction
+    quote: pay miners directly from the block’s generation transaction
+    published: 2024-02-29
+    accessed: 2026-12-11
+    supports: direct
+first_seen:
+  time: 2026-12-12T00:18:26Z
+  height: 979733
+last_verified:
+  time: 2026-12-12T00:18:26Z
+  height: 979733
+  run: 2026-12-11-daily-mining-and-pools
+  method: quotes 2/2
+run: 2026-12-11-daily-mining-and-pools
+related:
+  - mining-and-pools.ocean-tides-window
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: mining-and-pools"
+  at: 2026-12-12T00:13:51Z
+  batch: 2026-12-12-evaluate-22d109af92
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T00:18:26Z
+      height: 979733
+    run: 2026-12-11-daily-mining-and-pools
+    change: created
