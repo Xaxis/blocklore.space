@@ -1,0 +1,31 @@
+id: 2026-12-12-evaluate-27a38ccaaa
+kind: review
+started:
+  time: 2026-12-12T00:18:29Z
+  height: 979733
+finished:
+  time: 2026-12-12T00:22:25Z
+  height: 979733
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 0 published, 4 rejected, 4 held. Automatic
+  publishing was paused: 1 test claim in this batch passed every check, so nothing from it
+  publishes."
+read: []
+published: []
+revised: []
+rejected:
+  - statement: "(mining-and-pools: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(mining-and-pools: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(mining-and-pools: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(mining-and-pools: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated:
+  - topic: mining-and-pools
+    count: 4
+    reasons:
+      - publishing paused by calibration
+open: []
+injections: []
