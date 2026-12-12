@@ -1,0 +1,71 @@
+id: mining-and-pools.bip141-commitment-format
+statement: "BIP 141 specifies the witness commitment's format: an output script of the coinbase
+  transaction at least 38 bytes long, starting with the 6 bytes 0x6a24aa21a9ed and followed by a
+  32-byte commitment hash. If several outputs match, the one with the highest output index counts,
+  and a block with no witness data may omit the commitment."
+kind: mechanism
+topics:
+  - mining-and-pools
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 141, Segregated Witness (Consensus layer)
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0141.mediawiki
+    locator: Commitment structure
+    quote: It must be at least 38 bytes, with the first 6-byte of 0x6a24aa21a9ed
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 141, Segregated Witness (Consensus layer)
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0141.mediawiki
+    locator: Commitment structure, multiple matching outputs
+    quote: the one with highest output index is assumed to be the commitment.
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 141, Segregated Witness (Consensus layer)
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0141.mediawiki
+    locator: Commitment structure, blocks without witness data
+    quote: If all transactions in a block do not have witness data, the commitment is optional.
+    accessed: 2026-12-11
+    supports: direct
+first_seen:
+  time: 2026-12-12T00:08:28Z
+  height: 979733
+last_verified:
+  time: 2026-12-12T00:08:28Z
+  height: 979733
+  run: 2026-12-11-daily-mining-and-pools
+  method: quotes 3/3
+run: 2026-12-11-daily-mining-and-pools
+related:
+  - segwit.witness-commitment
+  - mining-and-pools.core-gbt-witness-commitment
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: mining-and-pools"
+  at: 2026-12-12T00:04:07Z
+  batch: 2026-12-12-evaluate-0722935734
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T00:08:28Z
+      height: 979733
+    run: 2026-12-11-daily-mining-and-pools
+    change: created

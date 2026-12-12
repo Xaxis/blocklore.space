@@ -1,0 +1,31 @@
+id: 2026-12-12-evaluate-0722935734
+kind: review
+started:
+  time: 2026-12-12T00:04:07Z
+  height: 979733
+finished:
+  time: 2026-12-12T00:08:28Z
+  height: 979733
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 2 published, 6 rejected, 0 held."
+read: []
+published:
+  - history.whitepaper-announced
+  - mining-and-pools.bip141-commitment-format
+revised: []
+rejected:
+  - statement: "(mining-and-pools: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(mining-and-pools: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(mining-and-pools: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(mining-and-pools: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(mining-and-pools: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(mining-and-pools: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []
