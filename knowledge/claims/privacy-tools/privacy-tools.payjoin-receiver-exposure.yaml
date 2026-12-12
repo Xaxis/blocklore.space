@@ -1,0 +1,55 @@
+id: privacy-tools.payjoin-receiver-exposure
+statement: "Payjoin shows the sender some of the receiver's coins: BIP 78 says a receiver exposes
+  one or more of its own inputs in each payjoin proposal, and that an attacker could create many
+  original transactions to learn the receiver's UTXOs, which the BIP mitigates but cannot prevent
+  entirely and says affects automated payment systems, not end-user wallets."
+kind: fact
+topics:
+  - privacy-tools
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 78, payjoin
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0078.mediawiki
+    locator: "Attack vectors, On the receiver side: UTXO probing attack"
+    quote: An attacker could create multiple original transactions in order to learn the UTXOs of the
+      receiver,
+    accessed: 2026-12-12
+    supports: direct
+first_seen:
+  time: 2026-12-12T02:15:38Z
+  height: 979741
+last_verified:
+  time: 2026-12-12T02:15:38Z
+  height: 979741
+  run: 2026-12-12-daily-privacy-tools
+  method: quotes 1/1
+run: 2026-12-12-daily-privacy-tools
+related:
+  - utxo-model.payjoin-breaks-heuristic
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: privacy-tools"
+  at: 2026-12-12T02:12:23Z
+  batch: 2026-12-12-evaluate-27bd8139b4
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T02:15:38Z
+      height: 979741
+    run: 2026-12-12-daily-privacy-tools
+    change: created

@@ -1,0 +1,65 @@
+id: privacy-tools.multi-input-heuristic-paper
+statement: "Address clustering groups Bitcoin addresses believed to share an owner. Malte Möser and
+  Arvind Narayanan's 2021 paper calls the multi-input heuristic the most common one used for it: it
+  groups addresses that are used together in the inputs of a transaction."
+kind: definition
+topics:
+  - privacy-tools
+depth: builder
+status: established
+confidence: medium
+people:
+  - Malte Möser
+  - Arvind Narayanan
+attributed_to:
+  - name: Malte Möser
+    url: https://ar5iv.labs.arxiv.org/html/2107.05749
+  - name: Arvind Narayanan
+    url: https://ar5iv.labs.arxiv.org/html/2107.05749
+sources:
+  - tier: T2
+    kind: paper
+    title: Möser and Narayanan, Resurrecting Address Clustering in Bitcoin (full text)
+    url: https://ar5iv.labs.arxiv.org/html/2107.05749
+    locator: Background, address clustering
+    quote: The most common heuristic, multi-input, groups addresses that are jointly used in inputs of a
+      transaction
+    published: 2021-07-12
+    accessed: 2026-12-12
+    supports: direct
+first_seen:
+  time: 2026-12-12T02:15:38Z
+  height: 979741
+last_verified:
+  time: 2026-12-12T02:15:38Z
+  height: 979741
+  run: 2026-12-12-daily-privacy-tools
+  method: quotes 1/1
+run: 2026-12-12-daily-privacy-tools
+related:
+  - utxo-model.common-input-heuristic
+  - utxo-model.input-linking
+  - privacy-tools.change-heuristics
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: privacy-tools"
+    - names Malte Möser, Arvind Narayanan
+  at: 2026-12-12T02:12:23Z
+  batch: 2026-12-12-evaluate-27bd8139b4
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T02:15:38Z
+      height: 979741
+    run: 2026-12-12-daily-privacy-tools
+    change: created

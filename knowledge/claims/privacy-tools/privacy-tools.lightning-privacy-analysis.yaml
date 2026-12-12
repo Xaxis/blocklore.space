@@ -1,0 +1,60 @@
+id: privacy-tools.lightning-privacy-analysis
+statement: A paper by George Kappos and co-authors, first posted on 27 March 2020, presented attacks
+  that use publicly available information about the Lightning Network to learn what it is designed
+  to keep secret, such as how many coins a node has available or the sender and recipient of a
+  routed payment.
+kind: fact
+topics:
+  - privacy-tools
+depth: researcher
+status: established
+confidence: medium
+people:
+  - George Kappos
+attributed_to:
+  - name: George Kappos
+    url: https://arxiv.org/abs/2003.12470
+sources:
+  - tier: T2
+    kind: paper
+    title: Kappos et al., An Empirical Analysis of Privacy in the Lightning Network
+    url: https://arxiv.org/abs/2003.12470
+    locator: Abstract
+    quote: by presenting several attacks that exploit publicly available information about the network
+    published: 2020-03-27
+    accessed: 2026-12-12
+    supports: direct
+first_seen:
+  time: 2026-12-12T02:15:38Z
+  height: 979741
+last_verified:
+  time: 2026-12-12T02:15:38Z
+  height: 979741
+  run: 2026-12-12-daily-privacy-tools
+  method: quotes 1/1
+run: 2026-12-12-daily-privacy-tools
+related:
+  - lightning.onion-routing
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: privacy-tools"
+    - names George Kappos
+  at: 2026-12-12T02:12:23Z
+  batch: 2026-12-12-evaluate-27bd8139b4
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T02:15:38Z
+      height: 979741
+    run: 2026-12-12-daily-privacy-tools
+    change: created

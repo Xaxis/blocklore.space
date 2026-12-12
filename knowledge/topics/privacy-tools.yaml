@@ -13,6 +13,7 @@ sections:
     depth: curious
     claims:
       - privacy-tools.addresses-not-anonymous
+      - privacy-tools.identity-spreads
       - utxo-model.input-linking
   - id: addresses
     title: Addresses and reuse
@@ -37,6 +38,7 @@ sections:
       - utxo-model.coinjoin
       - privacy-tools.coinjoin-coordinator-learns
       - utxo-model.payjoin-breaks-heuristic
+      - privacy-tools.payjoin-receiver-exposure
       - wallet-standards.silent-payments
       - wallet-standards.silent-payments-labels
   - id: heuristics
@@ -44,6 +46,7 @@ sections:
     depth: builder
     claims:
       - utxo-model.common-input-heuristic
+      - privacy-tools.multi-input-heuristic-paper
       - utxo-model.change
   - id: protocols
     title: CoinJoin, payjoin and silent payments
@@ -51,6 +54,7 @@ sections:
     claims:
       - privacy-tools.coinjoin-maxwell-2013
       - privacy-tools.coinjoin-signatures
+      - privacy-tools.sp-no-notifications
       - wallet-standards.silent-payments-scanning
   - id: beyond-the-chain
     title: Lightning and the network layer
@@ -66,3 +70,5 @@ sections:
     depth: researcher
     claims:
       - privacy-tools.cookie-meets-blockchain
+      - privacy-tools.lightning-privacy-analysis
+      - privacy-tools.sp-collaborative-inputs
