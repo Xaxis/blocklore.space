@@ -1,0 +1,89 @@
+id: history.max-block-size-constant-2010
+statement: Commit a30b56e, dated 15 July 2010 (svn trunk revision 103), added a 1,000,000-byte
+  MAX_BLOCK_SIZE constant to Bitcoin's main.h. At that commit only the built-in miner used it, to
+  cap the blocks it built, while CheckBlock still compared a block's size with the general MAX_SIZE
+  limit.
+kind: trace
+topics:
+  - history
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin main.h at commit a30b56e (15 July 2010)
+    url: https://github.com/bitcoin/bitcoin/blob/a30b56ebe76ffff9f9cc8a6667186179413c6349/main.h
+    locator: Constant definitions near the top of the file
+    quote: static const unsigned int MAX_BLOCK_SIZE = 1000000;
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin main.cpp at commit a30b56e (15 July 2010)
+    url: https://github.com/bitcoin/bitcoin/blob/a30b56ebe76ffff9f9cc8a6667186179413c6349/main.cpp
+    locator: BitcoinMiner, the only use of MAX_BLOCK_SIZE
+    quote: if (nBlockSize + nTxSize >= MAX_BLOCK_SIZE - 10000)
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin main.cpp at commit a30b56e (15 July 2010)
+    url: https://github.com/bitcoin/bitcoin/blob/a30b56ebe76ffff9f9cc8a6667186179413c6349/main.cpp
+    locator: CBlock::CheckBlock, size check
+    quote: if (vtx.empty() || vtx.size() > MAX_SIZE || ::GetSerializeSize(*this, SER_DISK) > MAX_SIZE)
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: commit
+    title: Bitcoin commit a30b56e, "fix openssl linkage problems"
+    url: https://github.com/bitcoin/bitcoin/commit/a30b56ebe76ffff9f9cc8a6667186179413c6349
+    locator: Commit message and metadata (author date 2010-07-15T00:18:45Z)
+    quote: fix openssl linkage problems
+    accessed: 2026-12-11
+    supports: partial
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: a30b56ebe76ffff9f9cc8a6667186179413c6349
+    path: main.h
+    text: static const unsigned int MAX_BLOCK_SIZE = 1000000;
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: a30b56ebe76ffff9f9cc8a6667186179413c6349
+    path: main.cpp
+    text: if (nBlockSize + nTxSize >= MAX_BLOCK_SIZE - 10000)
+first_seen:
+  time: 2026-12-12T02:22:19Z
+  height: 979741
+last_verified:
+  time: 2026-12-12T02:22:19Z
+  height: 979741
+  run: 2026-12-11-daily-history
+  method: quotes 4/4, code 2/2
+run: 2026-12-11-daily-history
+related:
+  - history.max-block-size-consensus-2010
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: history"
+  at: 2026-12-12T02:19:04Z
+  batch: 2026-12-12-evaluate-46ba20154d
+  checks:
+    - every quote and check confirmed again (quotes 4/4, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T02:22:19Z
+      height: 979741
+    run: 2026-12-11-daily-history
+    change: created

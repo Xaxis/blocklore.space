@@ -1,0 +1,74 @@
+id: history.v01-release
+statement: On 8 January 2009, Satoshi Nakamoto announced the first release of the Bitcoin software,
+  version 0.1, on the Cryptography mailing list, with a download link on SourceForge, five days
+  after the genesis block's timestamp.
+kind: event
+topics:
+  - history
+depth: curious
+status: established
+confidence: medium
+people:
+  - Satoshi Nakamoto
+attributed_to:
+  - name: Satoshi Nakamoto
+    url: https://www.metzdowd.com/pipermail/cryptography/2009-January/014994.html
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: Satoshi Nakamoto, "Bitcoin v0.1 released", Cryptography mailing list
+    url: https://www.metzdowd.com/pipermail/cryptography/2009-January/014994.html
+    locator: Message body, first sentence; dated Thu Jan 8 14:27:40 EST 2009
+    quote: Announcing the first release of Bitcoin, a new
+    published: 2009-01-08
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: Satoshi Nakamoto, "Bitcoin v0.1 released", Cryptography mailing list
+    url: https://www.metzdowd.com/pipermail/cryptography/2009-January/014994.html
+    locator: Message body, download line
+    quote: "Download link: http://downloads.sourceforge.net/bitcoin/bitcoin-0.1.0.rar"
+    published: 2009-01-08
+    accessed: 2026-12-11
+    supports: direct
+checks:
+  - type: chain.header
+    height: 0
+    field: time
+    expect: 1231006505
+first_seen:
+  time: 2026-12-12T02:22:19Z
+  height: 979741
+last_verified:
+  time: 2026-12-12T02:22:19Z
+  height: 979741
+  run: 2026-12-11-daily-history
+  method: quotes 2/2, chain 1/1 (esplora pair agreed)
+run: 2026-12-11-daily-history
+related:
+  - history.genesis-block
+  - history.block-170-transactions
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: history"
+    - names Satoshi Nakamoto
+  at: 2026-12-12T02:19:04Z
+  batch: 2026-12-12-evaluate-46ba20154d
+  checks:
+    - every quote and check confirmed again (quotes 2/2, chain 1/1 (esplora pair agreed))
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T02:22:19Z
+      height: 979741
+    run: 2026-12-11-daily-history
+    change: created

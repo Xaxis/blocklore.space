@@ -22,6 +22,7 @@ sections:
       - utxo-model.address-reuse
       - utxo-model.new-key-per-transaction
       - utxo-model.dust-attack
+      - privacy-tools.ip-logging
   - id: coin-control-and-labels
     title: Coin control and labels
     depth: holder
@@ -53,6 +54,8 @@ sections:
     title: Change handling in Bitcoin Core
     depth: builder
     claims:
+      - privacy-tools.core-new-change-key
+      - privacy-tools.core-random-change-position
       - privacy-tools.core-change-type-match
   - id: protocols
     title: CoinJoin, payjoin and silent payments
