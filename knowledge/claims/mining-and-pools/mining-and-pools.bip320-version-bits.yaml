@@ -1,0 +1,71 @@
+id: mining-and-pools.bip320-version-bits
+statement: BIP 320 (status Draft as of 11 December 2026) reserves 16 bits of the block header's
+  nVersion field, bits 13 to 28 inclusive (mask 0x1fffe000), for general purpose use, for example
+  extra nonce space for mining hardware, and removes their meaning for version bits soft fork
+  signalling.
+kind: mechanism
+topics:
+  - mining-and-pools
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 320, nVersion bits for general purpose use
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0320.mediawiki
+    locator: Specification
+    quote: Sixteen bits from the block header nVersion field, starting from 13 and ending at 28
+      inclusive (0x1fffe000)
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 320, nVersion bits for general purpose use
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0320.mediawiki
+    locator: Abstract
+    quote: removes their meaning for the purpose of version bits soft-fork signalling
+    accessed: 2026-12-11
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 320
+    field: Status
+    expect: Draft
+first_seen:
+  time: 2026-12-12T01:53:53Z
+  height: 979740
+last_verified:
+  time: 2026-12-12T01:53:53Z
+  height: 979740
+  run: 2026-12-11-daily-mining-and-pools
+  method: quotes 2/2, code 1/1
+run: 2026-12-11-daily-mining-and-pools
+related:
+  - mining-and-pools.bip320-nonce-motivation
+  - mining-and-pools.bip310-version-rolling
+  - mining-and-pools.bip323-24-bits
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: mining-and-pools"
+  at: 2026-12-12T01:50:13Z
+  batch: 2026-12-12-evaluate-fbac3312aa
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-12-evaluate-0722935734, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T01:53:53Z
+      height: 979740
+    run: 2026-12-11-daily-mining-and-pools
+    change: created

@@ -33,11 +33,20 @@ sections:
     depth: builder
     claims:
       - proof-of-work.getblocktemplate-audit
+      - mining-and-pools.bip23-block-proposal
+      - mining-and-pools.bip23-coinbase-append
       - segwit.witness-commitment
       - mining-and-pools.bip141-commitment-format
       - halvings-and-supply.miner-template-subsidy
       - fees-and-mempool.blockmintxfee-core30
       - proof-of-work.core-ipc-mining-interface
+  - id: rolling
+    title: Extra nonce and version rolling
+    depth: builder
+    claims:
+      - mining-and-pools.bip320-nonce-motivation
+      - mining-and-pools.bip320-version-bits
+      - mining-and-pools.bip310-version-rolling
   - id: research
     title: Measurements and research
     depth: researcher

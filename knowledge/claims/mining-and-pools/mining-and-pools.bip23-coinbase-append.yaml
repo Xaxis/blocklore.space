@@ -1,0 +1,73 @@
+id: mining-and-pools.bip23-coinbase-append
+statement: BIP 23 defines a "coinbase/append" value that a server can list in a block template's
+  "mutable" key to let the miner append to the provided coinbase scriptSig, and says clients should
+  assume a proposed block stays valid if they change only the part of the coinbase scriptSig they
+  provided and the header time.
+kind: mechanism
+topics:
+  - mining-and-pools
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 23, getblocktemplate - Pooled Mining
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0023.mediawiki
+    locator: Mutations, coinbase/append
+    quote: append the provided coinbase scriptSig
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 23, getblocktemplate - Pooled Mining
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0023.mediawiki
+    locator: Mutations, the mutable key
+    quote: it is a list of these to signify modifications the miner is allowed to make
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 23, getblocktemplate - Pooled Mining
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0023.mediawiki
+    locator: Block Proposal
+    quote: are to the portion of the coinbase scriptSig they themselves provided (if any) and the time
+      header.
+    accessed: 2026-12-11
+    supports: direct
+first_seen:
+  time: 2026-12-12T01:53:53Z
+  height: 979740
+last_verified:
+  time: 2026-12-12T01:53:53Z
+  height: 979740
+  run: 2026-12-11-daily-mining-and-pools
+  method: quotes 3/3
+run: 2026-12-11-daily-mining-and-pools
+related:
+  - mining-and-pools.bip23-block-proposal
+  - mining-and-pools.coinbase-tags
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: mining-and-pools"
+  at: 2026-12-12T01:50:13Z
+  batch: 2026-12-12-evaluate-fbac3312aa
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-12-evaluate-0722935734, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T01:53:53Z
+      height: 979740
+    run: 2026-12-11-daily-mining-and-pools
+    change: created

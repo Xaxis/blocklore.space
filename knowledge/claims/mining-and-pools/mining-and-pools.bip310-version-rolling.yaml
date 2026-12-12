@@ -1,0 +1,70 @@
+id: mining-and-pools.bip310-version-rolling
+statement: "BIP 310 (Stratum protocol extensions, status Draft as of 11 December 2026) defines a
+  version-rolling extension that a miner negotiates with its pool through the mining.configure
+  message: the miner sends a mask of the block version bits its hardware can change and the minimum
+  number of bits it needs for efficient version rolling."
+kind: mechanism
+topics:
+  - mining-and-pools
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 310, Stratum protocol extensions
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0310.mediawiki
+    locator: Extension version-rolling
+    quote: A miner sends the server a mask describing bits which the miner is capable of changing.
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 310, Stratum protocol extensions
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0310.mediawiki
+    locator: Extension version-rolling, min-bit-count
+    quote: The miner also provides a minimum number of bits that it needs for efficient version rolling
+      in hardware.
+    accessed: 2026-12-11
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 310
+    field: Status
+    expect: Draft
+first_seen:
+  time: 2026-12-12T01:53:53Z
+  height: 979740
+last_verified:
+  time: 2026-12-12T01:53:53Z
+  height: 979740
+  run: 2026-12-11-daily-mining-and-pools
+  method: quotes 2/2, code 1/1
+run: 2026-12-11-daily-mining-and-pools
+related:
+  - mining-and-pools.bip320-version-bits
+  - mining-and-pools.block-955318-version
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: mining-and-pools"
+  at: 2026-12-12T01:50:13Z
+  batch: 2026-12-12-evaluate-fbac3312aa
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-12-evaluate-0722935734, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T01:53:53Z
+      height: 979740
+    run: 2026-12-11-daily-mining-and-pools
+    change: created

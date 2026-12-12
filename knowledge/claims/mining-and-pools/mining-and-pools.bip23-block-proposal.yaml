@@ -1,0 +1,70 @@
+id: mining-and-pools.bip23-block-proposal
+statement: BIP 23 (getblocktemplate pooled mining extensions, status Deployed as of 11 December
+  2026) lets a miner, when the server supports it, propose a block it assembled to the server for
+  validation before the job expires; the server checks it against its usual acceptance rules and may
+  answer with a rejection reason or with the changes it needs.
+kind: mechanism
+topics:
+  - mining-and-pools
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 23, getblocktemplate - Pooled Mining
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0023.mediawiki
+    locator: Block Proposal
+    quote: If supported, a miner MAY propose a block to the server for general validation at any point
+      before the job expires.
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 23, getblocktemplate - Pooled Mining
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0023.mediawiki
+    locator: Block Proposal, server response
+    quote: The block data MUST be validated and checked against the server's usual acceptance rules
+    accessed: 2026-12-11
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 23
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-12-12T01:53:53Z
+  height: 979740
+last_verified:
+  time: 2026-12-12T01:53:53Z
+  height: 979740
+  run: 2026-12-11-daily-mining-and-pools
+  method: quotes 2/2, code 1/1
+run: 2026-12-11-daily-mining-and-pools
+related:
+  - proof-of-work.getblocktemplate-audit
+  - mining-and-pools.bip23-coinbase-append
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: mining-and-pools"
+  at: 2026-12-12T01:50:13Z
+  batch: 2026-12-12-evaluate-fbac3312aa
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-12-evaluate-0722935734, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T01:53:53Z
+      height: 979740
+    run: 2026-12-11-daily-mining-and-pools
+    change: created

@@ -1,0 +1,28 @@
+id: 2026-12-12-evaluate-fbac3312aa
+kind: review
+started:
+  time: 2026-12-12T01:50:13Z
+  height: 979739
+finished:
+  time: 2026-12-12T01:53:53Z
+  height: 979740
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 5 published, 3 rejected, 0 held."
+read: []
+published:
+  - mining-and-pools.bip320-nonce-motivation
+  - mining-and-pools.bip320-version-bits
+  - mining-and-pools.bip310-version-rolling
+  - mining-and-pools.bip23-block-proposal
+  - mining-and-pools.bip23-coinbase-append
+revised: []
+rejected:
+  - statement: "(mining-and-pools: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise
+  - statement: "(mining-and-pools: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(mining-and-pools: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise
+gated: []
+open: []
+injections: []

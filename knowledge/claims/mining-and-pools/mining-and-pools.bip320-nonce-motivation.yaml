@@ -1,0 +1,64 @@
+id: mining-and-pools.bip320-nonce-motivation
+statement: "BIP 320 lists example uses for its reserved nVersion bits: mining hardware, at the time
+  of writing, could exhaust the block header's 32-bit nonce field in less than 200 milliseconds,
+  rolling more bits would greatly reduce how often new jobs must be sent to each chip, and rolling
+  too many timestamp (nTime) bits may distort timestamps over a longer period."
+kind: fact
+topics:
+  - mining-and-pools
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 320, nVersion bits for general purpose use
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0320.mediawiki
+    locator: Motivation, Example Uses
+    quote: Bitcoin mining hardware currently can exhaust the 32 bit nonce field in less than 200ms
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 320, nVersion bits for general purpose use
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0320.mediawiki
+    locator: Motivation, Example Uses, nTime rolling
+    quote: Rolling too many bits from nTime is not ideal because it may distort the timestamps over a
+      longer period.
+    accessed: 2026-12-11
+    supports: direct
+first_seen:
+  time: 2026-12-12T01:53:53Z
+  height: 979740
+last_verified:
+  time: 2026-12-12T01:53:53Z
+  height: 979740
+  run: 2026-12-11-daily-mining-and-pools
+  method: quotes 2/2
+run: 2026-12-11-daily-mining-and-pools
+related:
+  - mining-and-pools.bip320-version-bits
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: mining-and-pools"
+  at: 2026-12-12T01:50:13Z
+  batch: 2026-12-12-evaluate-fbac3312aa
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-12-evaluate-0722935734, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T01:53:53Z
+      height: 979740
+    run: 2026-12-11-daily-mining-and-pools
+    change: created
