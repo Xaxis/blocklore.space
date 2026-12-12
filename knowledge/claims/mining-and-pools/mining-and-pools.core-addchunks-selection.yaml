@@ -1,0 +1,74 @@
+id: mining-and-pools.core-addchunks-selection
+statement: As of commit f313699 (10 December 2026), Bitcoin Core fills a block template in
+  BlockAssembler::addChunks (src/node/miner.cpp) by taking chunks of related mempool transactions
+  from the mempool's block builder one at a time, adding a chunk whole when it fits the block's
+  weight and signature operation limits and all its transactions are final, and otherwise skipping
+  it to try the next best chunk.
+kind: trace
+topics:
+  - mining-and-pools
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/node/miner.cpp, BlockAssembler::addChunks
+    url: https://github.com/bitcoin/bitcoin/blob/f3136990412781b6d7e95ee34d405712fe6559a8/src/node/miner.cpp
+    locator: BlockAssembler::addChunks
+    quote: // This chunk won't fit, so we skip it and will try the next best one.
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/node/miner.cpp, BlockAssembler::addChunks
+    url: https://github.com/bitcoin/bitcoin/blob/f3136990412781b6d7e95ee34d405712fe6559a8/src/node/miner.cpp
+    locator: BlockAssembler::addChunks, fit check
+    quote: if (!TestChunkBlockLimits(chunk_weight, chunk_sig_ops) ||
+      !TestChunkTransactions(selected_transactions)) {
+    accessed: 2026-12-11
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f3136990412781b6d7e95ee34d405712fe6559a8
+    path: src/node/miner.cpp
+    text: chunk_feerate = m_mempool->GetBlockBuilderChunk(selected_transactions);
+    live: true
+first_seen:
+  time: 2026-12-12T01:57:12Z
+  height: 979740
+last_verified:
+  time: 2026-12-12T01:57:12Z
+  height: 979740
+  run: 2026-12-11-daily-mining-and-pools
+  method: quotes 2/2, code 1/1
+run: 2026-12-11-daily-mining-and-pools
+related:
+  - fees-and-mempool.stuck-transaction
+  - fees-and-mempool.cluster-mempool
+  - mining-and-pools.core-addchunks-stop
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: mining-and-pools"
+  at: 2026-12-12T01:53:58Z
+  batch: 2026-12-12-evaluate-c63d2b88a8
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-12-evaluate-e8c8c2499c, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T01:57:12Z
+      height: 979740
+    run: 2026-12-11-daily-mining-and-pools
+    change: created

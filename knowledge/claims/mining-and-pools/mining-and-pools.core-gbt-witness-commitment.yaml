@@ -1,0 +1,73 @@
+id: mining-and-pools.core-gbt-witness-commitment
+statement: As of Bitcoin Core commit f313699 (10 December 2026), its getblocktemplate RPC returns
+  coinbasevalue, the most the coinbase transaction may claim from the block subsidy and fees in
+  satoshis, and, when the template needs one, default_witness_commitment, a witness commitment
+  output script that the RPC help describes as valid for the unmodified block template.
+kind: trace
+topics:
+  - mining-and-pools
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/rpc/mining.cpp, getblocktemplate
+    url: https://github.com/bitcoin/bitcoin/blob/f3136990412781b6d7e95ee34d405712fe6559a8/src/rpc/mining.cpp
+    locator: getblocktemplate, RPC help for default_witness_commitment
+    quote: a valid witness commitment for the unmodified block template
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/rpc/mining.cpp, getblocktemplate
+    url: https://github.com/bitcoin/bitcoin/blob/f3136990412781b6d7e95ee34d405712fe6559a8/src/rpc/mining.cpp
+    locator: getblocktemplate, RPC help for coinbasevalue
+    quote: maximum allowable input to coinbase transaction, including the generation award and
+      transaction fees (in satoshis)
+    accessed: 2026-12-11
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f3136990412781b6d7e95ee34d405712fe6559a8
+    path: src/rpc/mining.cpp
+    text: result.pushKV("default_witness_commitment"
+    live: true
+first_seen:
+  time: 2026-12-12T01:57:12Z
+  height: 979740
+last_verified:
+  time: 2026-12-12T01:57:12Z
+  height: 979740
+  run: 2026-12-11-daily-mining-and-pools
+  method: quotes 2/2, code 1/1
+run: 2026-12-11-daily-mining-and-pools
+related:
+  - segwit.witness-commitment
+  - mining-and-pools.bip141-commitment-format
+  - segwit.bip145-gbt
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: mining-and-pools"
+  at: 2026-12-12T01:53:58Z
+  batch: 2026-12-12-evaluate-c63d2b88a8
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-12-evaluate-e8c8c2499c, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T01:57:12Z
+      height: 979740
+    run: 2026-12-11-daily-mining-and-pools
+    change: created

@@ -27,6 +27,7 @@ sections:
     depth: holder
     claims:
       - proof-of-work.stratum-v2-transaction-selection
+      - mining-and-pools.f2pool-filtering-2023
       - proof-of-work.selfish-mining-no-practical-fix
   - id: templates
     title: Building a block template
@@ -35,10 +36,16 @@ sections:
       - proof-of-work.getblocktemplate-audit
       - mining-and-pools.bip23-block-proposal
       - mining-and-pools.bip23-coinbase-append
+      - mining-and-pools.core-gbt-witness-commitment
       - segwit.witness-commitment
       - mining-and-pools.bip141-commitment-format
+      - mining-and-pools.core-coinbase-locktime
       - halvings-and-supply.miner-template-subsidy
+      - mining-and-pools.core-addchunks-selection
+      - mining-and-pools.core-addchunks-stop
+      - mining-and-pools.core-reserved-weight
       - fees-and-mempool.blockmintxfee-core30
+      - mining-and-pools.coinbase-tags
       - proof-of-work.core-ipc-mining-interface
   - id: rolling
     title: Extra nonce and version rolling
@@ -51,5 +58,6 @@ sections:
     title: Measurements and research
     depth: researcher
     claims:
+      - mining-and-pools.f2pool-filtering-2025
       - mining-and-pools.block-955318-version
       - proof-of-work.selfish-mining-eyal-sirer

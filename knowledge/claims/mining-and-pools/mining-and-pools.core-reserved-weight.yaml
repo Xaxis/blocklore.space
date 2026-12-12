@@ -1,0 +1,94 @@
+id: mining-and-pools.core-reserved-weight
+statement: As of commit f313699 (10 December 2026), Bitcoin Core's mining code by default builds
+  templates up to the consensus maximum block weight while reserving 8,000 weight units
+  (-blockreservedweight) for the block header and coinbase transaction, and refuses at startup a
+  reservation below 2,000 weight units.
+kind: fact
+topics:
+  - mining-and-pools
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/policy/policy.h
+    url: https://github.com/bitcoin/bitcoin/blob/f3136990412781b6d7e95ee34d405712fe6559a8/src/policy/policy.h
+    locator: DEFAULT_BLOCK_RESERVED_WEIGHT
+    quote: inline constexpr unsigned int DEFAULT_BLOCK_RESERVED_WEIGHT{8000};
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/policy/policy.h
+    url: https://github.com/bitcoin/bitcoin/blob/f3136990412781b6d7e95ee34d405712fe6559a8/src/policy/policy.h
+    locator: MINIMUM_BLOCK_RESERVED_WEIGHT
+    quote: This accounts for the block header, var_int encoding of the transaction count and a minimally
+      viable
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/policy/policy.h
+    url: https://github.com/bitcoin/bitcoin/blob/f3136990412781b6d7e95ee34d405712fe6559a8/src/policy/policy.h
+    locator: MINIMUM_BLOCK_RESERVED_WEIGHT, startup check
+    quote: Setting a lower value is prevented at startup.
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/policy/policy.h
+    url: https://github.com/bitcoin/bitcoin/blob/f3136990412781b6d7e95ee34d405712fe6559a8/src/policy/policy.h
+    locator: DEFAULT_BLOCK_MAX_WEIGHT
+    quote: inline constexpr unsigned int DEFAULT_BLOCK_MAX_WEIGHT{MAX_BLOCK_WEIGHT};
+    accessed: 2026-12-11
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f3136990412781b6d7e95ee34d405712fe6559a8
+    path: src/policy/policy.h
+    text: inline constexpr unsigned int DEFAULT_BLOCK_RESERVED_WEIGHT{8000};
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f3136990412781b6d7e95ee34d405712fe6559a8
+    path: src/policy/policy.h
+    text: inline constexpr unsigned int MINIMUM_BLOCK_RESERVED_WEIGHT{2000};
+    live: true
+first_seen:
+  time: 2026-12-12T01:57:12Z
+  height: 979740
+last_verified:
+  time: 2026-12-12T01:57:12Z
+  height: 979740
+  run: 2026-12-11-daily-mining-and-pools
+  method: quotes 4/4, code 2/2
+run: 2026-12-11-daily-mining-and-pools
+related:
+  - mining-and-pools.core-addchunks-selection
+  - fees-and-mempool.limited-block-space
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: mining-and-pools"
+  at: 2026-12-12T01:53:58Z
+  batch: 2026-12-12-evaluate-c63d2b88a8
+  checks:
+    - every quote and check confirmed again (quotes 4/4, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-12-evaluate-22d109af92, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T01:57:12Z
+      height: 979740
+    run: 2026-12-11-daily-mining-and-pools
+    change: created

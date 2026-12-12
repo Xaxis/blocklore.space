@@ -1,0 +1,77 @@
+id: mining-and-pools.core-addchunks-stop
+statement: As of commit f313699 (10 December 2026), Bitcoin Core's BlockAssembler::addChunks stops
+  filling a block template at the first chunk whose fee rate is below the configured minimum block
+  fee rate (block_min_fee_rate), and also gives up after more than 1,000 consecutive chunks fail to
+  fit once the block is within 4,000 weight units of its maximum weight.
+kind: trace
+topics:
+  - mining-and-pools
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/node/miner.cpp, BlockAssembler::addChunks
+    url: https://github.com/bitcoin/bitcoin/blob/f3136990412781b6d7e95ee34d405712fe6559a8/src/node/miner.cpp
+    locator: BlockAssembler::addChunks, minimum fee rate check
+    quote: // Everything else we might consider has a lower feerate
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/node/miner.cpp, BlockAssembler::addChunks
+    url: https://github.com/bitcoin/bitcoin/blob/f3136990412781b6d7e95ee34d405712fe6559a8/src/node/miner.cpp
+    locator: BlockAssembler::addChunks, give-up heuristic
+    quote: // Give up if we're close to full and haven't succeeded in a while
+    accessed: 2026-12-11
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f3136990412781b6d7e95ee34d405712fe6559a8
+    path: src/node/miner.cpp
+    text: const int64_t MAX_CONSECUTIVE_FAILURES = 1000;
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f3136990412781b6d7e95ee34d405712fe6559a8
+    path: src/node/miner.cpp
+    text: constexpr int32_t BLOCK_FULL_ENOUGH_WEIGHT_DELTA = 4000;
+    live: true
+first_seen:
+  time: 2026-12-12T01:57:12Z
+  height: 979740
+last_verified:
+  time: 2026-12-12T01:57:12Z
+  height: 979740
+  run: 2026-12-11-daily-mining-and-pools
+  method: quotes 2/2, code 2/2
+run: 2026-12-11-daily-mining-and-pools
+related:
+  - mining-and-pools.core-addchunks-selection
+  - fees-and-mempool.blockmintxfee-core30
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: mining-and-pools"
+  at: 2026-12-12T01:53:58Z
+  batch: 2026-12-12-evaluate-c63d2b88a8
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-12-evaluate-e8c8c2499c, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T01:57:12Z
+      height: 979740
+    run: 2026-12-11-daily-mining-and-pools
+    change: created

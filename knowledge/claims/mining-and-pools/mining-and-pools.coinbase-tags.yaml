@@ -1,0 +1,72 @@
+id: mining-and-pools.coinbase-tags
+statement: As of commit 51347ee of its README, mempool.space's mining-pools dataset attributes
+  blocks to mining pools by matching coinbase tags, the custom data miners put in the scriptSig of a
+  block's coinbase transaction, as regular expressions, and by matching the coinbase transaction's
+  output address.
+kind: mechanism
+topics:
+  - mining-and-pools
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: learnmeabitcoin.com, Coinbase Transaction
+    url: https://learnmeabitcoin.com/technical/mining/coinbase-transaction/
+    locator: ScriptSig
+    quote: Miners are free to put custom data in the ScriptSig field.
+    accessed: 2026-12-11
+    supports: partial
+  - tier: T2
+    kind: docs
+    title: mempool/mining-pools README
+    url: https://github.com/mempool/mining-pools/blob/51347ee21f813d0a46f61b341f240f5ea00e83f3/README.md
+    locator: Adding a pool by coinbase tag
+    quote: Each coinbase tag will be use as a regex to match blocks with their mining pool.
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: mempool/mining-pools README
+    url: https://github.com/mempool/mining-pools/blob/51347ee21f813d0a46f61b341f240f5ea00e83f3/README.md
+    locator: Adding a pool by payout address
+    quote: Each address will be use to match blocks with their mining pool by matching the coinbase
+      transaction output address.
+    accessed: 2026-12-11
+    supports: direct
+first_seen:
+  time: 2026-12-12T01:57:12Z
+  height: 979740
+last_verified:
+  time: 2026-12-12T01:57:12Z
+  height: 979740
+  run: 2026-12-11-daily-mining-and-pools
+  method: quotes 3/3
+run: 2026-12-11-daily-mining-and-pools
+related:
+  - mining-and-pools.pool-attribution-method
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: mining-and-pools"
+  at: 2026-12-12T01:53:58Z
+  batch: 2026-12-12-evaluate-c63d2b88a8
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-12-evaluate-e8c8c2499c, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T01:57:12Z
+      height: 979740
+    run: 2026-12-11-daily-mining-and-pools
+    change: created

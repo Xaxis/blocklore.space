@@ -1,0 +1,86 @@
+id: mining-and-pools.core-coinbase-locktime
+statement: As of commit f313699 (10 December 2026), Bitcoin Core's block template code
+  (BlockAssembler::CreateNewBlock in src/node/miner.cpp) sets the coinbase nLockTime to the block
+  height minus 1 and gives the coinbase input a non-final nSequence so that the timelock is
+  enforced, matching the coinbase nLockTime and nSequence rules that BIP 54 specifies.
+kind: trace
+topics:
+  - mining-and-pools
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/node/miner.cpp, BlockAssembler::CreateNewBlock
+    url: https://github.com/bitcoin/bitcoin/blob/f3136990412781b6d7e95ee34d405712fe6559a8/src/node/miner.cpp
+    locator: BlockAssembler::CreateNewBlock, coinbase construction
+    quote: coinbaseTx.nLockTime = static_cast<uint32_t>(nHeight - 1);
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/node/miner.cpp, BlockAssembler::CreateNewBlock
+    url: https://github.com/bitcoin/bitcoin/blob/f3136990412781b6d7e95ee34d405712fe6559a8/src/node/miner.cpp
+    locator: BlockAssembler::CreateNewBlock, coinbase input sequence
+    quote: coinbaseTx.vin[0].nSequence = CTxIn::MAX_SEQUENCE_NONFINAL; // Make sure timelock is enforced.
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 54, Consensus Cleanup
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0054.md
+    locator: Specification, coinbase transactions
+    quote: The coinbase transaction's nLockTime field must be set to the height of the block minus 1
+    accessed: 2026-12-11
+    supports: partial
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f3136990412781b6d7e95ee34d405712fe6559a8
+    path: src/node/miner.cpp
+    text: coinbaseTx.nLockTime = static_cast<uint32_t>(nHeight - 1);
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f3136990412781b6d7e95ee34d405712fe6559a8
+    path: src/node/miner.cpp
+    text: coinbaseTx.vin[0].nSequence = CTxIn::MAX_SEQUENCE_NONFINAL;
+    live: true
+first_seen:
+  time: 2026-12-12T01:57:12Z
+  height: 979740
+last_verified:
+  time: 2026-12-12T01:57:12Z
+  height: 979740
+  run: 2026-12-11-daily-mining-and-pools
+  method: quotes 3/3, code 2/2
+run: 2026-12-11-daily-mining-and-pools
+related:
+  - consensus-security.bip54-coinbase-locktime-rule
+  - consensus-security.bip34-height-in-coinbase
+  - halvings-and-supply.miner-template-subsidy
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: mining-and-pools"
+  at: 2026-12-12T01:53:58Z
+  batch: 2026-12-12-evaluate-c63d2b88a8
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-12-evaluate-e8c8c2499c, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T01:57:12Z
+      height: 979740
+    run: 2026-12-11-daily-mining-and-pools
+    change: created
