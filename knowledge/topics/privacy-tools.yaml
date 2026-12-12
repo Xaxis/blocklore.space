@@ -27,6 +27,9 @@ sections:
     claims:
       - utxo-model.coin-control
       - utxo-model.avoid-partial-spends
+      - privacy-tools.bip329-label-format
+      - privacy-tools.bip329-labels-privacy
+      - privacy-tools.bip329-spendable
   - id: what-techniques-hide
     title: What each technique hides and does not
     depth: holder
