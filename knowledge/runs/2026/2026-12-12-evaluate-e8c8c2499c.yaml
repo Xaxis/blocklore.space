@@ -1,0 +1,31 @@
+id: 2026-12-12-evaluate-e8c8c2499c
+kind: review
+started:
+  time: 2026-12-12T00:08:32Z
+  height: 979733
+finished:
+  time: 2026-12-12T00:13:47Z
+  height: 979733
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 2 published, 6 rejected, 0 held."
+read: []
+published:
+  - mining-and-pools.braiins-fpps
+  - mining-and-pools.block-955318-version
+revised: []
+rejected:
+  - statement: "(mining-and-pools: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(mining-and-pools: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(mining-and-pools: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(mining-and-pools: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(mining-and-pools: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(mining-and-pools: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

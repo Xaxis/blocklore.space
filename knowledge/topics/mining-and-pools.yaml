@@ -15,6 +15,11 @@ sections:
     depth: curious
     claims:
       - proof-of-work.mining-pools
+  - id: payouts
+    title: How pools pay miners
+    depth: user
+    claims:
+      - mining-and-pools.braiins-fpps
   - id: concentration
     title: Who chooses the transactions
     depth: holder
@@ -35,4 +40,5 @@ sections:
     title: Measurements and research
     depth: researcher
     claims:
+      - mining-and-pools.block-955318-version
       - proof-of-work.selfish-mining-eyal-sirer

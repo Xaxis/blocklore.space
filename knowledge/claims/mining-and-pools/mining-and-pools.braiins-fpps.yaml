@@ -1,0 +1,64 @@
+id: mining-and-pools.braiins-fpps
+statement: "Braiins Pool's documentation, read on 11 December 2026, describes its full pay per share
+  (FPPS) system: every share is guaranteed a reward, calculated daily as if the average 144 blocks
+  had been mined, and miners also receive a proportional part of a trimmed average of the
+  transaction fees in blocks, minus the pool fee."
+kind: fact
+topics:
+  - mining-and-pools
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Braiins Academy, Braiins Pool rewards and payouts
+    url: https://academy.braiins.com/braiins-pool/rewards-and-payouts
+    locator: FPPS reward system, guaranteed reward
+    quote: every unit of work (share) delivered to the pool is guaranteed a mining reward
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Braiins Academy, Braiins Pool rewards and payouts
+    url: https://academy.braiins.com/braiins-pool/rewards-and-payouts
+    locator: FPPS reward system, transaction fees
+    quote: We calculate the trimmed average mining fee from the blocks and award them proportionally to
+      the miner
+    accessed: 2026-12-11
+    supports: direct
+first_seen:
+  time: 2026-12-12T00:13:47Z
+  height: 979733
+last_verified:
+  time: 2026-12-12T00:13:47Z
+  height: 979733
+  run: 2026-12-11-daily-mining-and-pools
+  method: quotes 2/2
+run: 2026-12-11-daily-mining-and-pools
+related:
+  - mining-and-pools.pps-definition
+  - mining-and-pools.viabtc-pps-plus
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: mining-and-pools"
+  at: 2026-12-12T00:08:32Z
+  batch: 2026-12-12-evaluate-e8c8c2499c
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T00:13:47Z
+      height: 979733
+    run: 2026-12-11-daily-mining-and-pools
+    change: created

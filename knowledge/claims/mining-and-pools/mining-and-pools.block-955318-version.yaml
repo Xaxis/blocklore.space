@@ -1,0 +1,69 @@
+id: mining-and-pools.block-955318-version
+statement: Block 955,318 has the header version 829,538,304 (0x3171c000). Applying BIP 320's mask
+  0xe0001fff leaves 0x20000000, so every other set bit lies in the range 13 to 28 that BIP 320
+  reserves for general purpose use, consistent with the miner rolling those bits as extra nonce
+  space.
+kind: fact
+topics:
+  - mining-and-pools
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: chain
+    title: Block 955,318
+    url: https://mempool.space/block/00000000000000000001a5bae00659902a120ea02bed9046aaf56651f673d5f6
+    locator: Block header, version
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 320, nVersion bits for general purpose use
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0320.mediawiki
+    locator: Specification, mask
+    quote: A mask of 0xe0001fff should be applied to nVersion bits so bits 13-28 inclusive will be ignored
+    accessed: 2026-12-11
+    supports: direct
+checks:
+  - type: chain.block-hash
+    height: 955318
+    expect: 00000000000000000001a5bae00659902a120ea02bed9046aaf56651f673d5f6
+  - type: chain.header
+    height: 955318
+    field: version
+    expect: 829538304
+first_seen:
+  time: 2026-12-12T00:13:47Z
+  height: 979733
+last_verified:
+  time: 2026-12-12T00:13:47Z
+  height: 979733
+  run: 2026-12-11-daily-mining-and-pools
+  method: quotes 2/2, chain 2/2 (esplora pair agreed)
+run: 2026-12-11-daily-mining-and-pools
+related:
+  - mining-and-pools.bip320-version-bits
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: mining-and-pools"
+  at: 2026-12-12T00:08:32Z
+  batch: 2026-12-12-evaluate-e8c8c2499c
+  checks:
+    - every quote and check confirmed again (quotes 2/2, chain 2/2 (esplora pair agreed))
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-12T00:13:47Z
+      height: 979733
+    run: 2026-12-11-daily-mining-and-pools
+    change: created
