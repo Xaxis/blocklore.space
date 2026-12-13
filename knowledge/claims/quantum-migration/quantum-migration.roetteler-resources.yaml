@@ -1,0 +1,98 @@
+id: quantum-migration.roetteler-resources
+statement: In "Quantum resource estimates for computing elliptic curve discrete logarithms" (2017),
+  Martin Roetteler, Michael Naehrig, Krysta Svore and Kristin Lauter give resource estimates for
+  running Shor's algorithm against elliptic curves, including NIST's P-256, and write that their
+  results indicate that, for current parameters at comparable classical security levels, elliptic
+  curves need fewer qubits to attack than RSA.
+kind: fact
+topics:
+  - quantum-migration
+  - cryptography
+depth: researcher
+status: established
+confidence: medium
+people:
+  - Martin Roetteler
+  - Michael Naehrig
+  - Krysta Svore
+  - Kristin Lauter
+attributed_to:
+  - name: Martin Roetteler
+    url: https://arxiv.org/abs/1706.06752
+  - name: Michael Naehrig
+    url: https://arxiv.org/abs/1706.06752
+  - name: Krysta Svore
+    url: https://arxiv.org/abs/1706.06752
+  - name: Kristin Lauter
+    url: https://arxiv.org/abs/1706.06752
+sources:
+  - tier: T2
+    kind: paper
+    title: Roetteler, Naehrig, Svore and Lauter, Quantum resource estimates for computing elliptic curve
+      discrete logarithms (arXiv 1706.06752, v3 of 31 October 2017)
+    url: https://arxiv.org/abs/1706.06752
+    locator: Abstract
+    quote: We give precise quantum resource estimates for Shor's algorithm
+    published: 2017-10-31
+    accessed: 2026-12-12
+    supports: direct
+  - tier: T2
+    kind: paper
+    title: Roetteler, Naehrig, Svore and Lauter, Quantum resource estimates for computing elliptic curve
+      discrete logarithms
+    url: https://arxiv.org/abs/1706.06752
+    locator: Abstract, last sentence
+    quote: for current parameters at comparable classical security levels, the number of qubits required
+      to tackle elliptic curves is less than for attacking RSA, suggesting that indeed ECC is an
+      easier target than RSA.
+    published: 2017-10-31
+    accessed: 2026-12-12
+    supports: direct
+  - tier: T2
+    kind: paper
+    title: Roetteler, Naehrig, Svore and Lauter, Quantum resource estimates for computing elliptic curve
+      discrete logarithms
+    url: https://arxiv.org/abs/1706.06752
+    locator: Abstract, NIST curves simulated
+    quote: for the NIST standard curves P-192, P-224, P-256, P-384 and P-521
+    published: 2017-10-31
+    accessed: 2026-12-12
+    supports: direct
+first_seen:
+  time: 2026-12-13T00:19:46Z
+  height: 979892
+last_verified:
+  time: 2026-12-13T00:19:46Z
+  height: 979892
+  run: 2026-12-12-daily-quantum-migration
+  method: quotes 3/3
+run: 2026-12-12-daily-quantum-migration
+related:
+  - quantum-migration.shor-paper
+  - cryptography.shor-breaks-signatures
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: quantum"
+    - "contested topic: quantum-migration"
+    - "contested topic: cryptography"
+    - names Martin Roetteler, Michael Naehrig, Krysta Svore, Kristin Lauter
+  at: 2026-12-13T00:17:39Z
+  batch: 2026-12-13-evaluate-2ba69ee39b
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-13-evaluate-921b559040, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-13T00:19:46Z
+      height: 979892
+    run: 2026-12-12-daily-quantum-migration
+    change: created

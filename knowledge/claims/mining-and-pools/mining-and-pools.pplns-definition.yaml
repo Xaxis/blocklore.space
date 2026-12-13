@@ -1,0 +1,63 @@
+id: mining-and-pools.pplns-definition
+statement: Under the pay per last n shares (PPLNS) payout method, as Bitcoin Optech describes it, a
+  pool pays out only what it actually earns from the blocks it finds, divided among recent shares,
+  which moves the risk of unlucky periods and of block withholding attacks onto the individual
+  miners.
+kind: definition
+topics:
+  - mining-and-pools
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, Pooled mining
+    url: https://bitcoinops.org/en/topics/pooled-mining/
+    locator: Pooled mining, payout methods, PPLNS
+    quote: Pay per last n shares (PPLNS) only pays out the actual amount earned by the pool,
+    accessed: 2026-12-11
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, Pooled mining
+    url: https://bitcoinops.org/en/topics/pooled-mining/
+    locator: Pooled mining, payout methods, PPLNS risk
+    quote: It also transfers the risk of block withholding attacks to the individual miners
+    accessed: 2026-12-11
+    supports: direct
+first_seen:
+  time: 2026-12-13T00:19:46Z
+  height: 979892
+last_verified:
+  time: 2026-12-13T00:19:46Z
+  height: 979892
+  run: 2026-12-11-daily-mining-and-pools
+  method: quotes 2/2
+run: 2026-12-11-daily-mining-and-pools
+related:
+  - mining-and-pools.pps-definition
+  - mining-and-pools.ocean-tides-window
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: mining-and-pools"
+  at: 2026-12-13T00:17:39Z
+  batch: 2026-12-13-evaluate-2ba69ee39b
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-13T00:19:46Z
+      height: 979892
+    run: 2026-12-11-daily-mining-and-pools
+    change: created

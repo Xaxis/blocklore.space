@@ -1,0 +1,25 @@
+id: 2026-12-13-evaluate-2ba69ee39b
+kind: review
+started:
+  time: 2026-12-13T00:17:39Z
+  height: 979892
+finished:
+  time: 2026-12-13T00:19:46Z
+  height: 979892
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 5 waiting claim(s): 2 published, 3 rejected, 0 held."
+read: []
+published:
+  - mining-and-pools.pplns-definition
+  - quantum-migration.roetteler-resources
+revised: []
+rejected:
+  - statement: "(mining-and-pools: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(mining-and-pools: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said reject
+  - statement: "(mining-and-pools: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []
