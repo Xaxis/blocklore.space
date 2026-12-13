@@ -1,0 +1,78 @@
+id: quantum-migration.bip361-phase-b-timing
+statement: BIP 361, a Draft as of block 979,745, places its Phase B, when nodes would tighten
+  verification of ECDSA and Schnorr signatures at a predetermined block height, 2 years after Phase
+  A activation; its abstract describes the trigger as a well-publicized flag day five years after
+  activation.
+kind: fact
+topics:
+  - quantum-migration
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 361, Post Quantum Migration and Legacy Signature Sunset
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0361.mediawiki
+    locator: Specification, phase table, Phase B
+    quote: At a predetermined block height, nodes tighten requirements on verification of ECDSA/Schnorr.
+    accessed: 2026-12-12
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 361, Post Quantum Migration and Legacy Signature Sunset
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0361.mediawiki
+    locator: Specification, phase table, Phase B time horizon
+    quote: 2 years after Phase A activation.
+    accessed: 2026-12-12
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 361, Post Quantum Migration and Legacy Signature Sunset
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0361.mediawiki
+    locator: Abstract, Phase B
+    quote: This is triggered by a well-publicized flag-day five years after activation.
+    accessed: 2026-12-12
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 361
+    field: Status
+    expect: Draft
+first_seen:
+  time: 2026-12-13T00:05:05Z
+  height: 979889
+last_verified:
+  time: 2026-12-13T00:05:05Z
+  height: 979889
+  run: 2026-12-12-daily-quantum-migration
+  method: quotes 3/3, code 1/1
+run: 2026-12-12-daily-quantum-migration
+related:
+  - cryptography.bip361-phases
+  - cryptography.bip361-phase-a-timing
+  - cryptography.bip361-hardened-rescue
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: BIP 361"
+    - "contested topic: quantum-migration"
+  at: 2026-12-13T00:01:41Z
+  batch: 2026-12-13-evaluate-2513667f27
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-13T00:05:05Z
+      height: 979889
+    run: 2026-12-12-daily-quantum-migration
+    change: created

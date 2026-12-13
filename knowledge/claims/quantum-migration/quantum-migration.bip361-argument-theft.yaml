@@ -1,0 +1,73 @@
+id: quantum-migration.bip361-argument-theft
+statement: The authors of BIP 361, in its Draft text as of block 979,745, argue that coins recovered
+  with a quantum computer would make everyone else's coins worth less, calling it "a theft from
+  everyone", and that if rescue protocols can cover most of the supply, restricting ECDSA and
+  Schnorr verification would be "at most mildly confiscatory".
+kind: argument
+topics:
+  - quantum-migration
+depth: researcher
+status: contested
+confidence: medium
+people: []
+attributed_to:
+  - name: Authors of BIP 361
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0361.mediawiki
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 361, Post Quantum Migration and Legacy Signature Sunset (text at bips commit c1adae92)
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0361.mediawiki
+    locator: Rationale, after the stakeholder incentive table
+    quote: Quantum recovered coins only make everyone else's coins worth less. Think of it as a theft
+      from everyone.
+    accessed: 2026-12-12
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 361, Post Quantum Migration and Legacy Signature Sunset (text at bips commit c1adae92)
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0361.mediawiki
+    locator: Rationale, rescue protocols
+    quote: restricting ECDSA/Schnorr verification will be at most mildly confiscatory, and will come at
+      little
+    accessed: 2026-12-12
+    supports: direct
+first_seen:
+  time: 2026-12-13T00:05:05Z
+  height: 979889
+last_verified:
+  time: 2026-12-13T00:05:05Z
+  height: 979889
+  run: 2026-12-12-daily-quantum-migration
+  method: quotes 2/2
+run: 2026-12-12-daily-quantum-migration
+related:
+  - quantum-migration.habovstiak-against-freezing
+  - quantum-migration.pouliot-against-hourglass
+  - quantum-migration.lopp-burn
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: BIP 361"
+    - "contested subject: quantum"
+    - "contested topic: quantum-migration"
+    - contested status
+    - an argument
+  at: 2026-12-13T00:01:41Z
+  batch: 2026-12-13-evaluate-2513667f27
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-13T00:05:05Z
+      height: 979889
+    run: 2026-12-12-daily-quantum-migration
+    change: created

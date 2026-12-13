@@ -1,0 +1,57 @@
+id: quantum-migration.bip361-exposed-share
+statement: BIP 361's motivation states that as of 1 March 2026 over 34% of all bitcoin had revealed
+  a public key on chain, and that those coins could be stolen by an attacker with a sufficiently
+  powerful quantum computer.
+kind: fact
+topics:
+  - quantum-migration
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 361, Post Quantum Migration and Legacy Signature Sunset
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0361.mediawiki
+    locator: Motivation
+    quote: As of March 1, 2026, over 34% of all bitcoin have revealed a public key on-chain; those UTXOs
+      could be stolen by an attacker with a sufficiently powerful quantum computer.
+    accessed: 2026-12-12
+    supports: direct
+first_seen:
+  time: 2026-12-13T00:05:05Z
+  height: 979889
+last_verified:
+  time: 2026-12-13T00:05:05Z
+  height: 979889
+  run: 2026-12-12-daily-quantum-migration
+  method: quotes 1/1
+run: 2026-12-12-daily-quantum-migration
+related:
+  - quantum-migration.census-block-975019
+  - quantum-migration.chaincode-exposure-estimate
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: BIP 361"
+    - "contested subject: quantum"
+    - "contested topic: quantum-migration"
+  at: 2026-12-13T00:01:41Z
+  batch: 2026-12-13-evaluate-2513667f27
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-13T00:05:05Z
+      height: 979889
+    run: 2026-12-12-daily-quantum-migration
+    change: created

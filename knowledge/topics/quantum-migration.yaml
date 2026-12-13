@@ -27,6 +27,7 @@ sections:
     depth: holder
     claims:
       - utxo-model.address-reuse
+      - quantum-migration.bip360-no-timeline
   - id: exposure-mechanics
     title: Which outputs show a key
     depth: builder
@@ -47,9 +48,20 @@ sections:
     claims:
       - cryptography.bip361-phases
       - cryptography.bip361-phase-a-timing
+      - quantum-migration.bip361-phase-b-timing
       - cryptography.bip361-hardened-rescue
   - id: other-proposals
     title: Other proposals
     depth: researcher
     claims:
       - cryptography.qsave-alternative
+  - id: how-much-is-exposed
+    title: How much is exposed
+    depth: researcher
+    claims:
+      - quantum-migration.bip361-exposed-share
+  - id: freeze-or-not
+    title: Arguments on vulnerable coins
+    depth: researcher
+    claims:
+      - quantum-migration.bip361-argument-theft
