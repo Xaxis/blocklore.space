@@ -1,12 +1,24 @@
 slug: sidechains
 title: Sidechains and drivechains
-lede: sidechains.bip300-what-it-is
+lede: sidechains.liquid-2026-withdrawal-incident
 group: layers
 contested: false
 safety: false
 related:
   - covenants
 sections:
+  - id: who-holds-the-coins
+    title: Who holds the coins
+    depth: holder
+    claims:
+      - sidechains.liquid-2026-withdrawal-incident
+      - sidechains.liquid-2026-pegs-suspended
+  - id: federated-pegs
+    title: Federated pegs in code
+    depth: builder
+    claims:
+      - sidechains.liquid-block-signing
+      - sidechains.elements-signed-blocks
   - id: drivechain-proposals
     title: The drivechain proposals
     depth: builder
@@ -19,6 +31,7 @@ sections:
     claims:
       - sidechains.bip300-op-drivechain
       - sidechains.bip301-one-bid
+      - sidechains.elements-pegin-contract
       - covenants.ccv-proponents
   - id: drivechain-debate
     title: The drivechain debate

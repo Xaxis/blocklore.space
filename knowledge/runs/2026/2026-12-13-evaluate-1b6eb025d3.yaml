@@ -1,0 +1,28 @@
+id: 2026-12-13-evaluate-1b6eb025d3
+kind: review
+started:
+  time: 2026-12-13T02:11:47Z
+  height: 979902
+finished:
+  time: 2026-12-13T02:15:41Z
+  height: 979902
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 5 published, 3 rejected, 0 held."
+read: []
+published:
+  - sidechains.liquid-2026-withdrawal-incident
+  - sidechains.liquid-block-signing
+  - sidechains.elements-signed-blocks
+  - sidechains.elements-pegin-contract
+  - sidechains.liquid-2026-pegs-suspended
+revised: []
+rejected:
+  - statement: "(sidechains: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(sidechains: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(sidechains: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

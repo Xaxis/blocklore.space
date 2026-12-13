@@ -1,0 +1,74 @@
+id: sidechains.liquid-2026-withdrawal-incident
+statement: On 7 September 2026, Blockstream's status page reported that about 4,000 BTC had been
+  withdrawn from the Liquid Federation wallet by parties it called purported white-hat hackers, that
+  the peg-out key used was not compromised, and that the Liquid sidechain was effectively paused.
+kind: event
+topics:
+  - sidechains
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Blockstream Service Status, Liquid Security Incident
+    url: https://status.blockstream.com/incidents/b8b719f3-db70-4487-9cff-946e69509228
+    locator: Update of 7 September 2026
+    quote: Purported white-hat hackers have withdrawn ~4,000 BTC (~$320 million) from the Liquid
+      Federation wallet.
+    published: 2026-09-07
+    accessed: 2026-12-13
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Blockstream Service Status, Liquid Security Incident
+    url: https://status.blockstream.com/incidents/b8b719f3-db70-4487-9cff-946e69509228
+    locator: Update of 7 September 2026
+    quote: but that key was not compromised, nor were any others.
+    published: 2026-09-07
+    accessed: 2026-12-13
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Blockstream Service Status, Liquid Security Incident
+    url: https://status.blockstream.com/incidents/b8b719f3-db70-4487-9cff-946e69509228
+    locator: Update of 7 September 2026
+    quote: Effectively, the Liquid sidechain is paused until this issue is resolved.
+    published: 2026-09-07
+    accessed: 2026-12-13
+    supports: direct
+first_seen:
+  time: 2026-12-13T02:15:41Z
+  height: 979902
+last_verified:
+  time: 2026-12-13T02:15:41Z
+  height: 979902
+  run: 2026-12-13-daily-sidechains
+  method: quotes 3/3
+run: 2026-12-13-daily-sidechains
+related:
+  - sidechains.liquid-2026-pegs-suspended
+  - sidechains.liquid-federation-multisig
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: sidechains"
+  at: 2026-12-13T02:11:47Z
+  batch: 2026-12-13-evaluate-1b6eb025d3
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-13T02:15:41Z
+      height: 979902
+    run: 2026-12-13-daily-sidechains
+    change: created

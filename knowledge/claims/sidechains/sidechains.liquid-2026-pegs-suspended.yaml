@@ -1,0 +1,66 @@
+id: sidechains.liquid-2026-pegs-suspended
+statement: After the September 2026 withdrawal from the Liquid Federation wallet, Blockstream's
+  status update of 10 September 2026 said Liquid block production had resumed without transactions
+  while peg operations, including PAK-authorized peg-outs, remained suspended. That update was the
+  latest on the incident page when read on 13 December 2026.
+kind: event
+topics:
+  - sidechains
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Blockstream Service Status, Liquid Security Incident
+    url: https://status.blockstream.com/incidents/b8b719f3-db70-4487-9cff-946e69509228
+    locator: Update of 10 September 2026
+    quote: block production has resumed without transactions while the network is monitored to confirm
+      full stabilization.
+    published: 2026-09-10
+    accessed: 2026-12-13
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Blockstream Service Status, Liquid Security Incident
+    url: https://status.blockstream.com/incidents/b8b719f3-db70-4487-9cff-946e69509228
+    locator: Update of 10 September 2026
+    quote: Peg operations, including PAK-authorized peg-outs, remain suspended
+    published: 2026-09-10
+    accessed: 2026-12-13
+    supports: direct
+first_seen:
+  time: 2026-12-13T02:15:41Z
+  height: 979902
+last_verified:
+  time: 2026-12-13T02:15:41Z
+  height: 979902
+  run: 2026-12-13-daily-sidechains
+  method: quotes 2/2
+run: 2026-12-13-daily-sidechains
+related:
+  - sidechains.liquid-2026-withdrawal-incident
+  - sidechains.elements-pak
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: sidechains"
+  at: 2026-12-13T02:11:47Z
+  batch: 2026-12-13-evaluate-1b6eb025d3
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-13T02:15:41Z
+      height: 979902
+    run: 2026-12-13-daily-sidechains
+    change: created
