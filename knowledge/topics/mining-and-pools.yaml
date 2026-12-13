@@ -20,6 +20,7 @@ sections:
     depth: user
     claims:
       - mining-and-pools.share-definition
+      - mining-and-pools.pps-definition
       - mining-and-pools.pplns-definition
       - mining-and-pools.braiins-fpps
       - mining-and-pools.viabtc-pps-plus
@@ -64,6 +65,7 @@ sections:
     title: Measurements and research
     depth: researcher
     claims:
+      - mining-and-pools.proxy-pooling
       - mining-and-pools.template-similarity-2024
       - mining-and-pools.f2pool-filtering-2025
       - mining-and-pools.block-955318-version
