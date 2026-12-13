@@ -1,0 +1,85 @@
+id: quantum-migration.bip360-name-history
+statement: "BIP 360's changelog traces its redesign: an initial draft dated 27 September 2024; a
+  change on 7 July 2025 making P2QRH a P2TR with the key path spend removed; a rename from P2QRH to
+  P2TSH on 17 September 2025; and a rename to Pay-to-Merkle-Root (P2MR) on 10 February 2026."
+kind: trace
+topics:
+  - quantum-migration
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 360, Pay-to-Merkle-Root (P2MR)
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0360.mediawiki
+    locator: Changelog, 0.8.0 (2025-07-07)
+    quote: P2QRH is now a P2TR with the vulnerable key path spend removed.
+    accessed: 2026-12-12
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 360, Pay-to-Merkle-Root (P2MR)
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0360.mediawiki
+    locator: Changelog, 0.11.0 (2026-02-10)
+    quote: Rename BIP from Pay-to-Tapscript-Hash (P2TSH) to Pay-to-Merkle-Root (P2MR)
+    accessed: 2026-12-12
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 360, Pay-to-Merkle-Root (P2MR)
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0360.mediawiki
+    locator: Changelog, 0.10.0 (2025-09-17)
+    quote: Rewrote BIP for clarity and renamed from P2QRH to P2TSH
+    accessed: 2026-12-12
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 360, Pay-to-Merkle-Root (P2MR)
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0360.mediawiki
+    locator: Changelog, 0.1.0 (2024-09-27)
+    quote: Initial draft proposal
+    accessed: 2026-12-12
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 360
+    field: Title
+    expect: Pay-to-Merkle-Root (P2MR)
+first_seen:
+  time: 2026-12-13T00:17:35Z
+  height: 979892
+last_verified:
+  time: 2026-12-13T00:17:35Z
+  height: 979892
+  run: 2026-12-12-daily-quantum-migration
+  method: quotes 4/4, code 1/1
+run: 2026-12-12-daily-quantum-migration
+related:
+  - cryptography.bip360-p2mr
+  - quantum-migration.bip360-depth-zero-reverted
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: BIP 360"
+    - "contested topic: quantum-migration"
+  at: 2026-12-13T00:13:51Z
+  batch: 2026-12-13-evaluate-67a5e7ef93
+  checks:
+    - every quote and check confirmed again (quotes 4/4, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-13-evaluate-2513667f27, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-13T00:17:35Z
+      height: 979892
+    run: 2026-12-12-daily-quantum-migration
+    change: created

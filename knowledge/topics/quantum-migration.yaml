@@ -1,6 +1,6 @@
 slug: quantum-migration
 title: Quantum computing and Bitcoin's signatures
-lede: cryptography.whitepaper-chain-of-signatures
+lede: quantum-migration.what-it-is
 group: governance
 contested: false
 safety: false
@@ -13,6 +13,7 @@ sections:
     title: What it is
     depth: curious
     claims:
+      - quantum-migration.what-it-is
       - cryptography.whitepaper-chain-of-signatures
       - cryptography.shor-breaks-signatures
   - id: what-you-see
@@ -45,6 +46,9 @@ sections:
       - cryptography.bip360-p2mr
       - cryptography.bip360-short-exposure-limit
       - cryptography.bip360-hash-security
+      - quantum-migration.bip360-name-history
+      - quantum-migration.bip360-depth-zero-reverted
+      - quantum-migration.bip360-government-deadlines
   - id: bip-361
     title: BIP 361 (legacy signature sunset)
     depth: builder
@@ -53,6 +57,7 @@ sections:
       - cryptography.bip361-phase-a-timing
       - quantum-migration.bip361-phase-b-timing
       - cryptography.bip361-hardened-rescue
+      - quantum-migration.bip361-p2pk-no-rescue
   - id: other-proposals
     title: Other proposals
     depth: researcher
@@ -61,12 +66,14 @@ sections:
       - quantum-migration.qramp
       - cryptography.qsave-alternative
       - quantum-migration.poinsot-design
+      - quantum-migration.joint-statement-priority
   - id: how-much-is-exposed
     title: How much is exposed
     depth: researcher
     claims:
       - quantum-migration.census-block-975019
       - quantum-migration.bip361-exposed-share
+      - quantum-migration.chaincode-exposure-estimate
   - id: estimates
     title: Estimates of when
     depth: researcher

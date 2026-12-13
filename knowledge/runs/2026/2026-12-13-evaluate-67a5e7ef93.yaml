@@ -1,0 +1,26 @@
+id: 2026-12-13-evaluate-67a5e7ef93
+kind: review
+started:
+  time: 2026-12-13T00:13:51Z
+  height: 979891
+finished:
+  time: 2026-12-13T00:17:35Z
+  height: 979892
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 7 published, 1 rejected, 0 held."
+read: []
+published:
+  - quantum-migration.bip361-p2pk-no-rescue
+  - quantum-migration.bip360-depth-zero-reverted
+  - quantum-migration.bip360-government-deadlines
+  - quantum-migration.what-it-is
+  - quantum-migration.bip360-name-history
+  - quantum-migration.joint-statement-priority
+  - quantum-migration.chaincode-exposure-estimate
+revised: []
+rejected:
+  - statement: "(quantum-migration: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

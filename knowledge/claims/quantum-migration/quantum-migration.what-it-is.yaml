@@ -1,0 +1,78 @@
+id: quantum-migration.what-it-is
+statement: Quantum migration is the proposed move of bitcoin out of outputs secured only by
+  Bitcoin's elliptic curve signatures (ECDSA and Schnorr), which a large enough quantum computer
+  could break, and into new output types designed to stay secure against such a computer.
+kind: definition
+topics:
+  - quantum-migration
+depth: curious
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 360, Pay-to-Merkle-Root (P2MR)
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0360.mediawiki
+    locator: Motivation, first sentence
+    quote: to break the key cryptographic assumption which secures the digital signatures used in Bitcoin.
+    accessed: 2026-12-12
+    supports: partial
+  - tier: T1
+    kind: bip
+    title: BIP 361, Post Quantum Migration and Legacy Signature Sunset
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0361.mediawiki
+    locator: Abstract, Phase A
+    quote: Disallows sending of any funds to quantum-vulnerable addresses, hastening the adoption of PQ
+      address types.
+    accessed: 2026-12-12
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, Quantum resistance
+    url: https://bitcoinops.org/en/topics/quantum-resistance/
+    locator: Introduction
+    quote: Quantum resistance is the ability for cryptographic protocols to remain secure in the
+      presence of fast quantum computers.
+    accessed: 2026-12-12
+    supports: partial
+checks:
+  - type: bip.field
+    bip: 361
+    field: Title
+    expect: Post Quantum Migration and Legacy Signature Sunset
+first_seen:
+  time: 2026-12-13T00:17:35Z
+  height: 979892
+last_verified:
+  time: 2026-12-13T00:17:35Z
+  height: 979892
+  run: 2026-12-12-daily-quantum-migration
+  method: quotes 3/3, code 1/1
+run: 2026-12-12-daily-quantum-migration
+related:
+  - cryptography.shor-breaks-signatures
+  - quantum-migration.p2wpkh-key-revealed-on-spend
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: quantum"
+    - "contested topic: quantum-migration"
+  at: 2026-12-13T00:13:51Z
+  batch: 2026-12-13-evaluate-67a5e7ef93
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-13T00:17:35Z
+      height: 979892
+    run: 2026-12-12-daily-quantum-migration
+    change: created

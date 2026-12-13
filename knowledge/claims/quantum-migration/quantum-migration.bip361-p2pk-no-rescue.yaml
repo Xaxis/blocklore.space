@@ -1,0 +1,73 @@
+id: quantum-migration.bip361-p2pk-no-rescue
+statement: BIP 361, a Draft as of block 979,745, states that no quantum-safe rescue protocol is
+  currently believed possible for pay-to-public-key (P2PK) outputs, because no knowledge asymmetry
+  is known, and its authors say they support an Hourglass-style proposal for spending P2PK funds
+  instead.
+kind: fact
+topics:
+  - quantum-migration
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 361, Post Quantum Migration and Legacy Signature Sunset
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0361.mediawiki
+    locator: Backward Compatibility, paragraph on Hourglass
+    quote: it's not currently believed possible to construct a rescue protocol for P2PK UTXOs, as no
+      knowledge asymmetry is known.
+    accessed: 2026-12-12
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 361, Post Quantum Migration and Legacy Signature Sunset
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0361.mediawiki
+    locator: Backward Compatibility, paragraph on Hourglass
+    quote: BIP-361 authors support Hourglass for P2PK because
+    accessed: 2026-12-12
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 361
+    field: Status
+    expect: Draft
+first_seen:
+  time: 2026-12-13T00:17:35Z
+  height: 979892
+last_verified:
+  time: 2026-12-13T00:17:35Z
+  height: 979892
+  run: 2026-12-12-daily-quantum-migration
+  method: quotes 2/2, code 1/1
+run: 2026-12-12-daily-quantum-migration
+related:
+  - quantum-migration.hourglass
+  - cryptography.bip361-hardened-rescue
+  - script.p2pk
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: BIP 361"
+    - "contested subject: quantum"
+    - "contested topic: quantum-migration"
+  at: 2026-12-13T00:13:51Z
+  batch: 2026-12-13-evaluate-67a5e7ef93
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-13-evaluate-2513667f27, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-13T00:17:35Z
+      height: 979892
+    run: 2026-12-12-daily-quantum-migration
+    change: created

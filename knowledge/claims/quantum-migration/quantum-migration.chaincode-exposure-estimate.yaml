@@ -1,0 +1,83 @@
+id: quantum-migration.chaincode-exposure-estimate
+statement: A report by Clara Shikhelman and Anthony Milton, summarized on Delving Bitcoin on 28 May
+  2025, estimates that approximately 20% to 50% of all bitcoin in circulation, 4 to 10 million BTC,
+  is potentially vulnerable to attacks by cryptographically relevant quantum computers.
+kind: fact
+topics:
+  - quantum-migration
+depth: researcher
+status: established
+confidence: medium
+people:
+  - Clara Shikhelman
+  - Anthony Milton
+attributed_to:
+  - name: Clara Shikhelman
+    url: https://delvingbitcoin.org/t/bitcoin-and-quantum-computing/1730/1
+  - name: Anthony Milton
+    url: https://bitcoinops.org/en/newsletters/2025/06/06/#quantum-computing-report
+sources:
+  - tier: T1
+    kind: delving
+    title: Clara Shikhelman, Bitcoin and Quantum Computing, Delving Bitcoin, 28 May 2025
+    url: https://delvingbitcoin.org/t/bitcoin-and-quantum-computing/1730/1
+    locator: Opening post, key findings
+    quote: Approximately 20-50% of all Bitcoin in circulation (4-10 million BTC) is potentially
+      vulnerable to CRQC attacks.
+    published: 2025-05-28
+    accessed: 2026-12-12
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter of 6 June 2025, Quantum computing report
+    url: https://bitcoinops.org/en/newsletters/2025/06/06/#quantum-computing-report
+    locator: News, Quantum computing report
+    quote: Clara Shikhelman posted to Delving Bitcoin the summary of a report she co-authored with
+      Anthony Milton
+    accessed: 2026-12-12
+    supports: partial
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter of 6 June 2025, Quantum computing report
+    url: https://bitcoinops.org/en/newsletters/2025/06/06/#quantum-computing-report
+    locator: News, Quantum computing report
+    quote: The authors find 4 to 10 million BTC are potentially vulnerable to quantum theft
+    accessed: 2026-12-12
+    supports: direct
+first_seen:
+  time: 2026-12-13T00:17:35Z
+  height: 979892
+last_verified:
+  time: 2026-12-13T00:17:35Z
+  height: 979892
+  run: 2026-12-12-daily-quantum-migration
+  method: quotes 3/3
+run: 2026-12-12-daily-quantum-migration
+related:
+  - quantum-migration.census-block-975019
+  - quantum-migration.bip361-exposed-share
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: quantum"
+    - "contested topic: quantum-migration"
+    - names Clara Shikhelman, Anthony Milton
+  at: 2026-12-13T00:13:51Z
+  batch: 2026-12-13-evaluate-67a5e7ef93
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-13-evaluate-56593de314, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-13T00:17:35Z
+      height: 979892
+    run: 2026-12-12-daily-quantum-migration
+    change: created
