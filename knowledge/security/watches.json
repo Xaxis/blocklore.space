@@ -1,18 +1,13 @@
 {
- "updated": "2026-12-13T18:01:25Z",
+ "updated": "2026-12-13T19:00:35Z",
  "watches": [
   {
    "id": "hashrate",
-   "at": "2026-12-13T18:01:25Z",
+   "at": "2026-12-13T19:00:35Z",
    "height": null,
    "status": "ok",
-   "value": 23.9,
+   "value": 24.1,
    "history": [
-    {
-     "at": "2026-12-11T04:04:02Z",
-     "value": 22.3,
-     "status": "ok"
-    },
     {
      "at": "2026-12-11T05:04:47Z",
      "value": 22.1,
@@ -247,22 +242,27 @@
      "at": "2026-12-13T18:01:25Z",
      "value": 23.9,
      "status": "ok"
+    },
+    {
+     "at": "2026-12-13T19:00:35Z",
+     "value": 24.1,
+     "status": "ok"
     }
    ],
    "data": {
-    "blocks": 967,
+    "blocks": 968,
     "pools": [
      {
       "name": "Foundry USA",
-      "blocks": 231
+      "blocks": 233
      },
      {
       "name": "AntPool",
-      "blocks": 215
+      "blocks": 217
      },
      {
       "name": "F2Pool",
-      "blocks": 132
+      "blocks": 130
      },
      {
       "name": "SpiderPool",
@@ -274,11 +274,11 @@
      },
      {
       "name": "Luxor",
-      "blocks": 63
+      "blocks": 64
      },
      {
       "name": "MARA Pool",
-      "blocks": 57
+      "blocks": 55
      },
      {
       "name": "OCEAN",
@@ -289,8 +289,8 @@
   },
   {
    "id": "block-gaps",
-   "at": "2026-12-13T17:03:52Z",
-   "height": 980000,
+   "at": "2026-12-13T19:00:35Z",
+   "height": 980013,
    "status": "ok",
    "value": 50.9,
    "history": [
@@ -520,21 +520,20 @@
      "status": "ok"
     }
    ],
-   "error": "block 980007: an explorer did not list it",
    "data": {
-    "from": 979856,
-    "to": 980000,
+    "from": 979869,
+    "to": 980013,
     "longest": {
      "height": 979998,
      "minutes": 50.9
     },
-    "median": 6
+    "median": 5.7
    }
   },
   {
    "id": "timestamps",
-   "at": "2026-12-13T17:03:52Z",
-   "height": 980000,
+   "at": "2026-12-13T19:00:35Z",
+   "height": 980013,
    "status": "ok",
    "value": 3.1,
    "history": [
@@ -769,10 +768,9 @@
      "status": "ok"
     }
    ],
-   "error": "block 980007: an explorer did not list it",
    "data": {
-    "from": 979856,
-    "to": 980000,
+    "from": 979869,
+    "to": 980013,
     "backward": [
      {
       "height": 979874,
@@ -792,8 +790,8 @@
   },
   {
    "id": "difficulty",
-   "at": "2026-12-13T17:03:52Z",
-   "height": 980000,
+   "at": "2026-12-13T19:00:35Z",
+   "height": 980013,
    "status": "ok",
    "value": -7.18,
    "history": [
@@ -913,12 +911,11 @@
      "status": "ok"
     }
    ],
-   "error": "block 980007: an explorer did not list it",
    "data": {
     "period": 979776,
     "last": -7.18,
     "projected": null,
-    "minutes": 8.97,
+    "minutes": 8.99,
     "adjustments": [
      {
       "height": 957600,
@@ -973,8 +970,8 @@
   },
   {
    "id": "reorgs",
-   "at": "2026-12-13T17:03:52Z",
-   "height": 980000,
+   "at": "2026-12-13T19:00:35Z",
+   "height": 980013,
    "status": "ok",
    "value": 0,
    "history": [
@@ -1089,7 +1086,6 @@
      "status": "ok"
     }
    ],
-   "error": "block 980007: an explorer did not list it",
    "data": {
     "followed": 160,
     "events": []
