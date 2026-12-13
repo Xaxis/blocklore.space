@@ -1,0 +1,39 @@
+id: 2026-12-13-daily-sidechains
+kind: daily
+started:
+  time: 2026-12-13T01:00:41Z
+  height: 979895
+finished:
+  time: 2026-12-13T01:23:56Z
+  height: 979898
+agent: Claude Code headless, research role and verifier role (opus)
+summary: The notes of this run are withheld, since part of it was held as a possible security finding.
+read: []
+published: []
+revised: []
+rejected:
+  - statement: Amount returned (3,400 BTC) and outstanding after the Liquid withdrawal
+    reason: "research: Supported only by the suspect Blockstream blog and media; no clean primary fetched."
+  - statement: Rootstock PowPeg size (5 of 9, expanding toward 20)
+    reason: "research: Only search snippets of Rootstock blog posts; the docs page gives no number."
+  - statement: The 2014 pegged sidechains paper (Back et al.) as origin of the two-way peg
+    reason: "research: The PDF could not be read as text in this run."
+  - statement: Optech 2022 report that more expressive Script would enable drivechains (ZmnSCPxj)
+    reason: "research: Fetched but left for a covenants-focused run to avoid overlap with covenants
+      claims."
+gated:
+  - topic: sidechains
+    count: 32
+    reasons:
+      - contested topic
+      - contested status
+      - an argument
+      - names /dev/fd0
+      - names Ori Newman
+      - names salvatoshi
+      - names Paul Sztorc
+      - names ZmnSCPxj
+      - contested subject
+      - names Luke Dashjr
+open: []
+injections: []
