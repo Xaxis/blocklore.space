@@ -1,0 +1,29 @@
+slug: stratum-v2
+title: Stratum V2
+lede: proof-of-work.mining-pools
+group: mining
+contested: false
+safety: false
+related:
+  - proof-of-work
+sections:
+  - id: what-it-is
+    title: What it is
+    depth: curious
+    claims:
+      - proof-of-work.mining-pools
+  - id: for-miners
+    title: What changes for miners
+    depth: user
+    claims:
+      - proof-of-work.stratum-v2-transaction-selection
+  - id: who-chooses
+    title: Who chooses the transactions
+    depth: builder
+    claims:
+      - mining-and-pools.sv2-job-declaration
+  - id: implementations
+    title: Implementations and Bitcoin Core
+    depth: researcher
+    claims:
+      - proof-of-work.core-ipc-mining-interface
