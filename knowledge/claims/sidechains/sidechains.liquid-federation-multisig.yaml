@@ -1,0 +1,63 @@
+id: sidechains.liquid-federation-multisig
+statement: Bitcoin pegged into Liquid is held by the Liquid Federation in an 11-of-15 multisig
+  wallet, which processes peg-ins and peg-outs, according to Blockstream's help center as read on 13
+  December 2026. Liquid's technical overview describes the same rule as a greater than two-thirds
+  threshold of watchmen to spend funds.
+kind: fact
+topics:
+  - sidechains
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Blockstream Help, How does the Liquid Federation's multisig work?
+    url: https://help.blockstream.com/liquid-network/faqs/how-does-the-liquid-federations-multisig-work
+    locator: Answer, first paragraph
+    quote: The Liquid Federation uses an 11-of-15 multisig wallet to process peg-ins and peg-outs
+    accessed: 2026-12-13
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Liquid Network documentation, Technical overview
+    url: https://docs.liquid.net/docs/technical-overview
+    locator: Functionaries, watchmen
+    quote: the watchmen require a greater than two-thirds threshold to spend funds in the Liquid Network
+    accessed: 2026-12-13
+    supports: partial
+first_seen:
+  time: 2026-12-13T02:19:57Z
+  height: 979903
+last_verified:
+  time: 2026-12-13T02:19:57Z
+  height: 979903
+  run: 2026-12-13-daily-sidechains
+  method: quotes 2/2
+run: 2026-12-13-daily-sidechains
+related:
+  - sidechains.liquid-emergency-keys
+  - sidechains.elements-signed-blocks
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: sidechains"
+  at: 2026-12-13T02:15:45Z
+  batch: 2026-12-13-evaluate-f05b9caa6e
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-13T02:19:57Z
+      height: 979903
+    run: 2026-12-13-daily-sidechains
+    change: created

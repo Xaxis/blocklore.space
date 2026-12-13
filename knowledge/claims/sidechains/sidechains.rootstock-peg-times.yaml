@@ -1,0 +1,62 @@
+id: sidechains.rootstock-peg-times
+statement: Rootstock's documentation, read on 13 December 2026, says a peg-in to Rootstock through
+  its PowPeg requires 100 Bitcoin blocks (about 2,000 Rootstock blocks), and a peg-out back to
+  bitcoin requires 4,000 Rootstock blocks.
+kind: fact
+topics:
+  - sidechains
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Rootstock developer documentation, PowPeg
+    url: https://dev.rootstock.io/concepts/powpeg/
+    locator: Peg-in
+    quote: Peg-ins require 100 Bitcoin blocks (approximately 2000 Rootstock blocks).
+    accessed: 2026-12-13
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Rootstock developer documentation, PowPeg
+    url: https://dev.rootstock.io/concepts/powpeg/
+    locator: Peg-out
+    quote: Peg-outs require 4000 Rootstock blocks.
+    accessed: 2026-12-13
+    supports: direct
+first_seen:
+  time: 2026-12-13T02:19:57Z
+  height: 979903
+last_verified:
+  time: 2026-12-13T02:19:57Z
+  height: 979903
+  run: 2026-12-13-daily-sidechains
+  method: quotes 2/2
+run: 2026-12-13-daily-sidechains
+related:
+  - sidechains.rootstock-bridge
+  - sidechains.rootstock-powhsm
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: sidechains"
+  at: 2026-12-13T02:15:45Z
+  batch: 2026-12-13-evaluate-f05b9caa6e
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-13T02:19:57Z
+      height: 979903
+    run: 2026-12-13-daily-sidechains
+    change: created

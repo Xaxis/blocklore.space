@@ -1,0 +1,30 @@
+id: 2026-12-13-evaluate-f05b9caa6e
+kind: review
+started:
+  time: 2026-12-13T02:15:45Z
+  height: 979902
+finished:
+  time: 2026-12-13T02:19:57Z
+  height: 979903
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 3 published, 5 rejected, 0 held."
+read: []
+published:
+  - sidechains.liquid-federation-multisig
+  - sidechains.rootstock-peg-times
+  - sidechains.rootstock-bridge
+revised: []
+rejected:
+  - statement: "(sidechains: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(sidechains: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(sidechains: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(sidechains: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(sidechains: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

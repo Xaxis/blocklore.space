@@ -1,16 +1,22 @@
 slug: sidechains
 title: Sidechains and drivechains
-lede: sidechains.liquid-2026-withdrawal-incident
+lede: sidechains.rootstock-peg-times
 group: layers
 contested: false
 safety: false
 related:
   - covenants
 sections:
+  - id: moving-coins
+    title: Moving coins on and off
+    depth: user
+    claims:
+      - sidechains.rootstock-peg-times
   - id: who-holds-the-coins
     title: Who holds the coins
     depth: holder
     claims:
+      - sidechains.liquid-federation-multisig
       - sidechains.liquid-2026-withdrawal-incident
       - sidechains.liquid-2026-pegs-suspended
   - id: federated-pegs
@@ -19,6 +25,7 @@ sections:
     claims:
       - sidechains.liquid-block-signing
       - sidechains.elements-signed-blocks
+      - sidechains.rootstock-bridge
   - id: drivechain-proposals
     title: The drivechain proposals
     depth: builder
