@@ -1,0 +1,26 @@
+id: 2026-12-13-evaluate-921b559040
+kind: review
+started:
+  time: 2026-12-13T00:09:52Z
+  height: 979891
+finished:
+  time: 2026-12-13T00:13:48Z
+  height: 979891
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 7 published, 1 rejected, 0 held."
+read: []
+published:
+  - quantum-migration.shor-paper
+  - quantum-migration.pouliot-against-hourglass
+  - quantum-migration.p2wpkh-key-revealed-on-spend
+  - quantum-migration.lopp-burn
+  - quantum-migration.qramp
+  - quantum-migration.provoost-decision-needed
+  - quantum-migration.poinsot-design
+revised: []
+rejected:
+  - statement: "(quantum-migration: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

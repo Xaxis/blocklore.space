@@ -1,0 +1,85 @@
+id: quantum-migration.lopp-burn
+statement: In a bitcoindev mailing list post of 16 March 2025, Jameson Lopp argued that allowing
+  quantum recovery of bitcoin is "tantamount to wealth redistribution" and favored burning funds in
+  locking script types known to be quantum vulnerable once a quantum-resistant upgrade path exists
+  and holders have had time to migrate.
+kind: stance
+topics:
+  - quantum-migration
+depth: researcher
+status: contested
+confidence: high
+people:
+  - Jameson Lopp
+attributed_to:
+  - name: Jameson Lopp
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CADL_X_cF=UKVa7CitXReMq8nA_4RadCF==kU4YG+0GYN97P6hQ@mail.gmail.com/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: Jameson Lopp, Against Allowing Quantum Recovery of Bitcoin (bitcoindev, 16 March 2025)
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CADL_X_cF=UKVa7CitXReMq8nA_4RadCF==kU4YG+0GYN97P6hQ@mail.gmail.com/
+    locator: Opening post
+    quote: Allowing quantum recovery of bitcoin is *tantamount to wealth redistribution*.
+    published: 2025-03-16
+    accessed: 2026-12-12
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: Jameson Lopp, Against Allowing Quantum Recovery of Bitcoin (bitcoindev, 16 March 2025)
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CADL_X_cF=UKVa7CitXReMq8nA_4RadCF==kU4YG+0GYN97P6hQ@mail.gmail.com/
+    locator: Opening post
+    quote: I'd expect a neutral proposal to burn all funds in locking script types that are known to be
+      quantum vulnerable.
+    published: 2025-03-16
+    accessed: 2026-12-12
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter of 4 April 2025, Should vulnerable bitcoins be destroyed?
+    url: https://bitcoinops.org/en/newsletters/2025/04/04/#should-vulnerable-bitcoins-be-destroyed
+    locator: News, Should vulnerable bitcoins be destroyed?
+    quote: destruction of bitcoins vulnerable to quantum theft after an upgrade path to quantum
+      resistance has been adopted
+    accessed: 2026-12-12
+    supports: direct
+first_seen:
+  time: 2026-12-13T00:13:48Z
+  height: 979891
+last_verified:
+  time: 2026-12-13T00:13:48Z
+  height: 979891
+  run: 2026-12-12-daily-quantum-migration
+  method: quotes 3/3
+run: 2026-12-12-daily-quantum-migration
+related:
+  - quantum-migration.habovstiak-against-freezing
+  - quantum-migration.provoost-decision-needed
+  - quantum-migration.bip361-argument-theft
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: quantum"
+    - "contested topic: quantum-migration"
+    - contested status
+    - a stance
+    - names Jameson Lopp
+  at: 2026-12-13T00:09:52Z
+  batch: 2026-12-13-evaluate-921b559040
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-13T00:13:48Z
+      height: 979891
+    run: 2026-12-12-daily-quantum-migration
+    change: created

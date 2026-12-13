@@ -1,0 +1,80 @@
+id: quantum-migration.qramp
+statement: Agustin Cruz's draft BIP, posted to the bitcoindev mailing list on 11 February 2025 as
+  the Quantum-Resistant Address Migration Protocol (QRAMP), proposes a mandatory migration period
+  for funds held in legacy Bitcoin addresses, ending in a hard migration deadline.
+kind: fact
+topics:
+  - quantum-migration
+depth: researcher
+status: speculative
+confidence: medium
+people:
+  - Agustin Cruz
+attributed_to:
+  - name: Agustin Cruz
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/08a544fa-a29b-45c2-8303-8c5bde8598e7n@googlegroups.com/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: Agustin Cruz, Proposal for Quantum-Resistant Address Migration Protocol (QRAMP) BIP
+      (bitcoindev, 11 February 2025)
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/08a544fa-a29b-45c2-8303-8c5bde8598e7n@googlegroups.com/
+    locator: Opening post
+    quote: enforcing a mandatory migration period for funds held in legacy Bitcoin addresses
+    published: 2025-02-11
+    accessed: 2026-12-12
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: Agustin Cruz, Proposal for Quantum-Resistant Address Migration Protocol (QRAMP) BIP
+      (bitcoindev, 11 February 2025)
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/08a544fa-a29b-45c2-8303-8c5bde8598e7n@googlegroups.com/
+    locator: Opening post
+    quote: A hard migration deadline that forces timely action
+    published: 2025-02-11
+    accessed: 2026-12-12
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter of 4 April 2025, Draft BIP for destroying quantum-insecure bitcoins
+    url: https://bitcoinops.org/en/newsletters/2025/04/04/#draft-bip-for-destroying-quantum-insecure-bitcoins
+    locator: News, Draft BIP for destroying quantum-insecure bitcoins
+    quote: a draft BIP that describes several options for a general process of destroying bitcoins
+    accessed: 2026-12-12
+    supports: partial
+first_seen:
+  time: 2026-12-13T00:13:48Z
+  height: 979891
+last_verified:
+  time: 2026-12-13T00:13:48Z
+  height: 979891
+  run: 2026-12-12-daily-quantum-migration
+  method: quotes 3/3
+run: 2026-12-12-daily-quantum-migration
+related:
+  - quantum-migration.lopp-burn
+  - cryptography.bip361-phases
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: quantum"
+    - "contested topic: quantum-migration"
+    - names Agustin Cruz
+  at: 2026-12-13T00:09:52Z
+  batch: 2026-12-13-evaluate-921b559040
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-13T00:13:48Z
+      height: 979891
+    run: 2026-12-12-daily-quantum-migration
+    change: created

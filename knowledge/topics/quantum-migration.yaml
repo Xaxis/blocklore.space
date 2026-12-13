@@ -33,7 +33,9 @@ sections:
     title: Which outputs show a key
     depth: builder
     claims:
+      - quantum-migration.shor-paper
       - script.p2pk
+      - quantum-migration.p2wpkh-key-revealed-on-spend
       - taproot.key-path-witness
       - cryptography.long-and-short-exposure
   - id: bip-360
@@ -56,7 +58,9 @@ sections:
     depth: researcher
     claims:
       - quantum-migration.hourglass
+      - quantum-migration.qramp
       - cryptography.qsave-alternative
+      - quantum-migration.poinsot-design
   - id: how-much-is-exposed
     title: How much is exposed
     depth: researcher
@@ -73,5 +77,8 @@ sections:
     title: Arguments on vulnerable coins
     depth: researcher
     claims:
+      - quantum-migration.lopp-burn
       - quantum-migration.bip361-argument-theft
+      - quantum-migration.provoost-decision-needed
       - quantum-migration.habovstiak-against-freezing
+      - quantum-migration.pouliot-against-hourglass

@@ -1,0 +1,82 @@
+id: quantum-migration.p2wpkh-key-revealed-on-spend
+statement: A pay-to-witness-public-key-hash (P2WPKH) output holds only a 20-byte hash of a public
+  key. BIP 141 requires the witness that spends it to carry a signature and the full public key, so
+  the output itself reveals that key only when it is spent. Bitcoin Core checks this in
+  VerifyWitnessProgram (as of commit 8880d6f5).
+kind: mechanism
+topics:
+  - quantum-migration
+  - segwit
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 141, Segregated Witness (Consensus layer)
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0141.mediawiki
+    locator: Specification, Witness program, P2WPKH
+    quote: The witness must consist of exactly 2 items (≤ 520 bytes each). The first one a signature,
+      and the second one a public key.
+    accessed: 2026-12-12
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.cpp, VerifyWitnessProgram
+    url: https://github.com/bitcoin/bitcoin/blob/8880d6f58d2684f1f7ac8f425dee8a17dfd75e7d/src/script/interpreter.cpp
+    locator: VerifyWitnessProgram, WITNESS_V0_KEYHASH_SIZE branch
+    quote: exec_script << OP_DUP << OP_HASH160 << program << OP_EQUALVERIFY << OP_CHECKSIG;
+    accessed: 2026-12-12
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 360, Pay-to-Merkle-Root (P2MR)
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0360.mediawiki
+    locator: Long Exposure vs Short Exposure Attacks, note after the output type table
+    quote: can become vulnerable to long exposure quantum attacks anytime their script reveals a public
+      key
+    accessed: 2026-12-12
+    supports: partial
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 8880d6f58d2684f1f7ac8f425dee8a17dfd75e7d
+    path: src/script/interpreter.cpp
+    text: "// BIP141 P2WPKH: 20-byte witness v0 program (which encodes Hash160(pubkey))"
+    live: true
+first_seen:
+  time: 2026-12-13T00:13:48Z
+  height: 979891
+last_verified:
+  time: 2026-12-13T00:13:48Z
+  height: 979891
+  run: 2026-12-12-daily-quantum-migration
+  method: quotes 3/3, code 1/1
+run: 2026-12-12-daily-quantum-migration
+related:
+  - script.p2pkh
+  - script.p2pk
+  - cryptography.bip360-vulnerable-output-types
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: quantum-migration"
+  at: 2026-12-13T00:09:52Z
+  batch: 2026-12-13-evaluate-921b559040
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-13T00:13:48Z
+      height: 979891
+    run: 2026-12-12-daily-quantum-migration
+    change: created

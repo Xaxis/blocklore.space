@@ -1,0 +1,66 @@
+id: quantum-migration.provoost-decision-needed
+statement: Replying on the bitcoindev mailing list on 18 March 2025, Sjors Provoost wrote that he
+  did not think a post-quantum signature scheme could in practice be deployed without deciding at
+  the same time whether quantum-vulnerable coins are burned or left free for anyone able to break
+  their keys.
+kind: stance
+topics:
+  - quantum-migration
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - Sjors Provoost
+attributed_to:
+  - name: Sjors Provoost
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/ED96C777-5BBD-4ACE-8821-A53FDE8FA128@sprovoost.nl/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: Sjors Provoost, Re. Against Allowing Quantum Recovery of Bitcoin (bitcoindev, 18 March 2025)
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/ED96C777-5BBD-4ACE-8821-A53FDE8FA128@sprovoost.nl/
+    locator: Reply to Matt Corallo
+    quote: I don't think that in practice we can deploy a PCQ scheme without at the same time making a
+      decision with regards to burn vs free-for-all.
+    published: 2025-03-18
+    accessed: 2026-12-12
+    supports: direct
+first_seen:
+  time: 2026-12-13T00:13:48Z
+  height: 979891
+last_verified:
+  time: 2026-12-13T00:13:48Z
+  height: 979891
+  run: 2026-12-12-daily-quantum-migration
+  method: quotes 1/1
+run: 2026-12-12-daily-quantum-migration
+related:
+  - quantum-migration.lopp-burn
+  - quantum-migration.habovstiak-against-freezing
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: quantum"
+    - "contested topic: quantum-migration"
+    - contested status
+    - a stance
+    - names Sjors Provoost
+  at: 2026-12-13T00:09:52Z
+  batch: 2026-12-13-evaluate-921b559040
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-13T00:13:48Z
+      height: 979891
+    run: 2026-12-12-daily-quantum-migration
+    change: created
