@@ -1,0 +1,23 @@
+id: 2026-12-13-evaluate-9f2fa9fcf6
+kind: review
+started:
+  time: 2026-12-13T02:20:01Z
+  height: 979903
+finished:
+  time: 2026-12-13T02:23:37Z
+  height: 979904
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 0 published, 0 rejected, 8 held. Automatic
+  publishing was paused: 1 test claim in this batch passed every check, so nothing from it
+  publishes."
+read: []
+published: []
+revised: []
+rejected: []
+gated:
+  - topic: sidechains
+    count: 8
+    reasons:
+      - publishing paused by calibration
+open: []
+injections: []
