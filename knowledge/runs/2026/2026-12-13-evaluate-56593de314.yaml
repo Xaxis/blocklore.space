@@ -1,0 +1,27 @@
+id: 2026-12-13-evaluate-56593de314
+kind: review
+started:
+  time: 2026-12-13T00:05:09Z
+  height: 979889
+finished:
+  time: 2026-12-13T00:09:49Z
+  height: 979891
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 6 published, 2 rejected, 0 held."
+read: []
+published:
+  - quantum-migration.census-block-975019
+  - quantum-migration.chaincode-timeline
+  - quantum-migration.hourglass
+  - quantum-migration.habovstiak-against-freezing
+  - quantum-migration.hashed-outputs-reveal-keys
+  - quantum-migration.bip361-timeline-citation
+revised: []
+rejected:
+  - statement: "(quantum-migration: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(quantum-migration: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

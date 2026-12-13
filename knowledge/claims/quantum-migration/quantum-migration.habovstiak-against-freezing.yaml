@@ -1,0 +1,77 @@
+id: quantum-migration.habovstiak-against-freezing
+statement: In a bitcoindev mailing list post of 16 March 2025, Martin Habovštiak argued that coins
+  locked to hashed public keys that have not yet been revealed could be spent safely after a quantum
+  break through a commit-then-reveal scheme, and that freezing those coins "would be both immoral
+  and extremely dangerous for reputation of Bitcoin".
+kind: argument
+topics:
+  - quantum-migration
+depth: researcher
+status: contested
+confidence: high
+people:
+  - Martin Habovštiak
+attributed_to:
+  - name: Martin Habovštiak
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CALkkCJY=dv6cZ_HoUNQybF4-byGOjME3Jt2DRr20yZqMmdJUnQ@mail.gmail.com/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: Martin Habovštiak, Hashed keys are actually fully quantum secure (bitcoindev, 16 March 2025)
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CALkkCJY=dv6cZ_HoUNQybF4-byGOjME3Jt2DRr20yZqMmdJUnQ@mail.gmail.com/
+    locator: Opening post
+    quote: freezing of *these* coins would be both immoral and extremely dangerous for reputation of
+      Bitcoin
+    published: 2025-03-16
+    accessed: 2026-12-12
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter of 4 April 2025, Securely proving UTXO ownership by revealing a
+      SHA256 preimage
+    url: https://bitcoinops.org/en/newsletters/2025/04/04/#securely-proving-utxo-ownership-by-revealing-a-sha256-preimage
+    locator: News, Securely proving UTXO ownership by revealing a SHA256 preimage
+    quote: should not be destroyed even if the community decides it wants to destroy quantum-vulnerable
+      bitcoins in general
+    accessed: 2026-12-12
+    supports: direct
+first_seen:
+  time: 2026-12-13T00:09:49Z
+  height: 979891
+last_verified:
+  time: 2026-12-13T00:09:49Z
+  height: 979891
+  run: 2026-12-12-daily-quantum-migration
+  method: quotes 2/2
+run: 2026-12-12-daily-quantum-migration
+related:
+  - quantum-migration.lopp-burn
+  - quantum-migration.dryja-commit-reveal
+  - quantum-migration.bip361-argument-theft
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: quantum"
+    - "contested topic: quantum-migration"
+    - contested status
+    - an argument
+    - names Martin Habovštiak
+  at: 2026-12-13T00:05:09Z
+  batch: 2026-12-13-evaluate-56593de314
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-13T00:09:49Z
+      height: 979891
+    run: 2026-12-12-daily-quantum-migration
+    change: created

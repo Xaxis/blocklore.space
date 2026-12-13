@@ -26,6 +26,7 @@ sections:
     title: What holders face
     depth: holder
     claims:
+      - quantum-migration.hashed-outputs-reveal-keys
       - utxo-model.address-reuse
       - quantum-migration.bip360-no-timeline
   - id: exposure-mechanics
@@ -54,14 +55,23 @@ sections:
     title: Other proposals
     depth: researcher
     claims:
+      - quantum-migration.hourglass
       - cryptography.qsave-alternative
   - id: how-much-is-exposed
     title: How much is exposed
     depth: researcher
     claims:
+      - quantum-migration.census-block-975019
       - quantum-migration.bip361-exposed-share
+  - id: estimates
+    title: Estimates of when
+    depth: researcher
+    claims:
+      - quantum-migration.chaincode-timeline
+      - quantum-migration.bip361-timeline-citation
   - id: freeze-or-not
     title: Arguments on vulnerable coins
     depth: researcher
     claims:
       - quantum-migration.bip361-argument-theft
+      - quantum-migration.habovstiak-against-freezing

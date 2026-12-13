@@ -1,0 +1,62 @@
+id: quantum-migration.bip361-timeline-citation
+statement: The authors of BIP 361, in its Draft text as of block 979,745, write that academic
+  road-maps now estimate a cryptographically relevant quantum computer as early as 2027 to 2030,
+  citing McKinsey.
+kind: stance
+topics:
+  - quantum-migration
+depth: researcher
+status: speculative
+confidence: medium
+people: []
+attributed_to:
+  - name: Authors of BIP 361
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0361.mediawiki
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 361, Post Quantum Migration and Legacy Signature Sunset (text at bips commit c1adae92)
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0361.mediawiki
+    locator: Motivation, Accelerating quantum progress
+    quote: academic road-maps now estimate a cryptographically-relevant quantum computer as early as
+      2027-2030,
+    accessed: 2026-12-12
+    supports: direct
+first_seen:
+  time: 2026-12-13T00:09:49Z
+  height: 979891
+last_verified:
+  time: 2026-12-13T00:09:49Z
+  height: 979891
+  run: 2026-12-12-daily-quantum-migration
+  method: quotes 1/1
+run: 2026-12-12-daily-quantum-migration
+related:
+  - quantum-migration.chaincode-timeline
+  - quantum-migration.gri-timeline-2026
+  - quantum-migration.bip360-no-timeline
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: BIP 361"
+    - "contested subject: quantum"
+    - "contested topic: quantum-migration"
+    - a stance
+  at: 2026-12-13T00:05:09Z
+  batch: 2026-12-13-evaluate-56593de314
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, attributed
+      with a link, in their own words, dated, not settled"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-13T00:09:49Z
+      height: 979891
+    run: 2026-12-12-daily-quantum-migration
+    change: created
