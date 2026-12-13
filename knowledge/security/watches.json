@@ -1,18 +1,13 @@
 {
- "updated": "2026-12-13T05:00:33Z",
+ "updated": "2026-12-13T06:02:56Z",
  "watches": [
   {
    "id": "hashrate",
-   "at": "2026-12-13T05:00:33Z",
+   "at": "2026-12-13T06:02:56Z",
    "height": null,
    "status": "ok",
-   "value": 23.8,
+   "value": 23.9,
    "history": [
-    {
-     "at": "2026-12-10T18:04:09Z",
-     "value": 21.7,
-     "status": "ok"
-    },
     {
      "at": "2026-12-10T20:01:07Z",
      "value": 21.8,
@@ -247,14 +242,19 @@
      "at": "2026-12-13T05:00:33Z",
      "value": 23.8,
      "status": "ok"
+    },
+    {
+     "at": "2026-12-13T06:02:56Z",
+     "value": 23.9,
+     "status": "ok"
     }
    ],
    "data": {
-    "blocks": 946,
+    "blocks": 951,
     "pools": [
      {
       "name": "Foundry USA",
-      "blocks": 225
+      "blocks": 227
      },
      {
       "name": "AntPool",
@@ -262,23 +262,23 @@
      },
      {
       "name": "F2Pool",
-      "blocks": 137
+      "blocks": 138
      },
      {
       "name": "ViaBTC",
-      "blocks": 89
+      "blocks": 88
      },
      {
       "name": "SpiderPool",
-      "blocks": 85
+      "blocks": 87
      },
      {
       "name": "Luxor",
-      "blocks": 63
+      "blocks": 64
      },
      {
       "name": "MARA Pool",
-      "blocks": 59
+      "blocks": 60
      },
      {
       "name": "OCEAN",
@@ -510,6 +510,7 @@
      "status": "ok"
     }
    ],
+   "error": "block 979930: an explorer did not list it",
    "data": {
     "from": 979774,
     "to": 979918,
@@ -753,6 +754,7 @@
      "status": "ok"
     }
    ],
+   "error": "block 979930: an explorer did not list it",
    "data": {
     "from": 979774,
     "to": 979918,
@@ -891,6 +893,7 @@
      "status": "ok"
     }
    ],
+   "error": "block 979930: an explorer did not list it",
    "data": {
     "period": 979776,
     "last": -7.18,
@@ -1061,6 +1064,7 @@
      "status": "ok"
     }
    ],
+   "error": "block 979930: an explorer did not list it",
    "data": {
     "followed": 160,
     "events": []
