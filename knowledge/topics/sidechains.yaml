@@ -1,16 +1,24 @@
 slug: sidechains
 title: Sidechains and drivechains
-lede: covenants.ccv-proponents
+lede: sidechains.bip300-what-it-is
 group: layers
 contested: false
 safety: false
 related:
   - covenants
 sections:
+  - id: drivechain-proposals
+    title: The drivechain proposals
+    depth: builder
+    claims:
+      - sidechains.bip300-what-it-is
+      - sidechains.bip300-deployment
   - id: specification-details
     title: Specification details
     depth: researcher
     claims:
+      - sidechains.bip300-op-drivechain
+      - sidechains.bip301-one-bid
       - covenants.ccv-proponents
   - id: drivechain-debate
     title: The drivechain debate

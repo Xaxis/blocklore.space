@@ -1,0 +1,59 @@
+id: sidechains.bip300-op-drivechain
+statement: BIP 300 would change Script by redefining OP_NOP5 (0xb4) as OP_DRIVECHAIN, but only when
+  the whole script is OP_DRIVECHAIN followed by a one-byte push of the sidechain number and OP_TRUE,
+  4 bytes in all.
+kind: mechanism
+topics:
+  - sidechains
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 300, Hashrate Escrows (Consensus layer)
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0300.mediawiki
+    locator: Specification, OP_DRIVECHAIN
+    quote: OP_NOP5 (0xb4) is redefined as OP_DRIVECHAIN if and only if the entire script is OP_DRIVECHAIN
+    accessed: 2026-12-13
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bips
+    ref: c1adae92e056679a24d0849d46a9909e5f3cbf93
+    path: bip-0300.mediawiki
+    text: OP_NOP5 (0xb4) is redefined as OP_DRIVECHAIN
+first_seen:
+  time: 2026-12-13T02:11:44Z
+  height: 979902
+last_verified:
+  time: 2026-12-13T02:11:44Z
+  height: 979902
+  run: 2026-12-13-daily-sidechains
+  method: quotes 1/1, code 1/1
+run: 2026-12-13-daily-sidechains
+related:
+  - sidechains.bip300-what-it-is
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: sidechains"
+  at: 2026-12-13T02:07:11Z
+  batch: 2026-12-13-evaluate-7c4ef1f6d0
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-13T02:11:44Z
+      height: 979902
+    run: 2026-12-13-daily-sidechains
+    change: created

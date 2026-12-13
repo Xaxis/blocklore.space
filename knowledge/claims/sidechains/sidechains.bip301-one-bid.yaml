@@ -1,0 +1,76 @@
+id: sidechains.bip301-one-bid
+statement: "BIP 301's new consensus rules allow at most one blind merged mining Request per Bitcoin
+  block for each sidechain number and require a Request's 32-byte prevMainBlock field to equal the
+  previous Bitcoin block hash. BIP 301 states the intended result: a miner who takes a bidder's
+  payment must let that bidder control the sidechain block."
+kind: mechanism
+topics:
+  - sidechains
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 301, Blind Merged Mining (Consensus layer)
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0301.mediawiki
+    locator: Specification, BMM Request validity
+    quote: Only one BMM Request is allowed in each main:block, per nSidechain.
+    accessed: 2026-12-13
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 301, Blind Merged Mining (Consensus layer)
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0301.mediawiki
+    locator: Specification, BMM Request validity
+    quote: The 32-bytes of prevMainBlock must match the previous main:blockhash.
+    accessed: 2026-12-13
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 301, Blind Merged Mining (Consensus layer)
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0301.mediawiki
+    locator: Specification
+    quote: If Mary takes Simon's money, then she must let Simon control the side:block.
+    accessed: 2026-12-13
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bips
+    ref: c1adae92e056679a24d0849d46a9909e5f3cbf93
+    path: bip-0301.mediawiki
+    text: Only one BMM Request is allowed in each main:block, per nSidechain.
+first_seen:
+  time: 2026-12-13T02:11:44Z
+  height: 979902
+last_verified:
+  time: 2026-12-13T02:11:44Z
+  height: 979902
+  run: 2026-12-13-daily-sidechains
+  method: quotes 3/3, code 1/1
+run: 2026-12-13-daily-sidechains
+related:
+  - sidechains.bip301-blind-merged-mining
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: sidechains"
+  at: 2026-12-13T02:07:11Z
+  batch: 2026-12-13-evaluate-7c4ef1f6d0
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-13T02:11:44Z
+      height: 979902
+    run: 2026-12-13-daily-sidechains
+    change: created

@@ -1,0 +1,68 @@
+id: sidechains.bip300-deployment
+statement: BIP 300's text (at bips commit c1adae92) says the drivechain soft fork can be deployed
+  without modifying Bitcoin Core at all, and that it deploys when or if more than 51% of hashrate
+  runs its enforcer client.
+kind: fact
+topics:
+  - sidechains
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 300, Hashrate Escrows (Consensus layer)
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0300.mediawiki
+    locator: Backward Compatibility
+    quote: This soft fork can be deployed without modifying Bitcoin Core at all
+    accessed: 2026-12-13
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 300, Hashrate Escrows (Consensus layer)
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0300.mediawiki
+    locator: Deployment
+    quote: This BIP deploys when/if >51% hashrate runs
+    accessed: 2026-12-13
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bips
+    ref: c1adae92e056679a24d0849d46a9909e5f3cbf93
+    path: bip-0300.mediawiki
+    text: This BIP deploys when/if >51% hashrate runs
+first_seen:
+  time: 2026-12-13T02:11:44Z
+  height: 979902
+last_verified:
+  time: 2026-12-13T02:11:44Z
+  height: 979902
+  run: 2026-12-13-daily-sidechains
+  method: quotes 2/2, code 1/1
+run: 2026-12-13-daily-sidechains
+related:
+  - sidechains.argument-salvatoshi-enforcer
+  - sidechains.bip300-301-status
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: sidechains"
+  at: 2026-12-13T02:07:11Z
+  batch: 2026-12-13-evaluate-7c4ef1f6d0
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-13T02:11:44Z
+      height: 979902
+    run: 2026-12-13-daily-sidechains
+    change: created

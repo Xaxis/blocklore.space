@@ -1,0 +1,29 @@
+id: 2026-12-13-evaluate-7c4ef1f6d0
+kind: review
+started:
+  time: 2026-12-13T02:07:11Z
+  height: 979901
+finished:
+  time: 2026-12-13T02:11:44Z
+  height: 979902
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 4 published, 4 rejected, 0 held."
+read: []
+published:
+  - sidechains.bip300-what-it-is
+  - sidechains.bip300-deployment
+  - sidechains.bip300-op-drivechain
+  - sidechains.bip301-one-bid
+revised: []
+rejected:
+  - statement: "(sidechains: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(sidechains: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(sidechains: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(sidechains: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []
