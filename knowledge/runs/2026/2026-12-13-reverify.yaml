@@ -1,0 +1,87 @@
+id: 2026-12-13-reverify
+kind: reverify
+started:
+  time: 2026-12-13T04:21:57Z
+  height: 979917
+finished:
+  time: 2026-12-13T04:23:22Z
+  height: 979917
+agent: "Deterministic recheck (no model): the same checks a claim passed to publish"
+summary: Checked the 30 least recently verified claims again against their sources and the chain. 28
+  still hold as cited. 2 did not (self-custody.clipboard-malware,
+  cryptography.bip461-deterministic-ecdsa); each is listed on its page until a later recheck passes
+  or a correction lands.
+read:
+  - url: https://bitcoincore.org/en/2024/07/03/disclose_receive_buffer_oom/
+    why: recheck of p2p-network.peer-dos-receive-buffer
+  - url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/init.cpp
+    why: recheck of p2p-network.private-broadcast
+  - url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/doc/release-notes/release-notes-31.0.md
+    why: recheck of p2p-network.private-broadcast
+  - url: https://github.com/bitcoin/bitcoin/pull/29415
+    why: recheck of p2p-network.private-broadcast
+  - url: https://bitcoinops.org/en/topics/transaction-origin-privacy/
+    why: recheck of p2p-network.private-broadcast
+  - url: https://arxiv.org/abs/1605.07524
+    why: recheck of p2p-network.routing-attack-delay
+  - url: https://bitcoincore.org/en/2019/11/08/CVE-2017-18350/
+    why: recheck of p2p-network.socks-overflow
+  - url: https://bitcoincore.org/en/2024/07/03/disclose-timestamp-overflow/
+    why: recheck of p2p-network.timestamp-netsplit
+  - url: https://bitcoincore.org/en/2026/11/10/disclose-cve-2025-62860/
+    why: recheck of p2p-network.tor-whitelist-bug
+  - url: https://bitcoincore.org/en/2024/07/03/disclose_already_asked_for/
+    why: recheck of p2p-network.tx-rerequest-censorship
+  - url: https://bitcoincore.org/en/2024/07/31/disclose-upnp-oom/
+    why: recheck of p2p-network.upnp-oom
+  - url: https://bitcoincore.org/en/2024/07/03/disclose_upnp_rce/
+    why: recheck of p2p-network.upnp-overflow
+  - url: https://www.sonicwall.com/blog/cryptocurrency-stealing-malware-hijacks-the-windows-clipboard
+    why: recheck of self-custody.clipboard-malware
+  - url: https://unit42.paloaltonetworks.com/crypto-clipper-targets-portuguese-speakers/
+    why: recheck of self-custody.clipboard-malware
+  - url: https://github.com/bitcoin/bitcoin/blob/dd96035e031edf56fcf66a09d443f257a346af1f/doc/descriptors.md
+    why: recheck of self-custody.decaying-multisig-example
+  - url: https://smartvaults.github.io/book/miniscript-templates/decaying-multisig.html
+    why: recheck of self-custody.decaying-multisig-example
+  - url: https://bitcoinops.org/en/newsletters/2020/06/10/#fee-overpayment-attack-on-multi-input-segwit-transactions
+    why: recheck of self-custody.fee-overpayment
+  - url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0174.mediawiki
+    why: recheck of self-custody.fee-overpayment
+  - url: https://bitcoin.org/en/alert/2013-08-11-android
+    why: recheck of cryptography.android-2013-key-rotation
+  - url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0146.mediawiki
+    why: recheck of cryptography.bip146-ecdsa-malleability
+  - url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0340.mediawiki
+    why: recheck of cryptography.bip340-non-malleable
+  - url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/node/eviction.cpp
+    why: recheck of p2p-network.eviction-uptime-networks
+  - url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/net_processing.cpp
+    why: recheck of p2p-network.tx-trickle
+  - url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0360.mediawiki
+    why: recheck of cryptography.bip360-hash-security
+  - url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0361.mediawiki
+    why: recheck of cryptography.bip361-hardened-rescue
+  - url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0461.md
+    why: recheck of cryptography.bip461-deterministic-ecdsa
+  - url: https://bitcoinops.org/en/newsletters/2026/09/25/#bips-2224
+    why: recheck of cryptography.bip461-deterministic-ecdsa
+  - url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/doc/release-notes/release-notes-0.20.0.md
+    why: recheck of cryptography.core-0-20-drops-openssl
+  - url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/key.cpp
+    why: recheck of cryptography.core-low-r-grinding
+  - url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/interpreter.cpp
+    why: recheck of cryptography.core-low-s-trace
+  - url: https://bitcoinops.org/en/topics/quantum-resistance/
+    why: recheck of cryptography.grover-double-security-bits
+  - url: https://learnmeabitcoin.com/technical/cryptography/hash-function/
+    why: recheck of cryptography.hash-fingerprint
+published: []
+revised: []
+rejected: []
+gated: []
+open:
+  - "cryptography.bip461-deterministic-ecdsa: check 1 (bip.field): BIP 461 Status: Complete"
+  - "self-custody.clipboard-malware: source 1: quote not found at the locator; source 2: quote not
+    found at the locator"
+injections: []
