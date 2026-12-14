@@ -1,12 +1,17 @@
 slug: sidechains
 title: Sidechains and drivechains
-lede: sidechains.liquid-pegin-confirmations
+lede: sidechains.two-way-peg
 group: layers
 contested: false
 safety: false
 related:
   - covenants
 sections:
+  - id: what-it-is
+    title: What it is
+    depth: curious
+    claims:
+      - sidechains.two-way-peg
   - id: moving-coins
     title: Moving coins on and off
     depth: user

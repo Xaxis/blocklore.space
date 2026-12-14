@@ -1,0 +1,22 @@
+id: 2026-12-14-evaluate-6a45a0153d
+kind: review
+started:
+  time: 2026-12-14T00:30:11Z
+  height: 980059
+finished:
+  time: 2026-12-14T00:32:51Z
+  height: 980059
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 3 waiting claim(s): 1 published, 2 rejected, 0 held."
+read: []
+published:
+  - sidechains.two-way-peg
+revised: []
+rejected:
+  - statement: "(sidechains: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(sidechains: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []
