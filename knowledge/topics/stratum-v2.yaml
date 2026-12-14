@@ -24,11 +24,14 @@ sections:
     claims:
       - stratum-v2.binary-framing
       - stratum-v2.channel-types
+      - stratum-v2.header-only-mining
   - id: who-chooses
     title: Who chooses the transactions
     depth: builder
     claims:
       - mining-and-pools.sv2-job-declaration
+      - stratum-v2.jd-full-template-mode
+      - stratum-v2.jd-coinbase-only-mode
   - id: specification-details
     title: Specification details
     depth: researcher

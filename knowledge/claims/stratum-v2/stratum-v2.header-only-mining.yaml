@@ -1,0 +1,61 @@
+id: stratum-v2.header-only-mining
+statement: The Stratum V2 specification (sv2-spec commit c972f87) describes a simplified mode for
+  end mining devices, called header-only mining, in which the device does not handle the extranonce
+  or the Merkle path, making its computations simpler and the server's validation of its work
+  lighter.
+kind: mechanism
+topics:
+  - stratum-v2
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Stratum V2 specification, 01-Motivation.md
+    url: https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/01-Motivation.md
+    locator: Motivation, simplified mode for end devices
+    quote: This mode, called header-only mining, makes computations simpler for miners and work
+      validation much lighter on the server
+    accessed: 2026-12-13
+    supports: direct
+checks:
+  - type: code.contains
+    repo: stratum-mining/sv2-spec
+    ref: c972f874d79c6d2410fff820dceedfa19b99598b
+    path: 01-Motivation.md
+    text: called header-only mining
+first_seen:
+  time: 2026-12-14T00:16:56Z
+  height: 980057
+last_verified:
+  time: 2026-12-14T00:16:56Z
+  height: 980057
+  run: 2026-12-13-daily-stratum-v2
+  method: quotes 1/1, code 1/1
+run: 2026-12-13-daily-stratum-v2
+related:
+  - stratum-v2.channel-types
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: stratum-v2"
+  at: 2026-12-14T00:13:06Z
+  batch: 2026-12-14-evaluate-4f3ee289d8
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T00:16:56Z
+      height: 980057
+    run: 2026-12-13-daily-stratum-v2
+    change: created

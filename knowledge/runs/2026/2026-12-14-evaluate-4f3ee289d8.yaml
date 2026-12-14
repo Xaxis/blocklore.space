@@ -1,0 +1,30 @@
+id: 2026-12-14-evaluate-4f3ee289d8
+kind: review
+started:
+  time: 2026-12-14T00:13:06Z
+  height: 980057
+finished:
+  time: 2026-12-14T00:16:56Z
+  height: 980057
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 3 published, 5 rejected, 0 held."
+read: []
+published:
+  - stratum-v2.jd-coinbase-only-mode
+  - stratum-v2.header-only-mining
+  - stratum-v2.jd-full-template-mode
+revised: []
+rejected:
+  - statement: "(stratum-v2: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(stratum-v2: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(stratum-v2: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(stratum-v2: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(stratum-v2: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

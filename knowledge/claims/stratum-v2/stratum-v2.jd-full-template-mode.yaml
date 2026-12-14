@@ -1,0 +1,71 @@
+id: stratum-v2.jd-full-template-mode
+statement: In the Stratum V2 Job Declaration Protocol's Full-Template mode (sv2-spec commit
+  c972f87), the miner's Job Declarator Client selects the transactions and sends the pool's Job
+  Declarator Server a DeclareMiningJob message identifying every transaction in the template; the
+  server may ask for missing transaction data and acknowledges the work.
+kind: mechanism
+topics:
+  - stratum-v2
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Stratum V2 specification, 06-Job-Declaration-Protocol.md, Full-Template Mode
+    url: https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/06-Job-Declaration-Protocol.md
+    locator: 6.3.2 Full-Template Mode
+    quote: JDC sends `DeclareMiningJob` to JDS (containing the `txid` of every transaction in the
+      template).
+    accessed: 2026-12-13
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Stratum V2 specification, 06-Job-Declaration-Protocol.md, DeclareMiningJob
+    url: https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/06-Job-Declaration-Protocol.md
+    locator: DeclareMiningJob (Client -> Server)
+    quote: A request sent by JDC that proposes a selected set of transactions to JDS.
+    accessed: 2026-12-13
+    supports: direct
+checks:
+  - type: code.contains
+    repo: stratum-mining/sv2-spec
+    ref: c972f874d79c6d2410fff820dceedfa19b99598b
+    path: 06-Job-Declaration-Protocol.md
+    text: Full-Template Mode
+first_seen:
+  time: 2026-12-14T00:16:56Z
+  height: 980057
+last_verified:
+  time: 2026-12-14T00:16:56Z
+  height: 980057
+  run: 2026-12-13-daily-stratum-v2
+  method: quotes 2/2, code 1/1
+run: 2026-12-13-daily-stratum-v2
+related:
+  - mining-and-pools.sv2-job-declaration
+  - stratum-v2.jd-coinbase-only-mode
+  - stratum-v2.custom-job-requirements
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: stratum-v2"
+  at: 2026-12-14T00:13:06Z
+  batch: 2026-12-14-evaluate-4f3ee289d8
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T00:16:56Z
+      height: 980057
+    run: 2026-12-13-daily-stratum-v2
+    change: created
