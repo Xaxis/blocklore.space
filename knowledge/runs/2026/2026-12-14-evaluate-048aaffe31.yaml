@@ -1,0 +1,21 @@
+id: 2026-12-14-evaluate-048aaffe31
+kind: review
+started:
+  time: 2026-12-14T02:17:49Z
+  height: 980067
+finished:
+  time: 2026-12-14T02:19:08Z
+  height: 980067
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 1 waiting claim(s): 0 published, 1 rejected, 0 held. Automatic
+  publishing was paused: 1 test claim in this batch passed every check, so nothing from it
+  publishes."
+read: []
+published: []
+revised: []
+rejected:
+  - statement: "(cryptography: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise
+gated: []
+open: []
+injections: []
