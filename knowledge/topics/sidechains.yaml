@@ -12,6 +12,8 @@ sections:
     depth: user
     claims:
       - sidechains.rootstock-peg-times
+      - sidechains.bip300-slow-withdrawals
+      - sidechains.bip300-301-status
   - id: who-holds-the-coins
     title: Who holds the coins
     depth: holder
@@ -25,6 +27,7 @@ sections:
     claims:
       - sidechains.liquid-block-signing
       - sidechains.elements-signed-blocks
+      - sidechains.elements-pegin-depth
       - sidechains.rootstock-bridge
   - id: drivechain-proposals
     title: The drivechain proposals
@@ -44,5 +47,11 @@ sections:
     title: The drivechain debate
     depth: researcher
     claims:
+      - sidechains.argument-sztorc-optional
       - sidechains.argument-todd-idea-flawed
       - sidechains.argument-zmnscpxj-infect-mainchain
+  - id: review-history
+    title: Review history
+    depth: researcher
+    claims:
+      - sidechains.core-pr-28311

@@ -1,0 +1,73 @@
+id: sidechains.core-pr-28311
+statement: "Bitcoin Core PR #28311, opened by Luke Dashjr (luke-jr) on 22 August 2023 as a rough
+  draft rewrite of BIP 300 consensus code, was closed without being merged on 6 March 2024, with a
+  closing comment by fanquake saying the discussion had run its course and ultimately turned
+  non-technical."
+kind: event
+topics:
+  - sidechains
+depth: researcher
+status: established
+confidence: high
+people:
+  - Luke Dashjr
+  - fanquake
+attributed_to:
+  - name: Luke Dashjr
+    url: https://github.com/bitcoin/bitcoin/pull/28311
+  - name: fanquake
+    url: https://github.com/bitcoin/bitcoin/pull/28311#issuecomment-1980924073
+sources:
+  - tier: T1
+    kind: pr
+    title: "Bitcoin Core PR #28311, [WIP] BIP300 (Drivechains) consensus-level logic"
+    url: https://github.com/bitcoin/bitcoin/pull/28311
+    locator: PR description
+    quote: This is a (rough draft) clean rewrite of BIP300 (Drivechain) consensus-level code.
+    published: 2023-08-22
+    accessed: 2026-12-13
+    supports: direct
+  - tier: T1
+    kind: pr
+    title: "Bitcoin Core PR #28311, closing comment by fanquake"
+    url: https://github.com/bitcoin/bitcoin/pull/28311#issuecomment-1980924073
+    locator: Closing comment, 6 March 2024
+    quote: Closing. The discussion here has run it's course, and it ultimately turned non-technical
+    published: 2024-03-06
+    accessed: 2026-12-13
+    supports: direct
+first_seen:
+  time: 2026-12-14T00:06:16Z
+  height: 980057
+last_verified:
+  time: 2026-12-14T00:06:16Z
+  height: 980057
+  run: 2026-12-13-daily-sidechains
+  method: quotes 2/2
+run: 2026-12-13-daily-sidechains
+related:
+  - sidechains.argument-todd-idea-flawed
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: sidechains"
+    - names Luke Dashjr, fanquake
+  at: 2026-12-14T00:02:17Z
+  batch: 2026-12-14-evaluate-3a61dc9237
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-13-evaluate-1b6eb025d3, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T00:06:16Z
+      height: 980057
+    run: 2026-12-13-daily-sidechains
+    change: created

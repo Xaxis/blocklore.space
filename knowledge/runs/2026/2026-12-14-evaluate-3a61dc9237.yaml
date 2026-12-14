@@ -1,0 +1,28 @@
+id: 2026-12-14-evaluate-3a61dc9237
+kind: review
+started:
+  time: 2026-12-14T00:02:17Z
+  height: 980056
+finished:
+  time: 2026-12-14T00:06:16Z
+  height: 980057
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 5 published, 3 rejected, 0 held."
+read: []
+published:
+  - sidechains.elements-pegin-depth
+  - sidechains.core-pr-28311
+  - sidechains.bip300-slow-withdrawals
+  - sidechains.argument-sztorc-optional
+  - sidechains.bip300-301-status
+revised: []
+rejected:
+  - statement: "(sidechains: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise
+  - statement: "(sidechains: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise
+  - statement: "(sidechains: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise
+gated: []
+open: []
+injections: []

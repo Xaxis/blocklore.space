@@ -1,0 +1,79 @@
+id: sidechains.bip300-301-status
+statement: In the BIPs repository at commit c1adae92, BIP 300 (Hashrate Escrows, assigned 14 August
+  2017) and BIP 301 (Blind Merged Mining, assigned 23 July 2019) both have status Draft and layer
+  Consensus (soft fork).
+kind: fact
+topics:
+  - sidechains
+depth: user
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 300, Hashrate Escrows (Consensus layer)
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0300.mediawiki
+    locator: Preamble
+    quote: "Assigned: 2017-08-14"
+    accessed: 2026-12-13
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 301, Blind Merged Mining (Consensus layer)
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0301.mediawiki
+    locator: Preamble
+    quote: "Assigned: 2019-07-23"
+    accessed: 2026-12-13
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 300
+    field: Status
+    expect: Draft
+  - type: bip.field
+    bip: 301
+    field: Status
+    expect: Draft
+  - type: bip.field
+    bip: 300
+    field: Layer
+    expect: Consensus (soft fork)
+  - type: bip.field
+    bip: 301
+    field: Layer
+    expect: Consensus (soft fork)
+first_seen:
+  time: 2026-12-14T00:06:16Z
+  height: 980057
+last_verified:
+  time: 2026-12-14T00:06:16Z
+  height: 980057
+  run: 2026-12-13-daily-sidechains
+  method: quotes 2/2, code 4/4
+run: 2026-12-13-daily-sidechains
+related:
+  - sidechains.bip300-deployment
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: sidechains"
+  at: 2026-12-14T00:02:17Z
+  batch: 2026-12-14-evaluate-3a61dc9237
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 4/4)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-13-evaluate-7c4ef1f6d0, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T00:06:16Z
+      height: 980057
+    run: 2026-12-13-daily-sidechains
+    change: created
