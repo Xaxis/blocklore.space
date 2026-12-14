@@ -17,6 +17,7 @@ sections:
     depth: user
     claims:
       - proof-of-work.stratum-v2-transaction-selection
+      - stratum-v2.demand-pool-2023
   - id: protocol
     title: How the protocol works
     depth: builder
@@ -28,8 +29,20 @@ sections:
     depth: builder
     claims:
       - mining-and-pools.sv2-job-declaration
+  - id: specification-details
+    title: Specification details
+    depth: researcher
+    claims:
+      - stratum-v2.custom-job-requirements
   - id: implementations
     title: Implementations and Bitcoin Core
     depth: researcher
     claims:
+      - stratum-v2.core-ipc-wrapper-30510
+      - stratum-v2.core-submit-solution-30955
       - proof-of-work.core-ipc-mining-interface
+  - id: open-problems
+    title: Open problems and alternatives
+    depth: researcher
+    claims:
+      - stratum-v2.datum-alternative

@@ -1,0 +1,65 @@
+id: stratum-v2.core-ipc-wrapper-30510
+statement: "Bitcoin Core PR #30510, merged on 25 September 2024, added a Cap'n Proto wrapper for the
+  Mining interface so that, together with PR #30509's -ipcbind option, a separate mining process can
+  connect to the node over IPC and create, manage and submit block templates."
+kind: event
+topics:
+  - stratum-v2
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: pr
+    title: Bitcoin Core PR
+    url: https://github.com/bitcoin/bitcoin/pull/30510
+    locator: PR body, first paragraph
+    quote: Add Cap'n Proto wrapper for the Mining interface introduced in
+    published: 2024-07-23
+    accessed: 2026-12-13
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 13 September 2024
+    url: https://bitcoinops.org/en/newsletters/2024/09/13/#bitcoin-core-30509
+    locator: Notable code and documentation changes, Bitcoin Core
+    quote: mining service to create, manage, and submit block templates.
+    published: 2024-09-13
+    accessed: 2026-12-13
+    supports: direct
+first_seen:
+  time: 2026-12-14T00:13:04Z
+  height: 980057
+last_verified:
+  time: 2026-12-14T00:13:04Z
+  height: 980057
+  run: 2026-12-13-daily-stratum-v2
+  method: quotes 2/2
+run: 2026-12-13-daily-stratum-v2
+related:
+  - stratum-v2.core-mining-interface-30200
+  - proof-of-work.core-ipc-mining-interface
+  - stratum-v2.sv2-tp-standalone
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: stratum-v2"
+  at: 2026-12-14T00:10:01Z
+  batch: 2026-12-14-evaluate-2e17d598f7
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T00:13:04Z
+      height: 980057
+    run: 2026-12-13-daily-stratum-v2
+    change: created

@@ -1,0 +1,56 @@
+id: stratum-v2.datum-alternative
+statement: Bitcoin Optech's newsletter of 18 October 2024 described the DATUM mining protocol as
+  letting miners build candidate blocks within a pooled mining setup, similar to what the Stratum V2
+  protocol allows.
+kind: fact
+topics:
+  - stratum-v2
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 18 October 2024
+    url: https://bitcoinops.org/en/newsletters/2024/10/18/#datum-protocol-announced
+    locator: Changes to services and client software, DATUM protocol announced
+    quote: The DATUM mining protocol allows miners to build candidate blocks as part of a pooled mining
+      setup,
+    published: 2024-10-18
+    accessed: 2026-12-13
+    supports: direct
+first_seen:
+  time: 2026-12-14T00:13:04Z
+  height: 980057
+last_verified:
+  time: 2026-12-14T00:13:04Z
+  height: 980057
+  run: 2026-12-13-daily-stratum-v2
+  method: quotes 1/1
+run: 2026-12-13-daily-stratum-v2
+related:
+  - stratum-v2.jd-full-template-mode
+  - mining-and-pools.ocean-tides-coinbase
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: stratum-v2"
+  at: 2026-12-14T00:10:01Z
+  batch: 2026-12-14-evaluate-2e17d598f7
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T00:13:04Z
+      height: 980057
+    run: 2026-12-13-daily-stratum-v2
+    change: created

@@ -1,0 +1,55 @@
+id: stratum-v2.demand-pool-2023
+statement: Bitcoin Optech's newsletter of 13 December 2023 reported the launch of DEMAND, a mining
+  pool built on the Stratum V2 reference implementation, which at launch offered solo mining only,
+  with pooled mining planned for later.
+kind: event
+topics:
+  - stratum-v2
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 13 December 2023
+    url: https://bitcoinops.org/en/newsletters/2023/12/13/#stratum-v2-mining-pool-launches
+    locator: Changes to services and client software, Stratum v2 mining pool launches
+    quote: DEMAND is a mining pool built off of the Stratum v2 reference implementation initially
+      allowing for solo mining,
+    published: 2023-12-13
+    accessed: 2026-12-13
+    supports: direct
+first_seen:
+  time: 2026-12-14T00:13:04Z
+  height: 980057
+last_verified:
+  time: 2026-12-14T00:13:04Z
+  height: 980057
+  run: 2026-12-13-daily-stratum-v2
+  method: quotes 1/1
+run: 2026-12-13-daily-stratum-v2
+related:
+  - stratum-v2.dmnd-pooled-2025
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: stratum-v2"
+  at: 2026-12-14T00:10:01Z
+  batch: 2026-12-14-evaluate-2e17d598f7
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T00:13:04Z
+      height: 980057
+    run: 2026-12-13-daily-stratum-v2
+    change: created

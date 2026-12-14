@@ -1,0 +1,60 @@
+id: stratum-v2.custom-job-requirements
+statement: In the Stratum V2 Mining Protocol (sv2-spec commit c972f87), a miner-side job reaches the
+  pool in a SetCustomMiningJob message, which may be sent only on an extended or group channel and
+  only on a connection whose SetupConnection flags declared the REQUIRES_WORK_SELECTION feature.
+kind: mechanism
+topics:
+  - stratum-v2
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Stratum V2 specification, 05-Mining-Protocol.md, SetCustomMiningJob
+    url: https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/05-Mining-Protocol.md
+    locator: 5.3.18 SetCustomMiningJob
+    quote: Can be sent only on extended or group channel.
+    accessed: 2026-12-13
+    supports: direct
+checks:
+  - type: code.contains
+    repo: stratum-mining/sv2-spec
+    ref: c972f874d79c6d2410fff820dceedfa19b99598b
+    path: 05-Mining-Protocol.md
+    text: REQUIRES_WORK_SELECTION
+first_seen:
+  time: 2026-12-14T00:13:04Z
+  height: 980057
+last_verified:
+  time: 2026-12-14T00:13:04Z
+  height: 980057
+  run: 2026-12-13-daily-stratum-v2
+  method: quotes 1/1, code 1/1
+run: 2026-12-13-daily-stratum-v2
+related:
+  - stratum-v2.jd-full-template-mode
+  - stratum-v2.channel-types
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: stratum-v2"
+  at: 2026-12-14T00:10:01Z
+  batch: 2026-12-14-evaluate-2e17d598f7
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T00:13:04Z
+      height: 980057
+    run: 2026-12-13-daily-stratum-v2
+    change: created

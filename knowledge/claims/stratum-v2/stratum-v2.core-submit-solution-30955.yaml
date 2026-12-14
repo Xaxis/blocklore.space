@@ -1,0 +1,56 @@
+id: stratum-v2.core-submit-solution-30955
+statement: "Bitcoin Core PR #30955, reported in Optech's newsletter of 18 October 2024, added two
+  Mining interface methods for Stratum V2: submitSolution(), which takes only the nonce, timestamp,
+  version and coinbase transaction instead of the whole block, and getCoinbaseMerklePath(), for the
+  Merkle path field of the NewTemplate message."
+kind: event
+topics:
+  - stratum-v2
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 18 October 2024
+    url: https://bitcoinops.org/en/newsletters/2024/10/18/#bitcoin-core-30955
+    locator: Notable code and documentation changes, Bitcoin Core
+    quote: timestamp, version fields, and coinbase transaction, instead of the entire block.
+    published: 2024-10-18
+    accessed: 2026-12-13
+    supports: direct
+first_seen:
+  time: 2026-12-14T00:13:04Z
+  height: 980057
+last_verified:
+  time: 2026-12-14T00:13:04Z
+  height: 980057
+  run: 2026-12-13-daily-stratum-v2
+  method: quotes 1/1
+run: 2026-12-13-daily-stratum-v2
+related:
+  - stratum-v2.core-mining-interface-30200
+  - stratum-v2.template-distribution-replaces-gbt
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: stratum-v2"
+  at: 2026-12-14T00:10:01Z
+  batch: 2026-12-14-evaluate-2e17d598f7
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T00:13:04Z
+      height: 980057
+    run: 2026-12-13-daily-stratum-v2
+    change: created
