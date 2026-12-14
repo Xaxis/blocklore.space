@@ -21,11 +21,14 @@ sections:
       - proof-of-work.stratum-v2-transaction-selection
       - stratum-v2.translator-proxy
       - stratum-v2.demand-pool-2023
+      - stratum-v2.dmnd-pooled-2025
   - id: protocol
     title: How the protocol works
     depth: builder
     claims:
       - stratum-v2.binary-framing
+      - stratum-v2.noise-handshake
+      - stratum-v2.encryption-optional-locally
       - stratum-v2.three-subprotocols
       - stratum-v2.channel-types
       - stratum-v2.header-only-mining
@@ -34,6 +37,7 @@ sections:
     title: Who chooses the transactions
     depth: builder
     claims:
+      - stratum-v2.pool-produces-jobs-by-default
       - mining-and-pools.sv2-job-declaration
       - stratum-v2.jd-full-template-mode
       - stratum-v2.jd-coinbase-only-mode
@@ -43,7 +47,9 @@ sections:
     title: Specification details
     depth: researcher
     claims:
+      - stratum-v2.ellswift-encoding
       - stratum-v2.custom-job-requirements
+      - stratum-v2.jd-fallback
   - id: implementations
     title: Implementations and Bitcoin Core
     depth: researcher

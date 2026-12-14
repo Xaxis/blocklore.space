@@ -1,0 +1,65 @@
+id: stratum-v2.noise-handshake
+statement: "The Stratum V2 specification (sv2-spec commit c972f87) defines a handshake based on the
+  Noise Protocol Framework for encrypting and authenticating connections: a Noise_NX handshake
+  augmented by server authentication, with the Noise protocol name
+  Noise_NX_Secp256k1+EllSwift_ChaChaPoly_SHA256."
+kind: mechanism
+topics:
+  - stratum-v2
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Stratum V2 specification, 04-Protocol-Security.md
+    url: https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/04-Protocol-Security.md
+    locator: 4.5.1 NX-handshake part 1, hash output protocolName
+    quote: "`protocolName` is official Noise Protocol name:
+      `Noise_NX_Secp256k1+EllSwift_ChaChaPoly_SHA256`"
+    accessed: 2026-12-13
+    supports: direct
+checks:
+  - type: code.contains
+    repo: stratum-mining/sv2-spec
+    ref: c972f874d79c6d2410fff820dceedfa19b99598b
+    path: 04-Protocol-Security.md
+    text: Noise_NX_Secp256k1+EllSwift_ChaChaPoly_SHA256
+first_seen:
+  time: 2026-12-14T00:26:08Z
+  height: 980059
+last_verified:
+  time: 2026-12-14T00:26:08Z
+  height: 980059
+  run: 2026-12-13-daily-stratum-v2
+  method: quotes 1/1, code 1/1
+run: 2026-12-13-daily-stratum-v2
+related:
+  - stratum-v2.ellswift-encoding
+  - stratum-v2.server-authority-key
+  - stratum-v2.encryption-optional-locally
+  - lightning.transport-encryption
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: stratum-v2"
+  at: 2026-12-14T00:23:24Z
+  batch: 2026-12-14-evaluate-ddd212bae3
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-14-evaluate-4f3ee289d8, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T00:26:08Z
+      height: 980059
+    run: 2026-12-13-daily-stratum-v2
+    change: created

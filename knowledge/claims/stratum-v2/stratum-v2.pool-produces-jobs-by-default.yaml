@@ -1,0 +1,63 @@
+id: stratum-v2.pool-produces-jobs-by-default
+statement: In Stratum V2 (sv2-spec commit c972f87), the Mining Pool Server produces the jobs for
+  miners that do not declare their own jobs through the Job Declaration Protocol; it also validates
+  shares and ensures that blocks its clients find are propagated through the network.
+kind: mechanism
+topics:
+  - stratum-v2
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Stratum V2 specification, 03-Protocol-Overview.md, roles
+    url: https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/03-Protocol-Overview.md
+    locator: Roles, Mining Pool Server
+    quote: Produces jobs (for those not declaring jobs via the Job Declaration Protocol), validates
+      shares,
+    accessed: 2026-12-13
+    supports: direct
+checks:
+  - type: code.contains
+    repo: stratum-mining/sv2-spec
+    ref: c972f874d79c6d2410fff820dceedfa19b99598b
+    path: 03-Protocol-Overview.md
+    text: A Mining Pool Server MUST be a Mining Protocol Server.
+first_seen:
+  time: 2026-12-14T00:26:08Z
+  height: 980059
+last_verified:
+  time: 2026-12-14T00:26:08Z
+  height: 980059
+  run: 2026-12-13-daily-stratum-v2
+  method: quotes 1/1, code 1/1
+run: 2026-12-13-daily-stratum-v2
+related:
+  - stratum-v2.jd-full-template-mode
+  - stratum-v2.jd-coinbase-only-mode
+  - proof-of-work.stratum-v2-transaction-selection
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: stratum-v2"
+  at: 2026-12-14T00:23:24Z
+  batch: 2026-12-14-evaluate-ddd212bae3
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-14-evaluate-404e02e361, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T00:26:08Z
+      height: 980059
+    run: 2026-12-13-daily-stratum-v2
+    change: created

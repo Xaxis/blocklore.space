@@ -1,0 +1,27 @@
+id: 2026-12-14-evaluate-ddd212bae3
+kind: review
+started:
+  time: 2026-12-14T00:23:24Z
+  height: 980059
+finished:
+  time: 2026-12-14T00:26:08Z
+  height: 980059
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 6 published, 2 rejected, 0 held."
+read: []
+published:
+  - stratum-v2.ellswift-encoding
+  - stratum-v2.pool-produces-jobs-by-default
+  - stratum-v2.dmnd-pooled-2025
+  - stratum-v2.encryption-optional-locally
+  - stratum-v2.noise-handshake
+  - stratum-v2.jd-fallback
+revised: []
+rejected:
+  - statement: "(stratum-v2: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise
+  - statement: "(stratum-v2: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise
+gated: []
+open: []
+injections: []
