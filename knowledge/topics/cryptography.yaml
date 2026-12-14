@@ -50,6 +50,7 @@ sections:
     depth: builder
     claims:
       - cryptography.bitcoin-hash-functions
+      - cryptography.core-sha256-hardware
       - cryptography.script-hash-opcodes
       - cryptography.bip340-tagged-hashes
       - cryptography.p2wsh-32-byte-hash
@@ -98,6 +99,7 @@ sections:
     depth: researcher
     claims:
       - cryptography.bip340-key-prefixing
+      - cryptography.rfc6979-hmac-drbg
       - cryptography.core-rng-sha512-mixing
       - cryptography.biased-nonce-keys-recovered
       - cryptography.musig2-nonce-reuse
@@ -114,6 +116,7 @@ sections:
       - quantum-migration.roetteler-resources
       - cryptography.post-quantum-signatures-larger
       - cryptography.pq-signatures-520-bytes
+      - cryptography.shrincs-security-analysis
       - cryptography.grover-weakens-hashes
       - cryptography.grover-double-security-bits
       - cryptography.long-and-short-exposure
