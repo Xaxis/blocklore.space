@@ -1,0 +1,75 @@
+id: stratum-v2.sri-repositories
+statement: As of 11 December 2026, the Stratum V2 Reference Implementation (SRI) keeps its low-level
+  Rust protocol libraries in the stratum-mining/stratum repository and its pool, Job Declarator
+  Server, Job Declarator Client and Translator Proxy applications in stratum-mining/sv2-apps, whose
+  README calls those applications alpha stage.
+kind: fact
+topics:
+  - stratum-v2
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: stratum-mining/stratum README.md
+    url: https://github.com/stratum-mining/stratum/blob/accc27448b6a7a53d931bb2d4bc5d06d9c0f1099/README.md
+    locator: Opening description
+    quote: This repository contains the low-level crates.
+    accessed: 2026-12-13
+    supports: direct
+  - tier: T1
+    kind: code
+    title: stratum-mining/sv2-apps README.md
+    url: https://github.com/stratum-mining/sv2-apps/blob/e17ca7635cf424e78b768163ee930689985f0382/README.md
+    locator: Opening description and application list
+    quote: This repository contains the application-level crates, currently in **alpha** stage.
+    accessed: 2026-12-13
+    supports: direct
+checks:
+  - type: code.contains
+    repo: stratum-mining/sv2-apps
+    ref: e17ca7635cf424e78b768163ee930689985f0382
+    path: README.md
+    text: Job Declarator Client allows miners to declare custom block templates
+  - type: code.contains
+    repo: stratum-mining/stratum
+    ref: accc27448b6a7a53d931bb2d4bc5d06d9c0f1099
+    path: README.md
+    text: This repository contains the low-level crates.
+first_seen:
+  time: 2026-12-14T00:30:06Z
+  height: 980059
+last_verified:
+  time: 2026-12-14T00:30:06Z
+  height: 980059
+  run: 2026-12-13-daily-stratum-v2
+  method: quotes 2/2, code 2/2
+run: 2026-12-13-daily-stratum-v2
+related:
+  - stratum-v2.translator-proxy
+  - stratum-v2.sri-2023-work-selection
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: stratum-v2"
+  at: 2026-12-14T00:26:10Z
+  batch: 2026-12-14-evaluate-3dbc5fea89
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-14-evaluate-404e02e361, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T00:30:06Z
+      height: 980059
+    run: 2026-12-13-daily-stratum-v2
+    change: created

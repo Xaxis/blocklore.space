@@ -1,0 +1,74 @@
+id: sidechains.argument-sztorc-incentives
+statement: Paul Sztorc argued on the bitcoin-dev mailing list on 4 December 2017 that the incentives
+  of miners and investors are, in theory, very strongly aligned, and that, like a large
+  reorganization of Bitcoin itself, miners stealing from a sidechain would devastate the exchange
+  rate.
+kind: argument
+topics:
+  - sidechains
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - Paul Sztorc
+attributed_to:
+  - name: Paul Sztorc
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/dd2781a6-3e10-9f0c-6ee0-a2c070b7cf67@gmail.com/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: "Paul Sztorc, Re: [bitcoin-dev] Two Drivechain BIPs"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/dd2781a6-3e10-9f0c-6ee0-a2c070b7cf67@gmail.com/
+    locator: Message of 4 December 2017
+    quote: "In theory, the incentives of miners and investors are very strongly aligned:"
+    published: 2017-12-04
+    accessed: 2026-12-13
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: "Paul Sztorc, Re: [bitcoin-dev] Two Drivechain BIPs"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/dd2781a6-3e10-9f0c-6ee0-a2c070b7cf67@gmail.com/
+    locator: Message of 4 December 2017
+    quote: sidechain-theft would also devastate the exchange rate
+    published: 2017-12-04
+    accessed: 2026-12-13
+    supports: direct
+first_seen:
+  time: 2026-12-14T00:30:06Z
+  height: 980059
+last_verified:
+  time: 2026-12-14T00:30:06Z
+  height: 980059
+  run: 2026-12-13-daily-sidechains
+  method: quotes 2/2
+run: 2026-12-13-daily-sidechains
+related:
+  - sidechains.argument-todd-idea-flawed
+  - sidechains.argument-sztorc-optional
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: sidechains"
+    - contested status
+    - an argument
+    - names Paul Sztorc
+  at: 2026-12-14T00:26:10Z
+  batch: 2026-12-14-evaluate-3dbc5fea89
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-13-evaluate-647561d5b8, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T00:30:06Z
+      height: 980059
+    run: 2026-12-13-daily-sidechains
+    change: created

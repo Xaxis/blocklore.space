@@ -1,0 +1,76 @@
+id: sidechains.argument-corallo-reorg-cost
+statement: Matt Corallo, replying on the bitcoin-dev mailing list on 3 December 2017 to the two
+  drivechain BIP drafts, questioned the blind merged mining security model with an example in which
+  an attacker seeking 6 BTC from a sidechain holding 10 BTC pays 1 BTC per block to reorganize it,
+  and asked whether its users would then have to pay more than 6 BTC to prevent that.
+kind: argument
+topics:
+  - sidechains
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - Matt Corallo
+attributed_to:
+  - name: Matt Corallo
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/1bb6cccd-3f6d-d62a-2825-4e6f46a4b525@mattcorallo.com/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: "Matt Corallo, Re: [bitcoin-dev] Two Drivechain BIPs"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/1bb6cccd-3f6d-d62a-2825-4e6f46a4b525@mattcorallo.com/
+    locator: Message of 3 December 2017, Comments on BIP 2
+    quote: It seems like if a chain has 10 BTC stored in it, and I wish to reorg it for a potential gain
+      of, lets say, 6 BTC,
+    published: 2017-12-03
+    accessed: 2026-12-13
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: "Matt Corallo, Re: [bitcoin-dev] Two Drivechain BIPs"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/1bb6cccd-3f6d-d62a-2825-4e6f46a4b525@mattcorallo.com/
+    locator: Message of 3 December 2017, Comments on BIP 2
+    quote: I can pay 6 * 1 BTC (1 per block) to reorg it, and users on the chain would be forced to pay
+      >6 BTC to avoid this?
+    published: 2017-12-03
+    accessed: 2026-12-13
+    supports: direct
+first_seen:
+  time: 2026-12-14T00:30:06Z
+  height: 980059
+last_verified:
+  time: 2026-12-14T00:30:06Z
+  height: 980059
+  run: 2026-12-13-daily-sidechains
+  method: quotes 2/2
+run: 2026-12-13-daily-sidechains
+related:
+  - sidechains.bip301-blind-merged-mining
+  - sidechains.argument-sztorc-optional
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: sidechains"
+    - contested status
+    - an argument
+    - names Matt Corallo
+  at: 2026-12-14T00:26:10Z
+  batch: 2026-12-14-evaluate-3dbc5fea89
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-13-evaluate-647561d5b8, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T00:30:06Z
+      height: 980059
+    run: 2026-12-13-daily-sidechains
+    change: created

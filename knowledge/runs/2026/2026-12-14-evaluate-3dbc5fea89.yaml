@@ -1,0 +1,28 @@
+id: 2026-12-14-evaluate-3dbc5fea89
+kind: review
+started:
+  time: 2026-12-14T00:26:10Z
+  height: 980059
+finished:
+  time: 2026-12-14T00:30:06Z
+  height: 980059
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 5 published, 3 rejected, 0 held."
+read: []
+published:
+  - sidechains.argument-corallo-reorg-cost
+  - stratum-v2.sri-repositories
+  - sidechains.argument-fd0-scaling
+  - sidechains.argument-sztorc-incentives
+  - sidechains.argument-newman-26-percent
+revised: []
+rejected:
+  - statement: "(sidechains: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise
+  - statement: "(stratum-v2: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise
+  - statement: "(stratum-v2: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise
+gated: []
+open: []
+injections: []
