@@ -1,0 +1,70 @@
+id: stratum-v2.channel-types
+statement: "The Stratum V2 Mining Protocol (sv2-spec commit c972f87) carries work over channels:
+  standard channels are created by end mining devices, which are then restricted to standard jobs,
+  while extended channels are intended for proxies, to distribute hashing space more efficiently."
+kind: definition
+topics:
+  - stratum-v2
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Stratum V2 specification, 05-Mining-Protocol.md, Standard Channel
+    url: https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/05-Mining-Protocol.md
+    locator: 5.2.1 Standard Channel
+    quote: When an end Mining Device opens a Standard Channel with an upstream, it is restricted to
+      Standard Jobs
+    accessed: 2026-12-13
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Stratum V2 specification, 05-Mining-Protocol.md, Extended Channel
+    url: https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/05-Mining-Protocol.md
+    locator: 5.2.2 Extended Channel
+    quote: Extended Channels are intended to be used by Proxies for a more efficient distribution of
+      hashing space.
+    accessed: 2026-12-13
+    supports: direct
+checks:
+  - type: code.contains
+    repo: stratum-mining/sv2-spec
+    ref: c972f874d79c6d2410fff820dceedfa19b99598b
+    path: 05-Mining-Protocol.md
+    text: Standard Channels are created by end Mining Devices.
+first_seen:
+  time: 2026-12-14T00:09:59Z
+  height: 980057
+last_verified:
+  time: 2026-12-14T00:09:59Z
+  height: 980057
+  run: 2026-12-13-daily-stratum-v2
+  method: quotes 2/2, code 1/1
+run: 2026-12-13-daily-stratum-v2
+related:
+  - stratum-v2.header-only-mining
+  - stratum-v2.custom-job-requirements
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: stratum-v2"
+  at: 2026-12-14T00:06:18Z
+  batch: 2026-12-14-evaluate-07713d4602
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T00:09:59Z
+      height: 980057
+    run: 2026-12-13-daily-stratum-v2
+    change: created

@@ -1,0 +1,74 @@
+id: stratum-v2.binary-framing
+statement: "Stratum V2 is a binary protocol: in its specification (sv2-spec commit c972f87), every
+  message begins with a 6-byte header made of a 2-byte extension type, a 1-byte message type and a
+  3-byte message length that does not count the header itself."
+kind: mechanism
+topics:
+  - stratum-v2
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Stratum V2 specification, 03-Protocol-Overview.md, framing
+    url: https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/03-Protocol-Overview.md
+    locator: Framing, message header table (extension_type U16, msg_type U8, msg_length U24)
+    quote: Each message begins with the extension type, message type, and message length (six bytes in
+      total)
+    accessed: 2026-12-13
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Stratum V2 specification, 02-Design-Goals.md
+    url: https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/02-Design-Goals.md
+    locator: Design goals, first item
+    quote: Develop a binary protocol with a precise definition.
+    accessed: 2026-12-13
+    supports: partial
+checks:
+  - type: code.contains
+    repo: stratum-mining/sv2-spec
+    ref: c972f874d79c6d2410fff820dceedfa19b99598b
+    path: 03-Protocol-Overview.md
+    text: six bytes in total
+  - type: code.contains
+    repo: stratum-mining/sv2-spec
+    ref: c972f874d79c6d2410fff820dceedfa19b99598b
+    path: 03-Protocol-Overview.md
+    text: Length of the protocol message, not including this header
+first_seen:
+  time: 2026-12-14T00:09:59Z
+  height: 980057
+last_verified:
+  time: 2026-12-14T00:09:59Z
+  height: 980057
+  run: 2026-12-13-daily-stratum-v2
+  method: quotes 2/2, code 2/2
+run: 2026-12-13-daily-stratum-v2
+related:
+  - stratum-v2.v1-json-no-authentication
+  - stratum-v2.noise-handshake
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: stratum-v2"
+  at: 2026-12-14T00:06:18Z
+  batch: 2026-12-14-evaluate-07713d4602
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T00:09:59Z
+      height: 980057
+    run: 2026-12-13-daily-stratum-v2
+    change: created

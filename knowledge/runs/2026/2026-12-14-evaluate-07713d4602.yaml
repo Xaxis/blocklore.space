@@ -1,0 +1,26 @@
+id: 2026-12-14-evaluate-07713d4602
+kind: review
+started:
+  time: 2026-12-14T00:06:18Z
+  height: 980057
+finished:
+  time: 2026-12-14T00:09:59Z
+  height: 980057
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 7 published, 1 rejected, 0 held."
+read: []
+published:
+  - sidechains.rootstock-merge-mining
+  - sidechains.rootstock-powhsm
+  - sidechains.liquid-emergency-keys
+  - stratum-v2.binary-framing
+  - sidechains.liquid-pegout-authorized
+  - stratum-v2.channel-types
+  - sidechains.liquid-pegin-confirmations
+revised: []
+rejected:
+  - statement: "(stratum-v2: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

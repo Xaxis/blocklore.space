@@ -17,6 +17,12 @@ sections:
     depth: user
     claims:
       - proof-of-work.stratum-v2-transaction-selection
+  - id: protocol
+    title: How the protocol works
+    depth: builder
+    claims:
+      - stratum-v2.binary-framing
+      - stratum-v2.channel-types
   - id: who-chooses
     title: Who chooses the transactions
     depth: builder

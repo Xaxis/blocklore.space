@@ -1,6 +1,6 @@
 slug: sidechains
 title: Sidechains and drivechains
-lede: sidechains.rootstock-peg-times
+lede: sidechains.liquid-pegin-confirmations
 group: layers
 contested: false
 safety: false
@@ -11,6 +11,8 @@ sections:
     title: Moving coins on and off
     depth: user
     claims:
+      - sidechains.liquid-pegin-confirmations
+      - sidechains.liquid-pegout-authorized
       - sidechains.rootstock-peg-times
       - sidechains.bip300-slow-withdrawals
       - sidechains.bip300-301-status
@@ -19,6 +21,8 @@ sections:
     depth: holder
     claims:
       - sidechains.liquid-federation-multisig
+      - sidechains.liquid-emergency-keys
+      - sidechains.rootstock-powhsm
       - sidechains.liquid-2026-withdrawal-incident
       - sidechains.liquid-2026-pegs-suspended
   - id: federated-pegs
@@ -29,6 +33,7 @@ sections:
       - sidechains.elements-signed-blocks
       - sidechains.elements-pegin-depth
       - sidechains.rootstock-bridge
+      - sidechains.rootstock-merge-mining
   - id: drivechain-proposals
     title: The drivechain proposals
     depth: builder

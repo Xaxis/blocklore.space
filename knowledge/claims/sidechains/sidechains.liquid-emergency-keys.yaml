@@ -1,0 +1,89 @@
+id: sidechains.liquid-emergency-keys
+statement: Blockstream's help center, read on 13 December 2026, says each UTXO in the Liquid
+  Federation's wallet gets a timelock of 4,032 blocks (28 days) at peg-in, after which emergency
+  backup keys held by Blockstream can spend it, and that timelocks are refreshed regularly so the
+  oldest would start expiring only after 7 days of network inactivity.
+kind: mechanism
+topics:
+  - sidechains
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Blockstream Help, How does the Liquid Federation's multisig work?
+    url: https://help.blockstream.com/liquid-network/faqs/how-does-the-liquid-federations-multisig-work
+    locator: Answer, timelock
+    quote: Upon peg-in, a timelock of 4,032 blocks (28 days) is set for each UTXO.
+    accessed: 2026-12-13
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Blockstream Help, How does the Liquid Federation's multisig work?
+    url: https://help.blockstream.com/liquid-network/faqs/how-does-the-liquid-federations-multisig-work
+    locator: Answer, emergency keys
+    quote: The Liquid Network's emergency backup keys are held by Blockstream.
+    accessed: 2026-12-13
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Blockstream Help, How does the Liquid Federation's multisig work?
+    url: https://help.blockstream.com/liquid-network/faqs/how-does-the-liquid-federations-multisig-work
+    locator: Answer, timelock refresh, automatic
+    quote: For any timelocks that have not been refreshed through the peg-out process within 1008 blocks
+      (7 days)
+    accessed: 2026-12-13
+    supports: partial
+  - tier: T2
+    kind: docs
+    title: Blockstream Help, How does the Liquid Federation's multisig work?
+    url: https://help.blockstream.com/liquid-network/faqs/how-does-the-liquid-federations-multisig-work
+    locator: Answer, timelock refresh
+    quote: After 7 days of network inactivity, the oldest timelocks would start expiring
+    accessed: 2026-12-13
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Liquid Network documentation, Technical overview
+    url: https://docs.liquid.net/docs/technical-overview
+    locator: Emergency Recovery Procedure
+    quote: ensures that all funds held by the Liquid Network are accessible by a set of three emergency
+      keys
+    accessed: 2026-12-13
+    supports: partial
+first_seen:
+  time: 2026-12-14T00:09:59Z
+  height: 980057
+last_verified:
+  time: 2026-12-14T00:09:59Z
+  height: 980057
+  run: 2026-12-13-daily-sidechains
+  method: quotes 5/5
+run: 2026-12-13-daily-sidechains
+related:
+  - sidechains.liquid-federation-multisig
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: sidechains"
+  at: 2026-12-14T00:06:18Z
+  batch: 2026-12-14-evaluate-07713d4602
+  checks:
+    - every quote and check confirmed again (quotes 5/5)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-13-evaluate-f05b9caa6e, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T00:09:59Z
+      height: 980057
+    run: 2026-12-13-daily-sidechains
+    change: created

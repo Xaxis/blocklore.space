@@ -1,0 +1,72 @@
+id: sidechains.rootstock-powhsm
+statement: In Rootstock's PowPeg, a PowHSM is a tamper-proof device that creates and protects one of
+  the private keys of the Bitcoin multisig and signs only transactions proven valid by enough
+  cumulative work, and the PowPeg functionaries are not actively involved in signing, according to
+  Rootstock's documentation as read on 13 December 2026.
+kind: mechanism
+topics:
+  - sidechains
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Rootstock developer documentation, PowPeg
+    url: https://dev.rootstock.io/concepts/powpeg/
+    locator: PowHSM
+    quote: A PowHSM is an external tamper-proof device that creates and protects one of the private keys
+    accessed: 2026-12-13
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Rootstock developer documentation, PowPeg
+    url: https://dev.rootstock.io/concepts/powpeg/
+    locator: PowHSM
+    quote: only signing transactions proven valid by enough cumulative work.
+    accessed: 2026-12-13
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Rootstock developer documentation, PowPeg
+    url: https://dev.rootstock.io/concepts/powpeg/
+    locator: Functionaries
+    quote: Functionaries themselves are not actively involved in the signing of transactions in any way
+    accessed: 2026-12-13
+    supports: direct
+first_seen:
+  time: 2026-12-14T00:09:59Z
+  height: 980057
+last_verified:
+  time: 2026-12-14T00:09:59Z
+  height: 980057
+  run: 2026-12-13-daily-sidechains
+  method: quotes 3/3
+run: 2026-12-13-daily-sidechains
+related:
+  - sidechains.rootstock-merge-mining
+  - sidechains.rootstock-bridge
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: sidechains"
+  at: 2026-12-14T00:06:18Z
+  batch: 2026-12-14-evaluate-07713d4602
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-13-evaluate-f05b9caa6e, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T00:09:59Z
+      height: 980057
+    run: 2026-12-13-daily-sidechains
+    change: created

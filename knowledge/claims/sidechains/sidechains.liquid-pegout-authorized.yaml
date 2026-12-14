@@ -1,0 +1,66 @@
+id: sidechains.liquid-pegout-authorized
+statement: Liquid's technical overview, read on 13 December 2026, says the general public cannot
+  independently peg out of Liquid (move LBTC back to bitcoin on the main chain), and that the
+  watchmen send bitcoin only to an address controlled by a user authorized through a Peg-out
+  Authorization Key.
+kind: fact
+topics:
+  - sidechains
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Liquid Network documentation, Technical overview
+    url: https://docs.liquid.net/docs/technical-overview
+    locator: Peg-out (Liquid to Bitcoin)
+    quote: The general public does not have the ability to independently peg-out of the network
+    accessed: 2026-12-13
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Liquid Network documentation, Technical overview
+    url: https://docs.liquid.net/docs/technical-overview
+    locator: Peg-out (Liquid to Bitcoin)
+    quote: For added security, the watchmen will only send bitcoin to an address under the control of an
+      authorized user.
+    accessed: 2026-12-13
+    supports: direct
+first_seen:
+  time: 2026-12-14T00:09:59Z
+  height: 980057
+last_verified:
+  time: 2026-12-14T00:09:59Z
+  height: 980057
+  run: 2026-12-13-daily-sidechains
+  method: quotes 2/2
+run: 2026-12-13-daily-sidechains
+related:
+  - sidechains.elements-pak
+  - sidechains.liquid-2026-pegs-suspended
+  - sidechains.liquid-2026-withdrawal-incident
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: sidechains"
+  at: 2026-12-14T00:06:18Z
+  batch: 2026-12-14-evaluate-07713d4602
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-13-evaluate-f05b9caa6e, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T00:09:59Z
+      height: 980057
+    run: 2026-12-13-daily-sidechains
+    change: created

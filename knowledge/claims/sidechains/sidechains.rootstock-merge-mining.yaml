@@ -1,0 +1,65 @@
+id: sidechains.rootstock-merge-mining
+statement: "Rootstock is merge-mined with Bitcoin: Rootstock's documentation, read on 13 December
+  2026, says a large portion of Bitcoin miners take part in Rootstock merge-mining, and that PowPeg
+  functionaries rely on the stability of merge-mining to ensure valid multi-signature transactions
+  are signed."
+kind: mechanism
+topics:
+  - sidechains
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Rootstock developer documentation, PowPeg
+    url: https://dev.rootstock.io/concepts/powpeg/
+    locator: Merged-miners and the Armadillo Monitor
+    quote: A large portion of Bitcoin miners participate in Rootstock merge-mining
+    accessed: 2026-12-13
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Rootstock developer documentation, PowPeg
+    url: https://dev.rootstock.io/concepts/powpeg/
+    locator: Merged-miners and the Armadillo Monitor
+    quote: Functionaries rely on the stability of merge-mining to ensure valid multi-signature
+      transactions
+    accessed: 2026-12-12
+    supports: direct
+first_seen:
+  time: 2026-12-14T00:09:59Z
+  height: 980057
+last_verified:
+  time: 2026-12-14T00:09:59Z
+  height: 980057
+  run: 2026-12-13-daily-sidechains
+  method: quotes 2/2
+run: 2026-12-13-daily-sidechains
+related:
+  - sidechains.rootstock-powhsm
+  - sidechains.bip301-blind-merged-mining
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: sidechains"
+  at: 2026-12-14T00:06:18Z
+  batch: 2026-12-14-evaluate-07713d4602
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-13-evaluate-f05b9caa6e, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T00:09:59Z
+      height: 980057
+    run: 2026-12-13-daily-sidechains
+    change: created

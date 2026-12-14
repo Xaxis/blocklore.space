@@ -1,0 +1,65 @@
+id: sidechains.liquid-pegin-confirmations
+statement: Liquid's documentation, read on 13 December 2026, says a peg-in (moving bitcoin onto the
+  Liquid sidechain, where it is called LBTC) requires 102 confirmations on the Bitcoin network, a
+  level of security it says is needed to protect all participants' funds in the event of a large
+  reorganization of the Bitcoin blockchain.
+kind: fact
+topics:
+  - sidechains
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Liquid Network documentation, Technical overview
+    url: https://docs.liquid.net/docs/technical-overview
+    locator: Peg-in (Bitcoin to Liquid)
+    quote: A peg-in transaction requires 102 confirmations on the Bitcoin network
+    accessed: 2026-12-13
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Liquid Network documentation, Technical overview
+    url: https://docs.liquid.net/docs/technical-overview
+    locator: Peg-in (Bitcoin to Liquid)
+    quote: This high level of security is required to protect all participants’ funds in the event of a
+      large block reorganization
+    accessed: 2026-12-12
+    supports: direct
+first_seen:
+  time: 2026-12-14T00:09:59Z
+  height: 980057
+last_verified:
+  time: 2026-12-14T00:09:59Z
+  height: 980057
+  run: 2026-12-13-daily-sidechains
+  method: quotes 2/2
+run: 2026-12-13-daily-sidechains
+related:
+  - sidechains.elements-pegin-depth
+  - sidechains.liquid-2026-pegs-suspended
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: sidechains"
+  at: 2026-12-14T00:06:18Z
+  batch: 2026-12-14-evaluate-07713d4602
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-13-evaluate-f05b9caa6e, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T00:09:59Z
+      height: 980057
+    run: 2026-12-13-daily-sidechains
+    change: created
