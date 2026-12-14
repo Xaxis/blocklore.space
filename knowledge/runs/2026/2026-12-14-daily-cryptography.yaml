@@ -1,0 +1,35 @@
+id: 2026-12-14-daily-cryptography
+kind: daily
+started:
+  time: 2026-12-14T01:17:16Z
+  height: 980066
+finished:
+  time: 2026-12-14T01:32:02Z
+  height: 980066
+agent: Claude Code headless, research role and verifier role (opus)
+summary: The notes of this run are withheld, since part of it was held as a possible security finding.
+read: []
+published: []
+revised: []
+rejected:
+  - statement: Randstorm (November 2023), weak SecureRandom in BitcoinJS-era browser wallets
+    reason: "research: only vendor blog and media coverage found; no T1 or T2 write-up fetched"
+  - statement: Antoine Poinsot's view, 7 December 2026, that confidence in secp256k1's ECDLP seems to be
+      eroding
+    reason: "research: a stance needing the other side's response to be presented evenly; left for a run
+      that gathers the replies"
+  - statement: The proposed tripwire that would disable ECC leaves in the Delving design
+    reason: "research: Optech reports ongoing objections; better covered on the quantum-migration topic
+      with both sides"
+  - statement: Stack Exchange answer 122621 as a direct source for nonce reuse in both schemes
+    reason: "research: bitcoin.stackexchange.com could not be fetched in this run"
+gated:
+  - topic: cryptography
+    count: 18
+    reasons:
+      - contested topic
+      - a security subject in its sources' own words
+      - contested subject
+      - names conduition
+open: []
+injections: []

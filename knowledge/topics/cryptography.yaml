@@ -19,17 +19,20 @@ sections:
       - cryptography.hash-fingerprint
       - cryptography.whitepaper-sha256-proof-of-work
   - id: addresses
-    title: Keys and addresses
+    title: Keys, addresses and signed messages
     depth: user
     claims:
       - cryptography.addresses-hash-public-keys
+      - segwit.bech32-error-detection
       - cryptography.bip360-vulnerable-output-types
       - cryptography.bip360-bc1z-addresses
   - id: weak-randomness
     title: Keys from weak randomness
     depth: holder
     claims:
+      - cryptography.weak-randomness-keys-findable
       - cryptography.milk-sad-cve-2023-39910
+      - self-custody.weak-randomness-recovery
       - cryptography.android-securerandom-2013
       - cryptography.android-2013-key-rotation
   - id: exfiltration
@@ -45,6 +48,7 @@ sections:
       - cryptography.bitcoin-hash-functions
       - cryptography.script-hash-opcodes
       - cryptography.bip340-tagged-hashes
+      - cryptography.p2wsh-32-byte-hash
   - id: signatures
     title: Signatures over secp256k1
     depth: builder
@@ -57,10 +61,12 @@ sections:
     title: Nonces and nonce reuse
     depth: builder
     claims:
+      - cryptography.ecdsa-nonce-must-be-secret-and-unbiased
       - cryptography.nonce-reuse-solves-key
       - cryptography.rfc6979-deterministic-nonces
       - cryptography.rfc6979-recommended-defense
       - cryptography.core-ecdsa-signs-with-rfc6979
+      - cryptography.bip340-aux-randomness
       - cryptography.bip340-rand-unpredictable
       - cryptography.bip340-aux-rand-supplemental
       - cryptography.bip340-rfc6979-warning
@@ -76,7 +82,7 @@ sections:
       - cryptography.core-0-12-libsecp256k1-validation
       - cryptography.core-0-20-drops-openssl
   - id: research-record
-    title: Nonce attacks and malleability on record
+    title: Design choices, nonce attacks and malleability on record
     depth: researcher
     claims:
       - cryptography.biased-nonce-keys-recovered
@@ -89,7 +95,9 @@ sections:
     title: Quantum computers and the proposals that respond
     depth: researcher
     claims:
+      - quantum-migration.shor-paper
       - cryptography.shor-breaks-signatures
+      - quantum-migration.roetteler-resources
       - cryptography.post-quantum-signatures-larger
       - cryptography.grover-weakens-hashes
       - cryptography.grover-double-security-bits
@@ -99,5 +107,7 @@ sections:
       - cryptography.bip360-short-exposure-limit
       - cryptography.bip361-phases
       - cryptography.bip361-phase-a-timing
+      - quantum-migration.bip361-phase-b-timing
       - cryptography.bip361-hardened-rescue
       - cryptography.qsave-alternative
+      - quantum-migration.poinsot-design
