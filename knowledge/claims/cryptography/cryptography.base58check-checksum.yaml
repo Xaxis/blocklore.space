@@ -1,0 +1,103 @@
+id: cryptography.base58check-checksum
+statement: "Legacy pay-to-public-key-hash and pay-to-script-hash addresses carry a built-in typo
+  check: Bitcoin Core encodes them with Base58Check, which appends the first 4 bytes of a double
+  SHA-256 hash of the address data when encoding, and when decoding recomputes that hash and rejects
+  the address if the 4 bytes do not match (as of Bitcoin Core master commit 65800c8, read on 14
+  December 2026)."
+kind: mechanism
+topics:
+  - cryptography
+depth: user
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/base58.cpp, EncodeBase58Check
+    url: https://github.com/bitcoin/bitcoin/blob/65800c81b1aa85d1e5f4b0a9d515891d38cc1d15/src/base58.cpp
+    locator: EncodeBase58Check
+    quote: // add 4-byte hash check to the end
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/base58.cpp, DecodeBase58CheckRaw
+    url: https://github.com/bitcoin/bitcoin/blob/65800c81b1aa85d1e5f4b0a9d515891d38cc1d15/src/base58.cpp
+    locator: DecodeBase58CheckRaw
+    quote: // re-calculate the checksum, ensure it matches the included 4-byte checksum
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/hash.h, CHash256
+    url: https://github.com/bitcoin/bitcoin/blob/65800c81b1aa85d1e5f4b0a9d515891d38cc1d15/src/hash.h
+    locator: CHash256 and Hash
+    quote: /** A hasher class for Bitcoin's 256-bit hash (double SHA-256). */
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/key_io.cpp, DecodeDestination
+    url: https://github.com/bitcoin/bitcoin/blob/65800c81b1aa85d1e5f4b0a9d515891d38cc1d15/src/key_io.cpp
+    locator: DestinationEncoder (PKHash, ScriptHash) and DecodeDestination
+    quote: if (!is_bech32 && DecodeBase58Check(str, data, 21)) {
+    accessed: 2026-12-14
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 65800c81b1aa85d1e5f4b0a9d515891d38cc1d15
+    path: src/key_io.cpp
+    text: return EncodeBase58Check(data);
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 65800c81b1aa85d1e5f4b0a9d515891d38cc1d15
+    path: src/base58.cpp
+    text: // add 4-byte hash check to the end
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 65800c81b1aa85d1e5f4b0a9d515891d38cc1d15
+    path: src/base58.cpp
+    text: // re-calculate the checksum, ensure it matches the included 4-byte checksum
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 65800c81b1aa85d1e5f4b0a9d515891d38cc1d15
+    path: src/hash.h
+    text: CHash256().Write(MakeUCharSpan(in1)).Finalize(result);
+first_seen:
+  time: 2026-12-14T02:10:27Z
+  height: 980067
+last_verified:
+  time: 2026-12-14T02:10:27Z
+  height: 980067
+  run: 2026-12-14-daily-cryptography
+  method: quotes 4/4, code 4/4
+run: 2026-12-14-daily-cryptography
+related:
+  - cryptography.bitcoin-hash-functions
+  - segwit.bech32-error-detection
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: cryptography"
+  at: 2026-12-14T02:07:42Z
+  batch: 2026-12-14-evaluate-cf03cd08e9
+  checks:
+    - every quote and check confirmed again (quotes 4/4, code 4/4)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T02:10:27Z
+      height: 980067
+    run: 2026-12-14-daily-cryptography
+    change: created

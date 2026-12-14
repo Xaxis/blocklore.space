@@ -1,0 +1,85 @@
+id: cryptography.bip66-der-layout
+statement: BIP 66 lays out a strict DER signature as the byte 0x30, a total length, then 0x02, the
+  length and value of R, then 0x02, the length and value of S, followed by a 1-byte sighash that is
+  not part of the DER encoding; counting that sighash byte, its check rejects signatures shorter
+  than 9 or longer than 73 bytes.
+kind: fact
+topics:
+  - cryptography
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 66, Strict DER signatures
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0066.mediawiki
+    locator: Specification, IsValidSignatureEncoding
+    quote: "// Format: 0x30 [total-length] 0x02 [R-length] [R] 0x02 [S-length] [S] [sighash]"
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 66, Strict DER signatures
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0066.mediawiki
+    locator: Specification, IsValidSignatureEncoding
+    quote: if (sig.size() > 73) return false;
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 66, Strict DER signatures
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0066.mediawiki
+    locator: Specification, IsValidSignatureEncoding
+    quote: if (sig.size() < 9) return false;
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 66, Strict DER signatures
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0066.mediawiki
+    locator: Specification, before IsValidSignatureEncoding
+    quote: this function tests a signature byte vector which includes the 1-byte sighash flag that
+      Bitcoin adds
+    accessed: 2026-12-14
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 66
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-12-14T02:10:27Z
+  height: 980067
+last_verified:
+  time: 2026-12-14T02:10:27Z
+  height: 980067
+  run: 2026-12-14-daily-cryptography
+  method: quotes 4/4, code 1/1
+run: 2026-12-14-daily-cryptography
+related:
+  - cryptography.bip66-strict-der
+  - cryptography.core-der-check-trace
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: cryptography"
+  at: 2026-12-14T02:07:42Z
+  batch: 2026-12-14-evaluate-cf03cd08e9
+  checks:
+    - every quote and check confirmed again (quotes 4/4, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T02:10:27Z
+      height: 980067
+    run: 2026-12-14-daily-cryptography
+    change: created

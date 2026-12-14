@@ -1,0 +1,94 @@
+id: cryptography.bip322-generic-signed-message
+statement: BIP 322, Complete as of block 980,066, specifies a generic signed message format, shaped
+  like a Bitcoin transaction with an invalid input so it cannot be spent, that can in principle sign
+  for coins under any script, where the older standard worked only for P2PKH addresses starting with
+  1; the BIP adds that no message signing protocol can actually prove control of funds.
+kind: fact
+topics:
+  - cryptography
+depth: user
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 322, Generic Signed Message Format
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0322.mediawiki
+    locator: Motivation
+    quote: The current message signing standard only works for P2PKH (1...) invoice addresses.
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 322, Generic Signed Message Format
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0322.mediawiki
+    locator: Motivation
+    quote: This ensures that any coins, no matter what script they are controlled by, can in principle
+      be signed for.
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 322, Generic Signed Message Format
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0322.mediawiki
+    locator: Motivation
+    quote: that resembles a Bitcoin transaction (except that it contains an invalid input, so it cannot
+      be spent on any real network).
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 322, Generic Signed Message Format
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0322.mediawiki
+    locator: Motivation
+    quote: Ultimately, no message signing protocol can actually prove control of funds
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, Generic signmessage
+    url: https://bitcoinops.org/en/topics/generic-signmessage/
+    locator: Topic definition
+    quote: is a method that allows wallets to sign or partially sign a message for any script from which
+      they could conceivably spend.
+    accessed: 2026-12-14
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 322
+    field: Status
+    expect: Complete
+first_seen:
+  time: 2026-12-14T02:10:27Z
+  height: 980067
+last_verified:
+  time: 2026-12-14T02:10:27Z
+  height: 980067
+  run: 2026-12-14-daily-cryptography
+  method: quotes 5/5, code 1/1
+run: 2026-12-14-daily-cryptography
+related:
+  - cryptography.what-a-signature-does
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: cryptography"
+  at: 2026-12-14T02:07:42Z
+  batch: 2026-12-14-evaluate-cf03cd08e9
+  checks:
+    - every quote and check confirmed again (quotes 5/5, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T02:10:27Z
+      height: 980067
+    run: 2026-12-14-daily-cryptography
+    change: created

@@ -1,0 +1,26 @@
+id: 2026-12-14-evaluate-cf03cd08e9
+kind: review
+started:
+  time: 2026-12-14T02:07:42Z
+  height: 980067
+finished:
+  time: 2026-12-14T02:10:27Z
+  height: 980067
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 7 published, 1 rejected, 0 held."
+read: []
+published:
+  - cryptography.core-new-key-strong-random
+  - cryptography.base58check-checksum
+  - cryptography.bip66-der-layout
+  - cryptography.bip340-key-prefixing
+  - cryptography.bip322-generic-signed-message
+  - cryptography.bip461-deterministic-ecdsa
+  - cryptography.brain-wallet-offline-guessing
+revised: []
+rejected:
+  - statement: "(cryptography: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

@@ -1,0 +1,62 @@
+id: cryptography.bip340-key-prefixing
+statement: "BIP 340 uses key-prefixed Schnorr signatures: the signer's public key is included with
+  the nonce point and the message in the challenge hash, which BIP 340 says can be shown to protect
+  against related-key attacks with additive tweaks."
+kind: mechanism
+topics:
+  - cryptography
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 340, Schnorr Signatures for secp256k1
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0340.mediawiki
+    locator: Design, Key prefixing
+    quote: which means that the public key is prefixed to the message in the challenge hash input.
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 340, Schnorr Signatures for secp256k1
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0340.mediawiki
+    locator: Design, Key prefixing
+    quote: It can be shown that key prefixing protects against related-key attacks with additive tweaks.
+    accessed: 2026-12-14
+    supports: direct
+first_seen:
+  time: 2026-12-14T02:10:27Z
+  height: 980067
+last_verified:
+  time: 2026-12-14T02:10:27Z
+  height: 980067
+  run: 2026-12-14-daily-cryptography
+  method: quotes 2/2
+run: 2026-12-14-daily-cryptography
+related:
+  - cryptography.bip340-schnorr
+  - cryptography.bip340-tagged-hashes
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: cryptography"
+  at: 2026-12-14T02:07:42Z
+  batch: 2026-12-14-evaluate-cf03cd08e9
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T02:10:27Z
+      height: 980067
+    run: 2026-12-14-daily-cryptography
+    change: created

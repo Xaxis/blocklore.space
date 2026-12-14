@@ -1,0 +1,88 @@
+id: cryptography.core-new-key-strong-random
+statement: Bitcoin Core makes a new private key from 32 bytes drawn with its GetStrongRandBytes
+  function, and draws again until libsecp256k1's secp256k1_ec_seckey_verify accepts the bytes as a
+  valid secret key (CKey::MakeNewKey in src/key.cpp, as of master commit 65800c8 read on 14 December
+  2026).
+kind: trace
+topics:
+  - cryptography
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/key.cpp, CKey::MakeNewKey
+    url: https://github.com/bitcoin/bitcoin/blob/65800c81b1aa85d1e5f4b0a9d515891d38cc1d15/src/key.cpp
+    locator: CKey::MakeNewKey
+    quote: GetStrongRandBytes(*keydata);
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/key.cpp, CKey::Check
+    url: https://github.com/bitcoin/bitcoin/blob/65800c81b1aa85d1e5f4b0a9d515891d38cc1d15/src/key.cpp
+    locator: CKey::Check
+    quote: return secp256k1_ec_seckey_verify(secp256k1_context_static, vch);
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/key.h, CKey::KeyType
+    url: https://github.com/bitcoin/bitcoin/blob/65800c81b1aa85d1e5f4b0a9d515891d38cc1d15/src/key.h
+    locator: class CKey, KeyType
+    quote: using KeyType = std::array<unsigned char, 32>;
+    accessed: 2026-12-14
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 65800c81b1aa85d1e5f4b0a9d515891d38cc1d15
+    path: src/key.cpp
+    text: GetStrongRandBytes(*keydata);
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 65800c81b1aa85d1e5f4b0a9d515891d38cc1d15
+    path: src/key.cpp
+    text: "} while (!Check(keydata->data()));"
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 65800c81b1aa85d1e5f4b0a9d515891d38cc1d15
+    path: src/key.cpp
+    text: return secp256k1_ec_seckey_verify(secp256k1_context_static, vch);
+first_seen:
+  time: 2026-12-14T02:10:27Z
+  height: 980067
+last_verified:
+  time: 2026-12-14T02:10:27Z
+  height: 980067
+  run: 2026-12-14-daily-cryptography
+  method: quotes 3/3, code 3/3
+run: 2026-12-14-daily-cryptography
+related:
+  - cryptography.core-rng-strong-seeding
+  - cryptography.weak-randomness-keys-findable
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: cryptography"
+  at: 2026-12-14T02:07:42Z
+  batch: 2026-12-14-evaluate-cf03cd08e9
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T02:10:27Z
+      height: 980067
+    run: 2026-12-14-daily-cryptography
+    change: created
