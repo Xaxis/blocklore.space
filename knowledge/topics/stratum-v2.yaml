@@ -1,6 +1,6 @@
 slug: stratum-v2
 title: Stratum V2
-lede: proof-of-work.mining-pools
+lede: stratum-v2.what-it-is
 group: mining
 contested: false
 safety: false
@@ -11,18 +11,22 @@ sections:
     title: What it is
     depth: curious
     claims:
+      - stratum-v2.what-it-is
       - proof-of-work.mining-pools
   - id: for-miners
     title: What changes for miners
     depth: user
     claims:
+      - stratum-v2.v1-json-no-authentication
       - proof-of-work.stratum-v2-transaction-selection
+      - stratum-v2.translator-proxy
       - stratum-v2.demand-pool-2023
   - id: protocol
     title: How the protocol works
     depth: builder
     claims:
       - stratum-v2.binary-framing
+      - stratum-v2.three-subprotocols
       - stratum-v2.channel-types
       - stratum-v2.header-only-mining
       - stratum-v2.set-target
@@ -33,6 +37,7 @@ sections:
       - mining-and-pools.sv2-job-declaration
       - stratum-v2.jd-full-template-mode
       - stratum-v2.jd-coinbase-only-mode
+      - stratum-v2.template-provider-role
       - stratum-v2.template-distribution-replaces-gbt
   - id: specification-details
     title: Specification details
@@ -44,6 +49,7 @@ sections:
     depth: researcher
     claims:
       - stratum-v2.sri-2023-work-selection
+      - stratum-v2.core-mining-interface-30200
       - stratum-v2.core-ipc-wrapper-30510
       - stratum-v2.core-submit-solution-30955
       - proof-of-work.core-ipc-mining-interface
@@ -51,4 +57,5 @@ sections:
     title: Open problems and alternatives
     depth: researcher
     claims:
+      - stratum-v2.argument-towns-validation-cost
       - stratum-v2.datum-alternative

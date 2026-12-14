@@ -1,0 +1,61 @@
+id: stratum-v2.v1-json-no-authentication
+statement: The Stratum V2 specification's motivation section (sv2-spec commit c972f87) says Stratum
+  V1 is JSON-based and lacks cryptographic authentication, which makes it slower, heavier and less
+  secure than it could be, considering the alternatives the specification says are available.
+kind: fact
+topics:
+  - stratum-v2
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Stratum V2 specification, 01-Motivation.md
+    url: https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/01-Motivation.md
+    locator: Motivation, first paragraph
+    quote: Stratum protocol v1 is JSON-based and lacks cryptographic authentication, making it slower,
+      heavier, and less secure
+    accessed: 2026-12-13
+    supports: direct
+checks:
+  - type: code.contains
+    repo: stratum-mining/sv2-spec
+    ref: c972f874d79c6d2410fff820dceedfa19b99598b
+    path: 01-Motivation.md
+    text: JSON-based and lacks cryptographic authentication
+first_seen:
+  time: 2026-12-14T00:23:21Z
+  height: 980059
+last_verified:
+  time: 2026-12-14T00:23:21Z
+  height: 980059
+  run: 2026-12-13-daily-stratum-v2
+  method: quotes 1/1, code 1/1
+run: 2026-12-13-daily-stratum-v2
+related:
+  - stratum-v2.man-in-the-middle
+  - stratum-v2.binary-framing
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: stratum-v2"
+  at: 2026-12-14T00:20:38Z
+  batch: 2026-12-14-evaluate-0bf32897b8
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T00:23:21Z
+      height: 980059
+    run: 2026-12-13-daily-stratum-v2
+    change: created

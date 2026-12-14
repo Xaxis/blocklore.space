@@ -1,0 +1,71 @@
+id: stratum-v2.what-it-is
+statement: "Stratum V2 is a protocol for pooled mining: the set of messages that mining machines,
+  mining proxies and mining pools exchange to hand out work and report results. Its specification
+  presents it as the successor to Stratum V1, which it says was never designed to be an industry
+  standard."
+kind: definition
+topics:
+  - stratum-v2
+  - mining-and-pools
+depth: curious
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, Pooled mining
+    url: https://bitcoinops.org/en/topics/pooled-mining/
+    locator: Topic description, first paragraph
+    quote: Betterhash, Braidpool, Stratum, and Stratum v2 are protocols for coordinating pooled mining.
+    accessed: 2026-12-13
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Stratum V2 specification, 00-Abstract.md
+    url: https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/00-Abstract.md
+    locator: Abstract
+    quote: never intended nor designed to be an industry standard
+    accessed: 2026-12-13
+    supports: direct
+checks:
+  - type: code.contains
+    repo: stratum-mining/sv2-spec
+    ref: c972f874d79c6d2410fff820dceedfa19b99598b
+    path: 00-Abstract.md
+    text: never intended nor designed to be an industry standard
+first_seen:
+  time: 2026-12-14T00:23:21Z
+  height: 980059
+last_verified:
+  time: 2026-12-14T00:23:21Z
+  height: 980059
+  run: 2026-12-13-daily-stratum-v2
+  method: quotes 2/2, code 1/1
+run: 2026-12-13-daily-stratum-v2
+related:
+  - stratum-v2.stated-aims
+  - proof-of-work.mining-pools
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: stratum-v2"
+    - "contested topic: mining-and-pools"
+  at: 2026-12-14T00:20:38Z
+  batch: 2026-12-14-evaluate-0bf32897b8
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T00:23:21Z
+      height: 980059
+    run: 2026-12-13-daily-stratum-v2
+    change: created

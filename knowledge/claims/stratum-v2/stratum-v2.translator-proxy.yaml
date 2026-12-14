@@ -1,0 +1,68 @@
+id: stratum-v2.translator-proxy
+statement: "Mining machines that speak only Stratum V1 can work for a Stratum V2 pool through a
+  translator proxy: the Stratum V2 specification sets translation to and from V1 at the proxy level
+  as a design goal, and the reference implementation's sv2-apps repository (as of 11 December 2026)
+  ships a Translator Proxy for this."
+kind: fact
+topics:
+  - stratum-v2
+depth: user
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Stratum V2 specification, 02-Design-Goals.md
+    url: https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/02-Design-Goals.md
+    locator: Design goals, proxy translation
+    quote: Allow for translation to and from the original protocol on a proxy level
+    accessed: 2026-12-13
+    supports: direct
+  - tier: T1
+    kind: code
+    title: sv2-apps README.md
+    url: https://github.com/stratum-mining/sv2-apps/blob/e17ca7635cf424e78b768163ee930689985f0382/README.md
+    locator: Application list, translator/
+    quote: Translator Proxy bridges SV1 miners to SV2 pools, enabling protocol transition
+    accessed: 2026-12-13
+    supports: direct
+checks:
+  - type: code.contains
+    repo: stratum-mining/sv2-apps
+    ref: e17ca7635cf424e78b768163ee930689985f0382
+    path: README.md
+    text: Translator Proxy bridges SV1 miners to SV2 pools
+first_seen:
+  time: 2026-12-14T00:23:21Z
+  height: 980059
+last_verified:
+  time: 2026-12-14T00:23:21Z
+  height: 980059
+  run: 2026-12-13-daily-stratum-v2
+  method: quotes 2/2, code 1/1
+run: 2026-12-13-daily-stratum-v2
+related:
+  - stratum-v2.sri-repositories
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: stratum-v2"
+  at: 2026-12-14T00:20:38Z
+  batch: 2026-12-14-evaluate-0bf32897b8
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T00:23:21Z
+      height: 980059
+    run: 2026-12-13-daily-stratum-v2
+    change: created

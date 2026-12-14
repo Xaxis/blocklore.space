@@ -1,0 +1,26 @@
+id: 2026-12-14-evaluate-0bf32897b8
+kind: review
+started:
+  time: 2026-12-14T00:20:38Z
+  height: 980057
+finished:
+  time: 2026-12-14T00:23:21Z
+  height: 980059
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 7 published, 1 rejected, 0 held."
+read: []
+published:
+  - stratum-v2.what-it-is
+  - stratum-v2.three-subprotocols
+  - stratum-v2.core-mining-interface-30200
+  - stratum-v2.v1-json-no-authentication
+  - stratum-v2.argument-towns-validation-cost
+  - stratum-v2.template-provider-role
+  - stratum-v2.translator-proxy
+revised: []
+rejected:
+  - statement: "(stratum-v2: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise
+gated: []
+open: []
+injections: []

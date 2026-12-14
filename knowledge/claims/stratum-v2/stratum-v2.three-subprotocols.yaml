@@ -1,0 +1,74 @@
+id: stratum-v2.three-subprotocols
+statement: "The Stratum V2 specification (sv2-spec commit c972f87) defines three main subprotocols,
+  chosen per connection in the SetupConnection message: the Mining Protocol (value 0), which it
+  calls the direct successor of Stratum V1, the Job Declaration Protocol (value 1) and the Template
+  Distribution Protocol (value 2)."
+kind: definition
+topics:
+  - stratum-v2
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Stratum V2 specification, 03-Protocol-Overview.md, protocols
+    url: https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/03-Protocol-Overview.md
+    locator: Protocols, Mining Protocol
+    quote: The main protocol used for mining and the direct successor of Stratum v1.
+    accessed: 2026-12-13
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Stratum V2 specification, 03-Protocol-Overview.md, SetupConnection
+    url: https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/03-Protocol-Overview.md
+    locator: SetupConnection message, protocol field
+    quote: 2 = Template Distribution Protocol
+    accessed: 2026-12-13
+    supports: direct
+checks:
+  - type: code.contains
+    repo: stratum-mining/sv2-spec
+    ref: c972f874d79c6d2410fff820dceedfa19b99598b
+    path: 03-Protocol-Overview.md
+    text: 1 = Job Declaration
+  - type: code.contains
+    repo: stratum-mining/sv2-spec
+    ref: c972f874d79c6d2410fff820dceedfa19b99598b
+    path: 03-Protocol-Overview.md
+    text: 0 = Mining Protocol
+first_seen:
+  time: 2026-12-14T00:23:21Z
+  height: 980059
+last_verified:
+  time: 2026-12-14T00:23:21Z
+  height: 980059
+  run: 2026-12-13-daily-stratum-v2
+  method: quotes 2/2, code 2/2
+run: 2026-12-13-daily-stratum-v2
+related:
+  - mining-and-pools.sv2-job-declaration
+  - stratum-v2.template-distribution-replaces-gbt
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: stratum-v2"
+  at: 2026-12-14T00:20:38Z
+  batch: 2026-12-14-evaluate-0bf32897b8
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T00:23:21Z
+      height: 980059
+    run: 2026-12-13-daily-stratum-v2
+    change: created

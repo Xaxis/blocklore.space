@@ -1,0 +1,58 @@
+id: stratum-v2.core-mining-interface-30200
+statement: "Bitcoin Core PR #30200, reported in Optech's newsletter of 5 July 2024, introduced a new
+  Mining interface that the getblocktemplate and generateblock RPCs began using at once, and that
+  Optech said future work, such as a Stratum V2 interface using Bitcoin Core as the template
+  provider, would use."
+kind: event
+topics:
+  - stratum-v2
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 5 July 2024
+    url: https://bitcoinops.org/en/newsletters/2024/07/05/#bitcoin-core-30200
+    locator: Notable code and documentation changes, Bitcoin Core
+    quote: Future work like a Stratum V2 interface that uses Bitcoin Core as the template provider will
+      use the new mining interface.
+    published: 2024-07-05
+    accessed: 2026-12-13
+    supports: direct
+first_seen:
+  time: 2026-12-14T00:23:21Z
+  height: 980059
+last_verified:
+  time: 2026-12-14T00:23:21Z
+  height: 980059
+  run: 2026-12-13-daily-stratum-v2
+  method: quotes 1/1
+run: 2026-12-13-daily-stratum-v2
+related:
+  - stratum-v2.core-ipc-wrapper-30510
+  - proof-of-work.core-ipc-mining-interface
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: stratum-v2"
+  at: 2026-12-14T00:20:38Z
+  batch: 2026-12-14-evaluate-0bf32897b8
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-14-evaluate-2e17d598f7, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T00:23:21Z
+      height: 980059
+    run: 2026-12-13-daily-stratum-v2
+    change: created
