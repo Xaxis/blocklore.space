@@ -1,7 +1,7 @@
 {
  "read": {
-  "time": "2026-12-13T04:23:37Z",
-  "height": 979917
+  "time": "2026-12-14T04:22:50Z",
+  "height": 980080
  },
  "heads": [
   {
@@ -12,7 +12,7 @@
   {
    "repo": "Bitcoin-ABC/bitcoin-abc",
    "branch": "master",
-   "commit": "51b3b60550dad9fd39131d5c1d8fed7ad7726945"
+   "commit": "bde86bdfeb59720e321e571155ec8d4819e59349"
   },
   {
    "repo": "BlockchainCommons/SmartCustody",
@@ -42,7 +42,7 @@
   {
    "repo": "bitcoin-core/guix.sigs",
    "branch": "main",
-   "commit": "5cf8fea9b72b751b80a18b34e7d092a3888518a7"
+   "commit": "60f2aedd4bc988f491aea0f0436bd59fa8661ebc"
   },
   {
    "repo": "bitcoin-inquisition/bitcoin",
@@ -97,7 +97,7 @@
   {
    "repo": "jlopp/physical-bitcoin-attacks",
    "branch": "master",
-   "commit": "c3325a549aad3313d178d8363f2b96887b3de722"
+   "commit": "126046cb1d204938f4f0dbc7eae7822e62a522c3"
   },
   {
    "repo": "lightning/bolts",
@@ -107,12 +107,12 @@
   {
    "repo": "lightningdevkit/rust-lightning",
    "branch": "main",
-   "commit": "3c31d106dc7e33ce64f356a5c70f522115c722a5"
+   "commit": "abb31aaefe45e78309b94e8490c51c35c73adf74"
   },
   {
    "repo": "lightningnetwork/lnd",
    "branch": "master",
-   "commit": "7474fce02cfbf9d74e4987f83c38ce099b35ac97"
+   "commit": "a2fbe2be6173020355e2ee02239fcbc382b04984"
   },
   {
    "repo": "lnbook/lnbook",
@@ -123,6 +123,16 @@
    "repo": "mempool/mining-pools",
    "branch": "master",
    "commit": "51347ee21f813d0a46f61b341f240f5ea00e83f3"
+  },
+  {
+   "repo": "stratum-mining/stratum",
+   "branch": "main",
+   "commit": "accc27448b6a7a53d931bb2d4bc5d06d9c0f1099"
+  },
+  {
+   "repo": "stratum-mining/sv2-apps",
+   "branch": "main",
+   "commit": "e17ca7635cf424e78b768163ee930689985f0382"
   },
   {
    "repo": "stratum-mining/sv2-spec",
@@ -3476,6 +3486,50 @@
    }
   },
   {
+   "claim": "cryptography.base58check-checksum",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bitcoin/blob/65800c81b1aa85d1e5f4b0a9d515891d38cc1d15/src/base58.cpp",
+   "head": "65800c81b1aa85d1e5f4b0a9d515891d38cc1d15",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "cryptography.base58check-checksum",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bitcoin/blob/65800c81b1aa85d1e5f4b0a9d515891d38cc1d15/src/base58.cpp",
+   "head": "65800c81b1aa85d1e5f4b0a9d515891d38cc1d15",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "cryptography.base58check-checksum",
+   "source": 2,
+   "url": "https://github.com/bitcoin/bitcoin/blob/65800c81b1aa85d1e5f4b0a9d515891d38cc1d15/src/hash.h",
+   "head": "65800c81b1aa85d1e5f4b0a9d515891d38cc1d15",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "cryptography.base58check-checksum",
+   "source": 3,
+   "url": "https://github.com/bitcoin/bitcoin/blob/65800c81b1aa85d1e5f4b0a9d515891d38cc1d15/src/key_io.cpp",
+   "head": "65800c81b1aa85d1e5f4b0a9d515891d38cc1d15",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
    "claim": "cryptography.bip146-ecdsa-malleability",
    "source": 0,
    "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0146.mediawiki",
@@ -3506,6 +3560,50 @@
    "since": {
     "time": "2026-11-28T04:26:27Z",
     "height": 977893
+   }
+  },
+  {
+   "claim": "cryptography.bip322-generic-signed-message",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0322.mediawiki",
+   "head": "c1adae92e056679a24d0849d46a9909e5f3cbf93",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "cryptography.bip322-generic-signed-message",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0322.mediawiki",
+   "head": "c1adae92e056679a24d0849d46a9909e5f3cbf93",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "cryptography.bip322-generic-signed-message",
+   "source": 2,
+   "url": "https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0322.mediawiki",
+   "head": "c1adae92e056679a24d0849d46a9909e5f3cbf93",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "cryptography.bip322-generic-signed-message",
+   "source": 3,
+   "url": "https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0322.mediawiki",
+   "head": "c1adae92e056679a24d0849d46a9909e5f3cbf93",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
    }
   },
   {
@@ -3561,6 +3659,28 @@
    "since": {
     "time": "2026-11-30T04:22:03Z",
     "height": 978150
+   }
+  },
+  {
+   "claim": "cryptography.bip340-key-prefixing",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0340.mediawiki",
+   "head": "c1adae92e056679a24d0849d46a9909e5f3cbf93",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "cryptography.bip340-key-prefixing",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0340.mediawiki",
+   "head": "c1adae92e056679a24d0849d46a9909e5f3cbf93",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
    }
   },
   {
@@ -3874,23 +3994,67 @@
   {
    "claim": "cryptography.bip461-deterministic-ecdsa",
    "source": 0,
-   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0461.md",
+   "url": "https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0461.md",
    "head": "c1adae92e056679a24d0849d46a9909e5f3cbf93",
    "state": "current",
    "since": {
-    "time": "2026-11-28T04:26:27Z",
-    "height": 977893
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
    }
   },
   {
    "claim": "cryptography.bip461-deterministic-ecdsa",
    "source": 1,
-   "url": "https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0461.md",
+   "url": "https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0461.md",
    "head": "c1adae92e056679a24d0849d46a9909e5f3cbf93",
    "state": "current",
    "since": {
-    "time": "2026-11-28T04:26:27Z",
-    "height": 977893
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "cryptography.bip66-der-layout",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0066.mediawiki",
+   "head": "c1adae92e056679a24d0849d46a9909e5f3cbf93",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "cryptography.bip66-der-layout",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0066.mediawiki",
+   "head": "c1adae92e056679a24d0849d46a9909e5f3cbf93",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "cryptography.bip66-der-layout",
+   "source": 2,
+   "url": "https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0066.mediawiki",
+   "head": "c1adae92e056679a24d0849d46a9909e5f3cbf93",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "cryptography.bip66-der-layout",
+   "source": 3,
+   "url": "https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0066.mediawiki",
+   "head": "c1adae92e056679a24d0849d46a9909e5f3cbf93",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
    }
   },
   {
@@ -4114,6 +4278,127 @@
    }
   },
   {
+   "claim": "cryptography.core-new-key-strong-random",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bitcoin/blob/65800c81b1aa85d1e5f4b0a9d515891d38cc1d15/src/key.cpp",
+   "head": "65800c81b1aa85d1e5f4b0a9d515891d38cc1d15",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "cryptography.core-new-key-strong-random",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bitcoin/blob/65800c81b1aa85d1e5f4b0a9d515891d38cc1d15/src/key.cpp",
+   "head": "65800c81b1aa85d1e5f4b0a9d515891d38cc1d15",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "cryptography.core-new-key-strong-random",
+   "source": 2,
+   "url": "https://github.com/bitcoin/bitcoin/blob/65800c81b1aa85d1e5f4b0a9d515891d38cc1d15/src/key.h",
+   "head": "65800c81b1aa85d1e5f4b0a9d515891d38cc1d15",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "cryptography.core-rng-sha512-mixing",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bitcoin/blob/65800c81b1aa85d1e5f4b0a9d515891d38cc1d15/src/random.h#L25-L71",
+   "head": "65800c81b1aa85d1e5f4b0a9d515891d38cc1d15",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "cryptography.core-rng-sha512-mixing",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bitcoin/blob/65800c81b1aa85d1e5f4b0a9d515891d38cc1d15/src/random.h#L25-L71",
+   "head": "65800c81b1aa85d1e5f4b0a9d515891d38cc1d15",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "cryptography.core-rng-strong-seeding",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bitcoin/blob/65800c81b1aa85d1e5f4b0a9d515891d38cc1d15/src/random.h#L25-L71",
+   "head": "65800c81b1aa85d1e5f4b0a9d515891d38cc1d15",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "cryptography.core-rng-strong-seeding",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bitcoin/blob/65800c81b1aa85d1e5f4b0a9d515891d38cc1d15/src/random.h#L25-L71",
+   "head": "65800c81b1aa85d1e5f4b0a9d515891d38cc1d15",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "cryptography.core-rng-strong-seeding",
+   "source": 2,
+   "url": "https://github.com/bitcoin/bitcoin/blob/65800c81b1aa85d1e5f4b0a9d515891d38cc1d15/src/key.cpp",
+   "head": "65800c81b1aa85d1e5f4b0a9d515891d38cc1d15",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "cryptography.core-sha256-hardware",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bitcoin/blob/65800c81b1aa85d1e5f4b0a9d515891d38cc1d15/src/crypto/sha256.cpp",
+   "head": "65800c81b1aa85d1e5f4b0a9d515891d38cc1d15",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "cryptography.core-sha256-hardware",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bitcoin/blob/65800c81b1aa85d1e5f4b0a9d515891d38cc1d15/src/crypto/sha256.cpp",
+   "head": "65800c81b1aa85d1e5f4b0a9d515891d38cc1d15",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "cryptography.core-sha256-hardware",
+   "source": 2,
+   "url": "https://github.com/bitcoin/bitcoin/blob/65800c81b1aa85d1e5f4b0a9d515891d38cc1d15/src/crypto/sha256.cpp",
+   "head": "65800c81b1aa85d1e5f4b0a9d515891d38cc1d15",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
    "claim": "cryptography.core-verify-trace",
    "source": 0,
    "url": "https://github.com/bitcoin/bitcoin/blob/3e4c803da8b5b63eda5791be869cff4bc18f1c2c/src/pubkey.cpp",
@@ -4147,6 +4432,17 @@
    }
   },
   {
+   "claim": "cryptography.ledger-bip322-support",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0322.mediawiki",
+   "head": "c1adae92e056679a24d0849d46a9909e5f3cbf93",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
    "claim": "cryptography.libsecp256k1",
    "source": 0,
    "url": "https://github.com/bitcoin/bitcoin/blob/3e4c803da8b5b63eda5791be869cff4bc18f1c2c/src/secp256k1/README.md",
@@ -4177,6 +4473,50 @@
    "since": {
     "time": "2026-11-27T04:21:37Z",
     "height": 977751
+   }
+  },
+  {
+   "claim": "cryptography.libsecp256k1-bundled-version",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bitcoin/blob/65800c81b1aa85d1e5f4b0a9d515891d38cc1d15/src/secp256k1/CMakeLists.txt",
+   "head": "65800c81b1aa85d1e5f4b0a9d515891d38cc1d15",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "cryptography.libsecp256k1-bundled-version",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bitcoin/blob/65800c81b1aa85d1e5f4b0a9d515891d38cc1d15/cmake/secp256k1.cmake",
+   "head": "65800c81b1aa85d1e5f4b0a9d515891d38cc1d15",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "cryptography.libsecp256k1-bundled-version",
+   "source": 2,
+   "url": "https://github.com/bitcoin/bitcoin/blob/65800c81b1aa85d1e5f4b0a9d515891d38cc1d15/cmake/secp256k1.cmake",
+   "head": "65800c81b1aa85d1e5f4b0a9d515891d38cc1d15",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "cryptography.libsecp256k1-bundled-version",
+   "source": 3,
+   "url": "https://github.com/bitcoin/bitcoin/blob/65800c81b1aa85d1e5f4b0a9d515891d38cc1d15/cmake/secp256k1.cmake",
+   "head": "65800c81b1aa85d1e5f4b0a9d515891d38cc1d15",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
    }
   },
   {
@@ -6669,7 +7009,7 @@
    "claim": "history.bitcoin-cash-split-block",
    "source": 0,
    "url": "https://github.com/Bitcoin-ABC/bitcoin-abc/blob/c396ee1fc18d67a80306d7d9fa8f2e149b3834a4/src/kernel/chainparams.cpp",
-   "head": "51b3b60550dad9fd39131d5c1d8fed7ad7726945",
+   "head": "bde86bdfeb59720e321e571155ec8d4819e59349",
    "state": "current",
    "since": {
     "time": "2026-12-12T04:26:42Z",
@@ -6680,7 +7020,7 @@
    "claim": "history.bitcoin-cash-split-block",
    "source": 1,
    "url": "https://github.com/Bitcoin-ABC/bitcoin-abc/blob/c396ee1fc18d67a80306d7d9fa8f2e149b3834a4/src/consensus/activation.cpp#L11-L22",
-   "head": "51b3b60550dad9fd39131d5c1d8fed7ad7726945",
+   "head": "bde86bdfeb59720e321e571155ec8d4819e59349",
    "state": "current",
    "since": {
     "time": "2026-12-12T04:26:42Z",
@@ -7010,7 +7350,7 @@
    "claim": "lightning.channel-backups",
    "source": 0,
    "url": "https://github.com/lightningnetwork/lnd/blob/8cdbf85c0860caf252d1e3e4db508c87dec8c1f0/docs/recovery.md",
-   "head": "7474fce02cfbf9d74e4987f83c38ce099b35ac97",
+   "head": "a2fbe2be6173020355e2ee02239fcbc382b04984",
    "state": "current",
    "since": {
     "time": "2026-11-24T07:42:25Z",
@@ -7021,7 +7361,7 @@
    "claim": "lightning.channel-backups",
    "source": 1,
    "url": "https://github.com/lightningnetwork/lnd/blob/8cdbf85c0860caf252d1e3e4db508c87dec8c1f0/docs/recovery.md",
-   "head": "7474fce02cfbf9d74e4987f83c38ce099b35ac97",
+   "head": "a2fbe2be6173020355e2ee02239fcbc382b04984",
    "state": "current",
    "since": {
     "time": "2026-11-24T07:42:25Z",
@@ -7032,7 +7372,7 @@
    "claim": "lightning.channel-backups",
    "source": 2,
    "url": "https://github.com/lightningnetwork/lnd/blob/8cdbf85c0860caf252d1e3e4db508c87dec8c1f0/docs/recovery.md",
-   "head": "7474fce02cfbf9d74e4987f83c38ce099b35ac97",
+   "head": "a2fbe2be6173020355e2ee02239fcbc382b04984",
    "state": "current",
    "since": {
     "time": "2026-11-24T07:42:25Z",
@@ -7296,7 +7636,7 @@
    "claim": "lightning.implementations",
    "source": 0,
    "url": "https://github.com/lightningnetwork/lnd/blob/8cdbf85c0860caf252d1e3e4db508c87dec8c1f0/README.md",
-   "head": "7474fce02cfbf9d74e4987f83c38ce099b35ac97",
+   "head": "a2fbe2be6173020355e2ee02239fcbc382b04984",
    "state": "current",
    "since": {
     "time": "2026-11-24T07:42:25Z",
@@ -7329,7 +7669,7 @@
    "claim": "lightning.implementations",
    "source": 3,
    "url": "https://github.com/lightningdevkit/rust-lightning/blob/cc798f60b7d54a897d0958a0fad00b817d01a804/README.md",
-   "head": "3c31d106dc7e33ce64f356a5c70f522115c722a5",
+   "head": "abb31aaefe45e78309b94e8490c51c35c73adf74",
    "state": "current",
    "since": {
     "time": "2026-11-24T07:42:25Z",
@@ -7384,7 +7724,7 @@
    "claim": "lightning.lnd-security-support",
    "source": 0,
    "url": "https://github.com/lightningnetwork/lnd/blob/8cdbf85c0860caf252d1e3e4db508c87dec8c1f0/SECURITY.md#L6-L15",
-   "head": "7474fce02cfbf9d74e4987f83c38ce099b35ac97",
+   "head": "a2fbe2be6173020355e2ee02239fcbc382b04984",
    "state": "current",
    "since": {
     "time": "2026-11-26T04:29:31Z",
@@ -7395,7 +7735,7 @@
    "claim": "lightning.lnd-security-support",
    "source": 1,
    "url": "https://github.com/lightningnetwork/lnd/blob/8cdbf85c0860caf252d1e3e4db508c87dec8c1f0/SECURITY.md#L6-L15",
-   "head": "7474fce02cfbf9d74e4987f83c38ce099b35ac97",
+   "head": "a2fbe2be6173020355e2ee02239fcbc382b04984",
    "state": "current",
    "since": {
     "time": "2026-11-26T04:29:31Z",
@@ -7406,7 +7746,7 @@
    "claim": "lightning.lnd-security-support",
    "source": 2,
    "url": "https://github.com/lightningnetwork/lnd/blob/8cdbf85c0860caf252d1e3e4db508c87dec8c1f0/SECURITY.md#L6-L15",
-   "head": "7474fce02cfbf9d74e4987f83c38ce099b35ac97",
+   "head": "a2fbe2be6173020355e2ee02239fcbc382b04984",
    "state": "current",
    "since": {
     "time": "2026-11-26T04:29:31Z",
@@ -7494,7 +7834,7 @@
    "claim": "lightning.old-state-danger",
    "source": 0,
    "url": "https://github.com/lightningnetwork/lnd/blob/8cdbf85c0860caf252d1e3e4db508c87dec8c1f0/docs/recovery.md",
-   "head": "7474fce02cfbf9d74e4987f83c38ce099b35ac97",
+   "head": "a2fbe2be6173020355e2ee02239fcbc382b04984",
    "state": "current",
    "since": {
     "time": "2026-11-24T07:42:25Z",
@@ -12807,7 +13147,7 @@
    "claim": "self-custody.physical-attack-list-recent",
    "source": 0,
    "url": "https://github.com/jlopp/physical-bitcoin-attacks/blob/4e57270ba5b7d2c9e1b692e05a56951026057f4c/README.md",
-   "head": "c3325a549aad3313d178d8363f2b96887b3de722",
+   "head": "126046cb1d204938f4f0dbc7eae7822e62a522c3",
    "state": "current",
    "since": {
     "time": "2026-11-29T04:27:15Z",
@@ -12818,7 +13158,7 @@
    "claim": "self-custody.physical-attack-list-recent",
    "source": 1,
    "url": "https://github.com/jlopp/physical-bitcoin-attacks/blob/4e57270ba5b7d2c9e1b692e05a56951026057f4c/README.md",
-   "head": "c3325a549aad3313d178d8363f2b96887b3de722",
+   "head": "126046cb1d204938f4f0dbc7eae7822e62a522c3",
    "state": "current",
    "since": {
     "time": "2026-11-29T04:27:15Z",
@@ -12829,7 +13169,7 @@
    "claim": "self-custody.physical-attack-list-recent",
    "source": 2,
    "url": "https://github.com/jlopp/physical-bitcoin-attacks/blob/4e57270ba5b7d2c9e1b692e05a56951026057f4c/README.md",
-   "head": "c3325a549aad3313d178d8363f2b96887b3de722",
+   "head": "126046cb1d204938f4f0dbc7eae7822e62a522c3",
    "state": "current",
    "since": {
     "time": "2026-11-29T04:27:15Z",
@@ -13002,6 +13342,28 @@
    }
   },
   {
+   "claim": "sidechains.bip300-301-status",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0300.mediawiki",
+   "head": "c1adae92e056679a24d0849d46a9909e5f3cbf93",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "sidechains.bip300-301-status",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0301.mediawiki",
+   "head": "c1adae92e056679a24d0849d46a9909e5f3cbf93",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
    "claim": "sidechains.bip300-deployment",
    "source": 0,
    "url": "https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0300.mediawiki",
@@ -13035,6 +13397,28 @@
    }
   },
   {
+   "claim": "sidechains.bip300-slow-withdrawals",
+   "source": 0,
+   "url": "https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0300.mediawiki",
+   "head": "c1adae92e056679a24d0849d46a9909e5f3cbf93",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "sidechains.bip300-slow-withdrawals",
+   "source": 1,
+   "url": "https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0300.mediawiki",
+   "head": "c1adae92e056679a24d0849d46a9909e5f3cbf93",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
    "claim": "sidechains.bip300-what-it-is",
    "source": 0,
    "url": "https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0300.mediawiki",
@@ -13120,6 +13504,28 @@
    "since": {
     "time": "2026-12-13T04:23:37Z",
     "height": 979917
+   }
+  },
+  {
+   "claim": "sidechains.elements-pegin-depth",
+   "source": 0,
+   "url": "https://github.com/ElementsProject/elements/blob/3c40bb994720616841715448cb9957ada984c556/src/pegins.cpp",
+   "head": "3c40bb994720616841715448cb9957ada984c556",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "sidechains.elements-pegin-depth",
+   "source": 1,
+   "url": "https://github.com/ElementsProject/elements/blob/3c40bb994720616841715448cb9957ada984c556/src/kernel/chainparams.cpp",
+   "head": "3c40bb994720616841715448cb9957ada984c556",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
    }
   },
   {
@@ -13159,7 +13565,7 @@
    "claim": "software-supply-chain.checksum-step",
    "source": 2,
    "url": "https://github.com/bitcoin-core/guix.sigs/blob/93aacee89333de43a96e7d128baa84e737c41b0b/README.md",
-   "head": "5cf8fea9b72b751b80a18b34e7d092a3888518a7",
+   "head": "60f2aedd4bc988f491aea0f0436bd59fa8661ebc",
    "state": "current",
    "since": {
     "time": "2026-11-27T04:21:37Z",
@@ -13170,7 +13576,7 @@
    "claim": "software-supply-chain.choose-signers",
    "source": 2,
    "url": "https://github.com/bitcoin-core/guix.sigs/blob/93aacee89333de43a96e7d128baa84e737c41b0b/README.md",
-   "head": "5cf8fea9b72b751b80a18b34e7d092a3888518a7",
+   "head": "60f2aedd4bc988f491aea0f0436bd59fa8661ebc",
    "state": "current",
    "since": {
     "time": "2026-11-27T04:21:37Z",
@@ -13346,7 +13752,7 @@
    "claim": "software-supply-chain.guix-sigs",
    "source": 0,
    "url": "https://github.com/bitcoin-core/guix.sigs/blob/93aacee89333de43a96e7d128baa84e737c41b0b/README.md",
-   "head": "5cf8fea9b72b751b80a18b34e7d092a3888518a7",
+   "head": "60f2aedd4bc988f491aea0f0436bd59fa8661ebc",
    "state": "current",
    "since": {
     "time": "2026-11-27T04:21:37Z",
@@ -13357,7 +13763,7 @@
    "claim": "software-supply-chain.guix-sigs",
    "source": 1,
    "url": "https://github.com/bitcoin-core/guix.sigs/blob/93aacee89333de43a96e7d128baa84e737c41b0b/README.md",
-   "head": "5cf8fea9b72b751b80a18b34e7d092a3888518a7",
+   "head": "60f2aedd4bc988f491aea0f0436bd59fa8661ebc",
    "state": "current",
    "since": {
     "time": "2026-11-27T04:21:37Z",
@@ -13472,6 +13878,292 @@
    "since": {
     "time": "2026-12-09T04:21:54Z",
     "height": 979364
+   }
+  },
+  {
+   "claim": "stratum-v2.binary-framing",
+   "source": 0,
+   "url": "https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/03-Protocol-Overview.md",
+   "head": "c972f874d79c6d2410fff820dceedfa19b99598b",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "stratum-v2.binary-framing",
+   "source": 1,
+   "url": "https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/02-Design-Goals.md",
+   "head": "c972f874d79c6d2410fff820dceedfa19b99598b",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "stratum-v2.channel-types",
+   "source": 0,
+   "url": "https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/05-Mining-Protocol.md",
+   "head": "c972f874d79c6d2410fff820dceedfa19b99598b",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "stratum-v2.channel-types",
+   "source": 1,
+   "url": "https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/05-Mining-Protocol.md",
+   "head": "c972f874d79c6d2410fff820dceedfa19b99598b",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "stratum-v2.custom-job-requirements",
+   "source": 0,
+   "url": "https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/05-Mining-Protocol.md",
+   "head": "c972f874d79c6d2410fff820dceedfa19b99598b",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "stratum-v2.ellswift-encoding",
+   "source": 0,
+   "url": "https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/04-Protocol-Security.md",
+   "head": "c972f874d79c6d2410fff820dceedfa19b99598b",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "stratum-v2.encryption-optional-locally",
+   "source": 0,
+   "url": "https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/04-Protocol-Security.md",
+   "head": "c972f874d79c6d2410fff820dceedfa19b99598b",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "stratum-v2.header-only-mining",
+   "source": 0,
+   "url": "https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/01-Motivation.md",
+   "head": "c972f874d79c6d2410fff820dceedfa19b99598b",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "stratum-v2.jd-coinbase-only-mode",
+   "source": 0,
+   "url": "https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/06-Job-Declaration-Protocol.md",
+   "head": "c972f874d79c6d2410fff820dceedfa19b99598b",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "stratum-v2.jd-coinbase-only-mode",
+   "source": 1,
+   "url": "https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/06-Job-Declaration-Protocol.md",
+   "head": "c972f874d79c6d2410fff820dceedfa19b99598b",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "stratum-v2.jd-fallback",
+   "source": 0,
+   "url": "https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/06-Job-Declaration-Protocol.md",
+   "head": "c972f874d79c6d2410fff820dceedfa19b99598b",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "stratum-v2.jd-full-template-mode",
+   "source": 0,
+   "url": "https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/06-Job-Declaration-Protocol.md",
+   "head": "c972f874d79c6d2410fff820dceedfa19b99598b",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "stratum-v2.jd-full-template-mode",
+   "source": 1,
+   "url": "https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/06-Job-Declaration-Protocol.md",
+   "head": "c972f874d79c6d2410fff820dceedfa19b99598b",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "stratum-v2.noise-handshake",
+   "source": 0,
+   "url": "https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/04-Protocol-Security.md",
+   "head": "c972f874d79c6d2410fff820dceedfa19b99598b",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "stratum-v2.pool-produces-jobs-by-default",
+   "source": 0,
+   "url": "https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/03-Protocol-Overview.md",
+   "head": "c972f874d79c6d2410fff820dceedfa19b99598b",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "stratum-v2.set-target",
+   "source": 0,
+   "url": "https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/05-Mining-Protocol.md",
+   "head": "c972f874d79c6d2410fff820dceedfa19b99598b",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "stratum-v2.sri-repositories",
+   "source": 0,
+   "url": "https://github.com/stratum-mining/stratum/blob/accc27448b6a7a53d931bb2d4bc5d06d9c0f1099/README.md",
+   "head": "accc27448b6a7a53d931bb2d4bc5d06d9c0f1099",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "stratum-v2.sri-repositories",
+   "source": 1,
+   "url": "https://github.com/stratum-mining/sv2-apps/blob/e17ca7635cf424e78b768163ee930689985f0382/README.md",
+   "head": "e17ca7635cf424e78b768163ee930689985f0382",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "stratum-v2.template-distribution-replaces-gbt",
+   "source": 0,
+   "url": "https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/07-Template-Distribution-Protocol.md",
+   "head": "c972f874d79c6d2410fff820dceedfa19b99598b",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "stratum-v2.template-provider-role",
+   "source": 0,
+   "url": "https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/03-Protocol-Overview.md",
+   "head": "c972f874d79c6d2410fff820dceedfa19b99598b",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "stratum-v2.three-subprotocols",
+   "source": 0,
+   "url": "https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/03-Protocol-Overview.md",
+   "head": "c972f874d79c6d2410fff820dceedfa19b99598b",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "stratum-v2.three-subprotocols",
+   "source": 1,
+   "url": "https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/03-Protocol-Overview.md",
+   "head": "c972f874d79c6d2410fff820dceedfa19b99598b",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "stratum-v2.translator-proxy",
+   "source": 0,
+   "url": "https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/02-Design-Goals.md",
+   "head": "c972f874d79c6d2410fff820dceedfa19b99598b",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "stratum-v2.translator-proxy",
+   "source": 1,
+   "url": "https://github.com/stratum-mining/sv2-apps/blob/e17ca7635cf424e78b768163ee930689985f0382/README.md",
+   "head": "e17ca7635cf424e78b768163ee930689985f0382",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "stratum-v2.v1-json-no-authentication",
+   "source": 0,
+   "url": "https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/01-Motivation.md",
+   "head": "c972f874d79c6d2410fff820dceedfa19b99598b",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
+   }
+  },
+  {
+   "claim": "stratum-v2.what-it-is",
+   "source": 1,
+   "url": "https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/00-Abstract.md",
+   "head": "c972f874d79c6d2410fff820dceedfa19b99598b",
+   "state": "current",
+   "since": {
+    "time": "2026-12-14T04:22:50Z",
+    "height": 980080
    }
   },
   {
