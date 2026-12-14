@@ -59,7 +59,14 @@ sections:
     claims:
       - p2p-network.block-stalling-what
       - p2p-network.block-stalling-fix
+      - consensus-security.mutated-blocks-advisory-2024
+      - consensus-security.block-download-retry-27608
       - p2p-network.ibd-stalling-timeout
+  - id: peer-dos-defenses
+    title: Defenses against denial of service
+    depth: builder
+    claims:
+      - p2p-network.peer-dos-receive-buffer-fix
   - id: peer-dos
     title: Denial of service from peers
     depth: builder
@@ -68,7 +75,6 @@ sections:
       - p2p-network.peer-dos-inv-memory
       - p2p-network.peer-dos-orphans
       - p2p-network.peer-dos-receive-buffer
-      - p2p-network.peer-dos-receive-buffer-fix
       - p2p-network.peer-dos-banlist
       - p2p-network.tor-whitelist-bug
       - p2p-network.tor-whitelist-fix

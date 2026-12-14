@@ -1,0 +1,38 @@
+id: 2026-12-14-daily-p2p-network
+kind: daily
+started:
+  time: 2026-12-14T02:56:22Z
+  height: 980072
+finished:
+  time: 2026-12-14T03:13:44Z
+  height: 980075
+agent: Claude Code headless, research role and verifier role (opus)
+summary: The notes of this run are withheld, since part of it was held as a possible security finding.
+read: []
+published: []
+revised: []
+rejected:
+  - statement: CVE-2025-62861, TRUC sibling eviction during a reorg halting block template creation
+    reason: "research: out of scope for the network topic; it concerns mempool policy and mining, and
+      fits fees-and-mempool or mining"
+  - statement: CVE-2026-117346, undo file overflow
+    reason: "research: out of scope; triggered by a miner's blocks and about block storage, fits
+      consensus-security or a node storage topic"
+  - statement: CVE-2024-52918, Bitcoin-Qt crash on a malicious BIP72 URI
+    reason: "research: out of scope; a GUI and wallet payment-request bug, not a peer-to-peer issue"
+  - statement: CVE-2024-52911, script interpreter remote crash
+    reason: "research: needs a block with valid proof of work; fits consensus-security"
+  - statement: CVE-2025-46597, crash on 32-bit systems when writing a block over 1 GB
+    reason: "research: depends on a non-default -maxmempool on 32-bit systems; lower priority, can be
+      added later"
+  - statement: As of block 980,072, Bitcoin Core's default maximum peer connections is 200
+      (DEFAULT_MAX_PEER_CONNECTIONS)
+    reason: "research: read only in code at master; I did not find the release that changed it from 125,
+      so I left it out"
+gated:
+  - topic: p2p-network
+    count: 17
+    reasons:
+      - contested topic
+open: []
+injections: []
