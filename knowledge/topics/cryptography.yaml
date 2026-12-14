@@ -26,6 +26,7 @@ sections:
       - cryptography.base58check-checksum
       - segwit.bech32-error-detection
       - cryptography.bip322-generic-signed-message
+      - cryptography.ledger-bip322-support
       - cryptography.bip360-vulnerable-output-types
       - cryptography.bip360-bc1z-addresses
   - id: weak-randomness
@@ -65,6 +66,7 @@ sections:
     depth: builder
     claims:
       - cryptography.core-new-key-strong-random
+      - cryptography.core-rng-strong-seeding
   - id: nonces
     title: Nonces and nonce reuse
     depth: builder
@@ -83,6 +85,7 @@ sections:
     depth: builder
     claims:
       - cryptography.libsecp256k1
+      - cryptography.libsecp256k1-bundled-version
       - cryptography.libsecp256k1-side-channels
       - cryptography.core-verify-trace
       - cryptography.bip66-openssl-consensus-risk
@@ -95,6 +98,7 @@ sections:
     depth: researcher
     claims:
       - cryptography.bip340-key-prefixing
+      - cryptography.core-rng-sha512-mixing
       - cryptography.biased-nonce-keys-recovered
       - cryptography.musig2-nonce-reuse
       - cryptography.bip461-deterministic-ecdsa
@@ -109,6 +113,7 @@ sections:
       - cryptography.shor-breaks-signatures
       - quantum-migration.roetteler-resources
       - cryptography.post-quantum-signatures-larger
+      - cryptography.pq-signatures-520-bytes
       - cryptography.grover-weakens-hashes
       - cryptography.grover-double-security-bits
       - cryptography.long-and-short-exposure

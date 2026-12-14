@@ -1,0 +1,28 @@
+id: 2026-12-14-evaluate-ffefe33f73
+kind: review
+started:
+  time: 2026-12-14T02:10:31Z
+  height: 980067
+finished:
+  time: 2026-12-14T02:14:12Z
+  height: 980067
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 5 published, 3 rejected, 0 held."
+read: []
+published:
+  - cryptography.core-rng-sha512-mixing
+  - cryptography.core-rng-strong-seeding
+  - cryptography.ledger-bip322-support
+  - cryptography.libsecp256k1-bundled-version
+  - cryptography.pq-signatures-520-bytes
+revised: []
+rejected:
+  - statement: "(cryptography: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(cryptography: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(cryptography: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

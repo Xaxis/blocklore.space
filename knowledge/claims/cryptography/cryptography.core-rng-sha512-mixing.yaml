@@ -1,0 +1,74 @@
+id: cryptography.core-rng-sha512-mixing
+statement: Bitcoin Core keeps one global 256-bit random number generator state; each time it mixes
+  in new entropy it computes H = SHA512(entropy || old state), outputs up to the first 32 bytes of H
+  and keeps the last 32 bytes as the new state, according to the design comment in src/random.h
+  (master commit 65800c8, read on 14 December 2026).
+kind: mechanism
+topics:
+  - cryptography
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/random.h, overview comment
+    url: https://github.com/bitcoin/bitcoin/blob/65800c81b1aa85d1e5f4b0a9d515891d38cc1d15/src/random.h#L25-L71
+    locator: Overall design of the RNG and entropy sources
+    quote: We maintain a single global 256-bit RNG state for all high-quality randomness.
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/random.h, overview comment
+    url: https://github.com/bitcoin/bitcoin/blob/65800c81b1aa85d1e5f4b0a9d515891d38cc1d15/src/random.h#L25-L71
+    locator: Overall design of the RNG and entropy sources
+    quote: When mixing in new entropy, H = SHA512(entropy || old_rng_state) is computed, and
+    accessed: 2026-12-14
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 65800c81b1aa85d1e5f4b0a9d515891d38cc1d15
+    path: src/random.h
+    text: When mixing in new entropy, H = SHA512(entropy || old_rng_state) is computed, and
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 65800c81b1aa85d1e5f4b0a9d515891d38cc1d15
+    path: src/random.h
+    text: We maintain a single global 256-bit RNG state for all high-quality randomness.
+first_seen:
+  time: 2026-12-14T02:14:12Z
+  height: 980067
+last_verified:
+  time: 2026-12-14T02:14:12Z
+  height: 980067
+  run: 2026-12-14-daily-cryptography
+  method: quotes 2/2, code 2/2
+run: 2026-12-14-daily-cryptography
+related:
+  - cryptography.core-rng-strong-seeding
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: cryptography"
+  at: 2026-12-14T02:10:31Z
+  batch: 2026-12-14-evaluate-ffefe33f73
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T02:14:12Z
+      height: 980067
+    run: 2026-12-14-daily-cryptography
+    change: created

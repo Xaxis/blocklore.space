@@ -1,0 +1,84 @@
+id: cryptography.core-rng-strong-seeding
+statement: Bitcoin Core's GetStrongRandBytes, which it uses for new private keys, mixes operating
+  system entropy (such as /dev/urandom or getrandom()) into its random number state on top of the
+  fast sources (a stack pointer, a high-precision timestamp and the hardware RNG when available),
+  and the program terminates if the operating system source fails (src/random.h, master commit
+  65800c8 read on 14 December 2026).
+kind: trace
+topics:
+  - cryptography
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/random.h, overview comment
+    url: https://github.com/bitcoin/bitcoin/blob/65800c81b1aa85d1e5f4b0a9d515891d38cc1d15/src/random.h#L25-L71
+    locator: Overall design of the RNG and entropy sources
+    quote: The GetStrongRandBytes() function performs 'slow' seeding, including everything
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/random.h, overview comment
+    url: https://github.com/bitcoin/bitcoin/blob/65800c81b1aa85d1e5f4b0a9d515891d38cc1d15/src/random.h#L25-L71
+    locator: Overall design of the RNG and entropy sources
+    quote: OS entropy (/dev/urandom, getrandom(), ...). The application will terminate if
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/key.cpp, CKey::MakeNewKey
+    url: https://github.com/bitcoin/bitcoin/blob/65800c81b1aa85d1e5f4b0a9d515891d38cc1d15/src/key.cpp
+    locator: CKey::MakeNewKey
+    quote: GetStrongRandBytes(*keydata);
+    accessed: 2026-12-14
+    supports: partial
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 65800c81b1aa85d1e5f4b0a9d515891d38cc1d15
+    path: src/random.h
+    text: OS entropy (/dev/urandom, getrandom(), ...). The application will terminate if
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 65800c81b1aa85d1e5f4b0a9d515891d38cc1d15
+    path: src/random.h
+    text: 64 bits from the hardware RNG (rdrand) when available.
+first_seen:
+  time: 2026-12-14T02:14:12Z
+  height: 980067
+last_verified:
+  time: 2026-12-14T02:14:12Z
+  height: 980067
+  run: 2026-12-14-daily-cryptography
+  method: quotes 3/3, code 2/2
+run: 2026-12-14-daily-cryptography
+related:
+  - cryptography.core-new-key-strong-random
+  - cryptography.core-rng-sha512-mixing
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: cryptography"
+  at: 2026-12-14T02:10:31Z
+  batch: 2026-12-14-evaluate-ffefe33f73
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T02:14:12Z
+      height: 980067
+    run: 2026-12-14-daily-cryptography
+    change: created
