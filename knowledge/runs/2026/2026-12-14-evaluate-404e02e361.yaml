@@ -1,0 +1,30 @@
+id: 2026-12-14-evaluate-404e02e361
+kind: review
+started:
+  time: 2026-12-14T00:16:58Z
+  height: 980057
+finished:
+  time: 2026-12-14T00:20:37Z
+  height: 980057
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 3 published, 5 rejected, 0 held."
+read: []
+published:
+  - stratum-v2.sri-2023-work-selection
+  - stratum-v2.template-distribution-replaces-gbt
+  - stratum-v2.set-target
+revised: []
+rejected:
+  - statement: "(stratum-v2: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(stratum-v2: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(stratum-v2: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(stratum-v2: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(stratum-v2: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

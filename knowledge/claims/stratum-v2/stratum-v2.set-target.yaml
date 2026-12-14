@@ -1,0 +1,60 @@
+id: stratum-v2.set-target
+statement: In the Stratum V2 Mining Protocol (sv2-spec commit c972f87), the server controls how
+  often a channel submits shares by setting that channel's difficulty target with the SetTarget
+  message, and rejects every submission whose hash is higher than the target.
+kind: mechanism
+topics:
+  - stratum-v2
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Stratum V2 specification, 05-Mining-Protocol.md, SetTarget
+    url: https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/05-Mining-Protocol.md
+    locator: 5.3.21 SetTarget
+    quote: The server controls the submission rate by adjusting the difficulty target on a specified
+      channel.
+    accessed: 2026-12-13
+    supports: direct
+checks:
+  - type: code.contains
+    repo: stratum-mining/sv2-spec
+    ref: c972f874d79c6d2410fff820dceedfa19b99598b
+    path: 05-Mining-Protocol.md
+    text: All submits leading to hashes higher than the specified target will be rejected by the server.
+first_seen:
+  time: 2026-12-14T00:20:37Z
+  height: 980057
+last_verified:
+  time: 2026-12-14T00:20:37Z
+  height: 980057
+  run: 2026-12-13-daily-stratum-v2
+  method: quotes 1/1, code 1/1
+run: 2026-12-13-daily-stratum-v2
+related:
+  - mining-and-pools.share-definition
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: stratum-v2"
+  at: 2026-12-14T00:16:58Z
+  batch: 2026-12-14-evaluate-404e02e361
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T00:20:37Z
+      height: 980057
+    run: 2026-12-13-daily-stratum-v2
+    change: created

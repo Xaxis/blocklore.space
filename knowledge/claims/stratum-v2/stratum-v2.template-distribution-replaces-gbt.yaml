@@ -1,0 +1,62 @@
+id: stratum-v2.template-distribution-replaces-gbt
+statement: The Stratum V2 specification (sv2-spec commit c972f87) says its Template Distribution
+  Protocol effectively replaces getblocktemplate (BIP 22 and BIP 23) with a more efficient interface
+  that lets the node push template updates at appropriate times and provide a template for the block
+  after next.
+kind: fact
+topics:
+  - stratum-v2
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Stratum V2 specification, 07-Template-Distribution-Protocol.md
+    url: https://github.com/stratum-mining/sv2-spec/blob/c972f874d79c6d2410fff820dceedfa19b99598b/07-Template-Distribution-Protocol.md
+    locator: 7 Template Distribution Protocol, introduction
+    quote: provides a much more efficient API which allows Bitcoin Core (or some other full node
+      software) to push template updates at more appropriate times
+    accessed: 2026-12-13
+    supports: direct
+checks:
+  - type: code.contains
+    repo: stratum-mining/sv2-spec
+    ref: c972f874d79c6d2410fff820dceedfa19b99598b
+    path: 07-Template-Distribution-Protocol.md
+    text: It effectively replaces
+first_seen:
+  time: 2026-12-14T00:20:37Z
+  height: 980057
+last_verified:
+  time: 2026-12-14T00:20:37Z
+  height: 980057
+  run: 2026-12-13-daily-stratum-v2
+  method: quotes 1/1, code 1/1
+run: 2026-12-13-daily-stratum-v2
+related:
+  - proof-of-work.getblocktemplate-audit
+  - stratum-v2.template-provider-role
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: stratum-v2"
+  at: 2026-12-14T00:16:58Z
+  batch: 2026-12-14-evaluate-404e02e361
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T00:20:37Z
+      height: 980057
+    run: 2026-12-13-daily-stratum-v2
+    change: created

@@ -1,0 +1,54 @@
+id: stratum-v2.sri-2023-work-selection
+statement: Bitcoin Optech's newsletter of 19 April 2023 reported an update to the Stratum V2
+  reference implementation (SRI) that included the ability for miners in a pool to select the
+  transactions for a candidate block.
+kind: event
+topics:
+  - stratum-v2
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 19 April 2023
+    url: https://bitcoinops.org/en/newsletters/2023/04/19/#stratum-v2-reference-implementation-update-announced
+    locator: Changes to services and client software, Stratum v2 reference implementation update announced
+    quote: the ability for miners in a pool to select transactions for a candidate block
+    published: 2023-04-19
+    accessed: 2026-12-13
+    supports: direct
+first_seen:
+  time: 2026-12-14T00:20:37Z
+  height: 980057
+last_verified:
+  time: 2026-12-14T00:20:37Z
+  height: 980057
+  run: 2026-12-13-daily-stratum-v2
+  method: quotes 1/1
+run: 2026-12-13-daily-stratum-v2
+related:
+  - stratum-v2.sri-repositories
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: stratum-v2"
+  at: 2026-12-14T00:16:58Z
+  batch: 2026-12-14-evaluate-404e02e361
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-14T00:20:37Z
+      height: 980057
+    run: 2026-12-13-daily-stratum-v2
+    change: created

@@ -25,6 +25,7 @@ sections:
       - stratum-v2.binary-framing
       - stratum-v2.channel-types
       - stratum-v2.header-only-mining
+      - stratum-v2.set-target
   - id: who-chooses
     title: Who chooses the transactions
     depth: builder
@@ -32,6 +33,7 @@ sections:
       - mining-and-pools.sv2-job-declaration
       - stratum-v2.jd-full-template-mode
       - stratum-v2.jd-coinbase-only-mode
+      - stratum-v2.template-distribution-replaces-gbt
   - id: specification-details
     title: Specification details
     depth: researcher
@@ -41,6 +43,7 @@ sections:
     title: Implementations and Bitcoin Core
     depth: researcher
     claims:
+      - stratum-v2.sri-2023-work-selection
       - stratum-v2.core-ipc-wrapper-30510
       - stratum-v2.core-submit-solution-30955
       - proof-of-work.core-ipc-mining-interface
