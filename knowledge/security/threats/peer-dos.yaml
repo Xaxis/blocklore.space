@@ -3,8 +3,8 @@ title: "Peers that try to crash a node or exhaust its memory, disk or CPU"
 layer: network
 status: watching
 topic: p2p-network
-claims: []
-mitigations: []
+claims: [p2p-network.addr-spam-crash, p2p-network.blocktxn-crash, p2p-network.log-disk-fill]
+mitigations: [p2p-network.addr-rate-limit, p2p-network.addr-spam-64bit, p2p-network.log-rate-limit]
 history:
   - ref: "CVE-2024-35202"
     url: https://bitcoincore.org/en/2024/10/08/disclose-blocktxn-crash/
