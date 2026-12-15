@@ -1,0 +1,116 @@
+id: 2026-12-15-reverify
+kind: reverify
+started:
+  time: 2026-12-15T04:27:38Z
+  height: 980232
+finished:
+  time: 2026-12-15T04:28:39Z
+  height: 980232
+agent: "Deterministic recheck (no model): the same checks a claim passed to publish"
+summary: Checked the 30 least recently verified claims again against their sources and the chain. 29
+  still hold as cited. 1 did not (self-custody.clipboard-malware); each is listed on its page until
+  a later recheck passes or a correction lands.
+read:
+  - url: https://www.sonicwall.com/blog/cryptocurrency-stealing-malware-hijacks-the-windows-clipboard
+    why: recheck of self-custody.clipboard-malware
+  - url: https://unit42.paloaltonetworks.com/crypto-clipper-targets-portuguese-speakers/
+    why: recheck of self-custody.clipboard-malware
+  - url: https://bitcoin.org/bitcoin.pdf
+    why: recheck of utxo-model.chain-of-signatures
+  - url: https://learnmeabitcoin.com/technical/transaction/utxo/
+    why: recheck of utxo-model.chainstate-database
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/txdb.h#L35
+    why: recheck of utxo-model.chainstate-database
+  - url: https://eprint.iacr.org/2017/1095
+    why: recheck of utxo-model.chainstate-database
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/wallet/coincontrol.h#L140-L141
+    why: recheck of utxo-model.coin-control
+  - url: https://bitcoinops.org/en/topics/coin-selection/
+    why: recheck of utxo-model.coin-control
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/coins.h#L39
+    why: recheck of utxo-model.coin-entry
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/coins.h#L39-L55
+    why: recheck of utxo-model.coin-entry
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/consensus/tx_verify.cpp#L180
+    why: recheck of utxo-model.coin-entry
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/consensus/consensus.h#L18-L19
+    why: recheck of utxo-model.coinbase-maturity
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/consensus/tx_verify.cpp#L180-L181
+    why: recheck of utxo-model.coinbase-maturity
+  - url: https://bitcoinops.org/en/topics/consensus-cleanup-soft-fork/
+    why: recheck of utxo-model.consensus-cleanup-coinbase
+  - url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/secp256k1/README.md
+    why: recheck of cryptography.libsecp256k1-side-channels
+  - url: https://bitcoinops.org/en/newsletters/2021/08/11/
+    why: recheck of cryptography.nonce-reuse-solves-key
+  - url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0340.mediawiki
+    why: recheck of cryptography.nonce-reuse-solves-key
+  - url: https://bitcoinops.org/en/newsletters/2024/08/09/#faster-seed-exfiltration-attack
+    why: recheck of cryptography.optech-exfiltration-defenses
+  - url: https://www.jbs.cam.ac.uk/faculty-research/centres/alternative-finance/publications/funding-bitcoins-future-paying-for-security-as-the-block-subsidy-fades/
+    why: recheck of halvings-and-supply.security-budget-question
+  - url: https://delvingbitcoin.org/t/is-it-time-to-increase-the-blocksize-cap/941/7
+    why: recheck of halvings-and-supply.security-budget-question
+  - url: https://delvingbitcoin.org/t/addressing-the-diminishing-block-subsidy/2640/1
+    why: recheck of halvings-and-supply.security-budget-question
+  - url: https://delvingbitcoin.org/t/addressing-the-diminishing-block-subsidy/2640/6
+    why: recheck of halvings-and-supply.security-budget-question
+  - url: https://bitcoin.design/guide/how-it-works/private-key-management/multi-key/
+    why: recheck of self-custody.descriptor-backup
+  - url: https://delvingbitcoin.org/t/multisigbackup-com-backup-and-recover-a-k-of-n-descriptor-using-only-n-seeds/1430/1
+    why: recheck of self-custody.descriptor-backup
+  - url: https://bitcoin.design/guide/glossary/
+    why: recheck of self-custody.hardware-signer
+  - url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0174.mediawiki
+    why: recheck of self-custody.hardware-signer
+  - url: https://github.com/BlockchainCommons/SmartCustody/blob/eeb9f6bf1d1c014f1d2cb84f937e35cc35debe32/Docs/Timelocks.md
+    why: recheck of self-custody.inheritance-costs
+  - url: https://bitcoin.design/guide/inheritance-wallet/succession/
+    why: recheck of self-custody.inheritance-costs
+  - url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0032.mediawiki
+    why: recheck of self-custody.bip32-tree
+  - url: https://learnmeabitcoin.com/technical/keys/hd-wallets/
+    why: recheck of self-custody.bip32-tree
+  - url: https://github.com/jlopp/physical-bitcoin-attacks/blob/4e57270ba5b7d2c9e1b692e05a56951026057f4c/README.md
+    why: recheck of self-custody.physical-attack-list-recent
+  - url: https://drops.dagstuhl.de/storage/00lipics/lipics-vol316-aft2024/LIPIcs.AFT.2024.24/LIPIcs.AFT.2024.24.pdf
+    why: recheck of self-custody.physical-attack-list-recent
+  - url: https://trezor.io/learn/security-privacy/personal-security-standards/scams-and-phishing
+    why: recheck of self-custody.seed-phishing
+  - url: https://www.ic3.gov/PSA/2025/PSA250603
+    why: recheck of self-custody.seed-phishing
+  - url: https://bitcoincore.org/en/2018/09/20/notice/
+    why: recheck of consensus-security.cve-2018-17144-origin
+  - url: https://trezor.io/learn/basics/what-is-a-trusted-display
+    why: recheck of self-custody.malware-check-on-device
+  - url: https://arxiv.org/abs/2108.14004
+    why: recheck of self-custody.malware-check-on-device
+  - url: https://cveawg.mitre.org/api/cve/CVE-2023-39910
+    why: recheck of self-custody.weak-randomness-recovery
+  - url: https://milksad.info/disclosure.html
+    why: recheck of self-custody.weak-randomness-recovery
+  - url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0050.mediawiki
+    why: recheck of consensus-security.bip50-double-spend
+  - url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0054.md
+    why: recheck of consensus-security.bip54-bip30-height
+  - url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/validation.cpp
+    why: recheck of consensus-security.bip54-bip30-height
+  - url: https://github.com/bitcoin-inquisition/bitcoin/pull/99
+    why: recheck of consensus-security.bip54-inquisition-signet-99
+  - url: https://bitcoinops.org/en/newsletters/2026/02/13/#bitcoin-inquisition-99
+    why: recheck of consensus-security.bip54-inquisition-signet-99
+  - url: https://github.com/bitcoin-inquisition/bitcoin/blob/3db09a1b5821b049af295091055c39e0f80846c7/src/test/bip54_tests.cpp
+    why: recheck of consensus-security.bip54-inquisition-signet-99
+  - url: https://bitcoinops.org/en/newsletters/2023/05/17/#bitcoin-core-27608
+    why: recheck of consensus-security.block-download-retry-27608
+  - url: https://bitcoinops.org/en/topics/merkle-tree-vulnerabilities/
+    why: recheck of consensus-security.cve-2012-2459-reintroduced
+published: []
+revised: []
+rejected: []
+gated: []
+open:
+  - "cryptography.bip461-deterministic-ecdsa: check 1 (bip.field): BIP 461 Status: Complete"
+  - "self-custody.clipboard-malware: source 1: quote not found at the locator; source 2: quote not
+    found at the locator"
+injections: []
