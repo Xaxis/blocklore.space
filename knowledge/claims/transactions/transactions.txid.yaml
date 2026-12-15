@@ -1,0 +1,92 @@
+id: transactions.txid
+statement: A transaction ID (TXID) is the identifier of a Bitcoin transaction, made by hashing the
+  transaction's data, leaving out the witness data for segwit transactions. Users look transactions
+  up by TXID in block explorers, and a new transaction names each earlier output it spends by the
+  TXID of the transaction that created it together with the output's index.
+kind: definition
+topics:
+  - transactions
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: learnmeabitcoin, TXID
+    url: https://learnmeabitcoin.com/technical/transaction/input/txid/
+    locator: Opening definition
+    quote: A TXID (Transaction ID) is a unique reference for a bitcoin transaction.
+    accessed: 2026-12-15
+    supports: partial
+  - tier: T2
+    kind: docs
+    title: learnmeabitcoin, TXID
+    url: https://learnmeabitcoin.com/technical/transaction/input/txid/
+    locator: Creating
+    quote: A TXID is created by hashing the transaction data.
+    accessed: 2026-12-15
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: learnmeabitcoin, TXID
+    url: https://learnmeabitcoin.com/technical/transaction/input/txid/
+    locator: Creating, segwit transactions
+    quote: For segwit transactions you HASH256 all of the transaction data except the marker, flag,
+      witness fields.
+    accessed: 2026-12-15
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: learnmeabitcoin, TXID
+    url: https://learnmeabitcoin.com/technical/transaction/input/txid/
+    locator: Usage
+    quote: They're used to look up specific transactions in a blockchain explorer.
+    accessed: 2026-12-15
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: learnmeabitcoin, TXID
+    url: https://learnmeabitcoin.com/technical/transaction/input/txid/
+    locator: Usage
+    quote: You use TXIDs for referencing outputs from previous transactions for use as inputs when you
+      create a bitcoin transaction.
+    accessed: 2026-12-15
+    supports: direct
+first_seen:
+  time: 2026-12-15T01:58:17Z
+  height: 980210
+last_verified:
+  time: 2026-12-15T01:58:17Z
+  height: 980210
+  run: 2026-12-15-daily-transactions
+  method: quotes 5/5
+run: 2026-12-15-daily-transactions
+related:
+  - segwit.txid-and-wtxid
+  - transactions.txid-display-order
+  - utxo-model.outpoint
+  - halvings-and-supply.bip30-duplicate-coinbases
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-15T01:54:49Z
+  batch: 2026-12-15-evaluate-893763f2c8
+  checks:
+    - every quote and check confirmed again (quotes 5/5)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-15-evaluate-473668b325, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-15T01:58:17Z
+      height: 980210
+    run: 2026-12-15-daily-transactions
+    change: created

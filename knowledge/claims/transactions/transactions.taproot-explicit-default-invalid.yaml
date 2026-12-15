@@ -1,0 +1,73 @@
+id: transactions.taproot-explicit-default-invalid
+statement: Under BIP 341 signature verification, a 65-byte Schnorr signature whose last byte, the
+  hash type, is 0x00 fails, because BIP 341 says allowing it would let third parties, including
+  miners, turn 64-byte signatures into 65-byte ones; Bitcoin Core's CheckSchnorrSignature fails such
+  a signature with SCRIPT_ERR_SCHNORR_SIG_HASHTYPE (as of commit 9cbb3132).
+kind: mechanism
+topics:
+  - transactions
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 341, Taproot
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0341.mediawiki
+    locator: Footnote on the 65-byte signature rule
+    quote: Permitting that would enable malleating (by third parties, including miners) 64-byte
+      signatures into 65-byte ones,
+    accessed: 2026-12-15
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.cpp,
+      GenericTransactionSignatureChecker::CheckSchnorrSignature
+    url: https://github.com/bitcoin/bitcoin/blob/9cbb313207efe4cb5a72134e82daa72c2477633a/src/script/interpreter.cpp
+    locator: CheckSchnorrSignature, 65-byte branch
+    quote: if (hashtype == SIGHASH_DEFAULT) return set_error(serror, SCRIPT_ERR_SCHNORR_SIG_HASHTYPE);
+    accessed: 2026-12-15
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 9cbb313207efe4cb5a72134e82daa72c2477633a
+    path: src/script/interpreter.cpp
+    text: if (hashtype == SIGHASH_DEFAULT) return set_error(serror, SCRIPT_ERR_SCHNORR_SIG_HASHTYPE);
+    live: true
+first_seen:
+  time: 2026-12-15T01:58:17Z
+  height: 980210
+last_verified:
+  time: 2026-12-15T01:58:17Z
+  height: 980210
+  run: 2026-12-15-daily-transactions
+  method: quotes 2/2, code 1/1
+run: 2026-12-15-daily-transactions
+related:
+  - transactions.taproot-sighash-default
+  - transactions.malleability-definition
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-15T01:54:49Z
+  batch: 2026-12-15-evaluate-893763f2c8
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-15-evaluate-473668b325, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-15T01:58:17Z
+      height: 980210
+    run: 2026-12-15-daily-transactions
+    change: created

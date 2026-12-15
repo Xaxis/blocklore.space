@@ -1,0 +1,65 @@
+id: transactions.what-it-is
+statement: A Bitcoin transaction moves bitcoin by using outputs of earlier transactions as its
+  inputs and creating new outputs. Mastering Bitcoin describes spending as signing a transaction
+  that transfers value from a previous transaction over to a new owner identified by a Bitcoin
+  address.
+kind: definition
+topics:
+  - transactions
+depth: curious
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Mastering Bitcoin, chapter "How Bitcoin Works" (ch02_overview.adoc)
+    url: https://github.com/bitcoinbook/bitcoinbook/blob/275c4eb8eab8800c6adc39f8def8e8f8fa356a57/ch02_overview.adoc
+    locator: Transactions, inputs and outputs
+    quote: In Bitcoin terms, spending is signing a transaction that transfers value from a previous
+      transaction over to a new owner identified by a Bitcoin address.
+    accessed: 2026-12-15
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Mastering Bitcoin, chapter "How Bitcoin Works" (ch02_overview.adoc)
+    url: https://github.com/bitcoinbook/bitcoinbook/blob/275c4eb8eab8800c6adc39f8def8e8f8fa356a57/ch02_overview.adoc
+    locator: Transaction chains
+    quote: previous transaction's output as its input.
+    accessed: 2026-12-15
+    supports: direct
+first_seen:
+  time: 2026-12-15T01:58:17Z
+  height: 980210
+last_verified:
+  time: 2026-12-15T01:58:17Z
+  height: 980210
+  run: 2026-12-15-daily-transactions
+  method: quotes 2/2
+run: 2026-12-15-daily-transactions
+related:
+  - utxo-model.spending-consumes-outputs
+  - utxo-model.output-structure
+  - fees-and-mempool.fee-definition
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-15T01:54:49Z
+  batch: 2026-12-15-evaluate-893763f2c8
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-15T01:58:17Z
+      height: 980210
+    run: 2026-12-15-daily-transactions
+    change: created

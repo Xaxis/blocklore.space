@@ -1,0 +1,64 @@
+id: transactions.broadcast-then-mined
+statement: A signed Bitcoin transaction is not yet part of the blockchain. It is first sent to the
+  Bitcoin network, and it becomes part of the blockchain only when it is included in a block by
+  mining and full nodes have validated that block.
+kind: mechanism
+topics:
+  - transactions
+depth: curious
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Mastering Bitcoin, chapter "How Bitcoin Works" (ch02_overview.adoc)
+    url: https://github.com/bitcoinbook/bitcoinbook/blob/275c4eb8eab8800c6adc39f8def8e8f8fa356a57/ch02_overview.adoc
+    locator: Adding the Transaction to the Blockchain
+    quote: Now, the transaction must be transmitted to the Bitcoin network where it will become part of
+      the blockchain.
+    accessed: 2026-12-15
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Mastering Bitcoin, chapter "How Bitcoin Works" (ch02_overview.adoc)
+    url: https://github.com/bitcoinbook/bitcoinbook/blob/275c4eb8eab8800c6adc39f8def8e8f8fa356a57/ch02_overview.adoc
+    locator: Bitcoin Mining, first paragraph
+    quote: until it is included in a block by a process called
+    accessed: 2026-12-15
+    supports: direct
+first_seen:
+  time: 2026-12-15T01:58:17Z
+  height: 980210
+last_verified:
+  time: 2026-12-15T01:58:17Z
+  height: 980210
+  run: 2026-12-15-daily-transactions
+  method: quotes 2/2
+run: 2026-12-15-daily-transactions
+related:
+  - utxo-model.confirmations
+  - fees-and-mempool.stuck-transaction
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-15T01:54:49Z
+  batch: 2026-12-15-evaluate-893763f2c8
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-15-evaluate-c175858f81, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-15T01:58:17Z
+      height: 980210
+    run: 2026-12-15-daily-transactions
+    change: created

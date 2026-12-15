@@ -1,6 +1,6 @@
 slug: transactions
 title: Transactions
-lede: utxo-model.spending-consumes-outputs
+lede: transactions.what-it-is
 group: protocol
 contested: false
 safety: false
@@ -14,13 +14,16 @@ sections:
     title: What it is
     depth: curious
     claims:
+      - transactions.what-it-is
       - utxo-model.spending-consumes-outputs
       - utxo-model.output-structure
       - fees-and-mempool.fee-definition
+      - transactions.broadcast-then-mined
   - id: sending-and-waiting
     title: Sending and waiting
     depth: user
     claims:
+      - transactions.txid
       - utxo-model.confirmations
       - transactions.wallet-confirmations-field
       - fees-and-mempool.stuck-transaction
@@ -104,6 +107,7 @@ sections:
       - segwit.malleability-fix
       - transactions.witness-malleated-check
       - transactions.witness-unexpected
+      - transactions.taproot-explicit-default-invalid
   - id: edge-cases
     title: Edge cases in the specifications
     depth: researcher
