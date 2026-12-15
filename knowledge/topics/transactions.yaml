@@ -29,6 +29,7 @@ sections:
     title: Change and fee bumping
     depth: holder
     claims:
+      - utxo-model.spent-in-full
       - utxo-model.input-linking
       - fees-and-mempool.rbf-definition
       - transactions.rbf-sender-only
@@ -46,9 +47,13 @@ sections:
       - transactions.serialization-extended
       - segwit.bip144-p2p
       - transactions.empty-witness-old-format
+      - transactions.version-policy
+  - id: identifiers
+    title: Transaction ids
+    depth: builder
+    claims:
       - segwit.txid-and-wtxid
       - transactions.wtxid-equals-txid
-      - transactions.version-policy
   - id: timelocks
     title: Lock time and sequence
     depth: builder
@@ -67,6 +72,7 @@ sections:
       - transactions.taproot-sighash-default
       - segwit.bip143-sighash
       - transactions.bip143-digest
+      - taproot.sighash-trace
   - id: size-and-limits
     title: Size, weight and limits
     depth: builder
@@ -75,6 +81,7 @@ sections:
       - segwit.virtual-size
       - transactions.consensus-basic-checks
       - fees-and-mempool.consensus-versus-policy
+      - fees-and-mempool.max-standard-tx-weight
       - utxo-model.dust-threshold
       - consensus-security.min-relay-size-65
   - id: malleability

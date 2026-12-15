@@ -1,0 +1,80 @@
+id: 2026-12-15-daily-transactions
+kind: daily
+started:
+  time: 2026-12-15T00:54:31Z
+  height: 980207
+finished:
+  time: 2026-12-15T01:10:51Z
+  height: 980207
+agent: Claude Code headless, research role and verifier role (opus)
+summary: Filled the empty Curious and User levels of the Transactions topic (definition, broadcast
+  then mining, TXID, the wallet's confirmations count, abandontransaction) and added the missing
+  change output definition. At Builder level added output amount encoding, CompactSize, txid display
+  order, weight and sigop-adjusted virtual size in Bitcoin Core, coinbase input rules, the push-only
+  scriptSig policy and BIP 339 wtxid relay; at Researcher level, BIP 62's malleability sources and
+  Taproot's sighash failure and 0x00 hash type rules. All code is cited at bitcoin/bitcoin 9cbb3132
+  and BIPs at c1adae92.
+read:
+  - url: https://raw.githubusercontent.com/bitcoinbook/bitcoinbook/275c4eb8eab8800c6adc39f8def8e8f8fa356a57/ch02_overview.adoc
+    why: Curious definitions, broadcast and mining, change outputs
+  - url: https://raw.githubusercontent.com/bitcoinbook/bitcoinbook/275c4eb8eab8800c6adc39f8def8e8f8fa356a57/ch06_transactions.adoc
+    why: amount encoding, CompactSize, internal and display byte order
+  - url: https://raw.githubusercontent.com/bitcoinbook/bitcoinbook/275c4eb8eab8800c6adc39f8def8e8f8fa356a57/ch09_fees.adoc
+    why: checked for a fee-by-size statement (none usable)
+  - url: https://learnmeabitcoin.com/technical/transaction/input/txid/
+    why: TXID definition and display byte order
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/9cbb313207efe4cb5a72134e82daa72c2477633a/src/consensus/tx_check.cpp
+    why: CheckTransaction coinbase and output value rules
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/9cbb313207efe4cb5a72134e82daa72c2477633a/src/consensus/validation.h
+    why: GetTransactionWeight
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/9cbb313207efe4cb5a72134e82daa72c2477633a/src/consensus/amount.h
+    why: CAmount and COIN
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/9cbb313207efe4cb5a72134e82daa72c2477633a/src/serialize.h
+    why: CompactSize comment
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/9cbb313207efe4cb5a72134e82daa72c2477633a/src/policy/policy.cpp
+    why: IsStandardTx push-only check, GetVirtualTransactionSize
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/9cbb313207efe4cb5a72134e82daa72c2477633a/src/policy/policy.h
+    why: DEFAULT_BYTES_PER_SIGOP and other policy constants
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/9cbb313207efe4cb5a72134e82daa72c2477633a/src/protocol.h
+    why: MSG_WTX and wtxidrelay
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/9cbb313207efe4cb5a72134e82daa72c2477633a/src/script/interpreter.cpp
+    why: SignatureHashSchnorr and CheckSchnorrSignature
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/9cbb313207efe4cb5a72134e82daa72c2477633a/src/wallet/rpc/transactions.cpp
+    why: confirmations help text and abandontransaction
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0062.mediawiki
+    why: malleability sources and status
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0341.mediawiki
+    why: hash_type failures and the 65-byte signature rule
+  - url: https://raw.githubusercontent.com/bitcoin/bips/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0339.mediawiki
+    why: wtxid relay motivation and status
+  - url: https://github.com/bitcoin/bitcoin/pull/18044
+    why: wtxid relay implementation PR
+  - url: https://bitcoinops.org/en/newsletters/2020/07/29/
+    why: Optech coverage of Bitcoin Core
+published: []
+revised: []
+rejected:
+  - statement: transactions.max-standard-weight (relay policy 400,000 weight unit limit)
+    reason: "research: Already published as fees-and-mempool.max-standard-tx-weight, which the layout
+      now uses; the earlier draft was also held as a possible security finding citing only code."
+  - statement: Bitcoin transaction fees depend on size in vbytes, not on the amount sent
+    reason: "research: Mastering Bitcoin ch09 has no sentence saying it directly, and
+      fees-and-mempool.fee-rate-units already covers the consequence."
+  - statement: Whitepaper definition of an electronic coin as a chain of digital signatures
+    reason: "research: The PDF could not be read as text through the fetch tool, so no exact quote was
+      possible."
+  - statement: CheckTransaction rejects duplicate inputs (bad-txns-inputs-duplicate)
+    reason: "research: Close to consensus-security.cve-2018-17144-test; left out to avoid a near
+      restatement."
+gated:
+  - topic: transactions
+    count: 18
+    reasons:
+      - contested topic
+open:
+  - No Bitcoin Optech topic page on transaction malleability was found
+    (bitcoinops.org/en/topics/transaction-malleability/ returned 404); an Optech or Stack Exchange
+    source for the malleability section would add expert coverage beside the BIPs.
+  - The curious level has two new topic claims; a third (for example, why a signature proves the
+    owner authorized a spend) needs a readable primary such as a text copy of the white paper.
+injections: []
