@@ -1,0 +1,103 @@
+id: transactions.wtxid-relay
+statement: "Under BIP 339, a node that has received the wtxidrelay message from a peer announces
+  transactions to that peer by wtxid instead of txid, because a witness can be changed without
+  changing the txid. Bitcoin Core added BIP 339 in PR #18044, merged in July 2020, and defines the
+  inventory type MSG_WTX as 5."
+kind: trace
+topics:
+  - transactions
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 339, WTXID-based transaction relay
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0339.mediawiki
+    locator: Specification, item 5
+    quote: After a node has received a wtxidrelay message from a peer, the node MUST use the MSG_WTX inv
+      type
+    accessed: 2026-12-15
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 339, WTXID-based transaction relay
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0339.mediawiki
+    locator: Motivation
+    quote: because a transaction's witness can be malleated without altering the txid
+    accessed: 2026-12-15
+    supports: direct
+  - tier: T1
+    kind: pr
+    title: Bitcoin Core PR
+    url: https://github.com/bitcoin/bitcoin/pull/18044
+    locator: PR description, first sentence
+    quote: Using txids (a transaction's hash, without witness) for transaction relay is problematic,
+      post-segwit
+    accessed: 2026-12-15
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/protocol.h, GetDataMsg
+    url: https://github.com/bitcoin/bitcoin/blob/9cbb313207efe4cb5a72134e82daa72c2477633a/src/protocol.h
+    locator: enum GetDataMsg
+    quote: MSG_WTX = 5,
+    accessed: 2026-12-15
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter of 29 July 2020
+    url: https://bitcoinops.org/en/newsletters/2020/07/29/#bitcoin-core-18044
+    locator: Notable code changes, Bitcoin Core
+    quote: Prior to this merge, all Bitcoin nodes announced new unconfirmed transactions to their peers
+      by the transaction's txid.
+    accessed: 2026-12-15
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 9cbb313207efe4cb5a72134e82daa72c2477633a
+    path: src/protocol.h
+    text: MSG_WTX = 5,
+    live: true
+  - type: bip.field
+    bip: 339
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-12-15T02:00:20Z
+  height: 980210
+last_verified:
+  time: 2026-12-15T02:00:20Z
+  height: 980210
+  run: 2026-12-15-daily-transactions
+  method: quotes 5/5, code 2/2
+run: 2026-12-15-daily-transactions
+related:
+  - segwit.txid-and-wtxid
+  - segwit.bip144-p2p
+  - transactions.wtxid-equals-txid
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-15T01:58:21Z
+  batch: 2026-12-15-evaluate-acc1978212
+  checks:
+    - every quote and check confirmed again (quotes 5/5, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-15-evaluate-893763f2c8, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-15T02:00:20Z
+      height: 980210
+    run: 2026-12-15-daily-transactions
+    change: created

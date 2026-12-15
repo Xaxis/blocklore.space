@@ -64,6 +64,7 @@ sections:
       - segwit.txid-and-wtxid
       - transactions.wtxid-equals-txid
       - transactions.txid-display-order
+      - transactions.wtxid-relay
   - id: timelocks
     title: Lock time and sequence
     depth: builder
