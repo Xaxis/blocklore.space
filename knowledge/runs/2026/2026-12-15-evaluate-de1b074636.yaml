@@ -1,0 +1,27 @@
+id: 2026-12-15-evaluate-de1b074636
+kind: review
+started:
+  time: 2026-12-15T00:02:47Z
+  height: 980202
+finished:
+  time: 2026-12-15T00:06:54Z
+  height: 980202
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 6 published, 2 rejected, 0 held."
+read: []
+published:
+  - p2p-network.inv-to-send-dos
+  - p2p-network.blocktxn-crash
+  - p2p-network.addr-spam-crash
+  - p2p-network.eviction-protection
+  - p2p-network.addr-rate-limit
+  - p2p-network.addr-spam-64bit
+revised: []
+rejected:
+  - statement: "(quantum-migration: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(p2p-network: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

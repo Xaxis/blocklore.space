@@ -1,0 +1,101 @@
+id: p2p-network.addr-spam-64bit
+statement: "Bitcoin Core 29.0, released on 14 April 2025, made the address manager's entry
+  identifier 64 bits wide (PR #30568), closing the remaining path to the address manager crash
+  CVE-2024-52919, which after the 22.0 rate limit needed years of continuous addr messages; the
+  project rated that remaining issue Low severity."
+kind: event
+topics:
+  - p2p-network
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, CVE-2024-52919, Remote crash due to addr message spam (part 2)
+    url: https://bitcoincore.org/en/2025/04/28/disclose-cve-2024-52919/
+    locator: Details
+    quote: The remaining, more expensive attack vector was addressed in Bitcoin Core version 29.0
+    published: 2025-04-28
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, CVE-2024-52919, Remote crash due to addr message spam (part 2)
+    url: https://bitcoincore.org/en/2025/04/28/disclose-cve-2024-52919/
+    locator: Details
+    quote: by making the identifier a 64-bit identifier.
+    published: 2025-04-28
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, CVE-2024-52919, Remote crash due to addr message spam (part 2)
+    url: https://bitcoincore.org/en/2025/04/28/disclose-cve-2024-52919/
+    locator: Timeline
+    quote: "2024-09-20 - Change to 64-bit identifier is merged in PR #30568"
+    published: 2025-04-28
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, CVE-2024-52919, Remote crash due to addr message spam (part 2)
+    url: https://bitcoincore.org/en/2025/04/28/disclose-cve-2024-52919/
+    locator: Timeline
+    quote: 2025-04-14 - Bitcoin Core v29.0 is released with the 64-bit identifier
+    published: 2025-04-28
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, CVE-2024-52919, Remote crash due to addr message spam (part 2)
+    url: https://bitcoincore.org/en/2025/04/28/disclose-cve-2024-52919/
+    locator: Summary
+    quote: continuously for a very long time (years).
+    published: 2025-04-28
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, CVE-2024-52919, Remote crash due to addr message spam (part 2)
+    url: https://bitcoincore.org/en/2025/04/28/disclose-cve-2024-52919/
+    locator: Severity
+    quote: This issue is considered Low severity.
+    published: 2025-04-28
+    accessed: 2026-12-14
+    supports: direct
+first_seen:
+  time: 2026-12-15T00:06:54Z
+  height: 980202
+last_verified:
+  time: 2026-12-15T00:06:54Z
+  height: 980202
+  run: 2026-12-14-daily-p2p-network
+  method: quotes 6/6
+run: 2026-12-14-daily-p2p-network
+related:
+  - p2p-network.addr-spam-crash
+  - p2p-network.addr-rate-limit
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: p2p-network"
+  at: 2026-12-15T00:02:47Z
+  batch: 2026-12-15-evaluate-de1b074636
+  checks:
+    - every quote and check confirmed again (quotes 6/6)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-15T00:06:54Z
+      height: 980202
+    run: 2026-12-14-daily-p2p-network
+    change: created

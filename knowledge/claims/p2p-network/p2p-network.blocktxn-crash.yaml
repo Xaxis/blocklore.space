@@ -1,0 +1,102 @@
+id: p2p-network.blocktxn-crash
+statement: "Before Bitcoin Core 25.0, a peer could remotely crash a node by triggering an assertion
+  in its handling of blocktxn messages, part of compact block relay, an issue (CVE-2024-35202) the
+  project rates High severity; it was fixed in Bitcoin Core PR #26898 and released in Bitcoin Core
+  25.0."
+kind: fact
+topics:
+  - p2p-network
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, Disclosure of CVE-2024-35202
+    url: https://bitcoincore.org/en/2024/10/08/disclose-blocktxn-crash/
+    locator: Opening paragraph
+    quote: by triggering an assertion in the blocktxn message handling logic.
+    published: 2024-10-08
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, Disclosure of CVE-2024-35202
+    url: https://bitcoincore.org/en/2024/10/08/disclose-blocktxn-crash/
+    locator: Opening paragraph
+    quote: Before Bitcoin Core v25.0, an attacker could remotely crash Bitcoin Core nodes
+    published: 2024-10-08
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, Disclosure of CVE-2024-35202
+    url: https://bitcoincore.org/en/2024/10/08/disclose-blocktxn-crash/
+    locator: Details
+    quote: Bitcoin Core will create an instance of PartiallyDownloadedBlock whenever a new compact block
+      is received.
+    published: 2024-10-08
+    accessed: 2026-12-14
+    supports: background
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, Disclosure of CVE-2024-35202
+    url: https://bitcoincore.org/en/2024/10/08/disclose-blocktxn-crash/
+    locator: Severity
+    quote: This issue is considered High severity.
+    published: 2024-10-08
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, Disclosure of CVE-2024-35202
+    url: https://bitcoincore.org/en/2024/10/08/disclose-blocktxn-crash/
+    locator: Timeline
+    quote: "2023-01-24 - PR #26898 containing the fix is merged."
+    published: 2024-10-08
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, Disclosure of CVE-2024-35202
+    url: https://bitcoincore.org/en/2024/10/08/disclose-blocktxn-crash/
+    locator: Timeline
+    quote: Bitcoin Core 25.0 is released with the fix.
+    published: 2024-10-08
+    accessed: 2026-12-14
+    supports: direct
+first_seen:
+  time: 2026-12-15T00:06:54Z
+  height: 980202
+last_verified:
+  time: 2026-12-15T00:06:54Z
+  height: 980202
+  run: 2026-12-14-daily-p2p-network
+  method: quotes 6/6
+run: 2026-12-14-daily-p2p-network
+related:
+  - p2p-network.peer-dos-what
+  - p2p-network.witness-malleation-stall
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: p2p-network"
+  at: 2026-12-15T00:02:47Z
+  batch: 2026-12-15-evaluate-de1b074636
+  checks:
+    - every quote and check confirmed again (quotes 6/6)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-15T00:06:54Z
+      height: 980202
+    run: 2026-12-14-daily-p2p-network
+    change: created

@@ -39,6 +39,7 @@ sections:
       - p2p-network.netgroup-diversity
       - p2p-network.block-relay-only
       - p2p-network.anchors
+      - p2p-network.eviction-protection
       - p2p-network.asmap-option
       - p2p-network.asmap-embedded
   - id: routing
@@ -66,6 +67,7 @@ sections:
     title: Defenses against denial of service
     depth: builder
     claims:
+      - p2p-network.addr-rate-limit
       - p2p-network.peer-dos-receive-buffer-fix
   - id: peer-dos
     title: Denial of service from peers
@@ -76,6 +78,9 @@ sections:
       - p2p-network.peer-dos-orphans
       - p2p-network.peer-dos-receive-buffer
       - p2p-network.peer-dos-banlist
+      - p2p-network.addr-spam-crash
+      - p2p-network.blocktxn-crash
+      - p2p-network.inv-to-send-dos
       - p2p-network.tor-whitelist-bug
       - p2p-network.tor-whitelist-fix
   - id: other-advisories
@@ -100,5 +105,6 @@ sections:
       - p2p-network.eviction-netgroup
       - p2p-network.eviction-uptime-networks
       - p2p-network.headers-presync-two-passes
+      - p2p-network.addr-spam-64bit
       - p2p-network.tx-trickle
       - p2p-network.deanonymisation-2014
