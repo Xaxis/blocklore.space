@@ -4,7 +4,8 @@ lede: bitcoin-core-development.what-it-is
 group: governance
 contested: false
 safety: false
-related: []
+related:
+  - bip-process
 sections:
   - id: what-it-is
     title: What it is
@@ -24,10 +25,14 @@ sections:
       - bitcoin-core-development.end-of-life
       - bitcoin-core-development.latest-version
   - id: verifying
-    title: Checking a download
+    title: Checking a download and upgrading
     depth: holder
     claims:
       - bitcoin-core-development.verify-download
+      - software-supply-chain.checksum-step
+      - software-supply-chain.choose-signers
+      - software-supply-chain.signature-step
+      - consensus-security.eol-no-security-fixes
   - id: review
     title: Review and merging
     depth: builder
@@ -47,8 +52,11 @@ sections:
     claims:
       - bitcoin-core-development.release-candidates
       - bitcoin-core-development.release-notes-wiki
+      - software-supply-chain.signed-tag
       - bitcoin-core-development.guix-bootstrappable
       - bitcoin-core-development.guix-attestations
+      - software-supply-chain.guix-sigs
+      - software-supply-chain.codesign-threshold
       - bitcoin-core-development.sha256sums-six-builders
   - id: testing
     title: Tests and CI
@@ -60,16 +68,18 @@ sections:
     depth: builder
     claims:
       - bitcoin-core-development.report-vulnerability
+      - bitcoin-core-development.disclosure-easily-discoverable
       - bitcoin-core-development.disclosure-low
       - bitcoin-core-development.disclosure-medium-high
   - id: history
     title: History and records
     depth: researcher
     claims:
-      - bitcoin-core-development.disclosure-easily-discoverable
       - bitcoin-core-development.fuzz-corpora-oss-fuzz
       - bitcoin-core-development.cve-2018-17144
       - bitcoin-core-development.eol-disclosures-2024
+      - p2p-network.project-loupe
+      - software-supply-chain.guix-linux-2019
       - bitcoin-core-development.guix-replaced-gitian
       - bitcoin-core-development.dropped-leading-zero
       - bitcoin-core-development.credits-30-0

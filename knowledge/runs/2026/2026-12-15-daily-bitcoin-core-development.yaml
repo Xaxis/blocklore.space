@@ -1,0 +1,73 @@
+id: 2026-12-15-daily-bitcoin-core-development
+kind: daily
+started:
+  time: 2026-12-15T02:39:06Z
+  height: 980219
+finished:
+  time: 2026-12-15T02:51:47Z
+  height: 980222
+agent: Claude Code headless, research role and verifier role (opus)
+summary: Filled the gaps in the bitcoin-core-development layout (unit, functional and fuzz tests,
+  the Critical severity rule, the holder level) and added contribution, release-process and
+  disclosure claims, reading CONTRIBUTING.md, doc/release-process.md, the test and fuzzing docs and
+  the 31.0 release notes at commit 25ef6164, plus bitcoincore.org's download, lifecycle and security
+  advisory pages. Wrote 24 candidate claims and the updated layout, which replaces six missing
+  layout ids with new candidates or with published claims from software-supply-chain,
+  consensus-security and p2p-network. The topic is not contested under the owner's policy, so no
+  debate map was written and the layout sets contested to false.
+read:
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/25ef61648b24969f4f60720ff95ec24e2b7d2c5a/CONTRIBUTING.md
+    why: open contributor model, peer review, PR title prefixes, commit messages, backports, IRC
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/25ef61648b24969f4f60720ff95ec24e2b7d2c5a/doc/release-process.md
+    why: branch-off steps, release candidate testing issue, detached codesigning, security
+      pre-announcement
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/25ef61648b24969f4f60720ff95ec24e2b7d2c5a/test/README.md
+    why: functional tests and test_runner.py
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/25ef61648b24969f4f60720ff95ec24e2b7d2c5a/test/functional/README.md
+    why: BitcoinTestFramework, cached 200-block chain, test naming
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/25ef61648b24969f4f60720ff95ec24e2b7d2c5a/src/test/README.md
+    why: Boost unit tests, test_bitcoin, ctest
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/25ef61648b24969f4f60720ff95ec24e2b7d2c5a/doc/fuzzing.md
+    why: libFuzzer quickstart, harness location, afl++ and Honggfuzz
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/25ef61648b24969f4f60720ff95ec24e2b7d2c5a/src/test/fuzz/fuzz.h
+    why: FUZZ_TARGET macro and FuzzTargetOptions
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/25ef61648b24969f4f60720ff95ec24e2b7d2c5a/doc/release-notes/release-notes-31.0.md
+    why: How to Upgrade, Compatibility, Credits count (101 names, read twice with matching first and
+      last names)
+  - url: https://bitcoincore.org/en/security-advisories/
+    why: severity levels and the Critical bug rule
+  - url: https://bitcoincore.org/en/download/
+    why: macOS and Windows checksum steps; latest version still 32.1, so latest-version needs no change
+  - url: https://bitcoincore.org/en/lifecycle/
+    why: checked maintained versions and schedule; existing claims still hold
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/rALfxJ5b5hyubGwdVW3F4jtugxnXRvc-tjD_qwW7z73rd5j7lXGNdEHWikmSdmNG3vkSOIwEryZzOZr_DgmVDDmt9qsX0gpRAcpY9CfwSk4=@protonmail.com/
+    why: the 3 July 2024 disclosure policy announcement (the gnusha.org copy returned 403)
+  - url: https://bitcoinops.org/en/newsletters/2024/07/05/
+    why: Optech coverage of the 2024 disclosures and policy
+published: []
+revised: []
+rejected:
+  - statement: Release notes for Bitcoin Core 32.0 (credits, compatibility)
+    reason: "research: doc/release-notes/release-notes-32.0.md returned 404 at commit 25ef6164 and
+      bitcoincore.org/en/releases/32.0/ returned 404, so no source was read"
+  - statement: Release announcement channels (mailing lists, announcements list, Twitter, GitHub release)
+    reason: "research: low value, and the exact wording of the GitHub release line was not confirmed"
+  - statement: Release dates of 31.x and 32.x and their end-of-life versions from the lifecycle table
+    reason: "research: table cells give short, fragile quotes; three-majors-maintained already covers
+      the maintained versions"
+  - statement: Holder claims on download files, Linux checksum command, choosing signers and the gpg
+      signature step
+    reason: "research: already published under software-supply-chain; placed in the layout instead"
+gated:
+  - topic: bitcoin-core-development
+    count: 24
+    reasons:
+      - contested topic
+      - names Antoine Poinsot
+      - a security subject in its sources' own words
+open:
+  - Credits counts for 32.0 cannot be drafted until its release notes are archived in the repository
+    or reachable on bitcoincore.org.
+  - A count of guix.sigs attestations per release (for example 32.1) would need a pinned listing of
+    the bitcoin-core/guix.sigs tree at a commit.
+injections: []
