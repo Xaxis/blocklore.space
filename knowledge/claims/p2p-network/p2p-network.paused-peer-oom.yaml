@@ -1,0 +1,97 @@
+id: p2p-network.paused-peer-oom
+statement: In CVE-2026-117349, rated Medium severity, Bitcoin Core kept queuing announcements for
+  paused peers, and a peer that did not support BIP 31 nonced pings could stay paused forever,
+  growing a node's memory by up to 2 MB per hour per inbound peer. Bitcoin Core 29.5, 30.4, 31.2 and
+  32.1 carry the fix.
+kind: fact
+topics:
+  - p2p-network
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, CVE-2026-117349, Slow unbounded memory growth on paused
+      pre-BIP31 peers
+    url: https://bitcoincore.org/en/2026/10/28/disclose-fpausesend-oom/
+    locator: Summary
+    quote: Bitcoin Core queues announcements for all peers, including paused ones.
+    published: 2026-10-28
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, CVE-2026-117349, Slow unbounded memory growth on paused
+      pre-BIP31 peers
+    url: https://bitcoincore.org/en/2026/10/28/disclose-fpausesend-oom/
+    locator: Summary
+    quote: Pre-BIP31 peers could stay paused forever and let the queue grow unboundedly.
+    published: 2026-10-28
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, CVE-2026-117349, Slow unbounded memory growth on paused
+      pre-BIP31 peers
+    url: https://bitcoincore.org/en/2026/10/28/disclose-fpausesend-oom/
+    locator: Details
+    quote: Memory usage could grow at a rate of up to 2MB per hour per inbound peer
+    published: 2026-10-28
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, CVE-2026-117349, Slow unbounded memory growth on paused
+      pre-BIP31 peers
+    url: https://bitcoincore.org/en/2026/10/28/disclose-fpausesend-oom/
+    locator: Summary
+    quote: A fix for this issue was released in Bitcoin Core versions 29.5, 30.4, 31.2 and 32.1.
+    published: 2026-10-28
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, CVE-2026-117349, Slow unbounded memory growth on paused
+      pre-BIP31 peers
+    url: https://bitcoincore.org/en/2026/10/28/disclose-fpausesend-oom/
+    locator: Severity
+    quote: This issue is considered Medium severity and easily discoverable.
+    published: 2026-10-28
+    accessed: 2026-12-14
+    supports: direct
+first_seen:
+  time: 2026-12-15T00:10:55Z
+  height: 980203
+last_verified:
+  time: 2026-12-15T00:10:55Z
+  height: 980203
+  run: 2026-12-14-daily-p2p-network
+  method: quotes 5/5
+run: 2026-12-14-daily-p2p-network
+related:
+  - p2p-network.backpressure
+  - p2p-network.tcp-urgent-oom
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: p2p-network"
+  at: 2026-12-15T00:06:58Z
+  batch: 2026-12-15-evaluate-89000df05f
+  checks:
+    - every quote and check confirmed again (quotes 5/5)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-15T00:10:55Z
+      height: 980203
+    run: 2026-12-14-daily-p2p-network
+    change: created

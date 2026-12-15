@@ -1,0 +1,28 @@
+id: 2026-12-15-evaluate-89000df05f
+kind: review
+started:
+  time: 2026-12-15T00:06:58Z
+  height: 980202
+finished:
+  time: 2026-12-15T00:10:55Z
+  height: 980203
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 5 published, 3 rejected, 0 held."
+read: []
+published:
+  - p2p-network.paused-peer-oom
+  - p2p-network.project-loupe
+  - p2p-network.orphan-inv-eol
+  - p2p-network.log-rate-limit
+  - p2p-network.orphan-inv-stall
+revised: []
+rejected:
+  - statement: "(p2p-network: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(p2p-network: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(p2p-network: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

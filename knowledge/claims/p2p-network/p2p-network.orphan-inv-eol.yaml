@@ -1,0 +1,76 @@
+id: p2p-network.orphan-inv-eol
+statement: Bitcoin Core's advisory for the node-stall bug CVE-2026-117348, published on 20 November
+  2026, lists versions 29.0 to 29.5 as affected and says the 29.x series has reached end of life and
+  will not receive a fix, so the advisory's fixed releases are 30.5, 31.3 and 32.1.
+kind: fact
+topics:
+  - p2p-network
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, CVE-2026-117348, Node stall through duplicate orphan
+      announcements
+    url: https://bitcoincore.org/en/2026/11/20/disclose-orphan-inv-stall/
+    locator: Summary
+    quote: The 29.x series has reached end of life and will not receive a fix.
+    published: 2026-11-20
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, CVE-2026-117348, Node stall through duplicate orphan
+      announcements
+    url: https://bitcoincore.org/en/2026/11/20/disclose-orphan-inv-stall/
+    locator: Summary
+    quote: Affected versions are 29.0 to 29.5, 30.0 to 30.4 and 31.0 to 31.2.
+    published: 2026-11-20
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, CVE-2026-117348, Node stall through duplicate orphan
+      announcements
+    url: https://bitcoincore.org/en/2026/11/20/disclose-orphan-inv-stall/
+    locator: Summary
+    quote: A fix was released in Bitcoin Core versions 30.5, 31.3 and 32.1.
+    published: 2026-11-20
+    accessed: 2026-12-14
+    supports: direct
+first_seen:
+  time: 2026-12-15T00:10:55Z
+  height: 980203
+last_verified:
+  time: 2026-12-15T00:10:55Z
+  height: 980203
+  run: 2026-12-14-daily-p2p-network
+  method: quotes 3/3
+run: 2026-12-14-daily-p2p-network
+related:
+  - p2p-network.orphan-inv-stall
+  - p2p-network.advisory-disclosure-policy
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: p2p-network"
+  at: 2026-12-15T00:06:58Z
+  batch: 2026-12-15-evaluate-89000df05f
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-15T00:10:55Z
+      height: 980203
+    run: 2026-12-14-daily-p2p-network
+    change: created

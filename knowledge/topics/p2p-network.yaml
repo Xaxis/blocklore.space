@@ -31,6 +31,11 @@ sections:
       - p2p-network.tor-support
       - p2p-network.i2p-support
       - p2p-network.private-broadcast
+  - id: staying-patched
+    title: Staying on a fixed release
+    depth: holder
+    claims:
+      - p2p-network.orphan-inv-eol
   - id: eclipse-defenses
     title: Eclipse attacks and defenses
     depth: builder
@@ -68,6 +73,7 @@ sections:
     depth: builder
     claims:
       - p2p-network.addr-rate-limit
+      - p2p-network.log-rate-limit
       - p2p-network.peer-dos-receive-buffer-fix
   - id: peer-dos
     title: Denial of service from peers
@@ -81,6 +87,8 @@ sections:
       - p2p-network.addr-spam-crash
       - p2p-network.blocktxn-crash
       - p2p-network.inv-to-send-dos
+      - p2p-network.orphan-inv-stall
+      - p2p-network.paused-peer-oom
       - p2p-network.tor-whitelist-bug
       - p2p-network.tor-whitelist-fix
   - id: other-advisories
@@ -106,5 +114,6 @@ sections:
       - p2p-network.eviction-uptime-networks
       - p2p-network.headers-presync-two-passes
       - p2p-network.addr-spam-64bit
+      - p2p-network.project-loupe
       - p2p-network.tx-trickle
       - p2p-network.deanonymisation-2014
