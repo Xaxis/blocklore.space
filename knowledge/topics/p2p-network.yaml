@@ -89,6 +89,7 @@ sections:
       - p2p-network.addr-spam-crash
       - p2p-network.blocktxn-crash
       - p2p-network.inv-to-send-dos
+      - p2p-network.tx-validation-cpu
       - p2p-network.log-disk-fill
       - p2p-network.orphan-inv-stall
       - p2p-network.paused-peer-oom
