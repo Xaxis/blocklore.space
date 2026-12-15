@@ -65,6 +65,7 @@ sections:
     claims:
       - p2p-network.block-stalling-what
       - p2p-network.block-stalling-fix
+      - p2p-network.witness-malleation-stall
       - consensus-security.mutated-blocks-advisory-2024
       - consensus-security.block-download-retry-27608
       - p2p-network.ibd-stalling-timeout
@@ -72,6 +73,7 @@ sections:
     title: Defenses against denial of service
     depth: builder
     claims:
+      - p2p-network.peer-dos-discouragement
       - p2p-network.addr-rate-limit
       - p2p-network.log-rate-limit
       - p2p-network.peer-dos-receive-buffer-fix
@@ -87,8 +89,10 @@ sections:
       - p2p-network.addr-spam-crash
       - p2p-network.blocktxn-crash
       - p2p-network.inv-to-send-dos
+      - p2p-network.log-disk-fill
       - p2p-network.orphan-inv-stall
       - p2p-network.paused-peer-oom
+      - p2p-network.tcp-urgent-oom
       - p2p-network.tor-whitelist-bug
       - p2p-network.tor-whitelist-fix
   - id: other-advisories

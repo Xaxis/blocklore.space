@@ -1,0 +1,93 @@
+id: p2p-network.witness-malleation-stall
+statement: "Before Bitcoin Core 29.2 and 30.0, a peer that first announced a compact block with
+  malleated witness data could stall a node's block processing under some conditions, because the
+  node fell back to requesting the block from that same peer with a 10-minute timeout
+  (CVE-2025-62859, rated Medium severity); Bitcoin Core PR #32646 fixed it."
+kind: fact
+topics:
+  - p2p-network
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, CVE-2025-62859, Block processing stall via witness malleation
+    url: https://bitcoincore.org/en/2026/11/10/disclose-cve-2025-62859/
+    locator: Summary
+    quote: Block processing in Bitcoin Core before versions 29.2 and 30.0 may be stalled by a malicious
+      peer
+    published: 2026-11-10
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, CVE-2025-62859, Block processing stall via witness malleation
+    url: https://bitcoincore.org/en/2026/11/10/disclose-cve-2025-62859/
+    locator: Summary
+    quote: exploiting witness malleation in compact blocks, under some conditions.
+    published: 2026-11-10
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, CVE-2025-62859, Block processing stall via witness malleation
+    url: https://bitcoincore.org/en/2026/11/10/disclose-cve-2025-62859/
+    locator: Details
+    quote: with a 10 minutes timeout.
+    published: 2026-11-10
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, CVE-2025-62859, Block processing stall via witness malleation
+    url: https://bitcoincore.org/en/2026/11/10/disclose-cve-2025-62859/
+    locator: Severity
+    quote: This issue is considered Medium severity.
+    published: 2026-11-10
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, CVE-2025-62859, Block processing stall via witness malleation
+    url: https://bitcoincore.org/en/2026/11/10/disclose-cve-2025-62859/
+    locator: Timeline
+    quote: "2025-06-30 PR #32646 is merged"
+    published: 2026-11-10
+    accessed: 2026-12-14
+    supports: direct
+first_seen:
+  time: 2026-12-15T00:14:52Z
+  height: 980203
+last_verified:
+  time: 2026-12-15T00:14:52Z
+  height: 980203
+  run: 2026-12-14-daily-p2p-network
+  method: quotes 5/5
+run: 2026-12-14-daily-p2p-network
+related:
+  - p2p-network.block-stalling-what
+  - p2p-network.block-stalling-fix
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: p2p-network"
+  at: 2026-12-15T00:10:59Z
+  batch: 2026-12-15-evaluate-2edc8bb8d3
+  checks:
+    - every quote and check confirmed again (quotes 5/5)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-15T00:14:52Z
+      height: 980203
+    run: 2026-12-14-daily-p2p-network
+    change: created

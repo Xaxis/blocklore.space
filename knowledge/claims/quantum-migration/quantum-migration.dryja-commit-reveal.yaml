@@ -1,0 +1,82 @@
+id: quantum-migration.dryja-commit-reveal
+statement: "Tadge Dryja's bitcoindev post of 28 May 2025 proposes, as a soft fork, a commit/reveal
+  way to spend outputs whose public key only their owner knows: the owner first confirms a
+  commitment that does not reveal the key, then reveals the key and spending transaction, and nodes
+  reject commitments that the revealed key shows to be invalid."
+kind: mechanism
+topics:
+  - quantum-migration
+depth: researcher
+status: speculative
+confidence: medium
+people:
+  - Tadge Dryja
+attributed_to:
+  - name: Tadge Dryja
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/cc2f8908-f6fa-45aa-93d7-6f926f9ba627n@googlegroups.com/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: Tadge Dryja, Post-Quantum commit / reveal Fawkescoin variant as a soft fork (bitcoindev, 28
+      May 2025)
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/cc2f8908-f6fa-45aa-93d7-6f926f9ba627n@googlegroups.com/
+    locator: Opening post
+    quote: This is a soft fork since the transactions themselves look the same, the only requirement is
+      that some OP_RETURN outputs show up earlier.
+    published: 2025-05-28
+    accessed: 2026-12-12
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter of 4 July 2025, Commit/reveal function for post-quantum recovery
+    url: https://bitcoinops.org/en/newsletters/2025/07/04/#commit-reveal-function-for-post-quantum-recovery
+    locator: News, Commit/reveal function for post-quantum recovery
+    quote: None of this information reveals the underlying public key, which in this scheme is assumed
+      to only be known to the person controlling the UTXO.
+    accessed: 2026-12-12
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter of 4 July 2025, Commit/reveal function for post-quantum recovery
+    url: https://bitcoinops.org/en/newsletters/2025/07/04/#commit-reveal-function-for-post-quantum-recovery
+    locator: News, Commit/reveal function for post-quantum recovery
+    quote: they will be able to reject the attacker’s commitment after the UTXO owner reveals the public
+      key
+    accessed: 2026-12-12
+    supports: direct
+first_seen:
+  time: 2026-12-15T00:14:52Z
+  height: 980203
+last_verified:
+  time: 2026-12-15T00:14:52Z
+  height: 980203
+  run: 2026-12-12-daily-quantum-migration
+  method: quotes 3/3
+run: 2026-12-12-daily-quantum-migration
+related:
+  - quantum-migration.habovstiak-against-freezing
+  - cryptography.bip361-hardened-rescue
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: quantum-migration"
+    - names Tadge Dryja
+  at: 2026-12-15T00:10:59Z
+  batch: 2026-12-15-evaluate-2edc8bb8d3
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-15-evaluate-de1b074636, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-15T00:14:52Z
+      height: 980203
+    run: 2026-12-12-daily-quantum-migration
+    change: created

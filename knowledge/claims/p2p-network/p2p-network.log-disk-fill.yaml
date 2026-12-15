@@ -1,0 +1,106 @@
+id: p2p-network.log-disk-fill
+statement: "Two Low-severity Bitcoin Core bugs disclosed on 24 October 2025 let an attacker slowly
+  fill a node's disk with log messages: CVE-2025-54604 by faking self-connections, and
+  CVE-2025-54605 by repeatedly sending invalid blocks. The advisories say exploitability was limited
+  and that filling the disk would take a long time."
+kind: fact
+topics:
+  - p2p-network
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, CVE-2025-54604, Disk filling from spoofed self connections
+    url: https://bitcoincore.org/en/2025/10/24/disclose-cve-2025-54604/
+    locator: Summary
+    quote: Disclosure of the details of a log-filling bug which allowed an attacker to fill up the disk
+      space of a victim node
+    published: 2025-10-24
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, CVE-2025-54604, Disk filling from spoofed self connections
+    url: https://bitcoincore.org/en/2025/10/24/disclose-cve-2025-54604/
+    locator: Severity
+    quote: This issue is considered Low severity.
+    published: 2025-10-24
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, CVE-2025-54605, Disk filling from invalid blocks
+    url: https://bitcoincore.org/en/2025/10/24/disclose-cve-2025-54605/
+    locator: Summary
+    quote: Exploitability of this bug is limited, as it would take a long time before it would cause the
+      victim to run out of disk space.
+    published: 2025-10-24
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, CVE-2025-54605, Disk filling from invalid blocks
+    url: https://bitcoincore.org/en/2025/10/24/disclose-cve-2025-54605/
+    locator: Severity
+    quote: This issue is considered Low severity.
+    published: 2025-10-24
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 31 October 2025, Disk filling from spoofed self connections
+    url: https://bitcoinops.org/en/newsletters/2025/10/31/#disk-filling-from-spoofed-self-connections
+    locator: News, Disclosure of four low-severity vulnerabilities in Bitcoin Core
+    quote: "Disk filling from spoofed self connections: This bug would allow an attacker to fill up the
+      disk space"
+    published: 2025-10-31
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 31 October 2025, Disk filling from invalid blocks
+    url: https://bitcoinops.org/en/newsletters/2025/10/31/#disk-filling-from-invalid-blocks
+    locator: News, Disclosure of four low-severity vulnerabilities in Bitcoin Core
+    quote: "Disk filling from invalid blocks: This bug would allow an attacker to fill up the disk space
+      of a victim"
+    published: 2025-10-31
+    accessed: 2026-12-14
+    supports: direct
+first_seen:
+  time: 2026-12-15T00:14:52Z
+  height: 980203
+last_verified:
+  time: 2026-12-15T00:14:52Z
+  height: 980203
+  run: 2026-12-14-daily-p2p-network
+  method: quotes 6/6
+run: 2026-12-14-daily-p2p-network
+related:
+  - p2p-network.log-rate-limit
+  - p2p-network.peer-dos-what
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: p2p-network"
+  at: 2026-12-15T00:10:59Z
+  batch: 2026-12-15-evaluate-2edc8bb8d3
+  checks:
+    - every quote and check confirmed again (quotes 6/6)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-15-evaluate-89000df05f, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-15T00:14:52Z
+      height: 980203
+    run: 2026-12-14-daily-p2p-network
+    change: created

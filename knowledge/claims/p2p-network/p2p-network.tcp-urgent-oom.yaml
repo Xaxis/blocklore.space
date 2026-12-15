@@ -1,0 +1,118 @@
+id: p2p-network.tcp-urgent-oom
+statement: In CVE-2026-117350, rated Medium severity, a peer could make a Bitcoin Core node on a
+  platform other than Linux, such as Windows, macOS or BSD, run out of memory by sending TCP urgent
+  (out-of-band) data, which bypassed the node's backpressure for paused peers. Linux nodes were not
+  affected, and Bitcoin Core 29.5, 30.4, 31.2 and 32.1 carry the fix.
+kind: fact
+topics:
+  - p2p-network
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, CVE-2026-117350, Unbounded memory growth through TCP urgent
+      data on non-Linux systems
+    url: https://bitcoincore.org/en/2026/10/28/disclose-tcp-oom/
+    locator: Summary
+    quote: On platforms other than Linux, a malicious peer could cause a node to run out of memory
+    published: 2026-10-28
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, CVE-2026-117350, Unbounded memory growth through TCP urgent
+      data on non-Linux systems
+    url: https://bitcoincore.org/en/2026/10/28/disclose-tcp-oom/
+    locator: Summary
+    quote: by sending TCP urgent (out-of-band) data.
+    published: 2026-10-28
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, CVE-2026-117350, Unbounded memory growth through TCP urgent
+      data on non-Linux systems
+    url: https://bitcoincore.org/en/2026/10/28/disclose-tcp-oom/
+    locator: Details
+    quote: This allows a paused peer to bypass the backpressure mechanism
+    published: 2026-10-28
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, CVE-2026-117350, Unbounded memory growth through TCP urgent
+      data on non-Linux systems
+    url: https://bitcoincore.org/en/2026/10/28/disclose-tcp-oom/
+    locator: Details
+    quote: In practice, this means a malicious peer can trivially crash any Windows, macOS or BSD node
+      it is connected to.
+    published: 2026-10-28
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, CVE-2026-117350, Unbounded memory growth through TCP urgent
+      data on non-Linux systems
+    url: https://bitcoincore.org/en/2026/10/28/disclose-tcp-oom/
+    locator: Details
+    quote: Bitcoin Core users on Linux are therefore not affected by this issue.
+    published: 2026-10-28
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, CVE-2026-117350, Unbounded memory growth through TCP urgent
+      data on non-Linux systems
+    url: https://bitcoincore.org/en/2026/10/28/disclose-tcp-oom/
+    locator: Fix
+    quote: A fix for this issue was released in Bitcoin Core versions 29.5, 30.4, 31.2 and 32.1.
+    published: 2026-10-28
+    accessed: 2026-12-14
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, CVE-2026-117350, Unbounded memory growth through TCP urgent
+      data on non-Linux systems
+    url: https://bitcoincore.org/en/2026/10/28/disclose-tcp-oom/
+    locator: Severity
+    quote: This issue is considered Medium severity and easily discoverable.
+    published: 2026-10-28
+    accessed: 2026-12-14
+    supports: direct
+first_seen:
+  time: 2026-12-15T00:14:52Z
+  height: 980203
+last_verified:
+  time: 2026-12-15T00:14:52Z
+  height: 980203
+  run: 2026-12-14-daily-p2p-network
+  method: quotes 7/7
+run: 2026-12-14-daily-p2p-network
+related:
+  - p2p-network.backpressure
+  - p2p-network.paused-peer-oom
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: p2p-network"
+  at: 2026-12-15T00:10:59Z
+  batch: 2026-12-15-evaluate-2edc8bb8d3
+  checks:
+    - every quote and check confirmed again (quotes 7/7)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-15T00:14:52Z
+      height: 980203
+    run: 2026-12-14-daily-p2p-network
+    change: created

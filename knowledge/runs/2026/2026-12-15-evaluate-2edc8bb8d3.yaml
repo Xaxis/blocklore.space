@@ -1,0 +1,29 @@
+id: 2026-12-15-evaluate-2edc8bb8d3
+kind: review
+started:
+  time: 2026-12-15T00:10:59Z
+  height: 980203
+finished:
+  time: 2026-12-15T00:14:52Z
+  height: 980203
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 5 published, 3 rejected, 0 held."
+read: []
+published:
+  - p2p-network.tcp-urgent-oom
+  - quantum-migration.dryja-commit-reveal
+  - p2p-network.peer-dos-discouragement
+  - p2p-network.witness-malleation-stall
+  - p2p-network.log-disk-fill
+revised: []
+rejected:
+  - statement: "(p2p-network: withheld, rejected by the evaluator)"
+    reason: "rejected by the structural rules: primary evidence, media and social sources never carry a
+      gated claim alone"
+  - statement: "(p2p-network: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(p2p-network: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise
+gated: []
+open: []
+injections: []
