@@ -1,0 +1,86 @@
+id: transactions.policy-vsize-sigops
+statement: For relay policy, Bitcoin Core computes a transaction's virtual size from the larger of
+  its weight and its signature operation cost times the -bytespersigop setting (default 20), divided
+  by 4 and rounded up, so a transaction with many signature operations is counted as larger than its
+  weight alone (as of commit 9cbb3132).
+kind: mechanism
+topics:
+  - transactions
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/policy/policy.cpp, GetSigOpsAdjustedWeight
+    url: https://github.com/bitcoin/bitcoin/blob/9cbb313207efe4cb5a72134e82daa72c2477633a/src/policy/policy.cpp
+    locator: GetSigOpsAdjustedWeight
+    quote: return std::max(weight, sigop_cost * bytes_per_sigop);
+    accessed: 2026-12-15
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/policy/policy.cpp, GetVirtualTransactionSize
+    url: https://github.com/bitcoin/bitcoin/blob/9cbb313207efe4cb5a72134e82daa72c2477633a/src/policy/policy.cpp
+    locator: GetVirtualTransactionSize
+    quote: return (GetSigOpsAdjustedWeight(nWeight, nSigOpCost, bytes_per_sigop) + WITNESS_SCALE_FACTOR
+      - 1) / WITNESS_SCALE_FACTOR;
+    accessed: 2026-12-15
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/policy/policy.h, DEFAULT_BYTES_PER_SIGOP
+    url: https://github.com/bitcoin/bitcoin/blob/9cbb313207efe4cb5a72134e82daa72c2477633a/src/policy/policy.h
+    locator: DEFAULT_BYTES_PER_SIGOP
+    quote: inline constexpr unsigned int DEFAULT_BYTES_PER_SIGOP{20};
+    accessed: 2026-12-15
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 9cbb313207efe4cb5a72134e82daa72c2477633a
+    path: src/policy/policy.cpp
+    text: return std::max(weight, sigop_cost * bytes_per_sigop);
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 9cbb313207efe4cb5a72134e82daa72c2477633a
+    path: src/policy/policy.h
+    text: inline constexpr unsigned int DEFAULT_BYTES_PER_SIGOP{20};
+    live: true
+first_seen:
+  time: 2026-12-15T01:50:49Z
+  height: 980208
+last_verified:
+  time: 2026-12-15T01:50:49Z
+  height: 980208
+  run: 2026-12-15-daily-transactions
+  method: quotes 3/3, code 2/2
+run: 2026-12-15-daily-transactions
+related:
+  - segwit.virtual-size
+  - script.policy-sigops
+  - transactions.weight-code
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-15T01:47:34Z
+  batch: 2026-12-15-evaluate-c175858f81
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-15T01:50:49Z
+      height: 980208
+    run: 2026-12-15-daily-transactions
+    change: created

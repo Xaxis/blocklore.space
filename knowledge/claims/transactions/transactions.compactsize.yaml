@@ -1,0 +1,79 @@
+id: transactions.compactsize
+statement: "Bitcoin's transaction serialization writes counts and lengths, such as the number of
+  inputs and the length of each input script, as CompactSize integers: 1 byte for values below 253,
+  otherwise a marker byte (253, 254 or 255) followed by 2, 4 or 8 bytes, as Bitcoin Core's
+  src/serialize.h documents (as of commit 9cbb3132)."
+kind: mechanism
+topics:
+  - transactions
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/serialize.h, Compact Size comment
+    url: https://github.com/bitcoin/bitcoin/blob/9cbb313207efe4cb5a72134e82daa72c2477633a/src/serialize.h
+    locator: Compact Size comment block above the CompactSize functions
+    quote: size >  UINT_MAX   -- 9 bytes  (255 + 8 bytes)
+    accessed: 2026-12-15
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Mastering Bitcoin, chapter "Transactions" (ch06_transactions.adoc)
+    url: https://github.com/bitcoinbook/bitcoinbook/blob/275c4eb8eab8800c6adc39f8def8e8f8fa356a57/ch06_transactions.adoc
+    locator: Length of transaction input list
+    quote: encoded as a compactSize unsigned integer.
+    accessed: 2026-12-15
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Mastering Bitcoin, chapter "Transactions" (ch06_transactions.adoc)
+    url: https://github.com/bitcoinbook/bitcoinbook/blob/275c4eb8eab8800c6adc39f8def8e8f8fa356a57/ch06_transactions.adoc
+    locator: Input script length prefix
+    quote: The length prefix is a compactSize unsigned integer indicating the length of the serialized
+      input script field.
+    accessed: 2026-12-15
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 9cbb313207efe4cb5a72134e82daa72c2477633a
+    path: src/serialize.h
+    text: (255 + 8 bytes)
+    live: true
+first_seen:
+  time: 2026-12-15T01:50:49Z
+  height: 980208
+last_verified:
+  time: 2026-12-15T01:50:49Z
+  height: 980208
+  run: 2026-12-15-daily-transactions
+  method: quotes 3/3, code 1/1
+run: 2026-12-15-daily-transactions
+related:
+  - transactions.serialization-basic
+  - transactions.input-fields
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-15T01:47:34Z
+  batch: 2026-12-15-evaluate-c175858f81
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-15T01:50:49Z
+      height: 980208
+    run: 2026-12-15-daily-transactions
+    change: created

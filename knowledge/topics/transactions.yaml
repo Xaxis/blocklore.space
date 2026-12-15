@@ -25,10 +25,12 @@ sections:
       - fees-and-mempool.stuck-transaction
       - fees-and-mempool.mempool-full-eviction
       - fees-and-mempool.mempool-expiry
+      - transactions.abandon-transaction
   - id: change-and-fee-bumping
     title: Change and fee bumping
     depth: holder
     claims:
+      - transactions.change-output
       - utxo-model.spent-in-full
       - utxo-model.input-linking
       - fees-and-mempool.rbf-definition
@@ -44,9 +46,12 @@ sections:
       - transactions.serialization-basic
       - transactions.input-fields
       - utxo-model.outpoint
+      - transactions.output-amount-encoding
+      - transactions.compactsize
       - transactions.serialization-extended
       - segwit.bip144-p2p
       - transactions.empty-witness-old-format
+      - transactions.coinbase-input-rules
       - transactions.version-policy
   - id: identifiers
     title: Transaction ids
@@ -79,6 +84,7 @@ sections:
     claims:
       - segwit.witness-discount
       - segwit.virtual-size
+      - transactions.policy-vsize-sigops
       - transactions.consensus-basic-checks
       - fees-and-mempool.consensus-versus-policy
       - fees-and-mempool.max-standard-tx-weight
@@ -89,6 +95,7 @@ sections:
     depth: researcher
     claims:
       - transactions.malleability-definition
+      - transactions.bip62-sources
       - cryptography.bip146-ecdsa-malleability
       - segwit.malleability-fix
       - transactions.witness-malleated-check

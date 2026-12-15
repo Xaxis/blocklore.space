@@ -1,0 +1,26 @@
+id: 2026-12-15-evaluate-c175858f81
+kind: review
+started:
+  time: 2026-12-15T01:47:34Z
+  height: 980208
+finished:
+  time: 2026-12-15T01:50:49Z
+  height: 980208
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 7 published, 1 rejected, 0 held."
+read: []
+published:
+  - transactions.change-output
+  - transactions.compactsize
+  - transactions.policy-vsize-sigops
+  - transactions.coinbase-input-rules
+  - transactions.abandon-transaction
+  - transactions.bip62-sources
+  - transactions.output-amount-encoding
+revised: []
+rejected:
+  - statement: "(transactions: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

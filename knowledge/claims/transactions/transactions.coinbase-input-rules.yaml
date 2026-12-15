@@ -1,0 +1,77 @@
+id: transactions.coinbase-input-rules
+statement: Bitcoin Core's consensus function CheckTransaction requires a coinbase transaction's
+  scriptSig to be 2 to 100 bytes long (else bad-cb-length), and rejects any other transaction that
+  has an input with a null outpoint, the marker of a coinbase input (bad-txns-prevout-null), as of
+  commit 9cbb3132.
+kind: mechanism
+topics:
+  - transactions
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/consensus/tx_check.cpp, CheckTransaction
+    url: https://github.com/bitcoin/bitcoin/blob/9cbb313207efe4cb5a72134e82daa72c2477633a/src/consensus/tx_check.cpp#L55-L65
+    locator: CheckTransaction, coinbase branch
+    quote: if (tx.vin[0].scriptSig.size() < 2 || tx.vin[0].scriptSig.size() > 100)
+    accessed: 2026-12-15
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/consensus/tx_check.cpp, CheckTransaction
+    url: https://github.com/bitcoin/bitcoin/blob/9cbb313207efe4cb5a72134e82daa72c2477633a/src/consensus/tx_check.cpp#L55-L65
+    locator: CheckTransaction, non-coinbase branch
+    quote: return state.Invalid(TxValidationResult::TX_CONSENSUS, "bad-txns-prevout-null");
+    accessed: 2026-12-15
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 9cbb313207efe4cb5a72134e82daa72c2477633a
+    path: src/consensus/tx_check.cpp
+    text: if (tx.vin[0].scriptSig.size() < 2 || tx.vin[0].scriptSig.size() > 100)
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 9cbb313207efe4cb5a72134e82daa72c2477633a
+    path: src/consensus/tx_check.cpp
+    text: '"bad-txns-prevout-null"'
+    live: true
+first_seen:
+  time: 2026-12-15T01:50:49Z
+  height: 980208
+last_verified:
+  time: 2026-12-15T01:50:49Z
+  height: 980208
+  run: 2026-12-15-daily-transactions
+  method: quotes 2/2, code 2/2
+run: 2026-12-15-daily-transactions
+related:
+  - transactions.consensus-basic-checks
+  - utxo-model.coinbase-maturity
+  - halvings-and-supply.coinbase-limit
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-15T01:47:34Z
+  batch: 2026-12-15-evaluate-c175858f81
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-15T01:50:49Z
+      height: 980208
+    run: 2026-12-15-daily-transactions
+    change: created
