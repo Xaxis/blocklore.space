@@ -1,11 +1,39 @@
 {
- "updated": "2026-12-15T18:02:06Z",
+ "updated": "2026-12-15T19:02:06Z",
  "items": [
   {
    "source": "delving",
+   "title": "Design for a Bitcoin cryptography upgrade",
+   "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/225",
+   "published": "2026-12-15T19:01:11Z",
+   "tier": "T1"
+  },
+  {
+   "source": "core",
+   "title": "Merge bitcoin/bitcoin#36906: Detect transaction problems early during deserialization",
+   "url": "https://github.com/bitcoin/bitcoin/commit/f1a8c07a0728a37819f29d5d2fd3d856e948f981",
+   "published": "2026-12-15T18:53:19Z",
+   "tier": "T1"
+  },
+  {
+   "source": "core",
+   "title": "Merge bitcoin/bitcoin#37017: wallet: Use `util::Expected` for fee bumping methods",
+   "url": "https://github.com/bitcoin/bitcoin/commit/36018fd1b65511f1ec64148093284ae159c4f402",
+   "published": "2026-12-15T18:39:48Z",
+   "tier": "T1"
+  },
+  {
+   "source": "delving",
    "title": "SHRINCS: subaccounts for stateful signatures after a seed restore",
-   "url": "https://delvingbitcoin.org/t/shrincs-subaccounts-for-stateful-signatures-after-a-seed-restore/3666/15",
-   "published": "2026-12-15T17:49:13Z",
+   "url": "https://delvingbitcoin.org/t/shrincs-subaccounts-for-stateful-signatures-after-a-seed-restore/3666/16",
+   "published": "2026-12-15T18:32:24Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bips",
+   "title": "BIP 360: Minor change to P2MR witness detail size explanation (#2406)",
+   "url": "https://github.com/bitcoin/bips/commit/c383715916d7c25d3840c9689b9c03eb00cfbfe4",
+   "published": "2026-12-15T18:22:05Z",
    "tier": "T1"
   },
   {
@@ -48,13 +76,6 @@
    "title": "The need for an expectation of ECC disabling in new output types",
    "url": "https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/99",
    "published": "2026-12-15T15:02:50Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "Design for a Bitcoin cryptography upgrade",
-   "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/224",
-   "published": "2026-12-15T13:35:40Z",
    "tier": "T1"
   },
   {
@@ -538,27 +559,6 @@
    "title": "After the joint statement: what wallets should tell everyday users about quantum exposure right now",
    "url": "https://delvingbitcoin.org/t/after-the-joint-statement-what-wallets-should-tell-everyday-users-about-quantum-exposure-right-now/3197/10",
    "published": "2026-12-11T17:14:25Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "A two phases approach to the potential cryptography upgrade",
-   "url": "https://delvingbitcoin.org/t/a-two-phases-approach-to-the-potential-cryptography-upgrade/3495/11",
-   "published": "2026-12-11T16:59:52Z",
-   "tier": "T1"
-  },
-  {
-   "source": "bitcoindev",
-   "title": "[bitcoindev] New bitcoin backbone code release : improved tx / addr-relay stacks",
-   "url": "https://gnusha.org/pi/bitcoindev/CALZpt+HVcvDFB7QrzFbREUter4N3J-X-S=qPhK7OjGB4hp4uDA@mail.gmail.com/",
-   "published": "2026-12-11T14:16:38Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "QuHash: An efficient hash-based UTXO commitment",
-   "url": "https://delvingbitcoin.org/t/quhash-an-efficient-hash-based-utxo-commitment/3544/1",
-   "published": "2026-12-11T13:41:53Z",
    "tier": "T1"
   }
  ]
