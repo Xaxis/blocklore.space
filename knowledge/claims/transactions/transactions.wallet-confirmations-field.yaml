@@ -1,0 +1,61 @@
+id: transactions.wallet-confirmations-field
+statement: Bitcoin Core's wallet reports a number of confirmations for each of its transactions, and
+  its help text says a negative number means the transaction conflicted that many blocks ago, so a
+  wallet transaction can show fewer than zero confirmations (as of commit 9cbb3132).
+kind: fact
+topics:
+  - transactions
+depth: user
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/wallet/rpc/transactions.cpp, TransactionDescriptionString
+    url: https://github.com/bitcoin/bitcoin/blob/9cbb313207efe4cb5a72134e82daa72c2477633a/src/wallet/rpc/transactions.cpp
+    locator: TransactionDescriptionString, confirmations field
+    quote: The number of confirmations for the transaction. Negative confirmations means the
+    accessed: 2026-12-15
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 9cbb313207efe4cb5a72134e82daa72c2477633a
+    path: src/wallet/rpc/transactions.cpp
+    text: Negative confirmations means the
+    live: true
+first_seen:
+  time: 2026-12-15T01:54:45Z
+  height: 980208
+last_verified:
+  time: 2026-12-15T01:54:45Z
+  height: 980208
+  run: 2026-12-15-daily-transactions
+  method: quotes 1/1, code 1/1
+run: 2026-12-15-daily-transactions
+related:
+  - utxo-model.confirmations
+  - transactions.abandon-transaction
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-15T01:50:53Z
+  batch: 2026-12-15-evaluate-473668b325
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-15T01:54:45Z
+      height: 980208
+    run: 2026-12-15-daily-transactions
+    change: created

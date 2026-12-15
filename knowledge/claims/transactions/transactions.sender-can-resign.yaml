@@ -1,0 +1,54 @@
+id: transactions.sender-can-resign
+statement: "The last source of transaction malleability in BIP 62's list comes from the signers
+  themselves: BIP 62 states that the sender, or anyone with access to the relevant private keys, is
+  always able to create new signatures that spend the same inputs to the same outputs."
+kind: fact
+topics:
+  - transactions
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 62, Dealing with malleability
+    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0062.mediawiki
+    locator: Motivation, item 9, New signatures by the sender
+    quote: is always able to create new signatures that spend the same inputs to the same outputs.
+    accessed: 2026-12-15
+    supports: direct
+first_seen:
+  time: 2026-12-15T01:54:45Z
+  height: 980208
+last_verified:
+  time: 2026-12-15T01:54:45Z
+  height: 980208
+  run: 2026-12-15-daily-transactions
+  method: quotes 1/1
+run: 2026-12-15-daily-transactions
+related:
+  - segwit.malleability-fix
+  - transactions.bip62-sources
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-15T01:50:53Z
+  batch: 2026-12-15-evaluate-473668b325
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-15T01:54:45Z
+      height: 980208
+    run: 2026-12-15-daily-transactions
+    change: created

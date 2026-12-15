@@ -1,0 +1,73 @@
+id: transactions.weight-code
+statement: Bitcoin Core computes a transaction's weight in GetTransactionWeight
+  (src/consensus/validation.h) as its serialized size without witness data times 3 plus its full
+  serialized size, which a code comment says is identical to the stripped size times 4 plus the
+  witness size (as of commit 9cbb3132).
+kind: trace
+topics:
+  - transactions
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/consensus/validation.h, GetTransactionWeight
+    url: https://github.com/bitcoin/bitcoin/blob/9cbb313207efe4cb5a72134e82daa72c2477633a/src/consensus/validation.h
+    locator: Comment above GetTransactionWeight
+    quote: is equal to total_size - stripped_size, this formula is identical to
+    accessed: 2026-12-15
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/consensus/validation.h, GetTransactionWeight
+    url: https://github.com/bitcoin/bitcoin/blob/9cbb313207efe4cb5a72134e82daa72c2477633a/src/consensus/validation.h
+    locator: GetTransactionWeight
+    quote: return ::GetSerializeSize(TX_NO_WITNESS(tx)) * (WITNESS_SCALE_FACTOR - 1) +
+      ::GetSerializeSize(TX_WITH_WITNESS(tx));
+    accessed: 2026-12-15
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 9cbb313207efe4cb5a72134e82daa72c2477633a
+    path: src/consensus/validation.h
+    text: return ::GetSerializeSize(TX_NO_WITNESS(tx)) * (WITNESS_SCALE_FACTOR - 1) +
+      ::GetSerializeSize(TX_WITH_WITNESS(tx));
+    live: true
+first_seen:
+  time: 2026-12-15T01:54:45Z
+  height: 980208
+last_verified:
+  time: 2026-12-15T01:54:45Z
+  height: 980208
+  run: 2026-12-15-daily-transactions
+  method: quotes 2/2, code 1/1
+run: 2026-12-15-daily-transactions
+related:
+  - segwit.witness-discount
+  - segwit.virtual-size
+  - transactions.policy-vsize-sigops
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-15T01:50:53Z
+  batch: 2026-12-15-evaluate-473668b325
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-15T01:54:45Z
+      height: 980208
+    run: 2026-12-15-daily-transactions
+    change: created

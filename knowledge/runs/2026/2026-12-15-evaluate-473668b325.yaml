@@ -1,0 +1,28 @@
+id: 2026-12-15-evaluate-473668b325
+kind: review
+started:
+  time: 2026-12-15T01:50:53Z
+  height: 980208
+finished:
+  time: 2026-12-15T01:54:45Z
+  height: 980208
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 5 published, 3 rejected, 0 held."
+read: []
+published:
+  - transactions.sender-can-resign
+  - transactions.wallet-confirmations-field
+  - transactions.txid-display-order
+  - transactions.taproot-sighash-failures
+  - transactions.weight-code
+revised: []
+rejected:
+  - statement: "(transactions: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(transactions: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(transactions: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []
