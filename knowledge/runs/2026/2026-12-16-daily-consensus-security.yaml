@@ -1,0 +1,35 @@
+id: 2026-12-16-daily-consensus-security
+kind: daily
+started:
+  time: 2026-12-16T02:13:53Z
+  height: 980352
+finished:
+  time: 2026-12-16T02:29:36Z
+  height: 980354
+agent: Claude Code headless, research role and verifier role (opus)
+summary: The notes of this run are withheld, since part of it was held as a possible security finding.
+read: []
+published: []
+revised: []
+rejected:
+  - statement: Nodes accept a block only if all transactions in it are valid and not already spent
+      (Bitcoin whitepaper, section 5).
+    reason: "research: Already published as utxo-model.double-spend-check; linked in the layout instead."
+  - statement: Jeremy Rubin's 2026 mailing list post describing possible legitimate uses of 64-byte
+      transactions.
+    reason: "research: Optech links it only through Google Groups; I did not find and fetch the message
+      by its message id, so it is not drafted."
+  - statement: A functional test in feature_block.py checks 64-byte transactions.
+    reason: "research: The file at 7089f54 has no such test; the 64-byte check is in mempool_accept.py
+      and is relay policy only."
+  - statement: consensus-security.non-upgraded-nodes-risk (in the old layout, never published).
+    reason: "research: No source fetched in this run states it in general terms; replaced in the layout
+      by the 2013 and 2015 alert claims."
+gated:
+  - topic: consensus-security
+    count: 18
+    reasons:
+      - contested topic
+      - a security subject in its sources' own words
+open: []
+injections: []

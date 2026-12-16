@@ -1,15 +1,19 @@
 slug: consensus-security
 title: Consensus bugs and validation
-lede: consensus-security.chain-split-plain
+lede: utxo-model.double-spend-check
 group: protocol
 contested: false
 safety: false
-related: []
+related:
+  - proof-of-work
+  - halvings-and-supply
+  - utxo-model
 sections:
   - id: what-it-is
     title: What it is
     depth: curious
     claims:
+      - utxo-model.double-spend-check
       - consensus-security.chain-split-plain
       - consensus-security.chain-split-definition
       - consensus-security.value-overflow-2010
@@ -33,6 +37,7 @@ sections:
     title: Value rules and the 2010 overflow
     depth: builder
     claims:
+      - history.cve-2010-5139-record
       - consensus-security.full-nodes-check-value
       - consensus-security.coinbase-amount-check
       - consensus-security.max-money-sanity-check
@@ -43,6 +48,7 @@ sections:
     depth: builder
     claims:
       - consensus-security.cve-2018-17144-what
+      - bitcoin-core-development.cve-2018-17144
       - consensus-security.cve-2018-17144-origin
       - consensus-security.cve-2018-17144-fix-release
       - consensus-security.cve-2018-17144-code
@@ -74,8 +80,12 @@ sections:
     claims:
       - consensus-security.bip50-root-cause
       - consensus-security.bip50-resolution
+      - history.bip50-temporary-rules
       - consensus-security.bip66-motivation
+      - cryptography.bip66-openssl-consensus-risk
       - consensus-security.bip66-activation-height
+      - history.bip66-enforced-date
+      - cryptography.core-der-check-trace
       - consensus-security.bip66-test
   - id: slow-validation
     title: Slow validation
@@ -87,8 +97,17 @@ sections:
     depth: researcher
     claims:
       - consensus-security.bip54-overview
+      - proof-of-work.timewarp-attack
+      - proof-of-work.bip54-timewarp-rule
+      - proof-of-work.bip54-murch-zawy-rule
+      - proof-of-work.bip54-grace-period-rationale
+      - proof-of-work.bip94-testnet4
+      - proof-of-work.miner-template-rules
       - consensus-security.bip54-sigops-consensus-limit
       - consensus-security.bip54-64-byte-transactions
       - consensus-security.bip54-coinbase-locktime-rule
+      - mining-and-pools.core-coinbase-locktime
       - consensus-security.bip54-bip30-height
+      - halvings-and-supply.bip54-future-duplicates
       - consensus-security.bip54-inquisition-signet-99
+      - proof-of-work.bip54-core-implementation-pr
