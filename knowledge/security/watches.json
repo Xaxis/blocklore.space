@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-16T15:00:20Z",
+ "updated": "2026-12-16T16:03:23Z",
  "watches": [
   {
    "id": "hashrate",
-   "at": "2026-12-16T15:00:20Z",
+   "at": "2026-12-16T16:03:23Z",
    "height": null,
    "status": "ok",
    "value": 25.5,
@@ -266,7 +266,7 @@
      },
      {
       "name": "SpiderPool",
-      "blocks": 102
+      "blocks": 101
      },
      {
       "name": "ViaBTC",
@@ -278,19 +278,19 @@
      },
      {
       "name": "MARA Pool",
-      "blocks": 50
+      "blocks": 49
      },
      {
       "name": "SECPOOL",
-      "blocks": 39
+      "blocks": 40
      }
     ]
    }
   },
   {
    "id": "block-gaps",
-   "at": "2026-12-16T15:00:20Z",
-   "height": 980426,
+   "at": "2026-12-16T16:03:23Z",
+   "height": 980429,
    "status": "ok",
    "value": 44.6,
    "history": [
@@ -536,19 +536,19 @@
     }
    ],
    "data": {
-    "from": 980282,
-    "to": 980426,
+    "from": 980285,
+    "to": 980429,
     "longest": {
      "height": 980335,
      "minutes": 44.6
     },
-    "median": 7.9
+    "median": 8.3
    }
   },
   {
    "id": "timestamps",
-   "at": "2026-12-16T15:00:20Z",
-   "height": 980426,
+   "at": "2026-12-16T16:03:23Z",
+   "height": 980429,
    "status": "ok",
    "value": 2.3,
    "history": [
@@ -794,12 +794,16 @@
     }
    ],
    "data": {
-    "from": 980282,
-    "to": 980426,
+    "from": 980285,
+    "to": 980429,
     "backward": [
      {
       "height": 980368,
       "minutes": 2.3
+     },
+     {
+      "height": 980428,
+      "minutes": 2.2
      },
      {
       "height": 980407,
@@ -815,8 +819,8 @@
   },
   {
    "id": "difficulty",
-   "at": "2026-12-16T15:00:20Z",
-   "height": 980426,
+   "at": "2026-12-16T16:03:23Z",
+   "height": 980429,
    "status": "ok",
    "value": -7.18,
    "history": [
@@ -954,8 +958,8 @@
    "data": {
     "period": 979776,
     "last": -7.18,
-    "projected": 4.71,
-    "minutes": 9.55,
+    "projected": 4.6,
+    "minutes": 9.56,
     "adjustments": [
      {
       "height": 957600,
@@ -1010,8 +1014,8 @@
   },
   {
    "id": "reorgs",
-   "at": "2026-12-16T15:00:20Z",
-   "height": 980426,
+   "at": "2026-12-16T16:03:23Z",
+   "height": 980429,
    "status": "ok",
    "value": 0,
    "history": [
@@ -1148,8 +1152,8 @@
   },
   {
    "id": "advisories",
-   "at": "2026-12-16T10:04:02Z",
-   "height": 980392,
+   "at": "2026-12-16T16:03:23Z",
+   "height": 980429,
    "status": "elevated",
    "value": 1,
    "history": [
