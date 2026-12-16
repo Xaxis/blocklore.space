@@ -1,0 +1,20 @@
+id: 2026-12-16-evaluate-cbf746f902
+kind: review
+started:
+  time: 2026-12-16T01:34:49Z
+  height: 980347
+finished:
+  time: 2026-12-16T01:37:04Z
+  height: 980347
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 2 waiting claim(s): 1 published, 1 rejected, 0 held."
+read: []
+published:
+  - software-supply-chain.verify-commits-root-of-trust
+revised: []
+rejected:
+  - statement: "(software-supply-chain: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said reject
+gated: []
+open: []
+injections: []

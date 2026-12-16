@@ -1,0 +1,77 @@
+id: software-supply-chain.verify-commits-root-of-trust
+statement: As of commit 7089f54 (December 2026), Bitcoin Core's verify-commits.py follows a commit's
+  first-parent history back to the commit named in its trusted-git-root file, the first unsigned
+  commit, which the README calls the root of trust, and stops with an error at any commit on that
+  path that is not signed with a trusted key.
+kind: mechanism
+topics:
+  - software-supply-chain
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core contrib/verify-commits/verify-commits.py
+    url: https://github.com/bitcoin/bitcoin/blob/7089f549fc8a2d5cecc37e69ce5777e4dabf061a/contrib/verify-commits/verify-commits.py
+    locator: main, success message after reaching verified_root
+    quote: There is a valid path from "{}" to {} where all commits are signed!
+    accessed: 2026-12-16
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core contrib/verify-commits/README.md
+    url: https://github.com/bitcoin/bitcoin/blob/7089f549fc8a2d5cecc37e69ce5777e4dabf061a/contrib/verify-commits/README.md
+    locator: Configuration files, trusted-git-root
+    quote: single git commit hash which is the first unsigned git commit
+    accessed: 2026-12-16
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 7089f549fc8a2d5cecc37e69ce5777e4dabf061a
+    path: contrib/verify-commits/verify-commits.py
+    text: verified_root = (dirname / "trusted-git-root").read_text().splitlines()[0]
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 7089f549fc8a2d5cecc37e69ce5777e4dabf061a
+    path: contrib/verify-commits/verify-commits.py
+    text: was not signed with a trusted key!
+    live: true
+first_seen:
+  time: 2026-12-16T01:37:04Z
+  height: 980347
+last_verified:
+  time: 2026-12-16T01:37:04Z
+  height: 980347
+  run: 2026-12-16-daily-software-supply-chain
+  method: quotes 2/2, code 2/2
+run: 2026-12-16-daily-software-supply-chain
+related:
+  - software-supply-chain.verify-commits
+  - software-supply-chain.verify-commits-tree-sha512
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: software-supply-chain"
+  at: 2026-12-16T01:34:49Z
+  batch: 2026-12-16-evaluate-cbf746f902
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-16-evaluate-6bbe48c57a, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-16T01:37:04Z
+      height: 980347
+    run: 2026-12-16-daily-software-supply-chain
+    change: created

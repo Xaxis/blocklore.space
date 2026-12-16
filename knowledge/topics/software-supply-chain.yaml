@@ -62,6 +62,7 @@ sections:
     depth: builder
     claims:
       - software-supply-chain.verify-commits
+      - software-supply-chain.verify-commits-root-of-trust
       - software-supply-chain.verify-commits-tree-sha512
       - software-supply-chain.verify-commits-clean-merge
       - software-supply-chain.pre-push-hook-refuses
