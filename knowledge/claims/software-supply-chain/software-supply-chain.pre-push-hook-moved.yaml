@@ -1,0 +1,80 @@
+id: software-supply-chain.pre-push-hook-moved
+statement: "Bitcoin Core PR #35235, merged on 8 May 2026, removed the pre-push-hook.sh script from
+  Bitcoin Core's contrib/verify-commits directory and moved it to the separate
+  bitcoin-maintainer-tools repository, which as of 9 December 2026 offers it as an optional hook for
+  verifying commits."
+kind: event
+topics:
+  - software-supply-chain
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: pr
+    title: "Bitcoin Core PR #35235, contrib: mv verify-commits/pre-push-hook.sh to maintainer tools repo"
+    url: https://github.com/bitcoin/bitcoin/pull/35235
+    locator: Title
+    quote: "contrib: mv verify-commits/pre-push-hook.sh to maintainer tools repo"
+    published: 2026-05-08
+    accessed: 2026-12-16
+    supports: direct
+  - tier: T1
+    kind: commit
+    title: "Bitcoin Core commit 79df06f, doc: fix pre-push-hook reference in verify-commits"
+    url: https://github.com/bitcoin/bitcoin/commit/79df06f2dfbc0f3abc91ca3ab1d9d63e59928fc3
+    locator: Commit message
+    quote: Point the reference at maintainer-tools, matching how contrib/README.md refers to
+      github-merge.py.
+    published: 2026-12-08
+    accessed: 2026-12-16
+    supports: partial
+  - tier: T1
+    kind: code
+    title: bitcoin-maintainer-tools README.md
+    url: https://github.com/bitcoin-core/bitcoin-maintainer-tools/blob/af91ad9933d0394256fb12ab5cad8615d6e44427/README.md
+    locator: github-merge section
+    quote: Optionally, the git pre-push hook to verify commits can be used
+    accessed: 2026-12-16
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin-core/bitcoin-maintainer-tools
+    ref: af91ad9933d0394256fb12ab5cad8615d6e44427
+    path: pre-push-hook.sh
+    text: ./contrib/verify-commits/verify-commits.py
+first_seen:
+  time: 2026-12-16T01:34:44Z
+  height: 980347
+last_verified:
+  time: 2026-12-16T01:34:44Z
+  height: 980347
+  run: 2026-12-16-daily-software-supply-chain
+  method: quotes 3/3, code 1/1
+run: 2026-12-16-daily-software-supply-chain
+related:
+  - software-supply-chain.verify-commits
+  - software-supply-chain.pre-push-hook-refuses
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: software-supply-chain"
+  at: 2026-12-16T01:30:41Z
+  batch: 2026-12-16-evaluate-6bbe48c57a
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-16T01:34:44Z
+      height: 980347
+    run: 2026-12-16-daily-software-supply-chain
+    change: created

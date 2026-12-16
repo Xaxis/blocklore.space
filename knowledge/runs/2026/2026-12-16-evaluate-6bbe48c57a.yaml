@@ -1,0 +1,25 @@
+id: 2026-12-16-evaluate-6bbe48c57a
+kind: review
+started:
+  time: 2026-12-16T01:30:41Z
+  height: 980347
+finished:
+  time: 2026-12-16T01:34:44Z
+  height: 980347
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 6 waiting claim(s): 4 published, 2 rejected, 0 held."
+read: []
+published:
+  - software-supply-chain.pre-push-hook-moved
+  - software-supply-chain.verify-commits-tree-sha512
+  - software-supply-chain.verify-commits-clean-merge
+  - software-supply-chain.pre-push-hook-refuses
+revised: []
+rejected:
+  - statement: "(software-supply-chain: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(software-supply-chain: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

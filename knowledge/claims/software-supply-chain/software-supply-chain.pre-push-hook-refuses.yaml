@@ -1,0 +1,75 @@
+id: software-supply-chain.pre-push-hook-refuses
+statement: As of commit af91ad9 (9 December 2026), the pre-push-hook.sh script in the
+  bitcoin-maintainer-tools repository runs Bitcoin Core's verify-commits.py on commits pushed to the
+  master branch of the bitcoin/bitcoin repository, and stops the push with the error "A commit is
+  not signed, can't push" when that verification fails.
+kind: mechanism
+topics:
+  - software-supply-chain
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: bitcoin-maintainer-tools pre-push-hook.sh
+    url: https://github.com/bitcoin-core/bitcoin-maintainer-tools/blob/af91ad9933d0394256fb12ab5cad8615d6e44427/pre-push-hook.sh#L7-L21
+    locator: Loop over pushed refs, refs/heads/master
+    quote: "ERROR: A commit is not signed, can't push"
+    accessed: 2026-12-16
+    supports: direct
+  - tier: T1
+    kind: code
+    title: bitcoin-maintainer-tools pre-push-hook.sh
+    url: https://github.com/bitcoin-core/bitcoin-maintainer-tools/blob/af91ad9933d0394256fb12ab5cad8615d6e44427/pre-push-hook.sh#L13-L16
+    locator: Check of the pushed ref and call to verify-commits.py
+    quote: if [ "$4" != "refs/heads/master" ]; then
+    accessed: 2026-12-16
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin-core/bitcoin-maintainer-tools
+    ref: af91ad9933d0394256fb12ab5cad8615d6e44427
+    path: pre-push-hook.sh
+    text: "echo \"ERROR: A commit is not signed, can't push\""
+    live: true
+  - type: code.contains
+    repo: bitcoin-core/bitcoin-maintainer-tools
+    ref: af91ad9933d0394256fb12ab5cad8615d6e44427
+    path: pre-push-hook.sh
+    text: bitcoin/bitcoin(.git)?$
+first_seen:
+  time: 2026-12-16T01:34:44Z
+  height: 980347
+last_verified:
+  time: 2026-12-16T01:34:44Z
+  height: 980347
+  run: 2026-12-16-daily-software-supply-chain
+  method: quotes 2/2, code 2/2
+run: 2026-12-16-daily-software-supply-chain
+related:
+  - software-supply-chain.pre-push-hook-moved
+  - software-supply-chain.verify-commits-root-of-trust
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: software-supply-chain"
+  at: 2026-12-16T01:30:41Z
+  batch: 2026-12-16-evaluate-6bbe48c57a
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-16T01:34:44Z
+      height: 980347
+    run: 2026-12-16-daily-software-supply-chain
+    change: created

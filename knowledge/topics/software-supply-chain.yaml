@@ -62,6 +62,10 @@ sections:
     depth: builder
     claims:
       - software-supply-chain.verify-commits
+      - software-supply-chain.verify-commits-tree-sha512
+      - software-supply-chain.verify-commits-clean-merge
+      - software-supply-chain.pre-push-hook-refuses
+      - software-supply-chain.pre-push-hook-moved
   - id: history-and-research
     title: Review history and research
     depth: researcher

@@ -1,0 +1,90 @@
+id: software-supply-chain.verify-commits-clean-merge
+statement: By default, Bitcoin Core's verify-commits.py, as of commit 7089f54 (December 2026),
+  recreates each two-parent merge commit it checks from its parents and reports one whose recorded
+  tree differs as not clean, with some listed exceptions; its --clean-merge option limits this to
+  merges from the last given number of days, 0 turns it off, and the check needs git 2.38.0 or
+  later.
+kind: mechanism
+topics:
+  - software-supply-chain
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core contrib/verify-commits/README.md
+    url: https://github.com/bitcoin/bitcoin/blob/7089f549fc8a2d5cecc37e69ce5777e4dabf061a/contrib/verify-commits/README.md
+    locator: Clean merge check
+    quote: each merge commit applies cleanly (with some exceptions).
+    accessed: 2026-12-16
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core contrib/verify-commits/README.md
+    url: https://github.com/bitcoin/bitcoin/blob/7089f549fc8a2d5cecc37e69ce5777e4dabf061a/contrib/verify-commits/README.md
+    locator: Clean merge check
+    quote: This requires using at least git v2.38.0.
+    accessed: 2026-12-16
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core contrib/verify-commits/verify-commits.py
+    url: https://github.com/bitcoin/bitcoin/blob/7089f549fc8a2d5cecc37e69ce5777e4dabf061a/contrib/verify-commits/verify-commits.py
+    locator: main, merge commit check
+    quote: print("Merge commit {} is not clean".format(current_commit), file=sys.stderr)
+    accessed: 2026-12-16
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 7089f549fc8a2d5cecc37e69ce5777e4dabf061a
+    path: contrib/verify-commits/verify-commits.py
+    text: "if current_tree != recreated_tree:"
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 7089f549fc8a2d5cecc37e69ce5777e4dabf061a
+    path: contrib/verify-commits/verify-commits.py
+    text: "if len(parents) == 2 and check_merge and not allow_unclean:"
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 7089f549fc8a2d5cecc37e69ce5777e4dabf061a
+    path: contrib/verify-commits/verify-commits.py
+    text: "# Only check commits in clean_merge days"
+    live: true
+first_seen:
+  time: 2026-12-16T01:34:44Z
+  height: 980347
+last_verified:
+  time: 2026-12-16T01:34:44Z
+  height: 980347
+  run: 2026-12-16-daily-software-supply-chain
+  method: quotes 3/3, code 3/3
+run: 2026-12-16-daily-software-supply-chain
+related:
+  - software-supply-chain.verify-commits-tree-sha512
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: software-supply-chain"
+  at: 2026-12-16T01:30:41Z
+  batch: 2026-12-16-evaluate-6bbe48c57a
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-16T01:34:44Z
+      height: 980347
+    run: 2026-12-16-daily-software-supply-chain
+    change: created

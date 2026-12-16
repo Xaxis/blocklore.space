@@ -1,0 +1,77 @@
+id: software-supply-chain.verify-commits-tree-sha512
+statement: As of commit 7089f54 (December 2026), Bitcoin Core's verify-commits.py, besides checking
+  signatures, by default computes a SHA-512 hash of a commit's tree and reports an error when it
+  does not match the Tree-SHA512 line in the commit message, except for commits on an allow list;
+  its trusted-sha512-root-commit file bounds the check at the first commit without such a
+  commitment.
+kind: mechanism
+topics:
+  - software-supply-chain
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core contrib/verify-commits/verify-commits.py
+    url: https://github.com/bitcoin/bitcoin/blob/7089f549fc8a2d5cecc37e69ce5777e4dabf061a/contrib/verify-commits/verify-commits.py
+    locator: main, "Check the Tree-SHA512" block
+    quote: print("Tree-SHA512 did not match for commit " + current_commit, file=sys.stderr)
+    accessed: 2026-12-16
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core contrib/verify-commits/README.md
+    url: https://github.com/bitcoin/bitcoin/blob/7089f549fc8a2d5cecc37e69ce5777e4dabf061a/contrib/verify-commits/README.md
+    locator: Configuration files, trusted-sha512-root-commit
+    quote: which is the first commit without a SHA512 root commitment
+    accessed: 2026-12-16
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 7089f549fc8a2d5cecc37e69ce5777e4dabf061a
+    path: contrib/verify-commits/verify-commits.py
+    text: tree_hash = tree_sha512sum(current_commit)
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 7089f549fc8a2d5cecc37e69ce5777e4dabf061a
+    path: contrib/verify-commits/verify-commits.py
+    text: verified_sha512_root = (dirname / "trusted-sha512-root-commit").read_text().splitlines()[0]
+    live: true
+first_seen:
+  time: 2026-12-16T01:34:44Z
+  height: 980347
+last_verified:
+  time: 2026-12-16T01:34:44Z
+  height: 980347
+  run: 2026-12-16-daily-software-supply-chain
+  method: quotes 2/2, code 2/2
+run: 2026-12-16-daily-software-supply-chain
+related:
+  - software-supply-chain.verify-commits-root-of-trust
+  - software-supply-chain.verify-commits-clean-merge
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: software-supply-chain"
+  at: 2026-12-16T01:30:41Z
+  batch: 2026-12-16-evaluate-6bbe48c57a
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-16T01:34:44Z
+      height: 980347
+    run: 2026-12-16-daily-software-supply-chain
+    change: created
