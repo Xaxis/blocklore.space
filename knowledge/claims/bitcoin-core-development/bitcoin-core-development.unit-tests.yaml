@@ -1,0 +1,77 @@
+id: bitcoin-core-development.unit-tests
+statement: Bitcoin Core's unit tests use the Boost unit testing framework and are compiled into an
+  executable called test_bitcoin, and they can be run with the command ctest --test-dir build,
+  according to src/test/README.md at commit 25ef6164.
+kind: mechanism
+topics:
+  - bitcoin-core-development
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/test/README.md
+    url: https://github.com/bitcoin/bitcoin/blob/25ef61648b24969f4f60720ff95ec24e2b7d2c5a/src/test/README.md
+    locator: Unit tests, introduction
+    quote: Boost includes a unit testing framework
+    accessed: 2026-12-15
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/test/README.md
+    url: https://github.com/bitcoin/bitcoin/blob/25ef61648b24969f4f60720ff95ec24e2b7d2c5a/src/test/README.md
+    locator: Unit tests, introduction
+    quote: The build system is set up to compile an executable called `test_bitcoin`
+    accessed: 2026-12-15
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/test/README.md
+    url: https://github.com/bitcoin/bitcoin/blob/25ef61648b24969f4f60720ff95ec24e2b7d2c5a/src/test/README.md
+    locator: Compiling/running unit tests
+    quote: The unit tests can be run with `ctest --test-dir build`
+    accessed: 2026-12-15
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 25ef61648b24969f4f60720ff95ec24e2b7d2c5a
+    path: src/test/README.md
+    text: The build system is set up to compile an executable called `test_bitcoin`
+    live: true
+first_seen:
+  time: 2026-12-16T00:09:27Z
+  height: 980340
+last_verified:
+  time: 2026-12-16T00:09:27Z
+  height: 980340
+  run: 2026-12-15-daily-bitcoin-core-development
+  method: quotes 3/3, code 1/1
+run: 2026-12-15-daily-bitcoin-core-development
+related:
+  - bitcoin-core-development.functional-tests
+  - bitcoin-core-development.pr-test-requirements
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: bitcoin-core-development"
+  at: 2026-12-16T00:06:28Z
+  batch: 2026-12-16-evaluate-10c27755de
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-16T00:09:27Z
+      height: 980340
+    run: 2026-12-15-daily-bitcoin-core-development
+    change: created

@@ -12,6 +12,7 @@ sections:
     depth: curious
     claims:
       - bitcoin-core-development.what-it-is
+      - bitcoin-core-development.open-contributor-model
       - bitcoin-core-development.pull-requests-for-all
       - bitcoin-core-development.no-privileged-developers
   - id: releases
@@ -24,6 +25,7 @@ sections:
       - bitcoin-core-development.three-majors-maintained
       - bitcoin-core-development.end-of-life
       - bitcoin-core-development.latest-version
+      - bitcoin-core-development.supported-os-31
   - id: verifying
     title: Checking a download and upgrading
     depth: holder
@@ -33,6 +35,7 @@ sections:
       - bitcoin-core-development.checksum-macos-windows
       - software-supply-chain.choose-signers
       - software-supply-chain.signature-step
+      - bitcoin-core-development.upgrade-steps
       - bitcoin-core-development.eol-upgrade-path
       - consensus-security.eol-no-security-fixes
   - id: review
@@ -46,6 +49,7 @@ sections:
       - bitcoin-core-development.nack-rationale
       - bitcoin-core-development.review-bottleneck
       - bitcoin-core-development.pr-test-requirements
+      - bitcoin-core-development.pr-title-prefix
       - bitcoin-core-development.commit-messages
       - bitcoin-core-development.consensus-changes-bip
       - bitcoin-core-development.backports
@@ -57,6 +61,7 @@ sections:
     claims:
       - bitcoin-core-development.branch-off-steps
       - bitcoin-core-development.release-candidates
+      - bitcoin-core-development.rc-testing-issue
       - bitcoin-core-development.release-notes-wiki
       - software-supply-chain.signed-tag
       - bitcoin-core-development.guix-bootstrappable
@@ -65,10 +70,12 @@ sections:
       - bitcoin-core-development.detached-sigs
       - software-supply-chain.codesign-threshold
       - bitcoin-core-development.sha256sums-six-builders
+      - bitcoin-core-development.security-preannounce
   - id: testing
     title: Tests and CI
     depth: builder
     claims:
+      - bitcoin-core-development.unit-tests
       - bitcoin-core-development.functional-tests
       - bitcoin-core-development.functional-framework
       - bitcoin-core-development.functional-test-naming
@@ -80,6 +87,7 @@ sections:
     depth: builder
     claims:
       - bitcoin-core-development.report-vulnerability
+      - bitcoin-core-development.severity-levels
       - bitcoin-core-development.disclosure-easily-discoverable
       - bitcoin-core-development.disclosure-low
       - bitcoin-core-development.disclosure-medium-high

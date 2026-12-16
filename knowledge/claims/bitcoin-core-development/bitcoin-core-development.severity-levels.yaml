@@ -1,0 +1,71 @@
+id: bitcoin-core-development.severity-levels
+statement: "Bitcoin Core's security advisories page, as read on 15 December 2026, rates
+  vulnerabilities at four severity levels: Low, Medium, High and Critical, where Low covers bugs
+  that are hard to exploit or have a minor impact on a node's operation."
+kind: definition
+topics:
+  - bitcoin-core-development
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: bitcoincore.org, Security Advisories, severity levels
+    url: https://bitcoincore.org/en/security-advisories/
+    locator: Policy, severity levels, Low
+    quote: Bugs that are challenging to exploit or have a minor impact on a node’s operation.
+    accessed: 2026-12-15
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: bitcoincore.org, Security Advisories, severity levels
+    url: https://bitcoincore.org/en/security-advisories/
+    locator: Policy, severity levels, High
+    quote: Bugs with a significant impact on affected nodes or the network.
+    accessed: 2026-12-15
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: bitcoincore.org, Security Advisories, severity levels
+    url: https://bitcoincore.org/en/security-advisories/
+    locator: Policy, severity levels, Critical
+    quote: Bugs that threaten the fundamental security and integrity of the entire Bitcoin network.
+    accessed: 2026-12-15
+    supports: direct
+first_seen:
+  time: 2026-12-16T00:09:27Z
+  height: 980340
+last_verified:
+  time: 2026-12-16T00:09:27Z
+  height: 980340
+  run: 2026-12-15-daily-bitcoin-core-development
+  method: quotes 3/3
+run: 2026-12-15-daily-bitcoin-core-development
+related:
+  - bitcoin-core-development.disclosure-critical
+  - bitcoin-core-development.disclosure-low
+  - bitcoin-core-development.disclosure-medium-high
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: bitcoin-core-development"
+  at: 2026-12-16T00:06:28Z
+  batch: 2026-12-16-evaluate-10c27755de
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-16T00:09:27Z
+      height: 980340
+    run: 2026-12-15-daily-bitcoin-core-development
+    change: created

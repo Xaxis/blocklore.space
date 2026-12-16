@@ -1,0 +1,69 @@
+id: bitcoin-core-development.rc-testing-issue
+statement: After a major release branches off, Bitcoin Core's doc/release-process.md at commit
+  25ef6164 calls for a pinned meta-issue on GitHub for testing the release candidate, with a link to
+  it in the release announcements where useful.
+kind: mechanism
+topics:
+  - bitcoin-core-development
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core doc/release-process.md, After branch-off
+    url: https://github.com/bitcoin/bitcoin/blob/25ef61648b24969f4f60720ff95ec24e2b7d2c5a/doc/release-process.md
+    locator: After branch-off (on the major release branch)
+    quote: Create a pinned meta-issue for testing the release candidate
+    accessed: 2026-12-15
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core doc/release-process.md, After branch-off
+    url: https://github.com/bitcoin/bitcoin/blob/25ef61648b24969f4f60720ff95ec24e2b7d2c5a/doc/release-process.md
+    locator: After branch-off (on the major release branch)
+    quote: and provide a link to it in the release announcements where useful.
+    accessed: 2026-12-15
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 25ef61648b24969f4f60720ff95ec24e2b7d2c5a
+    path: doc/release-process.md
+    text: Create a pinned meta-issue for testing the release candidate
+    live: true
+first_seen:
+  time: 2026-12-16T00:09:27Z
+  height: 980340
+last_verified:
+  time: 2026-12-16T00:09:27Z
+  height: 980340
+  run: 2026-12-15-daily-bitcoin-core-development
+  method: quotes 2/2, code 1/1
+run: 2026-12-15-daily-bitcoin-core-development
+related:
+  - bitcoin-core-development.release-candidates
+  - bitcoin-core-development.branch-off-steps
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: bitcoin-core-development"
+  at: 2026-12-16T00:06:28Z
+  batch: 2026-12-16-evaluate-10c27755de
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-16T00:09:27Z
+      height: 980340
+    run: 2026-12-15-daily-bitcoin-core-development
+    change: created
