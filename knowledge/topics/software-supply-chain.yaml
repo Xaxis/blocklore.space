@@ -57,6 +57,11 @@ sections:
       - software-supply-chain.event-stream-response
       - software-supply-chain.xz-backdoor
       - software-supply-chain.xz-cisa-downgrade
+  - id: signed-commits
+    title: Checking signed commits
+    depth: builder
+    claims:
+      - software-supply-chain.verify-commits
   - id: history-and-research
     title: Review history and research
     depth: researcher
@@ -64,7 +69,6 @@ sections:
       - software-supply-chain.guix-linux-2019
       - software-supply-chain.build-system-talk
       - software-supply-chain.guix-substitutes
-      - software-supply-chain.verify-commits
       - software-supply-chain.miniupnpc-rationale
       - software-supply-chain.miniupnpc-rce
       - software-supply-chain.xz-discovery

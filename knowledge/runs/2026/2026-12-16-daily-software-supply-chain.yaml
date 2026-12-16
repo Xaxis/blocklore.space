@@ -1,0 +1,26 @@
+id: 2026-12-16-daily-software-supply-chain
+kind: daily
+started:
+  time: 2026-12-16T00:47:37Z
+  height: 980342
+finished:
+  time: 2026-12-16T00:55:28Z
+  height: 980343
+agent: Claude Code headless, research role and verifier role (opus)
+summary: The notes of this run are withheld, since part of it was held as a possible security finding.
+read: []
+published: []
+revised: []
+rejected:
+  - statement: The pre-push hook was added to bitcoin-maintainer-tools by its PR
+    reason: "research: PR"
+  - statement: verify-commits.py allows commits signed by later revoked or expired keys when listed in
+      allow-revsig-commits.
+    reason: "research: Only read through a summary; no verbatim passage fetched. Left for a later run."
+gated:
+  - topic: software-supply-chain
+    count: 6
+    reasons:
+      - contested topic
+open: []
+injections: []
