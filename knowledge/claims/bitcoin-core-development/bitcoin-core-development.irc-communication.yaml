@@ -1,0 +1,60 @@
+id: bitcoin-core-development.irc-communication
+statement: "Bitcoin Core's contributing guide, at commit 25ef6164, says most communication about
+  Bitcoin Core development happens on IRC, in the #bitcoin-core-dev channel on the Libera Chat
+  network."
+kind: fact
+topics:
+  - bitcoin-core-development
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core CONTRIBUTING.md, Communication Channels
+    url: https://github.com/bitcoin/bitcoin/blob/25ef61648b24969f4f60720ff95ec24e2b7d2c5a/CONTRIBUTING.md
+    locator: Communication Channels
+    quote: Most communication about Bitcoin Core development happens on IRC, in the `#bitcoin-core-dev`
+      channel on Libera Chat.
+    accessed: 2026-12-15
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 25ef61648b24969f4f60720ff95ec24e2b7d2c5a
+    path: CONTRIBUTING.md
+    text: "#bitcoin-core-dev"
+first_seen:
+  time: 2026-12-16T00:06:27Z
+  height: 980340
+last_verified:
+  time: 2026-12-16T00:06:27Z
+  height: 980340
+  run: 2026-12-15-daily-bitcoin-core-development
+  method: quotes 1/1, code 1/1
+run: 2026-12-15-daily-bitcoin-core-development
+related:
+  - bitcoin-core-development.open-contributor-model
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: bitcoin-core-development"
+  at: 2026-12-16T00:04:17Z
+  batch: 2026-12-16-evaluate-984574f30c
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-16T00:06:27Z
+      height: 980340
+    run: 2026-12-15-daily-bitcoin-core-development
+    change: created

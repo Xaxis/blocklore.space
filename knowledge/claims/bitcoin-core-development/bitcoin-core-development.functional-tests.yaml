@@ -1,0 +1,70 @@
+id: bitcoin-core-development.functional-tests
+statement: Bitcoin Core's functional tests, in test/functional, test bitcoind and bitcoin-qt by
+  interacting with them through their RPC and P2P interfaces; they require Python, and the suite is
+  run with build/test/functional/test_runner.py, according to test/README.md at commit 25ef6164.
+kind: mechanism
+topics:
+  - bitcoin-core-development
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core test/README.md
+    url: https://github.com/bitcoin/bitcoin/blob/25ef61648b24969f4f60720ff95ec24e2b7d2c5a/test/README.md
+    locator: Introduction, list of test sets
+    quote: which test the functionality of bitcoind and bitcoin-qt by interacting with them through the
+      RPC and P2P interfaces.
+    accessed: 2026-12-15
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core test/README.md
+    url: https://github.com/bitcoin/bitcoin/blob/25ef61648b24969f4f60720ff95ec24e2b7d2c5a/test/README.md
+    locator: Running tests locally
+    quote: The functional tests require Python to be installed.
+    accessed: 2026-12-15
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 25ef61648b24969f4f60720ff95ec24e2b7d2c5a
+    path: test/README.md
+    text: build/test/functional/test_runner.py
+    live: true
+first_seen:
+  time: 2026-12-16T00:06:27Z
+  height: 980340
+last_verified:
+  time: 2026-12-16T00:06:27Z
+  height: 980340
+  run: 2026-12-15-daily-bitcoin-core-development
+  method: quotes 2/2, code 1/1
+run: 2026-12-15-daily-bitcoin-core-development
+related:
+  - bitcoin-core-development.unit-tests
+  - bitcoin-core-development.functional-framework
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: bitcoin-core-development"
+  at: 2026-12-16T00:04:17Z
+  batch: 2026-12-16-evaluate-984574f30c
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-16T00:06:27Z
+      height: 980340
+    run: 2026-12-15-daily-bitcoin-core-development
+    change: created

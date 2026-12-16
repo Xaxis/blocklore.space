@@ -33,6 +33,7 @@ sections:
       - bitcoin-core-development.checksum-macos-windows
       - software-supply-chain.choose-signers
       - software-supply-chain.signature-step
+      - bitcoin-core-development.eol-upgrade-path
       - consensus-security.eol-no-security-fixes
   - id: review
     title: Review and merging
@@ -48,6 +49,7 @@ sections:
       - bitcoin-core-development.commit-messages
       - bitcoin-core-development.consensus-changes-bip
       - bitcoin-core-development.backports
+      - bitcoin-core-development.irc-communication
       - bitcoin-core-development.ai-policy
   - id: release-process
     title: Release process and builds
@@ -67,6 +69,11 @@ sections:
     title: Tests and CI
     depth: builder
     claims:
+      - bitcoin-core-development.functional-tests
+      - bitcoin-core-development.functional-framework
+      - bitcoin-core-development.functional-test-naming
+      - bitcoin-core-development.fuzzing
+      - bitcoin-core-development.fuzz-engines
       - bitcoin-core-development.ci-sanitizers
   - id: security
     title: Security disclosure
@@ -81,6 +88,7 @@ sections:
     title: History and records
     depth: researcher
     claims:
+      - bitcoin-core-development.fuzz-target-macro
       - bitcoin-core-development.fuzz-corpora-oss-fuzz
       - bitcoin-core-development.cve-2018-17144
       - bitcoin-core-development.disclosure-policy-2024
