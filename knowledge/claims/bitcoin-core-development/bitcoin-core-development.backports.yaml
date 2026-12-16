@@ -1,0 +1,67 @@
+id: bitcoin-core-development.backports
+statement: Under Bitcoin Core's contributing guide at commit 25ef6164, security and bug fixes can be
+  backported from the master branch to release branches, and the maintainers do these backports in
+  batches.
+kind: mechanism
+topics:
+  - bitcoin-core-development
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core CONTRIBUTING.md, Backporting
+    url: https://github.com/bitcoin/bitcoin/blob/25ef61648b24969f4f60720ff95ec24e2b7d2c5a/CONTRIBUTING.md
+    locator: Backporting
+    quote: Security and bug fixes can be backported from `master` to release branches.
+    accessed: 2026-12-15
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core CONTRIBUTING.md, Backporting
+    url: https://github.com/bitcoin/bitcoin/blob/25ef61648b24969f4f60720ff95ec24e2b7d2c5a/CONTRIBUTING.md
+    locator: Backporting
+    quote: Maintainers will do backports in batches and
+    accessed: 2026-12-15
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 25ef61648b24969f4f60720ff95ec24e2b7d2c5a
+    path: CONTRIBUTING.md
+    text: Security and bug fixes can be backported from `master` to release
+first_seen:
+  time: 2026-12-16T00:04:15Z
+  height: 980340
+last_verified:
+  time: 2026-12-16T00:04:15Z
+  height: 980340
+  run: 2026-12-15-daily-bitcoin-core-development
+  method: quotes 2/2, code 1/1
+run: 2026-12-15-daily-bitcoin-core-development
+related:
+  - bitcoin-core-development.maintenance-releases
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: bitcoin-core-development"
+  at: 2026-12-16T00:01:33Z
+  batch: 2026-12-16-evaluate-4624f37e8a
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-16T00:04:15Z
+      height: 980340
+    run: 2026-12-15-daily-bitcoin-core-development
+    change: created

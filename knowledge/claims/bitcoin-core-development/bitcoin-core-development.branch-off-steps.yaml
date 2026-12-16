@@ -1,0 +1,76 @@
+id: bitcoin-core-development.branch-off-steps
+statement: Before a major release branches off from master, Bitcoin Core's doc/release-process.md at
+  commit 25ef6164 lists updating the translations, the hardcoded seed nodes, the embedded asmap
+  data, and chain parameters in src/kernel/chainparams.cpp for mainnet, testnet and signet.
+kind: mechanism
+topics:
+  - bitcoin-core-development
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core doc/release-process.md, Before branch-off
+    url: https://github.com/bitcoin/bitcoin/blob/25ef61648b24969f4f60720ff95ec24e2b7d2c5a/doc/release-process.md
+    locator: Before every major release, Before branch-off
+    quote: Update embedded asmap data at `/src/node/data/ip_asn.dat`
+    accessed: 2026-12-15
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core doc/release-process.md, Before branch-off
+    url: https://github.com/bitcoin/bitcoin/blob/25ef61648b24969f4f60720ff95ec24e2b7d2c5a/doc/release-process.md
+    locator: Before every major release, Before branch-off
+    quote: Update hardcoded [seeds](/contrib/seeds/README.md)
+    accessed: 2026-12-15
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core doc/release-process.md, Before branch-off
+    url: https://github.com/bitcoin/bitcoin/blob/25ef61648b24969f4f60720ff95ec24e2b7d2c5a/doc/release-process.md
+    locator: Before every major release, Before branch-off
+    quote: for mainnet, testnet, and signet
+    accessed: 2026-12-15
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 25ef61648b24969f4f60720ff95ec24e2b7d2c5a
+    path: doc/release-process.md
+    text: Update embedded asmap data at
+first_seen:
+  time: 2026-12-16T00:04:15Z
+  height: 980340
+last_verified:
+  time: 2026-12-16T00:04:15Z
+  height: 980340
+  run: 2026-12-15-daily-bitcoin-core-development
+  method: quotes 3/3, code 1/1
+run: 2026-12-15-daily-bitcoin-core-development
+related:
+  - bitcoin-core-development.rc-testing-issue
+  - utxo-model.assumeutxo-release-process
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: bitcoin-core-development"
+  at: 2026-12-16T00:01:33Z
+  batch: 2026-12-16-evaluate-4624f37e8a
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-16T00:04:15Z
+      height: 980340
+    run: 2026-12-15-daily-bitcoin-core-development
+    change: created

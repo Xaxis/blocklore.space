@@ -30,6 +30,7 @@ sections:
     claims:
       - bitcoin-core-development.verify-download
       - software-supply-chain.checksum-step
+      - bitcoin-core-development.checksum-macos-windows
       - software-supply-chain.choose-signers
       - software-supply-chain.signature-step
       - consensus-security.eol-no-security-fixes
@@ -44,18 +45,22 @@ sections:
       - bitcoin-core-development.nack-rationale
       - bitcoin-core-development.review-bottleneck
       - bitcoin-core-development.pr-test-requirements
+      - bitcoin-core-development.commit-messages
       - bitcoin-core-development.consensus-changes-bip
+      - bitcoin-core-development.backports
       - bitcoin-core-development.ai-policy
   - id: release-process
     title: Release process and builds
     depth: builder
     claims:
+      - bitcoin-core-development.branch-off-steps
       - bitcoin-core-development.release-candidates
       - bitcoin-core-development.release-notes-wiki
       - software-supply-chain.signed-tag
       - bitcoin-core-development.guix-bootstrappable
       - bitcoin-core-development.guix-attestations
       - software-supply-chain.guix-sigs
+      - bitcoin-core-development.detached-sigs
       - software-supply-chain.codesign-threshold
       - bitcoin-core-development.sha256sums-six-builders
   - id: testing
@@ -71,15 +76,18 @@ sections:
       - bitcoin-core-development.disclosure-easily-discoverable
       - bitcoin-core-development.disclosure-low
       - bitcoin-core-development.disclosure-medium-high
+      - bitcoin-core-development.disclosure-critical
   - id: history
     title: History and records
     depth: researcher
     claims:
       - bitcoin-core-development.fuzz-corpora-oss-fuzz
       - bitcoin-core-development.cve-2018-17144
+      - bitcoin-core-development.disclosure-policy-2024
       - bitcoin-core-development.eol-disclosures-2024
       - p2p-network.project-loupe
       - software-supply-chain.guix-linux-2019
       - bitcoin-core-development.guix-replaced-gitian
       - bitcoin-core-development.dropped-leading-zero
       - bitcoin-core-development.credits-30-0
+      - bitcoin-core-development.credits-31-0

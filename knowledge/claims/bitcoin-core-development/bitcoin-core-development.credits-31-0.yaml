@@ -1,0 +1,58 @@
+id: bitcoin-core-development.credits-31-0
+statement: The Bitcoin Core 31.0 release notes, as archived in the repository at commit 25ef6164,
+  list 101 names in their Credits section as people who directly contributed to the release.
+kind: fact
+topics:
+  - bitcoin-core-development
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 31.0 release notes, Credits
+    url: https://github.com/bitcoin/bitcoin/blob/25ef61648b24969f4f60720ff95ec24e2b7d2c5a/doc/release-notes/release-notes-31.0.md
+    locator: Credits
+    quote: "Thanks to everyone who directly contributed to this release:"
+    accessed: 2026-12-15
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 25ef61648b24969f4f60720ff95ec24e2b7d2c5a
+    path: doc/release-notes/release-notes-31.0.md
+    text: Thanks to everyone who directly contributed to this release
+first_seen:
+  time: 2026-12-16T00:04:15Z
+  height: 980340
+last_verified:
+  time: 2026-12-16T00:04:15Z
+  height: 980340
+  run: 2026-12-15-daily-bitcoin-core-development
+  method: quotes 1/1, code 1/1
+run: 2026-12-15-daily-bitcoin-core-development
+related:
+  - bitcoin-core-development.credits-30-0
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: bitcoin-core-development"
+  at: 2026-12-16T00:01:33Z
+  batch: 2026-12-16-evaluate-4624f37e8a
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-16T00:04:15Z
+      height: 980340
+    run: 2026-12-15-daily-bitcoin-core-development
+    change: created
