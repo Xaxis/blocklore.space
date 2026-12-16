@@ -1,6 +1,34 @@
 {
- "updated": "2026-12-16T22:01:39Z",
+ "updated": "2026-12-16T23:04:55Z",
  "items": [
+  {
+   "source": "core",
+   "title": "Merge bitcoin/bitcoin#37211: depends: Specify types of path-like CMake variables on command line",
+   "url": "https://github.com/bitcoin/bitcoin/commit/e5c0f0b3eeaaf4e8f8beb54616b9ca0b23d09c75",
+   "published": "2026-12-16T22:50:37Z",
+   "tier": "T1"
+  },
+  {
+   "source": "core",
+   "title": "Merge bitcoin/bitcoin#37206: test: cover peer punishments for headers of invalidated blocks",
+   "url": "https://github.com/bitcoin/bitcoin/commit/5d03d972747b4c9790d9da7831c9f4afe3751a0d",
+   "published": "2026-12-16T22:46:02Z",
+   "tier": "T1"
+  },
+  {
+   "source": "delving",
+   "title": "SHRINCS: subaccounts for stateful signatures after a seed restore",
+   "url": "https://delvingbitcoin.org/t/shrincs-subaccounts-for-stateful-signatures-after-a-seed-restore/3666/21",
+   "published": "2026-12-16T22:14:27Z",
+   "tier": "T1"
+  },
+  {
+   "source": "delving",
+   "title": "Why Bitcoin needs to move off secp256k1 quickly",
+   "url": "https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/76",
+   "published": "2026-12-16T22:10:28Z",
+   "tier": "T1"
+  },
   {
    "source": "delving",
    "title": "Exploring P-521 for Bitcoin: BIP 32, Schnorr, and MuSig2",
@@ -100,13 +128,6 @@
    "tier": "T1"
   },
   {
-   "source": "delving",
-   "title": "Why Bitcoin needs to move off secp256k1 quickly",
-   "url": "https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/75",
-   "published": "2026-12-16T18:14:12Z",
-   "tier": "T1"
-  },
-  {
    "source": "bitcoindev",
    "title": "[bitcoindev] Bitcoin Core 31.4rc1 release candidate is available",
    "url": "https://gnusha.org/pi/bitcoindev/92dc79c9-61cd-4895-a2bc-42264bc0e521n@googlegroups.com/",
@@ -128,10 +149,17 @@
    "tier": "T1"
   },
   {
-   "source": "delving",
-   "title": "SHRINCS: subaccounts for stateful signatures after a seed restore",
-   "url": "https://delvingbitcoin.org/t/shrincs-subaccounts-for-stateful-signatures-after-a-seed-restore/3666/20",
-   "published": "2026-12-16T15:49:16Z",
+   "source": "core",
+   "title": "test: cover peer punishments for headers of invalidated blocks",
+   "url": "https://github.com/bitcoin/bitcoin/commit/d93494d9c2a88ff3a5843b38bfefed5e543f9ce3",
+   "published": "2026-12-16T15:02:09Z",
+   "tier": "T1"
+  },
+  {
+   "source": "core",
+   "title": "test: use self.generate in p2p_sendheaders.py",
+   "url": "https://github.com/bitcoin/bitcoin/commit/1c4a8a04e2950c862287c27cbda60c7dc280f477",
+   "published": "2026-12-16T15:01:39Z",
    "tier": "T1"
   },
   {
@@ -531,34 +559,6 @@
    "title": "[bitcoindev] Draft BIP: SegWit v3 512-bit Curve Upgrade, \"The Big Beautiful Curve\" (Finney-512)",
    "url": "https://gnusha.org/pi/bitcoindev/77ae338b-0574-485d-9df6-17ab63f1663en@googlegroups.com/",
    "published": "2026-12-13T14:47:00Z",
-   "tier": "T1"
-  },
-  {
-   "source": "bitcoindev",
-   "title": "[bitcoindev] [BIP Draft] Pay-to-script tree (P2ST) outputs: consensus layer",
-   "url": "https://gnusha.org/pi/bitcoindev/f4572988-f41b-49db-b65f-5eac5819126an@googlegroups.com/",
-   "published": "2026-12-13T14:46:09Z",
-   "tier": "T1"
-  },
-  {
-   "source": "bitcoindev",
-   "title": "Re: [bitcoindev] CISA for PQ: Scoped Authorization Delegation",
-   "url": "https://gnusha.org/pi/bitcoindev/CAHR1cdXMENdNZxMeb6+rtHEt60yZ-t3+_V91ZYzc8nB1f-So6g@mail.gmail.com/",
-   "published": "2026-12-13T14:45:50Z",
-   "tier": "T1"
-  },
-  {
-   "source": "stackexchange",
-   "title": "How can I verify a P2WPKH receive address from a secp256k1 point derived at an Ethereum BIP44 path?",
-   "url": "https://bitcoin.stackexchange.com/questions/133236/how-can-i-verify-a-p2wpkh-receive-address-from-a-secp256k1-point-derived-at-an-e",
-   "published": "2026-12-13T14:00:04Z",
-   "tier": "T2"
-  },
-  {
-   "source": "delving",
-   "title": "SHRINCS: 324-byte stateful post-quantum signatures with static backups",
-   "url": "https://delvingbitcoin.org/t/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/2158/32",
-   "published": "2026-12-13T12:00:44Z",
    "tier": "T1"
   }
  ]
