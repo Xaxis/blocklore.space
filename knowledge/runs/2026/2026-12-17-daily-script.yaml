@@ -1,0 +1,82 @@
+id: 2026-12-17-daily-script
+kind: daily
+started:
+  time: 2026-12-17T02:38:37Z
+  height: 980502
+finished:
+  time: 2026-12-17T02:50:19Z
+  height: 980502
+agent: Claude Code headless, research role and verifier role (opus)
+summary: "Filled gaps in the Script topic with 12 new candidates: how Bitcoin Core separates
+  consensus script flags (GetBlockScriptFlags) from relay-policy flags
+  (STANDARD_SCRIPT_VERIFY_FLAGS), NULLFAIL as policy against Tapscript's consensus rule for invalid
+  non-empty signatures, the witness clean-stack rule, P2SH push-only scriptSigs, upgradable NOPs,
+  4-byte script numbers and Tapscript's codesep_pos. At the Researcher level, added BIP 440 (varops
+  budget, Draft), the 4 December 2026 Optech report of the five-document tapleaf 0xc2 proposal, and
+  a 27 November 2026 Delving post on post-quantum signatures and the 520-byte element limit. Left
+  script.disabled-opcodes-2010 unchanged: it is an event claim about the 2010 commit, so its pinned
+  script.cpp source at 4bd188c stays valid even though the file is gone at head."
+read:
+  - url: https://raw.githubusercontent.com/bitcoin/bips/01b72c1d9261c9c8fef2708387824180c217ee4f/bip-0440.mediawiki
+    why: BIP 440 preamble, abstract and budget definition
+  - url: https://raw.githubusercontent.com/bitcoin/bips/01b72c1d9261c9c8fef2708387824180c217ee4f/bip-0342.mediawiki
+    why: Tapscript signature failure, codesep_pos, final stack rule
+  - url: https://raw.githubusercontent.com/bitcoin/bips/01b72c1d9261c9c8fef2708387824180c217ee4f/bip-0146.mediawiki
+    why: NULLFAIL enforced as relay policy since v0.13.1, Status Closed
+  - url: https://raw.githubusercontent.com/bitcoin/bips/01b72c1d9261c9c8fef2708387824180c217ee4f/bip-0016.mediawiki
+    why: P2SH scriptSig push-only rule
+  - url: https://raw.githubusercontent.com/bitcoin/bips/01b72c1d9261c9c8fef2708387824180c217ee4f/bip-0141.mediawiki
+    why: P2WSH must leave exactly a single TRUE
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/e5c0f0b3eeaaf4e8f8beb54616b9ca0b23d09c75/src/script/interpreter.cpp
+    why: CLEANSTACK, NULLFAIL, Tapscript checksig, OP_CODESEPARATOR, upgradable NOPs, push-only,
+      CScriptNum use
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/e5c0f0b3eeaaf4e8f8beb54616b9ca0b23d09c75/src/script/script.h
+    why: CScriptNum 4-byte limit and comment
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/e5c0f0b3eeaaf4e8f8beb54616b9ca0b23d09c75/src/policy/policy.h
+    why: MANDATORY and STANDARD script verify flags
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/e5c0f0b3eeaaf4e8f8beb54616b9ca0b23d09c75/src/validation.cpp
+    why: GetBlockScriptFlags consensus flags
+  - url: https://bitcoinops.org/en/newsletters/2026/04/10/
+    why: Optech coverage of BIP 440 and BIP 441 publication
+  - url: https://bitcoinops.org/en/newsletters/2026/12/04/
+    why: Tapleaf 0xc2 overview and post-quantum signatures on the stack items
+  - url: https://bitcoinops.org/en/newsletters/
+    why: Scan of November and December 2026 newsletters for Script news
+  - url: https://delvingbitcoin.org/t/handling-pq-signatures-on-the-stack/3128/1
+    why: Primary post on PQ signatures and the 520-byte limit
+published: []
+revised: []
+rejected:
+  - statement: "(script.pq-520-limit: withheld, it touches a gated subject)"
+    reason: "verifier: The quotes are found and the Delving post and the Optech summary do say that no
+      post-quantum scheme available then, except isogenies, fits within the 520-byte stack element
+      limit. But the published claim cryptography.pq-signatures-520-bytes already states the same
+      fact from the same 27 November 2026 Delving post: no post-quantum signature scheme available
+      then, except isogeny-based ones, fits Bitcoin script's 520-byte stack element size limit. This
+      candidate restates it, adding only that Optech summarized it. It is a duplicate. The layout
+      should link the existing claim."
+  - statement: script.disabled-opcodes-core (EvalScript returns SCRIPT_ERR_DISABLED_OPCODE for 15 opcodes)
+    reason: "research: Held as a possible security finding; I found no non-code write-up this run that
+      states the Core behaviour as drafted, so I did not redraft it and removed it from the layout.
+      The published claims script.disabled-opcodes-2010 and script.disabled-opcodes-reason cover the
+      history."
+  - statement: Names of the authors of the tapleaf 0xc2 overview and of the Delving PQ post
+    reason: "research: Left out of the statements so the claims need no person attribution; citing the
+      bitcoindev message by message id would let a later claim name them."
+  - statement: Positions of named developers on raising the 520-byte limit (opcode blacklisting versus varops)
+    reason: "research: Arguments belong to other topics (covenants or a post-quantum topic) and I read
+      only Optech's summary, not each post."
+gated:
+  - topic: script
+    count: 11
+    reasons:
+      - contested topic
+open:
+  - The bitcoindev message id of the five-document tapleaf 0xc2 overview (Optech links only Google
+    Groups thread wTUXHpzpV60); finding it on gnusha.org would give script.gsr-tapleaf-c2-bundle a
+    primary source.
+  - Whether BIP 440 or a companion document fixes which tapleaf version the varops budget applies
+    to; BIP 440 itself names none, so the BIP 441 text or the overview message would settle it.
+  - A non-code source (Optech topic page, BIP or Stack Exchange answer) describing which opcodes are
+    disabled in today's legacy and SegWit v0 scripts, to redraft script.disabled-opcodes-core.
+injections: []

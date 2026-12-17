@@ -43,6 +43,7 @@ sections:
       - script.checkmultisig-dummy
       - script.nulldummy
       - script.multisig-max-keys
+      - cryptography.script-hash-opcodes
   - id: output-types
     title: Standard output types
     depth: builder
@@ -63,6 +64,11 @@ sections:
     claims:
       - script.cltv
       - script.csv
+  - id: rules-and-policy
+    title: Consensus rules and relay policy
+    depth: builder
+    claims:
+      - bip-process.taproot-always-enforced
   - id: limits
     title: Resource limits
     depth: builder
@@ -99,6 +105,8 @@ sections:
       - script.bip347-op-cat
       - script.bip348-csfs
       - script.bip119-ctv
+      - covenants.templatehash-what-it-does
+      - covenants.ccv-what-it-does
       - covenants.internalkey-what-it-does
       - covenants.txhash-what-it-does
       - covenants.apo-what-it-does
