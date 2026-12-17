@@ -45,7 +45,11 @@ sections:
     claims:
       - sidechains.bip300-what-it-is
       - sidechains.bip300-bundle-approval
+      - sidechains.bip300-m4-votes
+      - sidechains.bip300-m6-approved-bundle
       - sidechains.bip300-deployment
+      - sidechains.bip301-blind-merged-mining
+      - sidechains.bip301-request-accept
   - id: specification-details
     title: Specification details
     depth: researcher
@@ -54,6 +58,14 @@ sections:
       - sidechains.bip301-one-bid
       - sidechains.elements-pegin-contract
       - covenants.ccv-proponents
+  - id: proof-of-burn
+    title: Proof-of-burn proposals
+    depth: researcher
+    claims:
+      - sidechains.blummer-burn-mining-2014
+      - sidechains.blummer-floating-rate
+      - sidechains.childchains-proof-of-burn-2020
+      - sidechains.childchains-burn-peg
   - id: drivechain-debate
     title: The drivechain debate
     depth: researcher

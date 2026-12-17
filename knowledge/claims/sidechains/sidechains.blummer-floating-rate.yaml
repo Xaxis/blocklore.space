@@ -1,0 +1,62 @@
+id: sidechains.blummer-floating-rate
+statement: Tamas Blummer wrote in his proof-of-burn side chain proposal of 10 December 2014 that the
+  difficulty to mine by burning bitcoin would be dynamic and would also imply a floating exchange
+  rate between Bitcoin and the side coin.
+kind: event
+topics:
+  - sidechains
+depth: researcher
+status: established
+confidence: medium
+people:
+  - Tamas Blummer
+attributed_to:
+  - name: Tamas Blummer
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/417518B4-1E4D-4467-BC87-95C9EAF0C599@bitsofproof.com/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: Tamas Blummer, Bitcoin-development, "Merged mining a side chain with proof of burn on parent
+      chain"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/417518B4-1E4D-4467-BC87-95C9EAF0C599@bitsofproof.com/
+    locator: Opening message of 10 December 2014
+    quote: The difficulty to mine with burn would be dynamic and would also imply a floating exchange
+      rate between Bitcoin and the side coin.
+    published: 2014-12-10
+    accessed: 2026-12-17
+    supports: direct
+first_seen:
+  time: 2026-12-17T01:51:46Z
+  height: 980498
+last_verified:
+  time: 2026-12-17T01:51:46Z
+  height: 980498
+  run: 2026-12-17-daily-sidechains
+  method: quotes 1/1
+run: 2026-12-17-daily-sidechains
+related:
+  - sidechains.blummer-burn-mining-2014
+  - sidechains.one-way-peg
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: sidechains"
+    - names Tamas Blummer
+  at: 2026-12-17T01:48:41Z
+  batch: 2026-12-17-evaluate-13449f1681
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-17T01:51:46Z
+      height: 980498
+    run: 2026-12-17-daily-sidechains
+    change: created

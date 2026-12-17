@@ -1,0 +1,67 @@
+id: sidechains.bip301-blind-merged-mining
+statement: 'BIP 301 (bips commit 01b72c1d) defines blind merged mining as a way for SHA-256d miners
+  to collect transaction fee revenue from other blockchains without running any new software: they
+  do not look at those chains, hence "blind".'
+kind: definition
+topics:
+  - sidechains
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 301, Blind Merged Mining (Consensus layer)
+    url: https://github.com/bitcoin/bips/blob/01b72c1d9261c9c8fef2708387824180c217ee4f/bip-0301.mediawiki
+    locator: Abstract
+    quote: Blind Merged Mining (BMM) allows SHA-256d miners to collect transaction fee revenue from
+      other blockchains, without running any new software (i.e., without "looking" at those
+      alt-chains, hence "blind").
+    accessed: 2026-12-17
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bips
+    ref: 01b72c1d9261c9c8fef2708387824180c217ee4f
+    path: bip-0301.mediawiki
+    text: Blind Merged Mining (BMM) allows SHA-256d miners to collect transaction fee revenue from other
+      blockchains,
+  - type: bip.field
+    bip: 301
+    field: Title
+    expect: Blind Merged Mining (Consensus layer)
+first_seen:
+  time: 2026-12-17T01:51:46Z
+  height: 980498
+last_verified:
+  time: 2026-12-17T01:51:46Z
+  height: 980498
+  run: 2026-12-17-daily-sidechains
+  method: quotes 1/1, code 2/2
+run: 2026-12-17-daily-sidechains
+related:
+  - sidechains.bip301-request-accept
+  - sidechains.bip301-one-bid
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: sidechains"
+  at: 2026-12-17T01:48:41Z
+  batch: 2026-12-17-evaluate-13449f1681
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-17T01:51:46Z
+      height: 980498
+    run: 2026-12-17-daily-sidechains
+    change: created
