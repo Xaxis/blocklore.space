@@ -1,0 +1,74 @@
+id: consensus-security.bip54-slow-blocks-harm
+statement: "BIP 54 gives two harms of slow-to-validate blocks: they increase the cost of
+  independently fully validating the consensus rules, and miners can use them against competing
+  miners, which the BIP says creates perverse incentives and centralization pressures and reduces
+  network security."
+kind: fact
+topics:
+  - consensus-security
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 54, Consensus Cleanup
+    url: https://github.com/bitcoin/bips/blob/c383715916d7c25d3840c9689b9c03eb00cfbfe4/bip-0054.md
+    locator: Motivation, worst-case block validation time
+    quote: increasing the cost to independently fully validate the consensus rules
+    accessed: 2026-12-16
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 54, Consensus Cleanup
+    url: https://github.com/bitcoin/bips/blob/c383715916d7c25d3840c9689b9c03eb00cfbfe4/bip-0054.md
+    locator: Motivation, worst-case block validation time
+    quote: In addition they can be used by miners to attack their competition, creating perverse
+      incentives,
+    accessed: 2026-12-16
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, Consensus cleanup soft fork
+    url: https://bitcoinops.org/en/topics/consensus-cleanup-soft-fork/
+    locator: Slow-to-validate blocks
+    quote: attackers may use uncommon script patterns to compose blocks that are prohibitively expensive
+      to process
+    accessed: 2026-12-16
+    supports: partial
+first_seen:
+  time: 2026-12-17T00:09:17Z
+  height: 980481
+last_verified:
+  time: 2026-12-17T00:09:17Z
+  height: 980481
+  run: 2026-12-16-daily-consensus-security
+  method: quotes 3/3
+run: 2026-12-16-daily-consensus-security
+related:
+  - consensus-security.slow-validation-what-it-is
+  - consensus-security.bip54-sigops-consensus-limit
+  - consensus-security.bip54-sigops-factor-40
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: consensus-security"
+  at: 2026-12-17T00:05:59Z
+  batch: 2026-12-17-evaluate-720cdfc427
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-17T00:09:17Z
+      height: 980481
+    run: 2026-12-16-daily-consensus-security
+    change: created

@@ -1,0 +1,69 @@
+id: consensus-security.invalid-blocks-earn-nothing
+statement: Nodes that check every rule reject a block containing invalid transactions, so the miner
+  who made it does not receive its block subsidy. Bitcoin.org's validation page says honest miners
+  receive a 3.125 bitcoin subsidy (the amount since block 840,000), while dishonest miners who
+  create blocks with invalid transactions do not receive it.
+kind: mechanism
+topics:
+  - consensus-security
+depth: curious
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: bitcoin.org, Bitcoin Core features, Validation
+    url: https://bitcoin.org/en/bitcoin-core/features/validation
+    locator: Footnote at the end of the page
+    quote: miners who create blocks with invalid transactions don't receive that subsidy, but they might
+      still attempt to trick SPV wallets
+    accessed: 2026-12-16
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: bitcoin.org, Bitcoin Core features, Validation
+    url: https://bitcoin.org/en/bitcoin-core/features/validation
+    locator: Footnote at the end of the page
+    quote: Honest miners who only create blocks with valid transactions currently receive a 3.125
+      bitcoin subsidy.
+    accessed: 2026-12-16
+    supports: direct
+checks:
+  - type: chain.subsidy
+    height: 840000
+    expect_sats: 312500000
+first_seen:
+  time: 2026-12-17T00:09:17Z
+  height: 980481
+last_verified:
+  time: 2026-12-17T00:09:17Z
+  height: 980481
+  run: 2026-12-16-daily-consensus-security
+  method: quotes 2/2, chain 1/1 (esplora pair agreed)
+run: 2026-12-16-daily-consensus-security
+related:
+  - consensus-security.every-node-checks-rules
+  - consensus-security.coinbase-amount-check
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: consensus-security"
+  at: 2026-12-17T00:05:59Z
+  batch: 2026-12-17-evaluate-720cdfc427
+  checks:
+    - every quote and check confirmed again (quotes 2/2, chain 1/1 (esplora pair agreed))
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-17T00:09:17Z
+      height: 980481
+    run: 2026-12-16-daily-consensus-security
+    change: created

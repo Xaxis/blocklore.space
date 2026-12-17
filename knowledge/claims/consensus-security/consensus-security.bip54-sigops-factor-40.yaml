@@ -1,0 +1,63 @@
+id: consensus-security.bip54-sigops-factor-40
+statement: BIP 54 states that its limit of 2,500 legacy signature operations per transaction reduces
+  the worst-case block validation time by a factor of 40, and that it drastically increases the
+  preparation cost of a slow-validation attack, making that attack uneconomical for a miner.
+kind: fact
+topics:
+  - consensus-security
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 54, Consensus Cleanup
+    url: https://github.com/bitcoin/bips/blob/c383715916d7c25d3840c9689b9c03eb00cfbfe4/bip-0054.md
+    locator: Rationale, signature operations limit
+    quote: Such a limit reduces the worst case block validation time by a factor of 40 and drastically
+    accessed: 2026-12-16
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 54, Consensus Cleanup
+    url: https://github.com/bitcoin/bips/blob/c383715916d7c25d3840c9689b9c03eb00cfbfe4/bip-0054.md
+    locator: Rationale, signature operations limit
+    quote: increases the preparation cost of an attack, making it uneconomical for a miner
+    accessed: 2026-12-16
+    supports: direct
+first_seen:
+  time: 2026-12-17T00:09:17Z
+  height: 980481
+last_verified:
+  time: 2026-12-17T00:09:17Z
+  height: 980481
+  run: 2026-12-16-daily-consensus-security
+  method: quotes 2/2
+run: 2026-12-16-daily-consensus-security
+related:
+  - consensus-security.bip54-sigops-consensus-limit
+  - consensus-security.bip54-sigops-2500-choice
+  - consensus-security.slow-validation-what-it-is
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: consensus-security"
+  at: 2026-12-17T00:05:59Z
+  batch: 2026-12-17-evaluate-720cdfc427
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-17T00:09:17Z
+      height: 980481
+    run: 2026-12-16-daily-consensus-security
+    change: created

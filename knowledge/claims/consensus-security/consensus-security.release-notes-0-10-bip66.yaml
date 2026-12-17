@@ -1,0 +1,72 @@
+id: consensus-security.release-notes-0-10-bip66
+statement: The Bitcoin Core 0.10.0 release notes say Bitcoin Core 0.10 implements BIP 66, which
+  introduces block version 3 and a consensus rule prohibiting non-DER signatures, and that once 951
+  out of a sequence of 1,001 blocks have version 3 or higher, the new rules become mandatory for all
+  blocks.
+kind: trace
+topics:
+  - consensus-security
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 0.10.0 release notes, BIP 66
+    url: https://github.com/bitcoin/bitcoin/blob/7089f549fc8a2d5cecc37e69ce5777e4dabf061a/doc/release-notes/release-notes-0.10.0.md
+    locator: "BIP 66: strict DER encoding for signatures"
+    quote: Bitcoin Core 0.10 implements BIP 66, which introduces block version 3, and a new consensus
+      rule,
+    accessed: 2026-12-16
+    supports: direct
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 0.10.0 release notes, BIP 66
+    url: https://github.com/bitcoin/bitcoin/blob/7089f549fc8a2d5cecc37e69ce5777e4dabf061a/doc/release-notes/release-notes-0.10.0.md
+    locator: "BIP 66: strict DER encoding for signatures"
+    quote: When 951 out of a sequence of 1001 blocks have version number 3 or higher, it becomes
+      mandatory for all blocks.
+    accessed: 2026-12-16
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 7089f549fc8a2d5cecc37e69ce5777e4dabf061a
+    path: doc/release-notes/release-notes-0.10.0.md
+    text: "BIP 66: strict DER encoding for signatures"
+first_seen:
+  time: 2026-12-17T00:09:17Z
+  height: 980481
+last_verified:
+  time: 2026-12-17T00:09:17Z
+  height: 980481
+  run: 2026-12-16-daily-consensus-security
+  method: quotes 2/2, code 1/1
+run: 2026-12-16-daily-consensus-security
+related:
+  - consensus-security.bip66-motivation
+  - consensus-security.bip66-activation-height
+  - consensus-security.bip66-test
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: consensus-security"
+  at: 2026-12-17T00:05:59Z
+  batch: 2026-12-17-evaluate-720cdfc427
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-17T00:09:17Z
+      height: 980481
+    run: 2026-12-16-daily-consensus-security
+    change: created

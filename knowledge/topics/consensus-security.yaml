@@ -1,6 +1,6 @@
 slug: consensus-security
 title: Consensus bugs and validation
-lede: utxo-model.double-spend-check
+lede: consensus-security.every-node-checks-rules
 group: protocol
 contested: false
 safety: false
@@ -13,7 +13,9 @@ sections:
     title: What it is
     depth: curious
     claims:
+      - consensus-security.every-node-checks-rules
       - utxo-model.double-spend-check
+      - consensus-security.invalid-blocks-earn-nothing
       - consensus-security.chain-split-plain
       - consensus-security.chain-split-definition
       - consensus-security.value-overflow-2010
@@ -64,6 +66,7 @@ sections:
       - consensus-security.block-download-retry-27608
       - consensus-security.mutated-blocks-advisory-2024
       - consensus-security.mutated-blocks-early-check
+      - consensus-security.mutated-blocks-test
       - consensus-security.cve-2017-12842-what
       - consensus-security.min-relay-size-65
       - consensus-security.64-byte-relay-test
@@ -86,6 +89,7 @@ sections:
       - consensus-security.bip50-upgrade-path
       - consensus-security.bip66-motivation
       - cryptography.bip66-openssl-consensus-risk
+      - consensus-security.release-notes-0-10-bip66
       - consensus-security.bip66-activation-height
       - history.bip66-enforced-date
       - cryptography.core-der-check-trace
@@ -106,7 +110,10 @@ sections:
       - proof-of-work.bip54-grace-period-rationale
       - proof-of-work.bip94-testnet4
       - proof-of-work.miner-template-rules
+      - consensus-security.bip54-slow-blocks-harm
       - consensus-security.bip54-sigops-consensus-limit
+      - consensus-security.bip54-sigops-factor-40
+      - consensus-security.bip54-sigops-2500-choice
       - consensus-security.bip54-64-byte-transactions
       - consensus-security.bip54-64-byte-alternatives
       - consensus-security.bip54-coinbase-locktime-rule

@@ -1,0 +1,26 @@
+id: 2026-12-17-evaluate-720cdfc427
+kind: review
+started:
+  time: 2026-12-17T00:05:59Z
+  height: 980481
+finished:
+  time: 2026-12-17T00:09:17Z
+  height: 980481
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 7 published, 1 rejected, 0 held."
+read: []
+published:
+  - consensus-security.mutated-blocks-test
+  - consensus-security.invalid-blocks-earn-nothing
+  - consensus-security.bip54-sigops-2500-choice
+  - consensus-security.release-notes-0-10-bip66
+  - consensus-security.bip54-sigops-factor-40
+  - consensus-security.bip54-slow-blocks-harm
+  - consensus-security.every-node-checks-rules
+revised: []
+rejected:
+  - statement: "(consensus-security: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

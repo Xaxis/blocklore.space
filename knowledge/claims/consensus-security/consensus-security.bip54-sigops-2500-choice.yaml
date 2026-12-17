@@ -1,0 +1,54 @@
+id: consensus-security.bip54-sigops-2500-choice
+statement: "BIP 54 explains its choice of 2,500 as the per-transaction limit on legacy signature
+  operations: the authors chose it as the tightest value that did not make any non-pathological
+  standard transaction invalid, as of BIPs repository commit c383715."
+kind: fact
+topics:
+  - consensus-security
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 54, Consensus Cleanup
+    url: https://github.com/bitcoin/bips/blob/c383715916d7c25d3840c9689b9c03eb00cfbfe4/bip-0054.md
+    locator: Rationale, signature operations limit
+    quote: The maximum of 2500 was chosen as the tightest value that did not make any non-pathological
+    accessed: 2026-12-16
+    supports: direct
+first_seen:
+  time: 2026-12-17T00:09:17Z
+  height: 980481
+last_verified:
+  time: 2026-12-17T00:09:17Z
+  height: 980481
+  run: 2026-12-16-daily-consensus-security
+  method: quotes 1/1
+run: 2026-12-16-daily-consensus-security
+related:
+  - consensus-security.bip54-sigops-consensus-limit
+  - consensus-security.legacy-sigops-policy
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: consensus-security"
+  at: 2026-12-17T00:05:59Z
+  batch: 2026-12-17-evaluate-720cdfc427
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-17T00:09:17Z
+      height: 980481
+    run: 2026-12-16-daily-consensus-security
+    change: created

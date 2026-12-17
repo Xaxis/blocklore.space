@@ -1,0 +1,80 @@
+id: consensus-security.every-node-checks-rules
+statement: Full validation means a node checks every block it receives to make sure everything in it
+  follows Bitcoin's rules. Bitcoin.org's page on Bitcoin Core says this check stops miners from
+  tricking Bitcoin Core users into accepting blocks that break the 21 million bitcoin limit.
+kind: definition
+topics:
+  - consensus-security
+depth: curious
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: bitcoin.org, Bitcoin Core features, Validation
+    url: https://bitcoin.org/en/bitcoin-core/features/validation
+    locator: Introduction
+    quote: Bitcoin Core checks each block of transactions it receives to ensure that everything in that
+      block is fully valid
+    accessed: 2026-12-16
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: bitcoin.org, Bitcoin Core features, Validation
+    url: https://bitcoin.org/en/bitcoin-core/features/validation
+    locator: Introduction, second sentence
+    quote: This prevents miners from tricking Bitcoin Core users into accepting blocks that violate the
+      21 million bitcoin limit
+    accessed: 2026-12-16
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/validation.cpp, ConnectBlock coinbase amount check
+    url: https://github.com/bitcoin/bitcoin/blob/7089f549fc8a2d5cecc37e69ce5777e4dabf061a/src/validation.cpp
+    locator: Chainstate::ConnectBlock, reject reason bad-cb-amount
+    quote: bad-cb-amount
+    accessed: 2026-12-16
+    supports: background
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 7089f549fc8a2d5cecc37e69ce5777e4dabf061a
+    path: src/validation.cpp
+    text: '"bad-cb-amount"'
+    live: true
+first_seen:
+  time: 2026-12-17T00:09:17Z
+  height: 980481
+last_verified:
+  time: 2026-12-17T00:09:17Z
+  height: 980481
+  run: 2026-12-16-daily-consensus-security
+  method: quotes 3/3, code 1/1
+run: 2026-12-16-daily-consensus-security
+related:
+  - consensus-security.invalid-blocks-earn-nothing
+  - consensus-security.coinbase-amount-check
+  - utxo-model.double-spend-check
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: consensus-security"
+  at: 2026-12-17T00:05:59Z
+  batch: 2026-12-17-evaluate-720cdfc427
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-17T00:09:17Z
+      height: 980481
+    run: 2026-12-16-daily-consensus-security
+    change: created
