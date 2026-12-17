@@ -1,0 +1,19 @@
+id: 2026-12-17-evaluate-64f19488a1
+kind: review
+started:
+  time: 2026-12-17T00:12:06Z
+  height: 980482
+finished:
+  time: 2026-12-17T00:13:41Z
+  height: 980482
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 1 waiting claim(s): 0 published, 1 rejected, 0 held."
+read: []
+published: []
+revised: []
+rejected:
+  - statement: "(consensus-security: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise
+gated: []
+open: []
+injections: []
