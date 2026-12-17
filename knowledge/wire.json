@@ -1,6 +1,41 @@
 {
- "updated": "2026-12-17T21:00:16Z",
+ "updated": "2026-12-17T22:03:10Z",
  "items": [
+  {
+   "source": "core",
+   "title": "Merge bitcoin/bitcoin#37055: refactor: drop format calls on strings without arguments",
+   "url": "https://github.com/bitcoin/bitcoin/commit/12e9b2ac35710ab0faac3901ea38b9b07c78ab67",
+   "published": "2026-12-17T21:50:52Z",
+   "tier": "T1"
+  },
+  {
+   "source": "delving",
+   "title": "Design for a Bitcoin cryptography upgrade",
+   "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/234",
+   "published": "2026-12-17T21:50:15Z",
+   "tier": "T1"
+  },
+  {
+   "source": "core",
+   "title": "Merge bitcoin/bitcoin#37247: test: refactor: Use single node in wallet_resendwallettransactions.py",
+   "url": "https://github.com/bitcoin/bitcoin/commit/e210174434ec7988496f2edeebb5d707aae24eb8",
+   "published": "2026-12-17T21:46:16Z",
+   "tier": "T1"
+  },
+  {
+   "source": "core",
+   "title": "Merge bitcoin/bitcoin#36794: test: make script_combineSigs and spends_witness_prog cases independent",
+   "url": "https://github.com/bitcoin/bitcoin/commit/af0da331946b451848fc1b821ca460c616bc62a7",
+   "published": "2026-12-17T21:37:17Z",
+   "tier": "T1"
+  },
+  {
+   "source": "delving",
+   "title": "Why Bitcoin needs to move off secp256k1 quickly",
+   "url": "https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/83",
+   "published": "2026-12-17T21:36:38Z",
+   "tier": "T1"
+  },
   {
    "source": "delving",
    "title": "Exploring P-521 for Bitcoin: BIP 32, Schnorr, and MuSig2",
@@ -9,24 +44,10 @@
    "tier": "T1"
   },
   {
-   "source": "delving",
-   "title": "Why Bitcoin needs to move off secp256k1 quickly",
-   "url": "https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/82",
-   "published": "2026-12-17T19:34:19Z",
-   "tier": "T1"
-  },
-  {
    "source": "bitcoindev",
    "title": "Re: [bitcoindev] [BIP Proposal] PSBT Fields for BIP 445 FROST Signing",
    "url": "https://gnusha.org/pi/bitcoindev/CADdN2+ST-KS2wXQH_Rh2nWhKffe2zMYrrwRuZG+3oEKY3qdW4A@mail.gmail.com/",
    "published": "2026-12-17T19:30:53Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "Design for a Bitcoin cryptography upgrade",
-   "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/232",
-   "published": "2026-12-17T19:26:48Z",
    "tier": "T1"
   },
   {
@@ -538,27 +559,6 @@
    "title": "[bitcoindev] Re: Binding post-quantum keys to existing Bitcoin keys, with both signatures required on every spend (draft for review)",
    "url": "https://gnusha.org/pi/bitcoindev/CAFdBqFF9brx2PVUY6Q0Rv6xSH2BF0ApDrYh1k+616mhTfeqcZQ@mail.gmail.com/",
    "published": "2026-12-14T16:41:56Z",
-   "tier": "T1"
-  },
-  {
-   "source": "stackexchange",
-   "title": "What privacy considerations should instant cryptocurrency exchanges take into account when processing BTC to XMR swaps?",
-   "url": "https://bitcoin.stackexchange.com/questions/133240/what-privacy-considerations-should-instant-cryptocurrency-exchanges-take-into-ac",
-   "published": "2026-12-14T15:54:27Z",
-   "tier": "T2"
-  },
-  {
-   "source": "delving",
-   "title": "Recovering PSBT approval state after wallet or coordinator loss",
-   "url": "https://delvingbitcoin.org/t/recovering-psbt-approval-state-after-wallet-or-coordinator-loss/3676/1",
-   "published": "2026-12-14T14:05:05Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "Hiding PQC delegation in EC private keys",
-   "url": "https://delvingbitcoin.org/t/hiding-pqc-delegation-in-ec-private-keys/3665/1",
-   "published": "2026-12-14T12:31:17Z",
    "tier": "T1"
   }
  ]
