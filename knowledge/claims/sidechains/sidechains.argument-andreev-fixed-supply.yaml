@@ -1,0 +1,91 @@
+id: sidechains.argument-andreev-fixed-supply
+statement: Oleg Andreev wrote on the bitcoindev mailing list on 8 October 2026 that Flame's
+  designers had considered a one-way peg converting X units of BTC into X units of a sidechain coin,
+  but argued that such conversion erases the information about the risk earlier adopters take
+  compared with later adopters. Andreev wrote that Flame offers a fixed supply for whatever the
+  market wishes to burn.
+kind: argument
+topics:
+  - sidechains
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - Oleg Andreev
+attributed_to:
+  - name: Oleg Andreev
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/9517998B-3019-4ADE-B566-F30D42F33C37@gmail.com/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: 'Oleg Andreev, bitcoindev, "Re: Flame: confidential transactions with Bitcoin proof-of-burn
+      consensus"'
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/9517998B-3019-4ADE-B566-F30D42F33C37@gmail.com/
+    locator: Reply of 8 October 2026, "On burning", first paragraph
+    quote: We have considered a one-way peg as Ruben proposes (meaning, when X units of BTC are
+      converted one-way into X units of "SideCoin").
+    published: 2026-10-08
+    accessed: 2026-12-17
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: 'Oleg Andreev, bitcoindev, "Re: Flame: confidential transactions with Bitcoin proof-of-burn
+      consensus"'
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/9517998B-3019-4ADE-B566-F30D42F33C37@gmail.com/
+    locator: Reply of 8 October 2026, "On burning", first paragraph
+    quote: "The problem is: such conversion erases the information about the risk that earlier adopters
+      of the sidechain take compared to later adopters"
+    published: 2026-10-08
+    accessed: 2026-12-17
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: 'Oleg Andreev, bitcoindev, "Re: Flame: confidential transactions with Bitcoin proof-of-burn
+      consensus"'
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/9517998B-3019-4ADE-B566-F30D42F33C37@gmail.com/
+    locator: Reply of 8 October 2026, "On burning", third paragraph
+    quote: Flame simply acknowledges that and offers a fixed supply for whatever the market wishes to
+      burn.
+    published: 2026-10-08
+    accessed: 2026-12-17
+    supports: direct
+first_seen:
+  time: 2026-12-17T01:59:09Z
+  height: 980498
+last_verified:
+  time: 2026-12-17T01:59:09Z
+  height: 980498
+  run: 2026-12-17-daily-sidechains
+  method: quotes 3/3
+run: 2026-12-17-daily-sidechains
+related:
+  - sidechains.argument-waxwing-fixed-minting
+  - sidechains.somsen-perpetual-one-way-peg
+  - sidechains.one-way-peg
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: sidechains"
+    - contested status
+    - an argument
+    - names Oleg Andreev
+  at: 2026-12-17T01:55:54Z
+  batch: 2026-12-17-evaluate-62c52a7584
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-17-evaluate-d4c06a4835, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-17T01:59:09Z
+      height: 980498
+    run: 2026-12-17-daily-sidechains
+    change: created

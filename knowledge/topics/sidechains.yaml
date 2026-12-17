@@ -18,6 +18,7 @@ sections:
     title: Moving coins on and off
     depth: user
     claims:
+      - sidechains.who-controls-the-peg
       - sidechains.liquid-pegin-confirmations
       - sidechains.liquid-pegout-authorized
       - sidechains.rootstock-peg-times
@@ -50,6 +51,7 @@ sections:
       - sidechains.bip300-what-it-is
       - sidechains.bip300-bundle-approval
       - sidechains.bip300-m4-votes
+      - sidechains.bip300-deposit-withdraw
       - sidechains.bip300-m6-approved-bundle
       - sidechains.bip300-deployment
       - sidechains.bip301-blind-merged-mining
@@ -70,8 +72,13 @@ sections:
       - sidechains.blummer-floating-rate
       - sidechains.childchains-proof-of-burn-2020
       - sidechains.childchains-burn-peg
+      - sidechains.argument-zmnscpxj-peg-hard
       - sidechains.somsen-perpetual-one-way-peg
+      - sidechains.somsen-bmm-creators-burn
       - sidechains.flame-proof-of-burn-2026
+      - sidechains.argument-waxwing-one-way
+      - sidechains.argument-waxwing-fixed-minting
+      - sidechains.argument-andreev-fixed-supply
   - id: drivechain-debate
     title: The drivechain debate
     depth: researcher
