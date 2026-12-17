@@ -1,18 +1,39 @@
 {
- "updated": "2026-12-17T22:03:10Z",
+ "updated": "2026-12-17T23:03:41Z",
  "items": [
   {
-   "source": "core",
-   "title": "Merge bitcoin/bitcoin#37055: refactor: drop format calls on strings without arguments",
-   "url": "https://github.com/bitcoin/bitcoin/commit/12e9b2ac35710ab0faac3901ea38b9b07c78ab67",
-   "published": "2026-12-17T21:50:52Z",
+   "source": "delving",
+   "title": "Waystone: Bitcoin cryptography upgrade proposal",
+   "url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/5",
+   "published": "2026-12-17T22:42:15Z",
+   "tier": "T1"
+  },
+  {
+   "source": "delving",
+   "title": "The need for an expectation of ECC disabling in new output types",
+   "url": "https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/103",
+   "published": "2026-12-17T22:33:33Z",
    "tier": "T1"
   },
   {
    "source": "delving",
    "title": "Design for a Bitcoin cryptography upgrade",
-   "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/234",
-   "published": "2026-12-17T21:50:15Z",
+   "url": "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/235",
+   "published": "2026-12-17T22:19:42Z",
+   "tier": "T1"
+  },
+  {
+   "source": "core",
+   "title": "Merge bitcoin/bitcoin#36268: refactor: prune unused semi-colons",
+   "url": "https://github.com/bitcoin/bitcoin/commit/8889a69ded31f973111e9d02d9ea7b47f825f05b",
+   "published": "2026-12-17T22:04:42Z",
+   "tier": "T1"
+  },
+  {
+   "source": "core",
+   "title": "Merge bitcoin/bitcoin#37055: refactor: drop format calls on strings without arguments",
+   "url": "https://github.com/bitcoin/bitcoin/commit/12e9b2ac35710ab0faac3901ea38b9b07c78ab67",
+   "published": "2026-12-17T21:50:52Z",
    "tier": "T1"
   },
   {
@@ -366,13 +387,6 @@
    "tier": "T1"
   },
   {
-   "source": "delving",
-   "title": "The need for an expectation of ECC disabling in new output types",
-   "url": "https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/102",
-   "published": "2026-12-15T21:06:34Z",
-   "tier": "T1"
-  },
-  {
    "source": "bitcoindev",
    "title": "[bitcoindev] Draft BIPs: P2QOP, a gated Schnorr leaf and a hash-based one-time key in one output",
    "url": "https://gnusha.org/pi/bitcoindev/CAOuFX60=c1Uq_zQ3f6CByXUk8DCmvayO_GSELBh112Ui9fOiQg@mail.gmail.com/",
@@ -545,20 +559,6 @@
    "title": "Standardizing an exposure classification for existing outputs (pre-BIP)",
    "url": "https://delvingbitcoin.org/t/standardizing-an-exposure-classification-for-existing-outputs-pre-bip/2866/16",
    "published": "2026-12-14T18:46:15Z",
-   "tier": "T1"
-  },
-  {
-   "source": "core",
-   "title": "Merge bitcoin/bitcoin#37036: ipc: Stop logging IPC request and response values",
-   "url": "https://github.com/bitcoin/bitcoin/commit/9cbb313207efe4cb5a72134e82daa72c2477633a",
-   "published": "2026-12-14T17:33:47Z",
-   "tier": "T1"
-  },
-  {
-   "source": "bitcoindev",
-   "title": "[bitcoindev] Re: Binding post-quantum keys to existing Bitcoin keys, with both signatures required on every spend (draft for review)",
-   "url": "https://gnusha.org/pi/bitcoindev/CAFdBqFF9brx2PVUY6Q0Rv6xSH2BF0ApDrYh1k+616mhTfeqcZQ@mail.gmail.com/",
-   "published": "2026-12-14T16:41:56Z",
    "tier": "T1"
   }
  ]
