@@ -1,0 +1,76 @@
+id: sidechains.elements-pak-mempool
+statement: 'Elements also checks peg-out authorization before relay: at commit 3c40bb99, when PAK
+  enforcement is on, MemPoolAccept::PreChecks in src/validation.cpp rejects a transaction as
+  non-standard with "confidential-pegout-asset" if it has a confidential peg-out output, and with
+  "invalid-pegout-proof" if it fails IsPAKValidTx against the PAK list for the next block.'
+kind: trace
+topics:
+  - sidechains
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Elements src/validation.cpp, MemPoolAccept::PreChecks
+    url: https://github.com/ElementsProject/elements/blob/3c40bb994720616841715448cb9957ada984c556/src/validation.cpp
+    locator: MemPoolAccept::PreChecks, PAK checks
+    quote: // And now do PAK checks. Filtered by next blocks' enforced list
+    accessed: 2026-12-17
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Elements src/validation.cpp, MemPoolAccept::PreChecks
+    url: https://github.com/ElementsProject/elements/blob/3c40bb994720616841715448cb9957ada984c556/src/validation.cpp
+    locator: MemPoolAccept::PreChecks, PAK checks
+    quote: return state.Invalid(TxValidationResult::TX_NOT_STANDARD, "confidential-pegout-asset");
+    accessed: 2026-12-17
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Elements src/validation.cpp, MemPoolAccept::PreChecks
+    url: https://github.com/ElementsProject/elements/blob/3c40bb994720616841715448cb9957ada984c556/src/validation.cpp
+    locator: MemPoolAccept::PreChecks, PAK checks
+    quote: return state.Invalid(TxValidationResult::TX_NOT_STANDARD, "invalid-pegout-proof");
+    accessed: 2026-12-17
+    supports: direct
+checks:
+  - type: code.contains
+    repo: ElementsProject/elements
+    ref: 3c40bb994720616841715448cb9957ada984c556
+    path: src/validation.cpp
+    text: return state.Invalid(TxValidationResult::TX_NOT_STANDARD, "invalid-pegout-proof");
+first_seen:
+  time: 2026-12-17T01:55:50Z
+  height: 980498
+last_verified:
+  time: 2026-12-17T01:55:50Z
+  height: 980498
+  run: 2026-12-17-daily-sidechains
+  method: quotes 3/3, code 1/1
+run: 2026-12-17-daily-sidechains
+related:
+  - sidechains.elements-pak
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: sidechains"
+  at: 2026-12-17T01:51:50Z
+  batch: 2026-12-17-evaluate-4d43e34318
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-17T01:55:50Z
+      height: 980498
+    run: 2026-12-17-daily-sidechains
+    change: created

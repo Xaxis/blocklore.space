@@ -1,0 +1,27 @@
+id: 2026-12-17-evaluate-4d43e34318
+kind: review
+started:
+  time: 2026-12-17T01:51:50Z
+  height: 980498
+finished:
+  time: 2026-12-17T01:55:50Z
+  height: 980498
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 6 published, 2 rejected, 0 held."
+read: []
+published:
+  - sidechains.elements-pak
+  - sidechains.elements-pak-mempool
+  - sidechains.spacechain-burned-btc
+  - sidechains.what-it-is
+  - sidechains.flame-proof-of-burn-2026
+  - sidechains.somsen-perpetual-one-way-peg
+revised: []
+rejected:
+  - statement: "(sidechains: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said reject
+  - statement: "(sidechains: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

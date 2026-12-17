@@ -1,6 +1,6 @@
 slug: sidechains
 title: Sidechains and drivechains
-lede: sidechains.two-way-peg
+lede: sidechains.what-it-is
 group: layers
 contested: false
 safety: false
@@ -11,7 +11,9 @@ sections:
     title: What it is
     depth: curious
     claims:
+      - sidechains.what-it-is
       - sidechains.two-way-peg
+      - sidechains.spacechain-burned-btc
   - id: moving-coins
     title: Moving coins on and off
     depth: user
@@ -37,6 +39,8 @@ sections:
       - sidechains.liquid-block-signing
       - sidechains.elements-signed-blocks
       - sidechains.elements-pegin-depth
+      - sidechains.elements-pak
+      - sidechains.elements-pak-mempool
       - sidechains.rootstock-bridge
       - sidechains.rootstock-merge-mining
   - id: drivechain-proposals
@@ -66,6 +70,8 @@ sections:
       - sidechains.blummer-floating-rate
       - sidechains.childchains-proof-of-burn-2020
       - sidechains.childchains-burn-peg
+      - sidechains.somsen-perpetual-one-way-peg
+      - sidechains.flame-proof-of-burn-2026
   - id: drivechain-debate
     title: The drivechain debate
     depth: researcher

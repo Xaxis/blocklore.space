@@ -1,0 +1,54 @@
+id: sidechains.what-it-is
+statement: Bitcoin Optech defines sidechains, also called two-way pegged sidechains, as block chains
+  whose native unit of currency is the same as another block chain.
+kind: definition
+topics:
+  - sidechains
+depth: curious
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, Sidechains
+    url: https://bitcoinops.org/en/topics/sidechains/
+    locator: Topic summary, first sentence
+    quote: Sidechains (also called two-way pegged sidechains) are block chains whose native unit of
+      currency is the same as another block chain.
+    accessed: 2026-12-17
+    supports: direct
+first_seen:
+  time: 2026-12-17T01:55:50Z
+  height: 980498
+last_verified:
+  time: 2026-12-17T01:55:50Z
+  height: 980498
+  run: 2026-12-17-daily-sidechains
+  method: quotes 1/1
+run: 2026-12-17-daily-sidechains
+related:
+  - sidechains.two-way-peg
+  - sidechains.who-controls-the-peg
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: sidechains"
+  at: 2026-12-17T01:51:50Z
+  batch: 2026-12-17-evaluate-4d43e34318
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-17T01:55:50Z
+      height: 980498
+    run: 2026-12-17-daily-sidechains
+    change: created
