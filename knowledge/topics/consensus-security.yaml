@@ -33,6 +33,8 @@ sections:
     claims:
       - consensus-security.eol-no-security-fixes
       - consensus-security.disclosure-after-eol
+      - consensus-security.alert-2013-what-users-did
+      - consensus-security.alert-2015-extra-confirmations
       - consensus-security.cve-2012-2459-reintroduced
       - consensus-security.cve-2018-17144-hashrate-upgraded
   - id: value-rules
@@ -86,6 +88,7 @@ sections:
       - consensus-security.bip50-root-cause
       - consensus-security.bip50-resolution
       - history.bip50-temporary-rules
+      - consensus-security.release-notes-0-8-1
       - consensus-security.bip50-upgrade-path
       - consensus-security.bip66-motivation
       - cryptography.bip66-openssl-consensus-risk
@@ -108,13 +111,16 @@ sections:
       - proof-of-work.bip54-timewarp-rule
       - proof-of-work.bip54-murch-zawy-rule
       - proof-of-work.bip54-grace-period-rationale
+      - consensus-security.bip54-mainnet-timestamp-seams
       - proof-of-work.bip94-testnet4
       - proof-of-work.miner-template-rules
       - consensus-security.bip54-slow-blocks-harm
       - consensus-security.bip54-sigops-consensus-limit
       - consensus-security.bip54-sigops-factor-40
       - consensus-security.bip54-sigops-2500-choice
+      - consensus-security.bip54-signet-slow-blocks-demo
       - consensus-security.bip54-64-byte-transactions
+      - consensus-security.bip54-64-byte-unused
       - consensus-security.bip54-64-byte-alternatives
       - consensus-security.bip54-coinbase-locktime-rule
       - mining-and-pools.core-coinbase-locktime

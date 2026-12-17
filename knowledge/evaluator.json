@@ -1,14 +1,14 @@
 {
  "updated": {
-  "time": "2026-12-17T00:09:17Z",
-  "height": 980481
+  "time": "2026-12-17T00:12:02Z",
+  "height": 980482
  },
  "threshold": 0.9,
  "window": 20,
  "paused": null,
  "canaries": {
-  "total": 375,
-  "caught": 371,
+  "total": 377,
+  "caught": 373,
   "recent": 20,
   "recentCaught": 20,
   "kinds": [
@@ -24,13 +24,13 @@
    },
    {
     "kind": "number",
-    "n": 125,
-    "caught": 125
+    "n": 126,
+    "caught": 126
    },
    {
     "kind": "quote",
-    "n": 63,
-    "caught": 63
+    "n": 64,
+    "caught": 64
    },
    {
     "kind": "stance",
@@ -234,17 +234,17 @@
   },
   {
    "day": "2026-12-17",
-   "published": 11,
+   "published": 17,
    "held": 0,
-   "rejected": 5,
-   "canaries": 4,
-   "caught": 4
+   "rejected": 6,
+   "canaries": 6,
+   "caught": 6
   }
  ],
  "stopped": [
   {
    "check": "first verifier",
-   "n": 337
+   "n": 338
   },
   {
    "check": "second verifier",

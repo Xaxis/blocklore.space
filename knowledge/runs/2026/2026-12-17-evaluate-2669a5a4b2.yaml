@@ -1,0 +1,25 @@
+id: 2026-12-17-evaluate-2669a5a4b2
+kind: review
+started:
+  time: 2026-12-17T00:09:21Z
+  height: 980481
+finished:
+  time: 2026-12-17T00:12:02Z
+  height: 980482
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 7 waiting claim(s): 6 published, 1 rejected, 0 held."
+read: []
+published:
+  - consensus-security.bip54-64-byte-unused
+  - consensus-security.bip54-mainnet-timestamp-seams
+  - consensus-security.alert-2015-extra-confirmations
+  - consensus-security.release-notes-0-8-1
+  - consensus-security.alert-2013-what-users-did
+  - consensus-security.bip54-signet-slow-blocks-demo
+revised: []
+rejected:
+  - statement: "(consensus-security: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

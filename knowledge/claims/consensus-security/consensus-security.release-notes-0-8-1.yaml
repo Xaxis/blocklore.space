@@ -1,0 +1,71 @@
+id: consensus-security.release-notes-0-8-1
+statement: The release notes for Bitcoin-Qt and bitcoind 0.8.1, kept in Bitcoin Core's
+  doc/release-notes folder, describe it as a maintenance release that adds a new network rule to
+  avoid a chain-forking incompatibility with versions 0.7.2 and earlier, the incompatibility behind
+  the March 2013 split.
+kind: trace
+topics:
+  - consensus-security
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin 0.8.1 release notes
+    url: https://github.com/bitcoin/bitcoin/blob/7089f549fc8a2d5cecc37e69ce5777e4dabf061a/doc/release-notes/release-notes-0.8.1.md
+    locator: Opening paragraph
+    quote: This is a maintenance release that adds a new network rule to avoid a chain-forking
+      incompatibility with versions 0.7.2 and earlier.
+    accessed: 2026-12-16
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: bitcoin.org alert, 11/12 March 2013 Chain Fork Information
+    url: https://bitcoin.org/en/alert/2013-03-11-chain-fork
+    locator: The fix
+    quote: a 0.8.1 version that avoids creating blocks that are incompatible with older versions
+    published: 2013-03-11
+    accessed: 2026-12-16
+    supports: partial
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 7089f549fc8a2d5cecc37e69ce5777e4dabf061a
+    path: doc/release-notes/release-notes-0.8.1.md
+    text: a chain-forking incompatibility with versions 0.7.2 and earlier.
+first_seen:
+  time: 2026-12-17T00:12:02Z
+  height: 980482
+last_verified:
+  time: 2026-12-17T00:12:02Z
+  height: 980482
+  run: 2026-12-16-daily-consensus-security
+  method: quotes 2/2, code 1/1
+run: 2026-12-16-daily-consensus-security
+related:
+  - consensus-security.bip50-root-cause
+  - history.bip50-temporary-rules
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: consensus-security"
+  at: 2026-12-17T00:09:21Z
+  batch: 2026-12-17-evaluate-2669a5a4b2
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-17T00:12:02Z
+      height: 980482
+    run: 2026-12-16-daily-consensus-security
+    change: created

@@ -1,0 +1,66 @@
+id: consensus-security.bip54-signet-slow-blocks-demo
+statement: A Delving Bitcoin post of 2 April 2026 announced a consensus cleanup demonstration on
+  signet, a series of 6 blocks crafted to be hard to validate, each expected to take between a
+  handful of seconds and one minute to validate depending on the hardware.
+kind: event
+topics:
+  - consensus-security
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: delving
+    title: Delving Bitcoin, Consensus cleanup demo of slow blocks on signet, post 1
+    url: https://delvingbitcoin.org/t/consensus-cleanup-demo-of-slow-blocks-on-signet/2367/1
+    locator: Post 1
+    quote: We have crafted a series of 6 blocks that are hard to validate, but not too much.
+    published: 2026-04-02
+    accessed: 2026-12-16
+    supports: direct
+  - tier: T1
+    kind: delving
+    title: Delving Bitcoin, Consensus cleanup demo of slow blocks on signet, post 1
+    url: https://delvingbitcoin.org/t/consensus-cleanup-demo-of-slow-blocks-on-signet/2367/1
+    locator: Post 1
+    quote: Each should take between a handful of seconds and one minute to validate, depending on the
+      hardware.
+    published: 2026-04-02
+    accessed: 2026-12-16
+    supports: direct
+first_seen:
+  time: 2026-12-17T00:12:02Z
+  height: 980482
+last_verified:
+  time: 2026-12-17T00:12:02Z
+  height: 980482
+  run: 2026-12-16-daily-consensus-security
+  method: quotes 2/2
+run: 2026-12-16-daily-consensus-security
+related:
+  - consensus-security.slow-validation-what-it-is
+  - consensus-security.bip54-slow-blocks-harm
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: consensus-security"
+  at: 2026-12-17T00:09:21Z
+  batch: 2026-12-17-evaluate-2669a5a4b2
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-17-evaluate-720cdfc427, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-17T00:12:02Z
+      height: 980482
+    run: 2026-12-16-daily-consensus-security
+    change: created

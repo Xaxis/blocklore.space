@@ -1,0 +1,56 @@
+id: consensus-security.bip54-64-byte-unused
+statement: BIP 54 states, as of BIPs repository commit c383715, that transactions whose
+  witness-stripped size is exactly 64 bytes, which its soft fork would make invalid, have been
+  non-standard since 2019 and have never been used since 2016.
+kind: fact
+topics:
+  - consensus-security
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 54, Consensus Cleanup
+    url: https://github.com/bitcoin/bips/blob/c383715916d7c25d3840c9689b9c03eb00cfbfe4/bip-0054.md
+    locator: Rationale, 64-byte transactions
+    quote: They have also been non-standard since 2019 and never been used since 2016.
+    accessed: 2026-12-16
+    supports: direct
+first_seen:
+  time: 2026-12-17T00:12:02Z
+  height: 980482
+last_verified:
+  time: 2026-12-17T00:12:02Z
+  height: 980482
+  run: 2026-12-16-daily-consensus-security
+  method: quotes 1/1
+run: 2026-12-16-daily-consensus-security
+related:
+  - consensus-security.bip54-64-byte-transactions
+  - consensus-security.min-relay-size-65
+  - consensus-security.64-byte-relay-test
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: consensus-security"
+  at: 2026-12-17T00:09:21Z
+  batch: 2026-12-17-evaluate-2669a5a4b2
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-17-evaluate-8e70dd5c7e, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-17T00:12:02Z
+      height: 980482
+    run: 2026-12-16-daily-consensus-security
+    change: created

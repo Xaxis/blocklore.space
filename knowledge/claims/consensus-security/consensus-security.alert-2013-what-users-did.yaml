@@ -1,0 +1,58 @@
+id: consensus-security.alert-2013-what-users-did
+statement: Bitcoin.org's alert on the 11 and 12 March 2013 chain fork, last updated 16 May 2013,
+  told users who were not miners or merchants that they needed to do nothing, because their Bitcoin
+  software would switch to the correct chain automatically, whichever version they ran.
+kind: event
+topics:
+  - consensus-security
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: bitcoin.org alert, 11/12 March 2013 Chain Fork Information
+    url: https://bitcoin.org/en/alert/2013-03-11-chain-fork
+    locator: Questions & Answers, I'm not a miner or a merchant, what should I do?
+    quote: Nothing. Your bitcoin software will switch to the correct chain automatically, no matter
+      which version you are running.
+    published: 2013-03-11
+    accessed: 2026-12-16
+    supports: direct
+first_seen:
+  time: 2026-12-17T00:12:02Z
+  height: 980482
+last_verified:
+  time: 2026-12-17T00:12:02Z
+  height: 980482
+  run: 2026-12-16-daily-consensus-security
+  method: quotes 1/1
+run: 2026-12-16-daily-consensus-security
+related:
+  - consensus-security.chain-split-definition
+  - consensus-security.bip50-resolution
+  - consensus-security.release-notes-0-8-1
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: consensus-security"
+  at: 2026-12-17T00:09:21Z
+  batch: 2026-12-17-evaluate-2669a5a4b2
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-17-evaluate-8e70dd5c7e, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-17T00:12:02Z
+      height: 980482
+    run: 2026-12-16-daily-consensus-security
+    change: created
