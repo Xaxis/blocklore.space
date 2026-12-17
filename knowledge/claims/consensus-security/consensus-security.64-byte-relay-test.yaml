@@ -1,0 +1,70 @@
+id: consensus-security.64-byte-relay-test
+statement: "Bitcoin Core's functional test test/functional/mempool_accept.py checks the relay policy
+  defense against 64-byte transactions: it builds a transaction of exactly 64 non-witness bytes
+  (larger once witness data is counted) and expects the mempool to refuse it with the reason
+  tx-size-small, as of commit 7089f54."
+kind: trace
+topics:
+  - consensus-security
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core test/functional/mempool_accept.py
+    url: https://github.com/bitcoin/bitcoin/blob/7089f549fc8a2d5cecc37e69ce5777e4dabf061a/test/functional/mempool_accept.py
+    locator: run_test, "A tiny transaction(in non-witness bytes) that is disallowed"
+    quote: assert_equal(len(tx.serialize_without_witness()), 64)
+    accessed: 2026-12-16
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core test/functional/mempool_accept.py
+    url: https://github.com/bitcoin/bitcoin/blob/7089f549fc8a2d5cecc37e69ce5777e4dabf061a/test/functional/mempool_accept.py
+    locator: run_test, expected result for the 64-byte transaction
+    quote: "result_expected=[{'txid': tx.txid_hex, 'allowed': False, 'reject-reason': 'tx-size-small'}],"
+    accessed: 2026-12-16
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 7089f549fc8a2d5cecc37e69ce5777e4dabf061a
+    path: test/functional/mempool_accept.py
+    text: assert_equal(MIN_STANDARD_TX_NONWITNESS_SIZE - 1, 64)
+first_seen:
+  time: 2026-12-17T00:05:53Z
+  height: 980481
+last_verified:
+  time: 2026-12-17T00:05:53Z
+  height: 980481
+  run: 2026-12-16-daily-consensus-security
+  method: quotes 2/2, code 1/1
+run: 2026-12-16-daily-consensus-security
+related:
+  - consensus-security.min-relay-size-65
+  - consensus-security.cve-2017-12842-what
+  - consensus-security.bip54-64-byte-transactions
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: consensus-security"
+  at: 2026-12-17T00:01:26Z
+  batch: 2026-12-17-evaluate-8e70dd5c7e
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-17T00:05:53Z
+      height: 980481
+    run: 2026-12-16-daily-consensus-security
+    change: created

@@ -1,0 +1,83 @@
+id: consensus-security.bip34-test
+statement: Bitcoin Core enforces BIP 34 in ContextualCheckBlock (src/validation.cpp), rejecting a
+  block whose coinbase does not start with the serialized block height with the reason
+  bad-cb-height. Its functional test test/functional/feature_block.py truncates a coinbase scriptSig
+  and expects that rejection, as of commit 7089f54.
+kind: trace
+topics:
+  - consensus-security
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/validation.cpp, ContextualCheckBlock
+    url: https://github.com/bitcoin/bitcoin/blob/7089f549fc8a2d5cecc37e69ce5777e4dabf061a/src/validation.cpp
+    locator: ContextualCheckBlock, DEPLOYMENT_HEIGHTINCB
+    quote: // Enforce rule that the coinbase starts with serialized block height
+    accessed: 2026-12-16
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core test/functional/feature_block.py, block b_cb34
+    url: https://github.com/bitcoin/bitcoin/blob/7089f549fc8a2d5cecc37e69ce5777e4dabf061a/test/functional/feature_block.py
+    locator: block b_cb34
+    quote: b_cb34.vtx[0].vin[0].scriptSig = b_cb34.vtx[0].vin[0].scriptSig[:-1]
+    accessed: 2026-12-16
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core test/functional/feature_block.py, block b_cb34
+    url: https://github.com/bitcoin/bitcoin/blob/7089f549fc8a2d5cecc37e69ce5777e4dabf061a/test/functional/feature_block.py
+    locator: block b_cb34, expected rejection
+    quote: self.send_blocks([b_cb34], success=False, reject_reason='bad-cb-height', reconnect=True)
+    accessed: 2026-12-16
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 7089f549fc8a2d5cecc37e69ce5777e4dabf061a
+    path: src/validation.cpp
+    text: // Enforce rule that the coinbase starts with serialized block height
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 7089f549fc8a2d5cecc37e69ce5777e4dabf061a
+    path: test/functional/feature_block.py
+    text: reject_reason='bad-cb-height'
+first_seen:
+  time: 2026-12-17T00:05:53Z
+  height: 980481
+last_verified:
+  time: 2026-12-17T00:05:53Z
+  height: 980481
+  run: 2026-12-16-daily-consensus-security
+  method: quotes 3/3, code 2/2
+run: 2026-12-16-daily-consensus-security
+related:
+  - consensus-security.bip34-height-in-coinbase
+  - consensus-security.bip30-test
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: consensus-security"
+  at: 2026-12-17T00:01:26Z
+  batch: 2026-12-17-evaluate-8e70dd5c7e
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-17T00:05:53Z
+      height: 980481
+    run: 2026-12-16-daily-consensus-security
+    change: created

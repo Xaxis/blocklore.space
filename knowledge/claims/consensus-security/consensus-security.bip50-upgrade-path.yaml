@@ -1,0 +1,65 @@
+id: consensus-security.bip50-upgrade-path
+statement: BIP 50's action items for the March 2013 split included a patch for older versions that
+  applied the 0.8.1 rules and raised their maximum number of database locks to 537,000, and a
+  bitcoin.org page urging users to upgrade to 0.8.1 while telling those who could not how to set
+  that lock limit themselves.
+kind: trace
+topics:
+  - consensus-security
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 50, March 2013 Chain Fork Post-Mortem
+    url: https://github.com/bitcoin/bips/blob/c383715916d7c25d3840c9689b9c03eb00cfbfe4/bip-0050.mediawiki
+    locator: Action items, Immediately
+    quote: Release a patch for older versions that implements the same rules, but also increases the
+      maximum number of locks to 537,000
+    accessed: 2026-12-16
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 50, March 2013 Chain Fork Post-Mortem
+    url: https://github.com/bitcoin/bips/blob/c383715916d7c25d3840c9689b9c03eb00cfbfe4/bip-0050.mediawiki
+    locator: Action items, Immediately
+    quote: how to set DB_CONFIG to 537,000 locks if they absolutely cannot.
+    accessed: 2026-12-16
+    supports: direct
+first_seen:
+  time: 2026-12-17T00:05:53Z
+  height: 980481
+last_verified:
+  time: 2026-12-17T00:05:53Z
+  height: 980481
+  run: 2026-12-16-daily-consensus-security
+  method: quotes 2/2
+run: 2026-12-16-daily-consensus-security
+related:
+  - consensus-security.bip50-root-cause
+  - history.bip50-temporary-rules
+  - consensus-security.bip50-unpatched-forked-off
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: consensus-security"
+  at: 2026-12-17T00:01:26Z
+  batch: 2026-12-17-evaluate-8e70dd5c7e
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-17T00:05:53Z
+      height: 980481
+    run: 2026-12-16-daily-consensus-security
+    change: created

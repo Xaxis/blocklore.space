@@ -1,0 +1,29 @@
+id: 2026-12-17-evaluate-8e70dd5c7e
+kind: review
+started:
+  time: 2026-12-17T00:01:26Z
+  height: 980480
+finished:
+  time: 2026-12-17T00:05:53Z
+  height: 980481
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 4 published, 4 rejected, 0 held."
+read: []
+published:
+  - consensus-security.bip34-test
+  - consensus-security.64-byte-relay-test
+  - consensus-security.bip54-64-byte-alternatives
+  - consensus-security.bip50-upgrade-path
+revised: []
+rejected:
+  - statement: "(consensus-security: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(consensus-security: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(consensus-security: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(consensus-security: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

@@ -66,6 +66,7 @@ sections:
       - consensus-security.mutated-blocks-early-check
       - consensus-security.cve-2017-12842-what
       - consensus-security.min-relay-size-65
+      - consensus-security.64-byte-relay-test
   - id: duplicate-transactions
     title: Duplicate transactions (BIP 30 and BIP 34)
     depth: builder
@@ -74,6 +75,7 @@ sections:
       - consensus-security.bip30-rule-exceptions
       - consensus-security.bip30-test
       - consensus-security.bip34-height-in-coinbase
+      - consensus-security.bip34-test
   - id: chain-splits
     title: Chain splits of 2013 and 2015
     depth: builder
@@ -81,6 +83,7 @@ sections:
       - consensus-security.bip50-root-cause
       - consensus-security.bip50-resolution
       - history.bip50-temporary-rules
+      - consensus-security.bip50-upgrade-path
       - consensus-security.bip66-motivation
       - cryptography.bip66-openssl-consensus-risk
       - consensus-security.bip66-activation-height
@@ -105,6 +108,7 @@ sections:
       - proof-of-work.miner-template-rules
       - consensus-security.bip54-sigops-consensus-limit
       - consensus-security.bip54-64-byte-transactions
+      - consensus-security.bip54-64-byte-alternatives
       - consensus-security.bip54-coinbase-locktime-rule
       - mining-and-pools.core-coinbase-locktime
       - consensus-security.bip54-bip30-height
