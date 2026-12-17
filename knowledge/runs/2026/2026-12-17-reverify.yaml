@@ -1,0 +1,102 @@
+id: 2026-12-17-reverify
+kind: reverify
+started:
+  time: 2026-12-17T04:29:57Z
+  height: 980514
+finished:
+  time: 2026-12-17T04:30:14Z
+  height: 980514
+agent: "Deterministic recheck (no model): the same checks a claim passed to publish"
+summary: Checked the 30 least recently verified claims again against their sources and the chain. 29
+  still hold as cited. 1 did not (self-custody.clipboard-malware); each is listed on its page until
+  a later recheck passes or a correction lands.
+read:
+  - url: https://www.sonicwall.com/blog/cryptocurrency-stealing-malware-hijacks-the-windows-clipboard
+    why: recheck of self-custody.clipboard-malware
+  - url: https://unit42.paloaltonetworks.com/crypto-clipper-targets-portuguese-speakers/
+    why: recheck of self-custody.clipboard-malware
+  - url: https://github.com/bitcoin/bips/pull/1923
+    why: recheck of utxo-model.utreexo-bips
+  - url: https://bitcoinops.org/en/newsletters/2025/08/08/#draft-bips-proposed-for-utreexo
+    why: recheck of utxo-model.utreexo-bips
+  - url: https://eprint.iacr.org/2019/611
+    why: recheck of utxo-model.utreexo-proof-overhead
+  - url: https://github.com/bitcoin/bitcoin/pull/28553#pullrequestreview-2236651580
+    why: recheck of utxo-model.utxo-set-growth
+  - url: https://github.com/bitcoin/bitcoin/pull/31969#pullrequestreview-2652599416
+    why: recheck of utxo-model.utxo-set-growth
+  - url: https://learnmeabitcoin.com/technical/transaction/utxo/
+    why: recheck of utxo-model.wallet-balance
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/wallet/rpc/coins.cpp
+    why: recheck of utxo-model.wallet-balance
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/primitives/transaction.h
+    why: recheck of utxo-model.what-it-is
+  - url: https://eprint.iacr.org/2017/1095
+    why: recheck of utxo-model.what-it-is
+  - url: https://github.com/bitcoin/bips/blob/a7f91321f25b5be8d93e901775621c21519e80b7/bip-0141.mediawiki
+    why: recheck of utxo-model.witness
+  - url: https://github.com/bitcoin/bitcoin/blob/f498a5a6718d9157b6afb85412c3462439117702/src/primitives/transaction.h#L63-L66
+    why: recheck of utxo-model.witness
+  - url: https://github.com/bitcoin/bips/blob/0d99ffd39fdaf75209c43b1f8ec3fbbc23f10814/bip-0340.mediawiki
+    why: recheck of cryptography.bip340-aux-randomness
+  - url: https://eprint.iacr.org/2019/023
+    why: recheck of cryptography.ecdsa-nonce-must-be-secret-and-unbiased
+  - url: https://www.rfc-editor.org/rfc/rfc6979
+    why: recheck of cryptography.ecdsa-nonce-must-be-secret-and-unbiased
+  - url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0340.mediawiki
+    why: recheck of cryptography.bip340-rand-unpredictable
+  - url: https://delvingbitcoin.org/t/disclosure-lnd-excessive-failback-exploit/1493/1
+    why: recheck of lightning.lnd-failback-theft
+  - url: https://bitcoinops.org/en/newsletters/2025/03/07/#disclosure-of-fixed-lnd-vulnerability-allowing-theft
+    why: recheck of lightning.lnd-failback-theft
+  - url: https://bitcoin.org/bitcoin.pdf
+    why: recheck of proof-of-work.majority-attack-limits
+  - url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0013.mediawiki
+    why: recheck of script.address-3-p2sh
+  - url: https://learnmeabitcoin.com/technical/keys/address/
+    why: recheck of script.address-3-p2sh
+  - url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0347.mediawiki
+    why: recheck of script.bip347-op-cat
+  - url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/script.cpp
+    why: recheck of script.bip347-op-cat
+  - url: https://bitcoinops.org/en/topics/op_cat/
+    why: recheck of script.bip347-op-cat
+  - url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/consensus/consensus.h
+    why: recheck of script.block-sigops
+  - url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0065.mediawiki
+    why: recheck of script.cltv
+  - url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/kernel/chainparams.cpp
+    why: recheck of script.cltv
+  - url: https://bitcoinops.org/en/topics/timelocks/
+    why: recheck of script.cltv
+  - url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0112.mediawiki
+    why: recheck of script.csv
+  - url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/script.h
+    why: recheck of script.holder-timelock
+  - url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0147.mediawiki
+    why: recheck of script.nulldummy
+  - url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/interpreter.cpp
+    why: recheck of script.nulldummy
+  - url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0342.mediawiki
+    why: recheck of script.op-success
+  - url: https://bitcoinops.org/en/topics/tapscript/
+    why: recheck of script.op-success
+  - url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/policy/policy.h
+    why: recheck of script.op-success-policy
+  - url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/solver.cpp
+    why: recheck of script.p2pk
+  - url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0016.mediawiki
+    why: recheck of script.p2sh
+  - url: https://developer.bitcoin.org/devguide/transactions.html
+    why: recheck of script.p2sh
+  - url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0341.mediawiki
+    why: recheck of script.p2tr-spend-paths
+published: []
+revised: []
+rejected: []
+gated: []
+open:
+  - "cryptography.bip461-deterministic-ecdsa: check 1 (bip.field): BIP 461 Status: Complete"
+  - "self-custody.clipboard-malware: source 1: quote not found at the locator; source 2: quote not
+    found at the locator"
+injections: []
