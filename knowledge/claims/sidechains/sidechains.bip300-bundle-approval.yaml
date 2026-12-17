@@ -1,0 +1,86 @@
+id: sidechains.bip300-bundle-approval
+statement: In BIP 300 (bips commit 01b72c1d), a proposed withdrawal bundle (M3) enters the list with
+  an ACK score of 1 and 26,299 blocks remaining. It succeeds once its ACKs reach 13,150, after which
+  its M6 withdrawal can be included in a block, and it is removed as soon as it can no longer reach
+  13,150 in the blocks remaining.
+kind: mechanism
+topics:
+  - sidechains
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 300, Hashrate Escrows (Consensus layer)
+    url: https://github.com/bitcoin/bips/blob/01b72c1d9261c9c8fef2708387824180c217ee4f/bip-0300.mediawiki
+    locator: Specification, M3 (Propose Bundle)
+    quote: "Otherwise: M3 adds an entry to D2, with initial ACK score = 1 and initial Blocks Remaining =
+      26,299."
+    accessed: 2026-12-17
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 300, Hashrate Escrows (Consensus layer)
+    url: https://github.com/bitcoin/bips/blob/01b72c1d9261c9c8fef2708387824180c217ee4f/bip-0300.mediawiki
+    locator: Specification, D2 (Withdrawal Bundles)
+    quote: If a bundle's "ACKs" reach 13150 or greater, it "succeeds" and its corresponding M6 message
+      can be included in a block.
+    accessed: 2026-12-17
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 300, Hashrate Escrows (Consensus layer)
+    url: https://github.com/bitcoin/bips/blob/01b72c1d9261c9c8fef2708387824180c217ee4f/bip-0300.mediawiki
+    locator: Specification, D2 (Withdrawal Bundles)
+    quote: If a bundle cannot possibly succeed ( 13150 - "ACKs"  >  "Blocks Remaining" ), it is removed
+      immediately.
+    accessed: 2026-12-17
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bips
+    ref: 01b72c1d9261c9c8fef2708387824180c217ee4f
+    path: bip-0300.mediawiki
+    text: with initial ACK score = 1 and initial Blocks Remaining = 26,299.
+  - type: code.contains
+    repo: bitcoin/bips
+    ref: 01b72c1d9261c9c8fef2708387824180c217ee4f
+    path: bip-0300.mediawiki
+    text: reach 13150 or greater
+first_seen:
+  time: 2026-12-17T01:48:38Z
+  height: 980498
+last_verified:
+  time: 2026-12-17T01:48:38Z
+  height: 980498
+  run: 2026-12-17-daily-sidechains
+  method: quotes 3/3, code 2/2
+run: 2026-12-17-daily-sidechains
+related:
+  - sidechains.bip300-m4-votes
+  - sidechains.bip300-slow-withdrawals
+  - sidechains.argument-newman-26-percent
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: sidechains"
+  at: 2026-12-17T01:43:18Z
+  batch: 2026-12-17-evaluate-d4c06a4835
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-17T01:48:38Z
+      height: 980498
+    run: 2026-12-17-daily-sidechains
+    change: created

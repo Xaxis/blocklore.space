@@ -1,0 +1,95 @@
+id: sidechains.argument-moonsettler-cusf
+statement: Replying in the Delving Bitcoin thread "Drivechain with and without BIP 300/301" on 20
+  August 2024, moonsettler described CUSF as a soft fork without merging to the Core repository,
+  enforced by an out-of-process validator beside a vanilla Core node, and, playing devil's advocate,
+  argued that out-of-process activation makes it easier to review only the new rules enforced.
+kind: argument
+topics:
+  - sidechains
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - moonsettler
+attributed_to:
+  - name: moonsettler
+    url: https://delvingbitcoin.org/t/drivechain-with-and-without-bip-300-301/958/6
+sources:
+  - tier: T1
+    kind: delving
+    title: moonsettler, Delving Bitcoin, "Drivechain with and without BIP 300/301", post 6
+    url: https://delvingbitcoin.org/t/drivechain-with-and-without-bip-300-301/958/6
+    locator: Post 6, 20 August 2024
+    quote: You can run a vanilla core node and still enforce a soft fork by running an out-process
+      validator.
+    published: 2024-08-20
+    accessed: 2026-12-17
+    supports: direct
+  - tier: T1
+    kind: delving
+    title: moonsettler, Delving Bitcoin, "Drivechain with and without BIP 300/301", post 6
+    url: https://delvingbitcoin.org/t/drivechain-with-and-without-bip-300-301/958/6
+    locator: Post 6, 20 August 2024
+    quote: out-process activation makes it easier to only review the new rules enforced instead of every
+      code change.
+    published: 2024-08-20
+    accessed: 2026-12-17
+    supports: direct
+  - tier: T1
+    kind: delving
+    title: moonsettler, Delving Bitcoin, "Drivechain with and without BIP 300/301", post 6
+    url: https://delvingbitcoin.org/t/drivechain-with-and-without-bip-300-301/958/6
+    locator: Post 6, 20 August 2024
+    quote: "to play the devil's advocate: there is also the issue of people not wanting to upgrade too
+      quickly and easily."
+    published: 2024-08-20
+    accessed: 2026-12-17
+    supports: direct
+  - tier: T1
+    kind: delving
+    title: moonsettler, Delving Bitcoin, "Drivechain with and without BIP 300/301", post 6
+    url: https://delvingbitcoin.org/t/drivechain-with-and-without-bip-300-301/958/6
+    locator: Post 6, 20 August 2024
+    quote: Paul named it CUSF (which is a pretty horrible name), but basically means SF without merging
+      to core repo.
+    published: 2024-08-20
+    accessed: 2026-12-17
+    supports: direct
+first_seen:
+  time: 2026-12-17T01:48:38Z
+  height: 980498
+last_verified:
+  time: 2026-12-17T01:48:38Z
+  height: 980498
+  run: 2026-12-17-daily-sidechains
+  method: quotes 4/4
+run: 2026-12-17-daily-sidechains
+related:
+  - sidechains.argument-salvatoshi-enforcer
+  - sidechains.bip300-deployment
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: sidechains"
+    - contested status
+    - an argument
+    - names moonsettler
+  at: 2026-12-17T01:43:18Z
+  batch: 2026-12-17-evaluate-d4c06a4835
+  checks:
+    - every quote and check confirmed again (quotes 4/4)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-17T01:48:38Z
+      height: 980498
+    run: 2026-12-17-daily-sidechains
+    change: created

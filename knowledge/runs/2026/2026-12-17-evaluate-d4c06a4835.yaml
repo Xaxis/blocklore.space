@@ -1,0 +1,30 @@
+id: 2026-12-17-evaluate-d4c06a4835
+kind: review
+started:
+  time: 2026-12-17T01:43:18Z
+  height: 980498
+finished:
+  time: 2026-12-17T01:48:38Z
+  height: 980498
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 3 published, 5 rejected, 0 held."
+read: []
+published:
+  - sidechains.argument-salvatoshi-enforcer
+  - sidechains.argument-moonsettler-cusf
+  - sidechains.bip300-bundle-approval
+revised: []
+rejected:
+  - statement: "(sidechains: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(sidechains: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(sidechains: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(sidechains: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(sidechains: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []
