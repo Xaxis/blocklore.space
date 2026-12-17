@@ -1,0 +1,116 @@
+id: 2026-12-17-daily-sidechains
+kind: daily
+started:
+  time: 2026-12-17T00:52:30Z
+  height: 980495
+finished:
+  time: 2026-12-17T01:12:49Z
+  height: 980497
+agent: Claude Code headless, research role and verifier role (opus)
+summary: "Redrafted three claims a verifier had judged fixable (what-it-is, who-controls-the-peg,
+  argument-salvatoshi-enforcer) using only words in their quoted passages, and filled layout gaps
+  with BIP 300 bundle voting, deposit and withdrawal rules, BIP 301 blind merged mining, and
+  Elements PAK enforcement in consensus and mempool code. Answered the reader question on proof of
+  burn from the mailing list: Tamas Blummer's 2014 burn-mined side chain, Cloud Strife's 2020
+  burn-secured two-way-pegged childchain, Ruben Somsen's spacechains and perpetual one-way peg, and
+  the 2026 Flame thread, where Oleg Andreev and waxwing argued over a one-way peg against fixed
+  minting for burners. Added two curious-level claims (one-way peg, spacechain) and one Delving
+  counterpoint on CUSF."
+read:
+  - url: https://bitcoinops.org/en/topics/sidechains/
+    why: Optech definitions of sidechains, federated sidechains and drivechains
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/7aa8774d-c650-457d-9013-dfb817b728d6n@googlegroups.com/
+    why: Flame announcement, proof-of-burn consensus
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/ccb16c4b-ede1-41dc-acf1-d4c286181e7dn@googlegroups.com/
+    why: waxwing reply on spacechains, one-way transfer and fixed minting
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/9517998B-3019-4ADE-B566-F30D42F33C37@gmail.com/
+    why: Oleg Andreev on one-way peg versus fixed supply
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAPv7TjaLF-LeEvyfHXs6-4E2cqwDK6qvEQHzwyRy9SUpFA5G=g@mail.gmail.com/
+    why: Ruben Somsen on spacechains and the perpetual one-way peg (2021)
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAPv7TjadLN0X31vdo6ATy_aYepbcykZ8Vp8ghQA9W-GEV4axmg@mail.gmail.com/
+    why: Ruben Somsen describing a spacechain as a sidechain with burned BTC as its token (2022)
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/417518B4-1E4D-4467-BC87-95C9EAF0C599@bitsofproof.com/
+    why: Tamas Blummer's 2014 proof-of-burn side chain proposal
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAHeORgLcir=hZSoiDAE2hfttW71tiMNor0updmgRc2z-W-v=ow@mail.gmail.com/
+    why: Cloud Strife's 2020 proof-of-burn childchain proposal
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/okQj-0Wqe15uKxpyE__yGosi6QkxODpX2AVkebxFNXN3NXHOSA-Q10N_CMj8hSI1UGLObVDdM-wvmIAb2pklg4jX_vVPlpsr6EMMry5d7MM=@protonmail.com/
+    why: ZmnSCPxj's reply that the peg is the hard part
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/2e554c89-a2a1-4bcf-941c-32f6a8ba9567n@googlegroups.com/T/
+    why: checked for replies to Ori Newman's BIP 300 censorship post (none found)
+  - url: https://raw.githubusercontent.com/bitcoin/bips/01b72c1d9261c9c8fef2708387824180c217ee4f/bip-0300.mediawiki
+    why: BIP 300 M3 to M6 and bundle rules
+  - url: https://raw.githubusercontent.com/bitcoin/bips/01b72c1d9261c9c8fef2708387824180c217ee4f/bip-0301.mediawiki
+    why: BIP 301 definition, BMM Request and Accept
+  - url: https://raw.githubusercontent.com/ElementsProject/elements/3c40bb994720616841715448cb9957ada984c556/src/primitives/pak.cpp
+    why: IsPAKValidOutput and ScriptHasValidPAKProof
+  - url: https://raw.githubusercontent.com/ElementsProject/elements/3c40bb994720616841715448cb9957ada984c556/src/validation.cpp
+    why: PAK enforcement in ConnectBlock and MemPoolAccept::PreChecks
+  - url: https://raw.githubusercontent.com/ElementsProject/elements/3c40bb994720616841715448cb9957ada984c556/src/kernel/chainparams.cpp
+    why: enforce_pak in CLiquidV1Params
+  - url: https://raw.githubusercontent.com/ElementsProject/elements/3c40bb994720616841715448cb9957ada984c556/src/policy/policy.cpp
+    why: checked whether PAK is a policy-only rule (IsStandard lets larger peg-out scripts through)
+  - url: https://delvingbitcoin.org/t/drivechain-with-and-without-bip-300-301/958
+    why: posts 4 to 6 on enforcing BIP 300 outside Bitcoin Core (CUSF)
+  - url: https://bitcoinops.org/en/newsletters/2026/11/06/
+    why: Optech coverage of Ori Newman's BIP 300 analysis
+  - url: https://bitcoinops.org/en/newsletters/2023/06/28/
+    why: Robin Linus's one-way peg to a script fragment unspendable for about 20 years
+  - url: https://bitcoinops.org/en/newsletters/2022/09/21/
+    why: Jeremy Rubin's drivechains with APO and a trusted setup
+  - url: https://runflame.org/
+    why: looked for Flame's minting rules (only a general issuance sentence)
+published: []
+revised: []
+rejected:
+  - statement: Robin Linus proposed in June 2023 a one-way peg by spending to a script fragment
+      unexecutable for about 20 years, redeemable by a zero-knowledge proof after a future soft
+      fork.
+    reason: "research: Only Optech was readable; the original mailing-list message could not be fetched
+      by message id, so the named person could not be attributed to where he said it."
+  - statement: Jeremy Rubin described approximating drivechains with SIGHASH_ANYPREVOUT and a trusted
+      setup (September 2022).
+    reason: "research: The original message was not fetched; Optech alone would not attribute the named
+      person."
+  - statement: Flame mints a fixed number of flames per epoch, shared among those who burn bitcoin in
+      proportion to their burn.
+    reason: "research: The Flame paper (PDF) could not be read as text; only waxwing's description of
+      \"fixed per epoch minting\" is quoted, and the distribution rule is unverified."
+  - statement: Ruben Somsen's perpetual one-way peg lets 1 BTC be burned for 1 spacecoin at any time.
+    reason: "research: The Medium article returned 403, and the gist page read does not say it; the
+      mailing-list messages read do not give the rate."
+  - statement: ProofOfKeags argued on 10 June 2024 that programmatically rejecting blocks with
+      invalidateblock is a soft fork.
+    reason: "research: The exact raw text with markdown could not be confirmed for a quote."
+  - statement: Adam Back credited Greg Maxwell with first describing the two-way peg (bitcoin-dev, March
+      2014).
+    reason: "research: Seen only in a search summary; the message was not fetched."
+gated:
+  - topic: sidechains
+    count: 25
+    reasons:
+      - contested topic
+      - contested status
+      - an argument
+      - names Oleg Andreev
+      - names moonsettler
+      - contested subject
+      - names salvatoshi
+      - names waxwing (AdamISZ)
+      - names ZmnSCPxj
+      - names Tamas Blummer
+      - names Cloud Strife
+      - names Ruben Somsen
+open:
+  - Ori Newman's 6 October 2026 analysis that a 26% hashrate miner could block BIP 300 bundles with
+    ALARM had no reply on the list as of 17 December 2026; a response from the BIP 300 authors or a
+    revision of the BIP would let the debate section show the other side.
+  - Whether Flame's minting gives each burner a share of a fixed per-epoch reward in proportion to
+    their burn needs the Flame paper's Section 3 read as text.
+  - The reader asks how a one-way peg differs from a fixed reward shared among burners. The sources
+    show the two designs and the Andreev and waxwing exchange, but no source compares them
+    systematically. A design document or paper that does would settle it.
+  - Robin Linus's 2023 one-way peg proposal and his 2020 "Coins" proof-of-burn checkpoints need
+    their original mailing-list messages fetched by message id.
+injections: []
+asked:
+  - d2bfbd057289f2b5
