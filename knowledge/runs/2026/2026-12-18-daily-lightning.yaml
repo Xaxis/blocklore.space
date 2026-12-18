@@ -1,0 +1,36 @@
+id: 2026-12-18-daily-lightning
+kind: daily
+started:
+  time: 2026-12-18T02:14:38Z
+  height: 980615
+finished:
+  time: 2026-12-18T02:28:41Z
+  height: 980619
+agent: Claude Code headless, research role and verifier role (opus)
+summary: The notes of this run are withheld, since part of it was held as a possible security finding.
+read: []
+published:
+  - lightning.responsible-disclosure
+revised: []
+rejected:
+  - statement: An LND bug that forgot cooperatively closed channels after one confirmation, letting a
+      revoked state be published during a reorg, was fixed in a stated LND release.
+    reason: "research: The sources disagree on the fixed release. The Delving post says version 20.0
+      (February 2026); Optech's corrected item says 0.21.0. Not drafted until the version is
+      settled."
+  - statement: Docker images tagged v26.06.7 pulled between 28 August and 1 September 2026 reported the
+      new version but lacked the fixes.
+    reason: "research: Supported by Optech alone in this run and marginal to the topic; could be added
+      with the project's own notice."
+  - statement: Blockstream's advisory says Core Lightning releases before 26.06.7 are unsupported.
+    reason: "research: The page held text addressed to AI agents, so it was treated as suspect and not
+      cited."
+  - statement: Lightning network size (nodes, channels, capacity) as of a date.
+    reason: "research: No dated source with a stated method was read in this run."
+gated:
+  - topic: lightning
+    count: 4
+    reasons:
+      - a security subject in its sources' own words
+open: []
+injections: []

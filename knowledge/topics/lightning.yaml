@@ -36,15 +36,16 @@ sections:
       - lightning.watch-the-chain
       - lightning.watchtowers
   - id: software-bugs
-    title: Bugs in node software
+    title: Bugs in node software and how they are fixed
     depth: holder
     claims:
       - lightning.software-bugs
+      - lightning.responsible-disclosure
+      - lightning.lnd-security-support
       - lightning.lnd-onion-bomb
       - lightning.lnd-failback-theft
       - lightning.eclair-preimage-extraction
       - lightning.cln-assertion-dos
-      - lightning.lnd-security-support
   - id: how-it-works
     title: Specification and implementations
     depth: builder

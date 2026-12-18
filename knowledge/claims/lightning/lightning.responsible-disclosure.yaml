@@ -1,0 +1,48 @@
+id: lightning.responsible-disclosure
+statement: Responsible disclosure, as Bitcoin Optech describes it, is when someone who discovers a
+  vulnerability in Bitcoin-related software reports it to developers, affected users and the public
+  in a way that helps minimize harm.
+kind: definition
+topics:
+  - lightning
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, Responsible disclosures
+    url: https://bitcoinops.org/en/topics/responsible-disclosures/
+    locator: Topic introduction
+    quote: Responsible disclosures were occasions when someone discovered a vulnerability in
+      Bitcoin-related software
+    accessed: 2026-12-18
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, Responsible disclosures
+    url: https://bitcoinops.org/en/topics/responsible-disclosures/
+    locator: Topic introduction
+    quote: and reported it to developers, affected users, and the public in a way that helped minimize
+      harm.
+    accessed: 2026-12-18
+    supports: direct
+first_seen:
+  time: 2026-12-18T02:28:41Z
+  height: 980619
+last_verified:
+  time: 2026-12-18T02:28:41Z
+  height: 980619
+  run: 2026-12-18-daily-lightning
+  method: quotes 2/2
+run: 2026-12-18-daily-lightning
+related:
+  - lightning.software-bugs
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-18T02:28:41Z
+      height: 980619
+    run: 2026-12-18-daily-lightning
+    change: created
