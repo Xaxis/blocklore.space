@@ -3,8 +3,8 @@ title: "Too much hashrate gathered in a few mining pools"
 layer: mining
 status: watching
 topic: proof-of-work
-claims: []
-mitigations: [proof-of-work.stratum-v2-transaction-selection, proof-of-work.core-ipc-mining-interface]
+claims: [proof-of-work.pool-concentration-what-it-is, proof-of-work.pool-majority-controls-chain, proof-of-work.ghash-2014]
+mitigations: [proof-of-work.stratum-v2-transaction-selection, proof-of-work.core-ipc-mining-interface, proof-of-work.break-off-large-pools, mining-and-pools.sv2-job-declaration]
 history: []
 watches: [hashrate]
 lab: []
