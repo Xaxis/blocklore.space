@@ -1,0 +1,99 @@
+id: 2026-12-18-reverify
+kind: reverify
+started:
+  time: 2026-12-18T04:22:51Z
+  height: 980627
+finished:
+  time: 2026-12-18T04:23:15Z
+  height: 980627
+agent: "Deterministic recheck (no model): the same checks a claim passed to publish"
+summary: Checked the 30 least recently verified claims again against their sources and the chain. 27
+  still hold as cited. 3 did not (self-custody.clipboard-malware, script.all-must-succeed,
+  script.stack-machine); each is listed on its page until a later recheck passes or a correction
+  lands.
+read:
+  - url: https://www.sonicwall.com/blog/cryptocurrency-stealing-malware-hijacks-the-windows-clipboard
+    why: recheck of self-custody.clipboard-malware
+  - url: https://unit42.paloaltonetworks.com/crypto-clipper-targets-portuguese-speakers/
+    why: recheck of self-custody.clipboard-malware
+  - url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0141.mediawiki
+    why: recheck of script.segwit-v0-programs
+  - url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/solver.cpp
+    why: recheck of script.segwit-v0-programs
+  - url: https://github.com/bitcoin/bips/blob/0d99ffd39fdaf75209c43b1f8ec3fbbc23f10814/bip-0141.mediawiki
+    why: recheck of cryptography.p2wsh-32-byte-hash
+  - url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0342.mediawiki
+    why: recheck of script.tapscript-checksigadd
+  - url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/script/interpreter.cpp
+    why: recheck of script.tapscript-checksigadd
+  - url: https://bitcoinops.org/en/topics/tapscript/
+    why: recheck of script.tapscript-checksigadd
+  - url: https://learnmeabitcoin.com/technical/script/
+    why: recheck of script.what-it-is
+  - url: https://bitcoinops.org/en/newsletters/2024/07/05/#disclosure-of-vulnerabilities-affecting-bitcoin-core-versions-before-0-21-0
+    why: recheck of bitcoin-core-development.eol-disclosures-2024
+  - url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0340.mediawiki
+    why: recheck of cryptography.bip340-aux-rand-supplemental
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/QMywWcEgJgWmiQzASR17Dt42oLGgG-t3bkf0vzGemDVNVnvVaD64eM34nOQHlBLv8nDmeBEyTXvBUkM2hZEfjwMTrzzoLl1_62MYPz8ZThs=@wuille.net/
+    why: recheck of fees-and-mempool.argument-wuille-public-network
+  - url: https://bitcoin.org/bitcoin.pdf
+    why: recheck of proof-of-work.confirmations-exponential
+  - url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0388.mediawiki
+    why: recheck of self-custody.untrusted-host
+  - url: https://bitcoinops.org/en/newsletters/2022/05/18/#adapting-miniscript-and-output-script-descriptors-for-hardware-signing-devices
+    why: recheck of self-custody.untrusted-host
+  - url: https://github.com/bitcoin/bitcoin/pull/31130
+    why: recheck of software-supply-chain.miniupnpc-rationale
+  - url: https://bitcoinops.org/en/newsletters/2024/11/01/#bitcoin-core-31130
+    why: recheck of software-supply-chain.miniupnpc-rationale
+  - url: https://www.malwarebytes.com/blog/news/2019/04/electrum-bitcoin-wallets-under-siege
+    why: recheck of software-supply-chain.tampered-binaries
+  - url: https://learnmeabitcoin.com/technical/keys/address/
+    why: recheck of script.address-1-p2pkh
+  - url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/kernel/chainparams.cpp
+    why: recheck of script.address-1-p2pkh
+  - url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0350.mediawiki
+    why: recheck of script.address-bc1p
+  - url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/validation.cpp
+    why: recheck of script.all-must-succeed
+  - url: https://en.bitcoin.it/wiki/Script
+    why: recheck of script.all-must-succeed
+  - url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0119.mediawiki
+    why: recheck of script.bip119-ctv
+  - url: https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0348.md
+    why: recheck of script.bip348-csfs
+  - url: https://bitcoinops.org/en/topics/op_checksigfromstack/
+    why: recheck of script.bip348-csfs
+  - url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/policy/policy.h
+    why: recheck of script.policy-script-sizes
+  - url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/src/policy/policy.cpp
+    why: recheck of script.policy-script-sizes
+  - url: https://developer.bitcoin.org/devguide/transactions.html
+    why: recheck of script.stack-machine
+  - url: https://bitcoin.org/en/alert/2016-08-17-binary-safety
+    why: recheck of software-supply-chain.binary-safety-2016
+  - url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/depends/packages.md
+    why: recheck of software-supply-chain.depends-hash-check
+  - url: https://github.com/bitcoin/bitcoin/blob/afedb19cca4c3b40d89514fb0c66b0c20e4f5d62/depends/packages/boost.mk#L1-L6
+    why: recheck of software-supply-chain.depends-hash-check
+  - url: https://electrum.readthedocs.io/en/latest/malware.html
+    why: recheck of software-supply-chain.electrum-lookalike-domains
+  - url: https://blog.npmjs.org/post/180565383195/details-about-the-event-stream-incident
+    why: recheck of software-supply-chain.event-stream-response
+  - url: https://www.eset.com/blog/en/research/crypto-malware-patched-wallets-targeting-android-ios-devices
+    why: recheck of software-supply-chain.fake-wallet-apps
+  - url: https://btctranscripts.com/breaking-bitcoin/2019/bitcoin-build-system
+    why: recheck of software-supply-chain.build-system-talk
+  - url: https://bitcoinops.org/en/newsletters/2019/06/19/#bitcoin-build-system-security
+    why: recheck of software-supply-chain.build-system-talk
+published: []
+revised: []
+rejected: []
+gated: []
+open:
+  - "cryptography.bip461-deterministic-ecdsa: check 1 (bip.field): BIP 461 Status: Complete"
+  - "script.all-must-succeed: source 2: HTTP 418"
+  - "script.stack-machine: source 1: HTTP 418"
+  - "self-custody.clipboard-malware: source 1: quote not found at the locator; source 2: quote not
+    found at the locator"
+injections: []
