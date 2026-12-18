@@ -1,0 +1,80 @@
+id: script.witness-cleanstack
+statement: When a P2WSH or Tapscript script runs, it must end with exactly one element on the stack
+  that evaluates to true, as BIP 141 and BIP 342 specify; Bitcoin Core's ExecuteWitnessScript fails
+  a script that leaves any other number of elements with SCRIPT_ERR_CLEANSTACK, under a comment
+  saying scripts inside witness implicitly require cleanstack behaviour (as of commit e5c0f0b).
+kind: fact
+topics:
+  - script
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 141, Segregated Witness (Consensus layer)
+    url: https://github.com/bitcoin/bips/blob/01b72c1d9261c9c8fef2708387824180c217ee4f/bip-0141.mediawiki
+    locator: Specification, Witness program, P2WSH
+    quote: The script must not fail, and result in exactly a single TRUE on the stack.
+    accessed: 2026-12-17
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 342, Validation of Taproot Scripts
+    url: https://github.com/bitcoin/bips/blob/01b72c1d9261c9c8fef2708387824180c217ee4f/bip-0342.mediawiki
+    locator: Specification, Script execution
+    quote: If the execution results in anything but exactly one element on the stack
+    accessed: 2026-12-17
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.cpp, ExecuteWitnessScript
+    url: https://github.com/bitcoin/bitcoin/blob/e5c0f0b3eeaaf4e8f8beb54616b9ca0b23d09c75/src/script/interpreter.cpp
+    locator: ExecuteWitnessScript, after EvalScript
+    quote: // Scripts inside witness implicitly require cleanstack behaviour
+    accessed: 2026-12-17
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: e5c0f0b3eeaaf4e8f8beb54616b9ca0b23d09c75
+    path: src/script/interpreter.cpp
+    text: if (stack.size() != 1) return set_error(serror, SCRIPT_ERR_CLEANSTACK);
+    live: true
+first_seen:
+  time: 2026-12-18T01:35:13Z
+  height: 980610
+last_verified:
+  time: 2026-12-18T01:35:13Z
+  height: 980610
+  run: 2026-12-17-daily-script
+  method: quotes 3/3, code 1/1
+run: 2026-12-17-daily-script
+related:
+  - script.segwit-v0-programs
+  - script.standard-script-flags
+  - script.all-must-succeed
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2026-12-18T01:32:14Z
+  batch: 2026-12-18-evaluate-cdd8e7d149
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-18-evaluate-f48f1cecfc, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-18T01:35:13Z
+      height: 980610
+    run: 2026-12-17-daily-script
+    change: created

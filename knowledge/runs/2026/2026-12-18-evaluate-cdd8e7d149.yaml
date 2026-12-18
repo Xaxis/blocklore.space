@@ -1,0 +1,23 @@
+id: 2026-12-18-evaluate-cdd8e7d149
+kind: review
+started:
+  time: 2026-12-18T01:32:14Z
+  height: 980610
+finished:
+  time: 2026-12-18T01:35:13Z
+  height: 980610
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 4 waiting claim(s): 2 published, 2 rejected, 0 held."
+read: []
+published:
+  - proof-of-work.honest-majority-assumption
+  - script.witness-cleanstack
+revised: []
+rejected:
+  - statement: "(proof-of-work: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(script: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise
+gated: []
+open: []
+injections: []

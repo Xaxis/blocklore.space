@@ -1,0 +1,64 @@
+id: proof-of-work.honest-majority-assumption
+statement: "The Bitcoin whitepaper states the security assumption behind proof of work: the system
+  is secure as long as honest nodes together control more CPU power than any cooperating group of
+  attacker nodes."
+kind: fact
+topics:
+  - proof-of-work
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: paper
+    title: "Bitcoin: A Peer-to-Peer Electronic Cash System"
+    url: https://bitcoin.org/bitcoin.pdf
+    locator: Section 1, Introduction, last sentence
+    quote: The system is secure as long as honest nodes collectively control more CPU power than any
+      cooperating group of attacker nodes.
+    accessed: 2026-12-18
+    supports: direct
+  - tier: T2
+    kind: paper
+    title: "Bitcoin: A Peer-to-Peer Electronic Cash System"
+    url: https://bitcoin.org/bitcoin.pdf
+    locator: Abstract
+    quote: As long as a majority of CPU power is controlled by nodes that are not cooperating to attack
+      the network
+    accessed: 2026-12-18
+    supports: direct
+first_seen:
+  time: 2026-12-18T01:35:13Z
+  height: 980610
+last_verified:
+  time: 2026-12-18T01:35:13Z
+  height: 980610
+  run: 2026-12-18-daily-proof-of-work
+  method: quotes 2/2
+run: 2026-12-18-daily-proof-of-work
+related:
+  - proof-of-work.one-cpu-one-vote
+  - proof-of-work.pool-majority-controls-chain
+  - proof-of-work.majority-attack-limits
+review:
+  by: evaluator
+  reasons:
+    - held by the gate
+  at: 2026-12-18T01:32:14Z
+  batch: 2026-12-18-evaluate-cdd8e7d149
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-18T01:35:13Z
+      height: 980610
+    run: 2026-12-18-daily-proof-of-work
+    change: created
