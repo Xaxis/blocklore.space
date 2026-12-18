@@ -1,0 +1,77 @@
+id: 2026-12-18-daily-proof-of-work
+kind: daily
+started:
+  time: 2026-12-18T00:43:47Z
+  height: 980607
+finished:
+  time: 2026-12-18T00:55:05Z
+  height: 980607
+agent: Claude Code headless, research role and verifier role (opus)
+summary: Filled the pool-concentration gap on the security map with a plain definition, the 2013
+  "Majority is not Enough" statements on what a majority pool controls and on breaking off from
+  large pools, and the 2014 GHash.IO episode (media sources only). Added the whitepaper's
+  honest-majority assumption and its incentive argument, the 12 December 2026 retarget at block
+  979,776 with chain checks and the slower blocks before it, regtest's fPowNoRetargeting, and BIP
+  94's first-block difficulty base. The layout drops two ids that have no published claim
+  (cheap-to-verify, wuille-chain-length-bound) and links
+  cryptography.whitepaper-sha256-proof-of-work instead of re-drafting the single-hash verification
+  point.
+read:
+  - url: https://bitcoinops.org/en/topics/pooled-mining/
+    why: Stratum v1 members' lack of control over their work, for the pool-concentration definition
+  - url: https://b10c.me/blog/015-bitcoin-mining-centralization/
+    why: pools choosing transactions and the conclusion on template-producing pools (15 April 2025)
+  - url: https://ar5iv.labs.arxiv.org/html/1311.0243
+    why: Eyal and Sirer on majority pools controlling the blockchain and on breaking off from large
+      pools
+  - url: https://bitcoin.org/bitcoin.pdf
+    why: honest-majority assumption (Introduction, Abstract) and the incentive argument (Section 6)
+  - url: https://www.coindesk.com/markets/2014/06/13/cexio-slow-to-respond-as-fears-of-51-attack-spread
+    why: GHash.IO hashrate share in June 2014; dropped as a source because the checker could not fetch
+      it
+  - url: https://libertystreeteconomics.newyorkfed.org/2014/11/bitcoin-how-likely-is-a-51-percent-attack
+    why: GHash.IO briefly controlling more than half of mining power in June 2014 (replaces CoinDesk)
+  - url: https://techcrunch.com/2014/07/16/popular-bitcoin-mining-pool-promises-to-restrict-its-compute-power-to-prevent-feared-51-fiasco/
+    why: GHash.IO's 39.99% commitment in July 2014
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/8889a69ded31f973111e9d02d9ea7b47f825f05b/src/kernel/chainparams.cpp
+    why: mainnet and regtest proof-of-work parameters
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/8889a69ded31f973111e9d02d9ea7b47f825f05b/src/pow.cpp
+    why: CalculateNextWorkRequired, fPowNoRetargeting and the BIP 94 first-block base
+  - url: https://raw.githubusercontent.com/bitcoin/bips/01b72c1d9261c9c8fef2708387824180c217ee4f/bip-0094.mediawiki
+    why: BIP 94 block storm rule and status
+  - url: https://mempool.space/api/v1/blocks/979776
+    why: hashes, timestamps, bits and difficulty for blocks 979,762 to 979,776
+  - url: https://mempool.space/api/v1/blocks/977760
+    why: timestamp and bits of blocks 977,759 and 977,760
+published:
+  - proof-of-work.bip94-first-block-base
+  - proof-of-work.break-off-large-pools
+  - proof-of-work.ghash-2014
+  - proof-of-work.pool-concentration-what-it-is
+  - proof-of-work.pool-majority-controls-chain
+  - proof-of-work.regtest-no-retargeting
+  - proof-of-work.retarget-979776
+  - proof-of-work.slower-blocks-before-979776
+revised: []
+rejected:
+  - statement: Proof of work is cheap to verify, a single hash, though costly to produce
+    reason: "research: cryptography.whitepaper-sha256-proof-of-work already says it; linked in the
+      layout instead"
+  - statement: Pieter Wuille's chain-length bound under timewarp (id in the old layout)
+    reason: "research: no published claim or source read this run; id removed from the layout"
+  - statement: Hashrate shares of named pools as of block 980,607 from the mempool.space mining API
+    reason: "research: no quotable source kind fits the API output;
+      mining-and-pools.six-pools-95-percent covers dated shares"
+  - statement: GHash.IO's own July 2014 statement as a primary source
+    reason: "research: the DocumentCloud copy returned HTTP 403, so the event rests on T3 media only"
+gated:
+  - topic: proof-of-work
+    count: 2
+    reasons:
+      - a security subject in its sources' own words
+open:
+  - A primary record of the 2014 GHash.IO commitment (the pool's own statement or a mailing-list
+    post) would lift proof-of-work.ghash-2014 above media-only support.
+  - Pool shares measured from the chain at a fixed recent height, with a stated attribution method,
+    would give pool concentration a current dated figure beside the April 2025 analysis.
+injections: []

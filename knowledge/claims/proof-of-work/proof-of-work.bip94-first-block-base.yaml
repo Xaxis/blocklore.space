@@ -1,0 +1,67 @@
+id: proof-of-work.bip94-first-block-base
+statement: BIP 94 (Testnet 4) takes the base for each difficulty adjustment from the first block of
+  the previous difficulty period rather than its last, a rule it says addresses block storms caused
+  by the 20-minute minimum-difficulty exception; Bitcoin Core's CalculateNextWorkRequired does this
+  when enforce_BIP94 is set (as of commit 8889a69d).
+kind: mechanism
+topics:
+  - proof-of-work
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 94, Testnet 4
+    url: https://github.com/bitcoin/bips/blob/01b72c1d9261c9c8fef2708387824180c217ee4f/bip-0094.mediawiki
+    locator: Specification, Block storm fix
+    quote: The base difficulty value MUST be taken from the first block of the previous difficulty period
+    accessed: 2026-12-18
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 94, Testnet 4
+    url: https://github.com/bitcoin/bips/blob/01b72c1d9261c9c8fef2708387824180c217ee4f/bip-0094.mediawiki
+    locator: Specification, Block storm fix
+    quote: This is a new rule to address block storms caused by the 20-minute exception.
+    accessed: 2026-12-18
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/pow.cpp, CalculateNextWorkRequired
+    url: https://github.com/bitcoin/bitcoin/blob/8889a69ded31f973111e9d02d9ea7b47f825f05b/src/pow.cpp#L69-L79
+    locator: CalculateNextWorkRequired, special difficulty rule for Testnet4
+    quote: the real difficulty is always preserved in the first block as
+    accessed: 2026-12-18
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 8889a69ded31f973111e9d02d9ea7b47f825f05b
+    path: src/pow.cpp
+    text: bnNew.SetCompact(pindexFirst->nBits);
+    live: true
+  - type: bip.field
+    bip: 94
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-12-18T00:55:05Z
+  height: 980607
+last_verified:
+  time: 2026-12-18T00:55:05Z
+  height: 980607
+  run: 2026-12-18-daily-proof-of-work
+  method: quotes 3/3, code 2/2
+run: 2026-12-18-daily-proof-of-work
+related:
+  - proof-of-work.bip94-testnet4
+  - proof-of-work.testnet-min-difficulty
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-18T00:55:05Z
+      height: 980607
+    run: 2026-12-18-daily-proof-of-work
+    change: created

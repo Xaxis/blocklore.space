@@ -1,0 +1,53 @@
+id: proof-of-work.ghash-2014
+statement: "An early case of pool concentration: in June 2014 the GHash.IO mining pool briefly
+  controlled more than half of all Bitcoin mining power, according to the New York Fed's Liberty
+  Street Economics blog, and in July 2014 GHash.IO said it would not exceed 39.99% of the overall
+  Bitcoin hashrate in future, according to TechCrunch."
+kind: event
+topics:
+  - proof-of-work
+depth: holder
+status: established
+confidence: low
+people: []
+sources:
+  - tier: T3
+    kind: media
+    title: 'Liberty Street Economics (Federal Reserve Bank of New York), "Bitcoin: How Likely Is a 51
+      Percent Attack?" (24 November 2014)'
+    url: https://libertystreeteconomics.newyorkfed.org/2014/11/bitcoin-how-likely-is-a-51-percent-attack
+    locator: Opening paragraph
+    quote: In June 2014, the mining pool Ghash.IO briefly controlled more than half of all mining power
+      in the Bitcoin network
+    published: 2014-11-24
+    accessed: 2026-12-18
+    supports: direct
+  - tier: T3
+    kind: media
+    title: TechCrunch, "Popular Bitcoin Mining Pool Promises To Restrict Its Compute Power To Prevent
+      Feared '51%' Fiasco" (16 July 2014)
+    url: https://techcrunch.com/2014/07/16/popular-bitcoin-mining-pool-promises-to-restrict-its-compute-power-to-prevent-feared-51-fiasco/
+    locator: Body, GHash.IO statement
+    quote: not exceed more than 39.99% of the overall Bitcoin hashrate
+    published: 2014-07-16
+    accessed: 2026-12-18
+    supports: direct
+first_seen:
+  time: 2026-12-18T00:55:05Z
+  height: 980607
+last_verified:
+  time: 2026-12-18T00:55:05Z
+  height: 980607
+  run: 2026-12-18-daily-proof-of-work
+  method: quotes 2/2
+run: 2026-12-18-daily-proof-of-work
+related:
+  - proof-of-work.pool-concentration-what-it-is
+  - proof-of-work.break-off-large-pools
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-18T00:55:05Z
+      height: 980607
+    run: 2026-12-18-daily-proof-of-work
+    change: created

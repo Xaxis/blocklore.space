@@ -1,0 +1,71 @@
+id: proof-of-work.slower-blocks-before-979776
+statement: The Bitcoin blocks from block 977,760 (27 November 2026) to block 979,775 (12 December
+  2026) were timestamped about 10 minutes 47 seconds apart on average, slower than the 10-minute
+  target, and at the next retarget, at block 979,776, mining difficulty fell by about 7.2 percent.
+kind: event
+topics:
+  - proof-of-work
+depth: user
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: chain
+    title: Block 977,760 on mempool.space
+    url: https://mempool.space/block/0000000000000000000141189eb49e8b217f8e8dc9871358c4661d9f13f345cc
+    locator: Block 977,760 header, timestamp 1795756640, difficulty 145088938867954.28
+    accessed: 2026-12-18
+    supports: direct
+  - tier: T1
+    kind: chain
+    title: Block 979,775 on mempool.space
+    url: https://mempool.space/block/00000000000000000001b907f83d232bca3afe94e854b04348725ab63d795cf3
+    locator: Block 979,775 header, timestamp 1797059766 (1,303,126 seconds after block 977,760, over
+      2,015 intervals, about 646.7 seconds each)
+    accessed: 2026-12-18
+    supports: direct
+  - tier: T1
+    kind: chain
+    title: Block 979,776 on mempool.space
+    url: https://mempool.space/block/00000000000000000000c067ef208d790c0c7412a13491415298d39117cb8324
+    locator: Block 979,776 header, difficulty 134676186573113.92, about 7.2 percent below 145088938867954.3
+    accessed: 2026-12-18
+    supports: direct
+checks:
+  - type: chain.header
+    height: 977760
+    field: time
+    expect: 1795756640
+  - type: chain.header
+    height: 979775
+    field: time
+    expect: 1797059766
+  - type: chain.header
+    height: 979775
+    field: bits
+    expect: 1701f0a3
+  - type: chain.header
+    height: 979776
+    field: bits
+    expect: 17021709
+first_seen:
+  time: 2026-12-18T00:55:05Z
+  height: 980607
+last_verified:
+  time: 2026-12-18T00:55:05Z
+  height: 980607
+  run: 2026-12-18-daily-proof-of-work
+  method: quotes 3/3, chain 4/4 (esplora pair agreed)
+run: 2026-12-18-daily-proof-of-work
+related:
+  - proof-of-work.difficulty-fixed-within-period
+  - proof-of-work.faster-blocks-before-977760
+  - proof-of-work.retarget-979776
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-18T00:55:05Z
+      height: 980607
+    run: 2026-12-18-daily-proof-of-work
+    change: created

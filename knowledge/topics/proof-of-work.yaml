@@ -14,6 +14,7 @@ sections:
     claims:
       - proof-of-work.what-mining-is
       - proof-of-work.energy-cost
+      - cryptography.whitepaper-sha256-proof-of-work
       - proof-of-work.ten-minute-target
       - proof-of-work.mining-pools
   - id: confirmation-times
@@ -22,6 +23,7 @@ sections:
     claims:
       - proof-of-work.difficulty-fixed-within-period
       - proof-of-work.faster-blocks-before-977760
+      - proof-of-work.slower-blocks-before-979776
       - proof-of-work.difficulty-drop-975744
       - proof-of-work.temporary-forks
       - proof-of-work.block-times-vary
@@ -40,6 +42,11 @@ sections:
     depth: holder
     claims:
       - proof-of-work.fee-sniping-what-it-is
+      - proof-of-work.pool-concentration-what-it-is
+      - proof-of-work.pool-majority-controls-chain
+      - mining-and-pools.six-pools-95-percent
+      - mining-and-pools.pools-choose-transactions
+      - proof-of-work.ghash-2014
   - id: header-and-target
     title: The header, the hash and the target
     depth: builder
@@ -60,8 +67,10 @@ sections:
       - proof-of-work.bad-diffbits
       - proof-of-work.permitted-difficulty-transition
       - proof-of-work.testnet-min-difficulty
+      - proof-of-work.regtest-no-retargeting
       - proof-of-work.block-32256-retarget
       - proof-of-work.retarget-977760
+      - proof-of-work.retarget-979776
   - id: time-and-work
     title: Timestamps and chainwork
     depth: builder
@@ -75,8 +84,11 @@ sections:
     claims:
       - proof-of-work.fee-sniping-nlocktime
       - proof-of-work.bip326-nsequence
+      - proof-of-work.break-off-large-pools
       - proof-of-work.getblocktemplate-audit
       - proof-of-work.stratum-v2-transaction-selection
+      - mining-and-pools.sv2-job-declaration
+      - stratum-v2.jd-fallback
       - proof-of-work.core-ipc-mining-interface
   - id: timewarp
     title: The timewarp bug and its fixes
@@ -93,6 +105,7 @@ sections:
       - proof-of-work.riard-forward-blocks-argument
       - proof-of-work.bip54-core-implementation-pr
       - proof-of-work.bip94-testnet4
+      - proof-of-work.bip94-first-block-base
       - proof-of-work.miner-template-rules
   - id: selfish-mining
     title: Selfish mining research

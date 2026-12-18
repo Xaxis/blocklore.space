@@ -1,0 +1,75 @@
+id: proof-of-work.regtest-no-retargeting
+statement: "Bitcoin Core's regtest network never retargets difficulty: as of commit 8889a69d,
+  CRegTestParams sets fPowNoRetargeting to true, and CalculateNextWorkRequired in src/pow.cpp then
+  returns the previous block's nBits unchanged at each adjustment height, while mainnet sets the
+  flag to false."
+kind: trace
+topics:
+  - proof-of-work
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/kernel/chainparams.cpp, CRegTestParams
+    url: https://github.com/bitcoin/bitcoin/blob/8889a69ded31f973111e9d02d9ea7b47f825f05b/src/kernel/chainparams.cpp
+    locator: CRegTestParams, consensus.fPowNoRetargeting
+    quote: consensus.fPowNoRetargeting = true;
+    accessed: 2026-12-18
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/pow.cpp, CalculateNextWorkRequired
+    url: https://github.com/bitcoin/bitcoin/blob/8889a69ded31f973111e9d02d9ea7b47f825f05b/src/pow.cpp#L53-L56
+    locator: CalculateNextWorkRequired, first statement
+    quote: if (params.fPowNoRetargeting)
+    accessed: 2026-12-18
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/kernel/chainparams.cpp, CMainParams
+    url: https://github.com/bitcoin/bitcoin/blob/8889a69ded31f973111e9d02d9ea7b47f825f05b/src/kernel/chainparams.cpp
+    locator: CMainParams, consensus.fPowNoRetargeting
+    quote: consensus.fPowNoRetargeting = false;
+    accessed: 2026-12-18
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 8889a69ded31f973111e9d02d9ea7b47f825f05b
+    path: src/kernel/chainparams.cpp
+    text: consensus.fPowNoRetargeting = true;
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 8889a69ded31f973111e9d02d9ea7b47f825f05b
+    path: src/kernel/chainparams.cpp
+    text: consensus.fPowNoRetargeting = false;
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 8889a69ded31f973111e9d02d9ea7b47f825f05b
+    path: src/pow.cpp
+    text: if (params.fPowNoRetargeting)
+    live: true
+first_seen:
+  time: 2026-12-18T00:55:05Z
+  height: 980607
+last_verified:
+  time: 2026-12-18T00:55:05Z
+  height: 980607
+  run: 2026-12-18-daily-proof-of-work
+  method: quotes 3/3, code 3/3
+run: 2026-12-18-daily-proof-of-work
+related:
+  - proof-of-work.retarget-formula
+  - proof-of-work.testnet-min-difficulty
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-18T00:55:05Z
+      height: 980607
+    run: 2026-12-18-daily-proof-of-work
+    change: created

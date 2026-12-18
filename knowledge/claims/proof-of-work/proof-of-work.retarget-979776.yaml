@@ -1,0 +1,98 @@
+id: proof-of-work.retarget-979776
+statement: "At the retarget at block 979,776, mined on 12 December 2026, Bitcoin's nBits changed
+  from 0x1701f0a3 to 0x17021709, lowering difficulty from about 145.09 trillion to about 134.68
+  trillion: the period from block 977,760 to block 979,775 measured 1,303,126 seconds, longer than
+  the two-week target of 1,209,600 seconds."
+kind: event
+topics:
+  - proof-of-work
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: chain
+    title: Block 979,776 on mempool.space
+    url: https://mempool.space/block/00000000000000000000c067ef208d790c0c7412a13491415298d39117cb8324
+    locator: Block 979,776 header, bits 386012937 (0x17021709), timestamp 1797059800, difficulty
+      134676186573113.92
+    accessed: 2026-12-18
+    supports: direct
+  - tier: T1
+    kind: chain
+    title: Block 979,775 on mempool.space
+    url: https://mempool.space/block/00000000000000000001b907f83d232bca3afe94e854b04348725ab63d795cf3
+    locator: Block 979,775 header, bits 386003107 (0x1701f0a3), timestamp 1797059766, difficulty
+      145088938867954.3
+    accessed: 2026-12-18
+    supports: direct
+  - tier: T1
+    kind: chain
+    title: Block 977,760 on mempool.space
+    url: https://mempool.space/block/0000000000000000000141189eb49e8b217f8e8dc9871358c4661d9f13f345cc
+    locator: Block 977,760 header, timestamp 1795756640, first block of the period (1797059766 minus
+      1795756640 is 1,303,126 seconds)
+    accessed: 2026-12-18
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/pow.cpp, CalculateNextWorkRequired
+    url: https://github.com/bitcoin/bitcoin/blob/8889a69ded31f973111e9d02d9ea7b47f825f05b/src/pow.cpp#L53-L88
+    locator: CalculateNextWorkRequired, retarget step
+    quote: bnNew *= nActualTimespan;
+    accessed: 2026-12-18
+    supports: partial
+checks:
+  - type: chain.block-hash
+    height: 979776
+    expect: 00000000000000000000c067ef208d790c0c7412a13491415298d39117cb8324
+  - type: chain.header
+    height: 979776
+    field: bits
+    expect: 17021709
+  - type: chain.header
+    height: 979776
+    field: time
+    expect: 1797059800
+  - type: chain.block-hash
+    height: 979775
+    expect: 00000000000000000001b907f83d232bca3afe94e854b04348725ab63d795cf3
+  - type: chain.header
+    height: 979775
+    field: bits
+    expect: 1701f0a3
+  - type: chain.header
+    height: 979775
+    field: time
+    expect: 1797059766
+  - type: chain.header
+    height: 977760
+    field: time
+    expect: 1795756640
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 8889a69ded31f973111e9d02d9ea7b47f825f05b
+    path: src/pow.cpp
+    text: bnNew /= params.nPowTargetTimespan;
+    live: true
+first_seen:
+  time: 2026-12-18T00:55:05Z
+  height: 980607
+last_verified:
+  time: 2026-12-18T00:55:05Z
+  height: 980607
+  run: 2026-12-18-daily-proof-of-work
+  method: quotes 4/4, code 1/1, chain 7/7 (esplora pair agreed)
+run: 2026-12-18-daily-proof-of-work
+related:
+  - proof-of-work.retarget-977760
+  - proof-of-work.retarget-formula
+  - proof-of-work.slower-blocks-before-979776
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-18T00:55:05Z
+      height: 980607
+    run: 2026-12-18-daily-proof-of-work
+    change: created
