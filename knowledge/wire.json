@@ -1,18 +1,130 @@
 {
- "updated": "2026-12-18T15:03:11Z",
+ "updated": "2026-12-18T16:01:31Z",
  "items": [
   {
    "source": "delving",
    "title": "Waystone: Bitcoin cryptography upgrade proposal",
-   "url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/52",
-   "published": "2026-12-18T15:00:30Z",
+   "url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/57",
+   "published": "2026-12-18T15:57:51Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bips",
+   "title": "Merge pull request #2429 from aaron-recompile/bip118-tapsighash-tag",
+   "url": "https://github.com/bitcoin/bips/commit/e814bf5bb34e177bb9020bf0d1e2f70c6186cc27",
+   "published": "2026-12-18T15:54:19Z",
+   "tier": "T1"
+  },
+  {
+   "source": "delving",
+   "title": "Is public-key confidentiality desirable, important, or even possible?",
+   "url": "https://delvingbitcoin.org/t/is-public-key-confidentiality-desirable-important-or-even-possible/3802/1",
+   "published": "2026-12-18T15:51:02Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bitcoindev",
+   "title": "Re: [bitcoindev] [BIP Proposal] Canonical Form for Output Script Descriptors",
+   "url": "https://gnusha.org/pi/bitcoindev/d25d0b73-9f7a-4ea7-b542-7878997201c8n@googlegroups.com/",
+   "published": "2026-12-18T15:47:11Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bitcoindev",
+   "title": "[bitcoindev] Idea vetting: MSE-1, a migration-safety envelope for post-quantum Bitcoin migration",
+   "url": "https://gnusha.org/pi/bitcoindev/CAHC0vspTpKyzdFNH9k6ZSnO2RdfbP=Arx=FrUm53RaJ3AZxjRQ@mail.gmail.com/",
+   "published": "2026-12-18T15:46:39Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bitcoindev",
+   "title": "Re: [bitcoindev] Re: Binding post-quantum keys to existing Bitcoin keys, with both signatures required on every spend (draft for review)",
+   "url": "https://gnusha.org/pi/bitcoindev/CADdN2+TrwY=uAbnhM4is67nqipAQavN0NTH9xG4Sno+cvuGOfA@mail.gmail.com/",
+   "published": "2026-12-18T15:45:46Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bitcoindev",
+   "title": "Re: [bitcoindev] Calendar-slotted stateful signing and role-encoded seed phrases for SHRINCS",
+   "url": "https://gnusha.org/pi/bitcoindev/CAOuFX63gOikBXNhmmw+-LCP_kQstOr3XfRNNaDEqwi3mXD399w@mail.gmail.com/",
+   "published": "2026-12-18T15:45:23Z",
+   "tier": "T1"
+  },
+  {
+   "source": "delving",
+   "title": "The ages stuck with me",
+   "url": "https://delvingbitcoin.org/t/the-ages-stuck-with-me/3801/1",
+   "published": "2026-12-18T15:45:09Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bitcoindev",
+   "title": "[bitcoindev] Re: Calendar-slotted stateful signing and role-encoded seed phrases for SHRINCS",
+   "url": "https://gnusha.org/pi/bitcoindev/179756592340.25396.11538079453865755470@gmail.com/",
+   "published": "2026-12-18T15:44:37Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bitcoindev",
+   "title": "[bitcoindev] Re: Draft BIPs: P2QOP, a gated Schnorr leaf and a hash-based one-time key in one output",
+   "url": "https://gnusha.org/pi/bitcoindev/179756506924.51792.11504507631260371839@gmail.com/",
+   "published": "2026-12-18T15:44:13Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bitcoindev",
+   "title": "[bitcoindev] Re: Unaudited regtest prototype: P2MR + post-quantum signature opcodes (ML-DSA-44, SLH-DSA-SHA2-128s, Falcon-512)",
+   "url": "https://gnusha.org/pi/bitcoindev/179756303719.46640.9168949985439773583@gmail.com/",
+   "published": "2026-12-18T15:43:41Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bitcoindev",
+   "title": "[bitcoindev] Re: [Proposal] P2MR ML-DSA-65 Transaction Authorization",
+   "url": "https://gnusha.org/pi/bitcoindev/179756304011.46640.16139985104275233944@gmail.com/",
+   "published": "2026-12-18T15:43:20Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bitcoindev",
+   "title": "[bitcoindev] Re: [BIP draft] Post-Quantum Signature Opcode for P2MR (v1: ML-DSA-44)",
+   "url": "https://gnusha.org/pi/bitcoindev/179756312624.51900.210102842240706348@gmail.com/",
+   "published": "2026-12-18T15:43:11Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bitcoindev",
+   "title": "[bitcoindev] Re: [BIP Proposal] Transport Feature Negotiation",
+   "url": "https://gnusha.org/pi/bitcoindev/9ff3224f-38df-4ba6-8654-f9ca61013ea2n@googlegroups.com/",
+   "published": "2026-12-18T15:41:04Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bips",
+   "title": "Merge pull request #2389 from macgyver13/bip375-vector-regen",
+   "url": "https://github.com/bitcoin/bips/commit/e7483a3a2ae9fd9ef4e65219dc5fb46df2f2527e",
+   "published": "2026-12-18T15:38:00Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bips",
+   "title": "bip360: clarify tree hashing and script validation (#2413)",
+   "url": "https://github.com/bitcoin/bips/commit/1520e170e6a3754924acaf6402bfb400a0f51c7b",
+   "published": "2026-12-18T15:33:57Z",
    "tier": "T1"
   },
   {
    "source": "delving",
    "title": "The need for an expectation of ECC disabling in new output types",
-   "url": "https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/105",
-   "published": "2026-12-18T14:39:37Z",
+   "url": "https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/107",
+   "published": "2026-12-18T15:30:19Z",
+   "tier": "T1"
+  },
+  {
+   "source": "delving",
+   "title": "Exploring P-521 for Bitcoin: BIP 32, Schnorr, and MuSig2",
+   "url": "https://delvingbitcoin.org/t/exploring-p-521-for-bitcoin-bip-32-schnorr-and-musig2/3723/16",
+   "published": "2026-12-18T15:21:33Z",
    "tier": "T1"
   },
   {
@@ -108,13 +220,6 @@
   },
   {
    "source": "delving",
-   "title": "Exploring P-521 for Bitcoin: BIP 32, Schnorr, and MuSig2",
-   "url": "https://delvingbitcoin.org/t/exploring-p-521-for-bitcoin-bip-32-schnorr-and-musig2/3723/15",
-   "published": "2026-12-18T03:36:56Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
    "title": "SHRINCS: 324-byte stateful post-quantum signatures with static backups",
    "url": "https://delvingbitcoin.org/t/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/2158/34",
    "published": "2026-12-18T01:36:15Z",
@@ -205,10 +310,31 @@
    "tier": "T2"
   },
   {
+   "source": "bips",
+   "title": "BIP 118: fix tag name TapSigHash -> TapSighash",
+   "url": "https://github.com/bitcoin/bips/commit/7f7946e4d1ee5c52472c5cee24cee221f6d4e4ba",
+   "published": "2026-12-17T18:08:03Z",
+   "tier": "T1"
+  },
+  {
    "source": "delving",
    "title": "Empirical Block-Space & Latency Benchmarks for Post-Quantum Signatures Under BIP-360 Depth-1 P2MR (Reproducible Offline Rust CLI)",
    "url": "https://delvingbitcoin.org/t/empirical-block-space-latency-benchmarks-for-post-quantum-signatures-under-bip-360-depth-1-p2mr-reproducible-offline-rust-cli/3446/28",
    "published": "2026-12-17T17:22:15Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bips",
+   "title": "BIP-375: bind input keys to scriptPubKeys",
+   "url": "https://github.com/bitcoin/bips/commit/60fdd3bec8a265d097b288b157398c55aeab78bc",
+   "published": "2026-12-17T17:18:57Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bips",
+   "title": "BIP-375: regenerate test vectors with task field",
+   "url": "https://github.com/bitcoin/bips/commit/63dc0d199cefef8f82af8543f93e20519671027d",
+   "published": "2026-12-17T17:18:55Z",
    "tier": "T1"
   },
   {
@@ -433,132 +559,6 @@
    "title": "Agent-based tools for thinking about Bitcoin and AI",
    "url": "https://delvingbitcoin.org/t/agent-based-tools-for-thinking-about-bitcoin-and-ai/3706/3",
    "published": "2026-12-16T12:51:16Z",
-   "tier": "T1"
-  },
-  {
-   "source": "bips",
-   "title": "bip, python: tighten DeterministicSign/NonceAgg checks and vector licensing",
-   "url": "https://github.com/bitcoin/bips/commit/8e79e1e8bf09f8e67cc480b8c54df01f9ee24667",
-   "published": "2026-12-16T12:11:46Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "Quality Assurance in Bitcoin's Post-Quantum Efforts",
-   "url": "https://delvingbitcoin.org/t/quality-assurance-in-bitcoins-post-quantum-efforts/3709/3",
-   "published": "2026-12-16T11:26:10Z",
-   "tier": "T1"
-  },
-  {
-   "source": "core",
-   "title": "Merge bitcoin/bitcoin#37240: iwyu: Fix warnings in `src/policy/fees` and treat them as errors",
-   "url": "https://github.com/bitcoin/bitcoin/commit/4832a03363ca1b796589556ec9ffce155dcddda3",
-   "published": "2026-12-16T08:24:28Z",
-   "tier": "T1"
-  },
-  {
-   "source": "core",
-   "title": "Merge bitcoin/bitcoin#37227: test: Rework temp run dir structure",
-   "url": "https://github.com/bitcoin/bitcoin/commit/8e69dc824e5c0a3e4ef88056c21e753454676cb2",
-   "published": "2026-12-16T02:41:53Z",
-   "tier": "T1"
-  },
-  {
-   "source": "bitcoindev",
-   "title": "Re: [bitcoindev] Draft BIPs: P2QOP, a gated Schnorr leaf and a hash-based one-time key in one output",
-   "url": "https://gnusha.org/pi/bitcoindev/CAOuFX62aUQOYAk6FgQ-KkKqxterDMXVGNB-D43feToprdp2PhA@mail.gmail.com/",
-   "published": "2026-12-16T02:22:28Z",
-   "tier": "T1"
-  },
-  {
-   "source": "core",
-   "title": "Merge bitcoin/bitcoin#33033: wallet, sqlite: Encapsulate SQLite statements in a RAII class",
-   "url": "https://github.com/bitcoin/bitcoin/commit/7089f549fc8a2d5cecc37e69ce5777e4dabf061a",
-   "published": "2026-12-15T23:00:10Z",
-   "tier": "T1"
-  },
-  {
-   "source": "bitcoindev",
-   "title": "[bitcoindev] Draft BIPs: P2QOP, a gated Schnorr leaf and a hash-based one-time key in one output",
-   "url": "https://gnusha.org/pi/bitcoindev/CAOuFX60=c1Uq_zQ3f6CByXUk8DCmvayO_GSELBh112Ui9fOiQg@mail.gmail.com/",
-   "published": "2026-12-15T19:49:41Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "[BIP Draft] PSBT fields for BIP 445 FROST signing",
-   "url": "https://delvingbitcoin.org/t/bip-draft-psbt-fields-for-bip-445-frost-signing/3720/1",
-   "published": "2026-12-15T19:13:23Z",
-   "tier": "T1"
-  },
-  {
-   "source": "core",
-   "title": "Merge bitcoin/bitcoin#36906: Detect transaction problems early during deserialization",
-   "url": "https://github.com/bitcoin/bitcoin/commit/f1a8c07a0728a37819f29d5d2fd3d856e948f981",
-   "published": "2026-12-15T18:53:19Z",
-   "tier": "T1"
-  },
-  {
-   "source": "core",
-   "title": "Merge bitcoin/bitcoin#37017: wallet: Use `util::Expected` for fee bumping methods",
-   "url": "https://github.com/bitcoin/bitcoin/commit/36018fd1b65511f1ec64148093284ae159c4f402",
-   "published": "2026-12-15T18:39:48Z",
-   "tier": "T1"
-  },
-  {
-   "source": "bips",
-   "title": "BIP 360: Minor change to P2MR witness detail size explanation (#2406)",
-   "url": "https://github.com/bitcoin/bips/commit/c383715916d7c25d3840c9689b9c03eb00cfbfe4",
-   "published": "2026-12-15T18:22:05Z",
-   "tier": "T1"
-  },
-  {
-   "source": "bitcoindev",
-   "title": "[bitcoindev] [BIP Proposal] PSBT Fields for BIP 445 FROST Signing",
-   "url": "https://gnusha.org/pi/bitcoindev/ed7d1e2c-81d2-4741-bcc9-1194c8c9766an@googlegroups.com/",
-   "published": "2026-12-15T17:42:00Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "Tripwire work factor and two-phase opt-in-then-mandatory tripwire",
-   "url": "https://delvingbitcoin.org/t/tripwire-work-factor-and-two-phase-opt-in-then-mandatory-tripwire/3571/4",
-   "published": "2026-12-15T17:09:00Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "Could someone run a paired SHRINCS benchmark on a Jade Plus?",
-   "url": "https://delvingbitcoin.org/t/could-someone-run-a-paired-shrincs-benchmark-on-a-jade-plus/3710/1",
-   "published": "2026-12-15T13:06:52Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "QCAP: A Bitcoin-Native Quantum Canary Alert",
-   "url": "https://delvingbitcoin.org/t/qcap-a-bitcoin-native-quantum-canary-alert/2498/12",
-   "published": "2026-12-15T12:15:56Z",
-   "tier": "T1"
-  },
-  {
-   "source": "bitcoindev",
-   "title": "[bitcoindev] Bitcoin Core 30.6rc1 release candidate is available",
-   "url": "https://gnusha.org/pi/bitcoindev/d83c5507-6908-4f73-b97f-9c95f384ce78n@googlegroups.com/",
-   "published": "2026-12-15T11:40:39Z",
-   "tier": "T1"
-  },
-  {
-   "source": "bitcoindev",
-   "title": "Re: [bitcoindev] [BIP Draft] Pay-to-script tree (P2ST) outputs: consensus layer",
-   "url": "https://gnusha.org/pi/bitcoindev/e98d6df9-3870-4f14-a413-d0104332d5c3n@googlegroups.com/",
-   "published": "2026-12-15T11:40:34Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "A directory of post-quantum proposals and prototypes (pqbitcoin.fans)",
-   "url": "https://delvingbitcoin.org/t/a-directory-of-post-quantum-proposals-and-prototypes-pqbitcoin-fans/3703/1",
-   "published": "2026-12-15T09:07:22Z",
    "tier": "T1"
   }
  ]
