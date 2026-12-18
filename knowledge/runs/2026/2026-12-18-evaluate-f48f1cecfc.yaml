@@ -1,0 +1,27 @@
+id: 2026-12-18-evaluate-f48f1cecfc
+kind: review
+started:
+  time: 2026-12-18T00:03:36Z
+  height: 980607
+finished:
+  time: 2026-12-18T00:06:02Z
+  height: 980607
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 3 waiting claim(s): 0 published, 2 rejected, 1 held. Automatic
+  publishing was paused: 1 test claim in this batch passed every check, so nothing from it
+  publishes."
+read: []
+published: []
+revised: []
+rejected:
+  - statement: "(script: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(script: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated:
+  - topic: script
+    count: 1
+    reasons:
+      - publishing paused by calibration
+open: []
+injections: []
