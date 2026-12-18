@@ -1,0 +1,25 @@
+id: 2026-12-18-evaluate-4c21a1beba
+kind: review
+started:
+  time: 2026-12-18T00:00:18Z
+  height: 980607
+finished:
+  time: 2026-12-18T00:03:31Z
+  height: 980607
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 8 published, 0 rejected, 0 held."
+read: []
+published:
+  - script.tapscript-codeseparator
+  - script.gsr-tapleaf-c2-bundle
+  - script.p2sh-push-only
+  - script.standard-script-flags
+  - script.bip440-varops
+  - script.consensus-script-flags
+  - script.scriptnum-4-bytes
+  - script.nullfail-policy
+revised: []
+rejected: []
+gated: []
+open: []
+injections: []

@@ -1,0 +1,70 @@
+id: script.p2sh-push-only
+statement: BIP 16 makes a pay-to-script-hash (P2SH) spend invalid if its scriptSig contains any
+  operation other than data pushes; Bitcoin Core's VerifyScript enforces this in its P2SH branch,
+  failing such a spend with SCRIPT_ERR_SIG_PUSHONLY (as of commit e5c0f0b, 17 December 2026).
+kind: fact
+topics:
+  - script
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 16, Pay to Script Hash
+    url: https://github.com/bitcoin/bips/blob/01b72c1d9261c9c8fef2708387824180c217ee4f/bip-0016.mediawiki
+    locator: Specification, validation rules
+    quote: Validation fails if there are any operations other than "push data" operations in the
+      scriptSig.
+    accessed: 2026-12-17
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.cpp, VerifyScript
+    url: https://github.com/bitcoin/bitcoin/blob/e5c0f0b3eeaaf4e8f8beb54616b9ca0b23d09c75/src/script/interpreter.cpp
+    locator: VerifyScript, P2SH branch
+    quote: if (!scriptSig.IsPushOnly())
+    accessed: 2026-12-17
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: e5c0f0b3eeaaf4e8f8beb54616b9ca0b23d09c75
+    path: src/script/interpreter.cpp
+    text: return set_error(serror, SCRIPT_ERR_SIG_PUSHONLY);
+    live: true
+first_seen:
+  time: 2026-12-18T00:03:31Z
+  height: 980607
+last_verified:
+  time: 2026-12-18T00:03:31Z
+  height: 980607
+  run: 2026-12-17-daily-script
+  method: quotes 2/2, code 1/1
+run: 2026-12-17-daily-script
+related:
+  - script.p2sh
+  - script.p2sh-activation
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2026-12-18T00:00:18Z
+  batch: 2026-12-18-evaluate-4c21a1beba
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-18T00:03:31Z
+      height: 980607
+    run: 2026-12-17-daily-script
+    change: created

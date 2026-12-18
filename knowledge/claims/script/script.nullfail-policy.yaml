@@ -1,0 +1,83 @@
+id: script.nullfail-policy
+statement: "For legacy and SegWit version 0 scripts, BIP 146's NULLFAIL rule (a signature check that
+  returns false must have been given an empty signature) is relay policy, not consensus: BIP 146
+  says the reference client has enforced it as relay policy since version 0.13.1, and Bitcoin Core
+  lists SCRIPT_VERIFY_NULLFAIL among its standard, not mandatory, script flags (as of commit
+  e5c0f0b)."
+kind: fact
+topics:
+  - script
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 146, Dealing with signature encoding malleability
+    url: https://github.com/bitcoin/bips/blob/01b72c1d9261c9c8fef2708387824180c217ee4f/bip-0146.mediawiki
+    locator: Compatibility
+    quote: The NULLFAIL rule has been enforced as relay policy by the reference client since v0.13.1.
+    accessed: 2026-12-17
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/policy/policy.h, STANDARD_SCRIPT_VERIFY_FLAGS
+    url: https://github.com/bitcoin/bitcoin/blob/e5c0f0b3eeaaf4e8f8beb54616b9ca0b23d09c75/src/policy/policy.h
+    locator: STANDARD_SCRIPT_VERIFY_FLAGS
+    quote: SCRIPT_VERIFY_NULLFAIL |
+    accessed: 2026-12-17
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.cpp, EvalChecksigPreTapscript
+    url: https://github.com/bitcoin/bitcoin/blob/e5c0f0b3eeaaf4e8f8beb54616b9ca0b23d09c75/src/script/interpreter.cpp
+    locator: EvalChecksigPreTapscript, NULLFAIL check
+    quote: if (!fSuccess && (flags & SCRIPT_VERIFY_NULLFAIL) && vchSig.size())
+    accessed: 2026-12-17
+    supports: partial
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: e5c0f0b3eeaaf4e8f8beb54616b9ca0b23d09c75
+    path: src/script/interpreter.cpp
+    text: return set_error(serror, SCRIPT_ERR_SIG_NULLFAIL);
+  - type: bip.field
+    bip: 146
+    field: Status
+    expect: Closed
+first_seen:
+  time: 2026-12-18T00:03:31Z
+  height: 980607
+last_verified:
+  time: 2026-12-18T00:03:31Z
+  height: 980607
+  run: 2026-12-17-daily-script
+  method: quotes 3/3, code 2/2
+run: 2026-12-17-daily-script
+related:
+  - script.tapscript-sig-failure
+  - script.standard-script-flags
+  - cryptography.bip146-ecdsa-malleability
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2026-12-18T00:00:18Z
+  batch: 2026-12-18-evaluate-4c21a1beba
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-18T00:03:31Z
+      height: 980607
+    run: 2026-12-17-daily-script
+    change: created

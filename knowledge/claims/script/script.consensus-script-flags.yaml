@@ -1,0 +1,94 @@
+id: script.consensus-script-flags
+statement: "Bitcoin Core's GetBlockScriptFlags in src/validation.cpp chooses the consensus script
+  rules for a block: it starts from P2SH, WITNESS and TAPROOT, trimmed only for blocks in its
+  script_flag_exceptions list, and adds DERSIG (BIP 66), CHECKLOCKTIMEVERIFY (BIP 65),
+  CHECKSEQUENCEVERIFY (BIP 112) and NULLDUMMY (BIP 147) only once each one's deployment is active at
+  that block (as of commit e5c0f0b, 17 December 2026)."
+kind: trace
+topics:
+  - script
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/validation.cpp, GetBlockScriptFlags
+    url: https://github.com/bitcoin/bitcoin/blob/e5c0f0b3eeaaf4e8f8beb54616b9ca0b23d09c75/src/validation.cpp
+    locator: GetBlockScriptFlags, initial flags
+    quote: ConsensusScriptVerifyFlags flags{SCRIPT_VERIFY_P2SH | SCRIPT_VERIFY_WITNESS |
+      SCRIPT_VERIFY_TAPROOT};
+    accessed: 2026-12-17
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/validation.cpp, GetBlockScriptFlags
+    url: https://github.com/bitcoin/bitcoin/blob/e5c0f0b3eeaaf4e8f8beb54616b9ca0b23d09c75/src/validation.cpp
+    locator: GetBlockScriptFlags, script_flag_exceptions
+    quote: only trimming flags, not trying to enable new ones
+    accessed: 2026-12-17
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/validation.cpp, GetBlockScriptFlags
+    url: https://github.com/bitcoin/bitcoin/blob/e5c0f0b3eeaaf4e8f8beb54616b9ca0b23d09c75/src/validation.cpp
+    locator: GetBlockScriptFlags, flags added for active deployments
+    quote: flags |= SCRIPT_VERIFY_CHECKSEQUENCEVERIFY;
+    accessed: 2026-12-17
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/validation.cpp, GetBlockScriptFlags
+    url: https://github.com/bitcoin/bitcoin/blob/e5c0f0b3eeaaf4e8f8beb54616b9ca0b23d09c75/src/validation.cpp
+    locator: GetBlockScriptFlags, NULLDUMMY added when SegWit is active
+    quote: flags |= SCRIPT_VERIFY_NULLDUMMY;
+    accessed: 2026-12-17
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: e5c0f0b3eeaaf4e8f8beb54616b9ca0b23d09c75
+    path: src/validation.cpp
+    text: ConsensusScriptVerifyFlags flags{SCRIPT_VERIFY_P2SH | SCRIPT_VERIFY_WITNESS |
+      SCRIPT_VERIFY_TAPROOT};
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: e5c0f0b3eeaaf4e8f8beb54616b9ca0b23d09c75
+    path: src/validation.cpp
+    text: flags |= SCRIPT_VERIFY_DERSIG;
+first_seen:
+  time: 2026-12-18T00:03:31Z
+  height: 980607
+last_verified:
+  time: 2026-12-18T00:03:31Z
+  height: 980607
+  run: 2026-12-17-daily-script
+  method: quotes 4/4, code 2/2
+run: 2026-12-17-daily-script
+related:
+  - bip-process.taproot-always-enforced
+  - script.standard-script-flags
+  - history.soft-fork-sequence
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2026-12-18T00:00:18Z
+  batch: 2026-12-18-evaluate-4c21a1beba
+  checks:
+    - every quote and check confirmed again (quotes 4/4, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-18T00:03:31Z
+      height: 980607
+    run: 2026-12-17-daily-script
+    change: created

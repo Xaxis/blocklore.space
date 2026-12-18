@@ -1,0 +1,84 @@
+id: script.scriptnum-4-bytes
+statement: 'Bitcoin Core restricts numeric opcodes such as OP_1ADD and OP_ADD to 4-byte integers:
+  its CScriptNum class has a default maximum number size of 4 bytes and throws "script number
+  overflow" for a longer operand, and a source comment says operands must lie between -2^31+1 and
+  2^31-1 while results may overflow (as of commit e5c0f0b, 17 December 2026).'
+kind: fact
+topics:
+  - script
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/script.h, CScriptNum
+    url: https://github.com/bitcoin/bitcoin/blob/e5c0f0b3eeaaf4e8f8beb54616b9ca0b23d09c75/src/script/script.h
+    locator: Comment above class CScriptNum
+    quote: Numeric opcodes (OP_1ADD, etc) are restricted to operating on 4-byte integers.
+    accessed: 2026-12-17
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/script.h, CScriptNum
+    url: https://github.com/bitcoin/bitcoin/blob/e5c0f0b3eeaaf4e8f8beb54616b9ca0b23d09c75/src/script/script.h
+    locator: Comment above class CScriptNum
+    quote: but results may overflow (and are valid as long as they are not used in a subsequent
+    accessed: 2026-12-17
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/script.h, CScriptNum constructor
+    url: https://github.com/bitcoin/bitcoin/blob/e5c0f0b3eeaaf4e8f8beb54616b9ca0b23d09c75/src/script/script.h
+    locator: CScriptNum constructor, size check
+    quote: throw scriptnum_error("script number overflow");
+    accessed: 2026-12-17
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: e5c0f0b3eeaaf4e8f8beb54616b9ca0b23d09c75
+    path: src/script/script.h
+    text: static constexpr size_t nDefaultMaxNumSize{4};
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: e5c0f0b3eeaaf4e8f8beb54616b9ca0b23d09c75
+    path: src/script/interpreter.cpp
+    text: CScriptNum bn1(stacktop(-2), fRequireMinimal);
+first_seen:
+  time: 2026-12-18T00:03:31Z
+  height: 980607
+last_verified:
+  time: 2026-12-18T00:03:31Z
+  height: 980607
+  run: 2026-12-17-daily-script
+  method: quotes 3/3, code 2/2
+run: 2026-12-17-daily-script
+related:
+  - script.stack-machine
+  - script.element-and-stack-limits
+  - script.gsr-tapleaf-c2-bundle
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2026-12-18T00:00:18Z
+  batch: 2026-12-18-evaluate-4c21a1beba
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-18T00:03:31Z
+      height: 980607
+    run: 2026-12-17-daily-script
+    change: created

@@ -1,0 +1,88 @@
+id: script.standard-script-flags
+statement: For relay policy, Bitcoin Core checks scripts with STANDARD_SCRIPT_VERIFY_FLAGS in
+  src/policy/policy.h, which adds to its mandatory flags rules such as MINIMALDATA, CLEANSTACK,
+  MINIMALIF, NULLFAIL, LOW_S, DISCOURAGE_UPGRADABLE_NOPS and DISCOURAGE_OP_SUCCESS; a source comment
+  says Core does not ban or disconnect peers that forward transactions breaking these non-mandatory
+  rules (as of commit e5c0f0b, 17 December 2026).
+kind: fact
+topics:
+  - script
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/policy/policy.h, STANDARD_SCRIPT_VERIFY_FLAGS
+    url: https://github.com/bitcoin/bitcoin/blob/e5c0f0b3eeaaf4e8f8beb54616b9ca0b23d09c75/src/policy/policy.h
+    locator: Comment above STANDARD_SCRIPT_VERIFY_FLAGS
+    quote: Standard script verification flags that standard transactions will comply
+    accessed: 2026-12-17
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/policy/policy.h, STANDARD_SCRIPT_VERIFY_FLAGS
+    url: https://github.com/bitcoin/bitcoin/blob/e5c0f0b3eeaaf4e8f8beb54616b9ca0b23d09c75/src/policy/policy.h
+    locator: Comment above STANDARD_SCRIPT_VERIFY_FLAGS
+    quote: However we do not ban/disconnect nodes that forward txs violating
+    accessed: 2026-12-17
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/policy/policy.h, STANDARD_SCRIPT_VERIFY_FLAGS
+    url: https://github.com/bitcoin/bitcoin/blob/e5c0f0b3eeaaf4e8f8beb54616b9ca0b23d09c75/src/policy/policy.h
+    locator: STANDARD_SCRIPT_VERIFY_FLAGS, first line
+    quote: inline constexpr script_verify_flags
+      STANDARD_SCRIPT_VERIFY_FLAGS{MANDATORY_SCRIPT_VERIFY_FLAGS |
+    accessed: 2026-12-17
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: e5c0f0b3eeaaf4e8f8beb54616b9ca0b23d09c75
+    path: src/policy/policy.h
+    text: SCRIPT_VERIFY_MINIMALDATA |
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: e5c0f0b3eeaaf4e8f8beb54616b9ca0b23d09c75
+    path: src/policy/policy.h
+    text: SCRIPT_VERIFY_DISCOURAGE_UPGRADABLE_NOPS |
+    live: true
+first_seen:
+  time: 2026-12-18T00:03:31Z
+  height: 980607
+last_verified:
+  time: 2026-12-18T00:03:31Z
+  height: 980607
+  run: 2026-12-17-daily-script
+  method: quotes 3/3, code 2/2
+run: 2026-12-17-daily-script
+related:
+  - script.consensus-script-flags
+  - script.nullfail-policy
+  - script.op-success-policy
+  - script.upgradable-nops-policy
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2026-12-18T00:00:18Z
+  batch: 2026-12-18-evaluate-4c21a1beba
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-18T00:03:31Z
+      height: 980607
+    run: 2026-12-17-daily-script
+    change: created
