@@ -1,11 +1,60 @@
 {
- "updated": "2026-12-18T16:01:31Z",
+ "updated": "2026-12-18T17:00:30Z",
  "items": [
   {
    "source": "delving",
    "title": "Waystone: Bitcoin cryptography upgrade proposal",
-   "url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/57",
-   "published": "2026-12-18T15:57:51Z",
+   "url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/65",
+   "published": "2026-12-18T16:56:06Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bips",
+   "title": "Merge pull request #2390 from wijehyeon/codex/bip360-vector-checks-optimized",
+   "url": "https://github.com/bitcoin/bips/commit/0920e60638546bbb982dd5f2b7ad21a9f4617ea6",
+   "published": "2026-12-18T16:55:46Z",
+   "tier": "T1"
+  },
+  {
+   "source": "delving",
+   "title": "Hashcover: safeguard ECC break with mimimal change",
+   "url": "https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/52",
+   "published": "2026-12-18T16:41:49Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bips",
+   "title": "Merge pull request #2393 from Alessio903/patch-1",
+   "url": "https://github.com/bitcoin/bips/commit/3b258a6f08485c987a283db92c34e6d41bf1a83b",
+   "published": "2026-12-18T16:41:48Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bips",
+   "title": "Merge pull request #2417 from gcidiff/fix/diffcheck-read-errors",
+   "url": "https://github.com/bitcoin/bips/commit/f587ffce89ec1cf2dcd40e5180c49bb35d934579",
+   "published": "2026-12-18T16:36:38Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bitcoindev",
+   "title": "Re: [bitcoindev] Survey: exposure measurement and combination scoring for post-quantum migration (BIP-360/BIP-361)",
+   "url": "https://gnusha.org/pi/bitcoindev/CADdN2+R0O6sn_X6a9dmwAZf9_F2QhUCXViPFt-FGi8nS2PYryw@mail.gmail.com/",
+   "published": "2026-12-18T16:22:49Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bitcoindev",
+   "title": "Re: [bitcoindev] Idea vetting: MSE-1, a migration-safety envelope for post-quantum Bitcoin migration",
+   "url": "https://gnusha.org/pi/bitcoindev/CADdN2+SK+kEmZHLP-OyYGCn4jS8sCq1NXnua6Ds2N0GYHnfLRQ@mail.gmail.com/",
+   "published": "2026-12-18T16:22:35Z",
+   "tier": "T1"
+  },
+  {
+   "source": "core",
+   "title": "Merge bitcoin/bitcoin#37269: depends: map SDK path out of macOS build outputs",
+   "url": "https://github.com/bitcoin/bitcoin/commit/7cdad3baf91c1cd12d03d46887b1e9e9cd4ad636",
+   "published": "2026-12-18T16:03:35Z",
    "tier": "T1"
   },
   {
@@ -205,6 +254,13 @@
    "tier": "T1"
   },
   {
+   "source": "core",
+   "title": "depends: map SDK path out of macOS build outputs",
+   "url": "https://github.com/bitcoin/bitcoin/commit/24255e095d3db196e818d70013475f0c03c67fa4",
+   "published": "2026-12-18T10:44:12Z",
+   "tier": "T1"
+  },
+  {
    "source": "delving",
    "title": "ZK-Guardian: server-less seed recovery with guardians and a DLEQ proof (design review request)",
    "url": "https://delvingbitcoin.org/t/zk-guardian-server-less-seed-recovery-with-guardians-and-a-dleq-proof-design-review-request/3750/3",
@@ -381,13 +437,6 @@
   },
   {
    "source": "delving",
-   "title": "Hashcover: safeguard ECC break with mimimal change",
-   "url": "https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/51",
-   "published": "2026-12-17T09:04:33Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
    "title": "BIP Proposal: Stateless PSBT Coordination (Blind Relay)",
    "url": "https://delvingbitcoin.org/t/bip-proposal-stateless-psbt-coordination-blind-relay/2369/7",
    "published": "2026-12-17T08:56:29Z",
@@ -510,55 +559,6 @@
    "title": "Software wallets badly need funding for security",
    "url": "https://delvingbitcoin.org/t/software-wallets-badly-need-funding-for-security/3753/1",
    "published": "2026-12-16T18:25:21Z",
-   "tier": "T1"
-  },
-  {
-   "source": "bitcoindev",
-   "title": "[bitcoindev] Bitcoin Core 31.4rc1 release candidate is available",
-   "url": "https://gnusha.org/pi/bitcoindev/92dc79c9-61cd-4895-a2bc-42264bc0e521n@googlegroups.com/",
-   "published": "2026-12-16T16:24:04Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "A case for standardizing the Taproot annex: BitVM watchtower proofs",
-   "url": "https://delvingbitcoin.org/t/a-case-for-standardizing-the-taproot-annex-bitvm-watchtower-proofs/3748/1",
-   "published": "2026-12-16T16:21:59Z",
-   "tier": "T1"
-  },
-  {
-   "source": "core",
-   "title": "test: cover peer punishments for headers of invalidated blocks",
-   "url": "https://github.com/bitcoin/bitcoin/commit/d93494d9c2a88ff3a5843b38bfefed5e543f9ce3",
-   "published": "2026-12-16T15:02:09Z",
-   "tier": "T1"
-  },
-  {
-   "source": "core",
-   "title": "test: use self.generate in p2p_sendheaders.py",
-   "url": "https://github.com/bitcoin/bitcoin/commit/1c4a8a04e2950c862287c27cbda60c7dc280f477",
-   "published": "2026-12-16T15:01:39Z",
-   "tier": "T1"
-  },
-  {
-   "source": "stackexchange",
-   "title": "I sent money to a bitcoin address and was shown where it stated it didnt deposit to bitcoin address give is this true or a made up scam And how Get i",
-   "url": "https://bitcoin.stackexchange.com/questions/133244/i-sent-money-to-a-bitcoin-address-and-was-shown-where-it-stated-it-didnt-deposit",
-   "published": "2026-12-16T14:16:36Z",
-   "tier": "T2"
-  },
-  {
-   "source": "stackexchange",
-   "title": "What is the oldest Bitcoin node known to still be running?",
-   "url": "https://bitcoin.stackexchange.com/questions/133243/what-is-the-oldest-bitcoin-node-known-to-still-be-running",
-   "published": "2026-12-16T13:44:14Z",
-   "tier": "T2"
-  },
-  {
-   "source": "delving",
-   "title": "Agent-based tools for thinking about Bitcoin and AI",
-   "url": "https://delvingbitcoin.org/t/agent-based-tools-for-thinking-about-bitcoin-and-ai/3706/3",
-   "published": "2026-12-16T12:51:16Z",
    "tier": "T1"
   }
  ]
