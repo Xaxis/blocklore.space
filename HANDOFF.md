@@ -52,6 +52,12 @@ owner can still overrule any of it from the admin.
    gave 17 clears, 14 holds and 4 refusals (`var/evaluator/disclosure.jsonl`), and the third hold
    of a candidate refuses it. 7 holds from 2026-12-18 are in their first or second round
    (`pnpm brain embargo list`).
+3. **Breadcrumbs for search results, on branch `crumbs` (8942a10, pushed, not merged).**
+   `PageHeader` in `web/components/ui.tsx` turns its crumbs into a schema.org `BreadcrumbList`.
+   It was proven on dev only (the recipe is in `.claude/skills/verify/features/meta.md`). Still to
+   do: `pnpm lint`, `heavy pnpm build`, axe on a claim page and a topic page. Then fast-forward it
+   into main between :15 and :50 UTC, with `var/control/jobs.json` empty and the tick lock free,
+   and run `tools/deploy.sh`.
 
 ## Done since 2026-12-09
 
@@ -67,7 +73,13 @@ owner can still overrule any of it from the admin.
   now `/scene.json`, fetched with the engine. Every page told link scrapers it was the homepage
   (`og:url`, `og:title`); now each carries its own, and claims and topics get their own card
   (`web/lib/ogcard.tsx`, drawn on the first share). The schema library no longer ships to readers'
-  browsers: the words client components need are in `core/src/vocab.ts`, which has no zod.
+  browsers: the words client components need are in `core/src/vocab.ts`, which has no zod, and
+  `tools/client-check.ts` (in `pnpm lint`) fails if a reader-facing client component reaches zod
+  again. Commits 0666d05, 44be4f9 and 40a7446, live since 2026-12-19: a claim page is 52 KB of HTML
+  (13 KB compressed) and none of its scripts carries zod.
+- **Search engines read the site as a dataset** (5105c23): `/` describes the site (schema.org
+  `WebSite`) and `/about/api` the store (`Dataset`, CC BY 4.0, with the JSONL export and the
+  OpenAPI file as downloads), from `web/lib/structured.ts`.
 - The research loop reached all 8 topics added on 2026-12-09 (22 to 53 claims each).
 
 ## Done since 2026-12-02
