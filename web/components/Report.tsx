@@ -1,7 +1,7 @@
 "use client";
 
+import type { PublicReport } from "@blocklore/core";
 import {
-  type PublicReport,
   REPORT_KIND_LABEL,
   REPORT_KINDS,
   REPORT_NOTE_MAX,
@@ -9,7 +9,7 @@ import {
   type ReportKind,
   type ReportStatus,
   reportOutcomeText,
-} from "@blocklore/core";
+} from "@blocklore/core/vocab";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { date } from "@/lib/format";
