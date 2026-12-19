@@ -1,5 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { JsonLd } from "@/components/JsonLd";
+import { SITE } from "@/lib/site";
 
 // The page vocabulary. Every page opens with PageHeader and groups its content in Blocks, so pages
 // differ in what they say, not in how they are put together.
@@ -7,6 +9,31 @@ import type { ReactNode } from "react";
 export interface Crumb {
   href?: string;
   label: string;
+}
+
+/**
+ * The crumbs as a schema.org BreadcrumbList, so a search result can show where the page sits: each
+ * crumb's page without its anchor, a crumb that only names a part of the page before it left out,
+ * and the page's own title last when its last crumb is a link. Only when every crumb but the last
+ * links somewhere, as the format asks.
+ */
+function breadcrumbList(crumbs: Crumb[], title: ReactNode) {
+  if (crumbs.slice(0, -1).some((c) => !c.href)) return null;
+  const items: { name: string; item?: string }[] = [];
+  for (const c of crumbs) {
+    const url = c.href ? new URL(c.href, SITE.url) : undefined;
+    if (url) url.hash = "";
+    const item = url?.toString();
+    if (item && items.at(-1)?.item === item) continue;
+    items.push({ name: c.label, ...(item ? { item } : {}) });
+  }
+  if (crumbs.at(-1)?.href && typeof title === "string") items.push({ name: title });
+  if (items.length < 2) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((x, i) => ({ "@type": "ListItem", position: i + 1, ...x })),
+  };
 }
 
 export function PageHeader({
@@ -24,8 +51,10 @@ export function PageHeader({
   actions?: ReactNode;
   bare?: boolean;
 }) {
+  const trail = crumbs?.length ? breadcrumbList(crumbs, title) : null;
   return (
     <header className={bare ? "page-header bare" : "page-header"}>
+      {trail && <JsonLd data={trail} />}
       {crumbs && crumbs.length > 0 && (
         <nav className="crumbs" aria-label="Breadcrumb">
           {crumbs.map((c, i) => (
