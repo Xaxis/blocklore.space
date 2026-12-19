@@ -1,0 +1,24 @@
+id: 2026-12-19-evaluate-ae6ef6b402
+kind: review
+started:
+  time: 2026-12-19T00:05:43Z
+  height: 980726
+finished:
+  time: 2026-12-19T00:08:50Z
+  height: 980726
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 6 waiting claim(s): 5 published, 1 rejected, 0 held."
+read: []
+published:
+  - lightning.ldk-force-close-griefing
+  - lightning.cln-26-06-7-security-release
+  - lightning.cln-duplicate-outpoint-dos
+  - lightning.eclair-channel-opening-dos
+  - lightning.cln-offline-flag
+revised: []
+rejected:
+  - statement: "(script: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

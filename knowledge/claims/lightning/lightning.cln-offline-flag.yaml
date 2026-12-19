@@ -1,0 +1,73 @@
+id: lightning.cln-offline-flag
+statement: For Core Lightning operators who preferred to wait for the source code of the August 2026
+  release fixing Lightning bugs reported as vulnerabilities before upgrading, Bitcoin Optech
+  described restarting with the offline option, which stops the node from making or accepting peer
+  connections while retaining onchain enforcement against potential cheating peers. Core Lightning's
+  documentation says the option binds no ports and does not try to reconnect to peers.
+kind: mechanism
+topics:
+  - lightning
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter of 28 August 2026
+    url: https://bitcoinops.org/en/newsletters/2026/08/28/#prepare-for-an-upcoming-core-lightning-security-release
+    locator: News, Prepare for an upcoming Core Lightning security release
+    quote: which stops the node from making or accepting peer connections
+    published: 2026-08-28
+    accessed: 2026-12-18
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter of 28 August 2026
+    url: https://bitcoinops.org/en/newsletters/2026/08/28/#prepare-for-an-upcoming-core-lightning-security-release
+    locator: News, Prepare for an upcoming Core Lightning security release
+    quote: retaining onchain enforcement against potential cheating peers
+    published: 2026-08-28
+    accessed: 2026-12-18
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Core Lightning documentation, lightningd-config, offline option
+    url: https://docs.corelightning.org/reference/lightningd-config
+    locator: Networking options, offline
+    quote: Do not bind to any ports, and do not try to reconnect to any peers.
+    accessed: 2026-12-18
+    supports: direct
+first_seen:
+  time: 2026-12-19T00:08:50Z
+  height: 980726
+last_verified:
+  time: 2026-12-19T00:08:50Z
+  height: 980726
+  run: 2026-12-18-daily-lightning
+  method: quotes 3/3
+run: 2026-12-18-daily-lightning
+related:
+  - lightning.cln-26-06-7-security-release
+  - lightning.watch-the-chain
+review:
+  by: evaluator
+  reasons:
+    - held by the gate
+  at: 2026-12-19T00:05:43Z
+  batch: 2026-12-19-evaluate-ae6ef6b402
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-19T00:08:50Z
+      height: 980726
+    run: 2026-12-18-daily-lightning
+    change: created

@@ -45,7 +45,12 @@ sections:
       - lightning.lnd-onion-bomb
       - lightning.lnd-failback-theft
       - lightning.eclair-preimage-extraction
+      - lightning.eclair-channel-opening-dos
       - lightning.cln-assertion-dos
+      - lightning.cln-26-06-7-security-release
+      - lightning.cln-offline-flag
+      - lightning.cln-duplicate-outpoint-dos
+      - lightning.ldk-force-close-griefing
   - id: how-it-works
     title: Specification and implementations
     depth: builder
