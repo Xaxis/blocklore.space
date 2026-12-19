@@ -3,8 +3,8 @@ title: "Bugs in Lightning node software"
 layer: layers
 status: watching
 topic: lightning
-claims: [lightning.implementations, lightning.lnd-onion-bomb]
-mitigations: []
+claims: [lightning.implementations, lightning.lnd-onion-bomb, lightning.cln-duplicate-outpoint-dos, lightning.eclair-channel-opening-dos, lightning.ldk-force-close-griefing]
+mitigations: [lightning.cln-26-06-7-security-release, lightning.cln-offline-flag]
 history:
   - ref: "LND: CVE-2024-38359"
     url: https://github.com/lightningnetwork/lnd/security/advisories/GHSA-9gxx-58q6-42p7
