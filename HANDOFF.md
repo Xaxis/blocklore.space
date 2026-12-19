@@ -1,7 +1,7 @@
 # Handoff
 
 Where Blocklore stands, for whoever picks it up next. BACKLOG.md is the plan and its history; this
-file is the state. Updated 2026-12-09.
+file is the state. Updated 2026-12-19.
 
 ## What runs on its own
 
@@ -41,40 +41,34 @@ owner can still overrule any of it from the admin.
 
 ## Open
 
-1. **Prove the rest of the 2026-12-09 changes on real data.** Landed and proven so far: the three
-   commits are on main, the daemon restarted on them, and the 15:00 UTC tick settled 11 of the 23
-   holds with no one: 4 closed (2 published since from a later draft, 1 superseded by a newer
-   draft, 1 with nothing to queue) and 7 refused (4 cite only code, 3 say a weakness is unfixed
-   with no advisory). Each refused draft goes back to research on its topic. Still to see:
-   - The evaluator's next nightly session reviews the 12 left (`pnpm brain embargo list`). Check
-     `var/evaluator/disclosure.jsonl` (clear, refuse, hold with reasons), `cleared` and `refused`
-     in `closed.jsonl`, and the cleared ones in `var/review/` with the reason `CLEARED`, then
-     published or rejected by the evaluator as any claim.
-   - The "Contested topic" badge leaves Transactions, Script and the six other unlisted topics on
-     the next commit to the store (publish, evaluator apply or revoke rewrites every topic's
-     flags). Check `contested: false` in `knowledge/topics/transactions.yaml`, then the live page.
-   - The site goes live at HEAD on the tick's next deploy (at least every 6 hours); nothing a
-     reader sees changes until then except through the store.
-   - Research reaches the 8 new agenda topics (`mining-and-pools`, `stratum-v2`, `ecash`, `ark`,
-     `sidechains`, `quantum-migration`, `privacy-tools`, `history`) as topics no session has
-     touched; `pnpm brain gaps` names the next run.
-2. **The email digest**, the one Later item left. Its pure core is on the pushed branch `digest`
-   (7846b8b, `core/src/digestmail.ts`, tested): `readAddress` (detectSecrets first), `dueWindow`
-   (once a week of whole UTC days), `digestMail` (corrections first, at most 40 lines, escaped
-   HTML) and `confirmMail`. Still to build:
-   - `web/lib/subscribe.ts` on the site's Redis (`kv()`, `devMemory` without one): a pending token
-     per address for two days, then the subscriber under a hash of the address with an unsubscribe
-     token and `through` (the last day a mail covered);
-   - `POST /api/v1/digest/subscribe` (the same answer whether or not the address is known; caps
-     of 3 a day per visitor and 30 for the site), `confirm` and `unsubscribe` taking a button's
-     POST so a link scanner cannot act, and `List-Unsubscribe` with one-click POST;
-   - a bearer `POST /api/v1/digest/send` (`brainAuthorized`) that mails at most 50 due readers a
-     day through Resend's batch API from `digest@blocklore.space`, with the existing
-     `RESEND_API_KEY` (a sending key for blocklore.space on the shared Xaxis team, so keep volume
-     low), called by a daily tick step through `brain/src/site.ts`;
-   - a form on `/digest`, a page at `/digest/email` for confirm, unsubscribe and their results,
-     the privacy text on `/about` (only the address, when it was confirmed and the last day
-     mailed; never shared; gone on unsubscribe), the verify recipe, and BACKLOG's Later item.
+1. **Watch the weekly email's first sends.** It is live (fae62fb): readers ask on `/digest`,
+   confirm from a mail through a button on `/digest/email`, and the daily tick's last step
+   (`["digest", sendDigest]` in `brain/src/tick.ts`) mails each reader whose week is over, at most
+   40 mails a day on the shared Resend team. A confirmation mail to Resend's test address was
+   accepted on production on 2026-12-19. The first real digest goes out 7 days after the first
+   reader confirms; the daily tick's digest step reads like `1 sent of 1 due, 1 reader` (the
+   admin's overview counts readers). Nothing in it needs the owner.
+2. **The disclosure review clears or refuses every hold within three nights.** Since 2026-12-09 it
+   gave 17 clears, 14 holds and 4 refusals (`var/evaluator/disclosure.jsonl`), and the third hold
+   of a candidate refuses it. 7 holds from 2026-12-18 are in their first or second round
+   (`pnpm brain embargo list`).
+
+## Done since 2026-12-09
+
+- **Crawlers stay out of the time machine** (2d9503d): every claim and topic at every past height
+  was a page that crawlers rendered and nothing indexed. `robots.txt` disallows them, anchored so a
+  topic like `attacks` stays crawlable.
+- **The weekly email** (d5bbc34, fae62fb): double opt-in, the same answer for any address, caps of
+  3 asks a visitor and 20 for the site a day, one-click unsubscribe (RFC 8058) that deletes the
+  address, and the privacy text on `/about#digest`. Only the address, the day it was confirmed and
+  the last day mailed are kept.
+- **Pages a sixth the size, and link previews of their own page**:
+  the 3D scene's 1,208 claims came inline in every page (387 KB of a 423 KB claim page); they are
+  now `/scene.json`, fetched with the engine. Every page told link scrapers it was the homepage
+  (`og:url`, `og:title`); now each carries its own, and claims and topics get their own card
+  (`web/lib/ogcard.tsx`, drawn on the first share). The schema library no longer ships to readers'
+  browsers: the words client components need are in `core/src/vocab.ts`, which has no zod.
+- The research loop reached all 8 topics added on 2026-12-09 (22 to 53 claims each).
 
 ## Done since 2026-12-02
 
