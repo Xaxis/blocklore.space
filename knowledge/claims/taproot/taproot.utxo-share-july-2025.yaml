@@ -1,0 +1,75 @@
+id: taproot.utxo-share-july-2025
+statement: Mark Erhardt (Murch) reported in a bitcoindev mailing list post dated 11 July 2025 that
+  P2TR (Taproot) outputs made up 57,956,440 unspent outputs, 34.7% of the UTXO set by count, but
+  held about 156,309 BTC, 0.79% of the supply.
+kind: fact
+topics:
+  - taproot
+depth: researcher
+status: established
+confidence: medium
+people:
+  - Mark Erhardt (Murch)
+attributed_to:
+  - name: Mark Erhardt (Murch)
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/a40c2b1a-1164-4794-a6d5-79d0b97296aa@murch.one/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: "Murch, Re: [bitcoindev] A Taproot-native (re-)bindable transaction bundle proposal"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/a40c2b1a-1164-4794-a6d5-79d0b97296aa@murch.one/
+    locator: Stats on the current UTXO set; sent Fri, 11 Jul 2025 17:27:14 -0700
+    quote: Stats on the current UTXO set, from today
+    published: 2025-07-11
+    accessed: 2026-12-19
+    supports: partial
+  - tier: T1
+    kind: mailing-list
+    title: "Murch, Re: [bitcoindev] A Taproot-native (re-)bindable transaction bundle proposal"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/a40c2b1a-1164-4794-a6d5-79d0b97296aa@murch.one/
+    locator: Stats on the current UTXO set, P2TR UTXO count
+    quote: 57,956,440 (34.7% of UTXO count)
+    published: 2025-07-11
+    accessed: 2026-12-19
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: "Murch, Re: [bitcoindev] A Taproot-native (re-)bindable transaction bundle proposal"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/a40c2b1a-1164-4794-a6d5-79d0b97296aa@murch.one/
+    locator: Stats on the current UTXO set, bitcoins held in P2TR outputs
+    quote: ~156,309 (0.79% of supply)
+    published: 2025-07-11
+    accessed: 2026-12-19
+    supports: direct
+first_seen:
+  time: 2026-12-19T01:41:15Z
+  height: 980730
+last_verified:
+  time: 2026-12-19T01:41:15Z
+  height: 980730
+  run: 2026-12-19-daily-taproot
+  method: quotes 3/3
+run: 2026-12-19-daily-taproot
+review:
+  by: evaluator
+  reasons:
+    - names Mark Erhardt (Murch)
+  at: 2026-12-19T01:40:03Z
+  batch: 2026-12-19-evaluate-aaf22665a6
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, named as listed, person attributed, their words or a
+      primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-19-evaluate-7f04c6bf60, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-19T01:41:15Z
+      height: 980730
+    run: 2026-12-19-daily-taproot
+    change: created

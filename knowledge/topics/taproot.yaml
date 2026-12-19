@@ -76,6 +76,11 @@ sections:
       - taproot.annex-reserved
       - taproot.annex-nonstandard
       - taproot.batch-verification
+  - id: adoption
+    title: Adoption
+    depth: researcher
+    claims:
+      - taproot.utxo-share-july-2025
   - id: activation-history
     title: Activation history
     depth: researcher
