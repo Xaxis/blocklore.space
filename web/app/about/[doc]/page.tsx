@@ -4,9 +4,11 @@ import { notFound } from "next/navigation";
 import { isValidElement, type ReactNode } from "react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { JsonLd } from "@/components/JsonLd";
 import { Page, PageHeader } from "@/components/ui";
 import { DOCS, type DocSlug, readDoc } from "@/lib/docs";
 import { SITE } from "@/lib/site";
+import { dataset } from "@/lib/structured";
 
 export const dynamicParams = false;
 
@@ -94,6 +96,8 @@ export default async function DocPage({ params }: { params: Promise<{ doc: strin
   let tables = 0;
   return (
     <Page>
+      {/* The API's page is where the store is described as a dataset, with its downloads. */}
+      {slug === "api" && <JsonLd data={dataset()} />}
       <PageHeader
         crumbs={[{ href: "/about", label: "How it works" }, { label: d.title }]}
         title={d.title}

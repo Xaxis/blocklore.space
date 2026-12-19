@@ -2,9 +2,11 @@ import { labReleaseList } from "@blocklore/core";
 import Link from "next/link";
 import { BrainDay, BrainEvents, BrainNext, BrainNow, BrainStatus } from "@/components/brain/Live";
 import { ChangeFeed } from "@/components/ChangeFeed";
+import { JsonLd } from "@/components/JsonLd";
 import { Block } from "@/components/ui";
 import { bundle } from "@/lib/data";
 import { height } from "@/lib/format";
+import { website } from "@/lib/structured";
 
 // The Brain view, and the app's front door: what Blocklore is, in words a newcomer gets at once,
 // and what its research brain is doing this minute. The live parts come from /api/v1/brain on the
@@ -53,6 +55,7 @@ export default function BrainView() {
 
   return (
     <>
+      <JsonLd data={website()} />
       <section className="brain-hero" aria-labelledby="hero-h">
         <BrainStatus />
         <h1 id="hero-h">A library of Bitcoin facts that checks itself.</h1>
