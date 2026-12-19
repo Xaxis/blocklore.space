@@ -1,6 +1,6 @@
 "use client";
 
-import { DEPTH_LABEL, DEPTHS, type Depth } from "@blocklore/core";
+import { DEPTH_LABEL, DEPTHS, type Depth } from "@blocklore/core/vocab";
 import { useEffect, useState } from "react";
 import { DEPTH_HINT } from "@/lib/labels";
 

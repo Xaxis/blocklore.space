@@ -1,6 +1,7 @@
 "use client";
 
-import { QUEUE_STATUS_LABEL, type QueueItem } from "@blocklore/core";
+import type { QueueItem } from "@blocklore/core";
+import { QUEUE_STATUS_LABEL } from "@blocklore/core/vocab";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 

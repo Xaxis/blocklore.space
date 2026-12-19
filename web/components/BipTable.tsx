@@ -1,6 +1,7 @@
 "use client";
 
-import { BIP_LIST_IDS, BIP_LISTS, type BipEntry, type BipListId } from "@blocklore/core";
+import type { BipEntry } from "@blocklore/core";
+import { BIP_LIST_IDS, BIP_LISTS, type BipListId } from "@blocklore/core/vocab";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { TableWrap } from "@/components/TableWrap";

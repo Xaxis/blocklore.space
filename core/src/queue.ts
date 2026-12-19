@@ -4,16 +4,9 @@
 import { z } from "zod";
 import { sha256Hex } from "./hash.ts";
 import { claimId, type Run } from "./schema.ts";
+import { QUEUE_STATUSES, type QueueStatus } from "./vocab.ts";
 
-export const QUEUE_STATUSES = ["queued", "researching", "answered", "declined"] as const;
-export type QueueStatus = (typeof QUEUE_STATUSES)[number];
-
-export const QUEUE_STATUS_LABEL: Record<QueueStatus, string> = {
-  queued: "Waiting",
-  researching: "Being researched",
-  answered: "Answered",
-  declined: "Declined",
-};
+export { QUEUE_STATUS_LABEL, QUEUE_STATUSES, type QueueStatus } from "./vocab.ts";
 
 /** Questions each visitor may queue per UTC day. */
 export const QUEUE_VISITOR_DAY = 5;

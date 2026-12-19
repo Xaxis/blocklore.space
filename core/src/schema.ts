@@ -1,8 +1,19 @@
 // The normative shapes of everything in knowledge/. CLAIMS.md explains them; when the two disagree,
 // this file is right and the document has a bug.
 import { z } from "zod";
+import { DEPTHS, type Depth } from "./vocab.ts";
 
-export const DEPTHS = ["curious", "user", "holder", "builder", "researcher"] as const;
+// The words the site's client components need are in vocab.ts, which has no zod, so they reach the
+// browser without the schemas; they are re-exported here so every other import stays as it was.
+export {
+  BIP_LIST_IDS,
+  BIP_LISTS,
+  type BipListId,
+  DEPTH_LABEL,
+  DEPTHS,
+  type Depth,
+} from "./vocab.ts";
+
 export const KINDS = [
   "definition",
   "fact",
@@ -54,7 +65,6 @@ export const CHANGES = [
   "withdrawn",
 ] as const;
 
-export type Depth = (typeof DEPTHS)[number];
 export type Kind = (typeof KINDS)[number];
 export type Status = (typeof STATUSES)[number];
 export type Confidence = (typeof CONFIDENCES)[number];
@@ -314,14 +324,6 @@ export const DEPTH_RANK: Record<Depth, number> = {
   researcher: 4,
 };
 
-export const DEPTH_LABEL: Record<Depth, string> = {
-  curious: "Curious",
-  user: "User",
-  holder: "Holder",
-  builder: "Builder",
-  researcher: "Researcher",
-};
-
 /**
  * A published state of the store: every claim's hash and the Merkle root over them, as of a commit.
  * The file is never rewritten once stamped: its OpenTimestamps proof (`<n>.json.ots`) commits to
@@ -380,30 +382,6 @@ export const BipIndex = z.strictObject({
   changes: z.array(BipChange),
 });
 export type BipIndex = z.infer<typeof BipIndex>;
-
-/**
- * The implementations whose own list of the BIPs they implement the brain reads: `doc/bips.md` in
- * each repository at its default branch's head, into its own file under knowledge/. Each list is
- * that project's statement in its words, shown as its own beside the others, never compared.
- */
-export const BIP_LISTS = {
-  core: {
-    name: "Bitcoin Core",
-    possessive: "Bitcoin Core's",
-    repo: "bitcoin/bitcoin",
-    file: "core-bips.json",
-    anchor: "bitcoin-core",
-  },
-  knots: {
-    name: "Bitcoin Knots",
-    possessive: "Bitcoin Knots'",
-    repo: "bitcoinknots/bitcoin",
-    file: "knots-bips.json",
-    anchor: "bitcoin-knots",
-  },
-} as const;
-export type BipListId = keyof typeof BIP_LISTS;
-export const BIP_LIST_IDS = Object.keys(BIP_LISTS) as BipListId[];
 
 /**
  * A pull request an entry links: a number is bitcoin/bitcoin's; one in the implementation's own
