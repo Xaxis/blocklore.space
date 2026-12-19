@@ -150,6 +150,15 @@ Gated claims publish without a person in the loop, so the evaluator fails closed
   cookie.
   Rate limiting uses a keyed hash of the address (keyed with `ASK_SALT`) with a key that rotates
   daily, kept for a day.
+- **The weekly email keeps one address, and only once it is confirmed.** `/digest` takes an
+  address in a POST body (never a URL), after the detector (every kind but an email). Nothing is
+  sent to it but one confirmation mail a day until its owner presses Confirm on the link's page;
+  opening the link changes nothing, so a mail scanner cannot confirm. The answer is the same
+  whether the address is new, waiting or confirmed, so the form tells no one who reads Blocklore.
+  A confirmed reader is the address, the day confirmed and the last day mailed, under a keyed
+  hash (`web/lib/subscribe.ts`); unsubscribing (a link in every mail, or the mail client's
+  one-click button) deletes it. Asks are capped per visitor and for the site each day, and mail
+  goes out through Resend at a small daily cap.
 - **No model on the site.** Blocklore answers no reader in sentences of its own making. A reader
   who wants that connects their own assistant to `/mcp` (`/connect` shows how). Its twelve tools
   are read-only, return published claims and the store's data, keep nothing a model sends them,

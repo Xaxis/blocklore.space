@@ -142,3 +142,15 @@ export async function setMembers(key: string): Promise<string[]> {
   if (r) return r.smembers(key);
   return ((await getJson(key)) as string[] | null) ?? [];
 }
+
+export async function setRemove(key: string, member: string): Promise<void> {
+  const r = kv();
+  if (r) await r.srem(key, member);
+  else {
+    const cur = ((await getJson(key)) as string[] | null) ?? [];
+    await setJson(
+      key,
+      cur.filter((m) => m !== member),
+    );
+  }
+}

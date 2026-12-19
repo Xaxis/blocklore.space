@@ -8,7 +8,8 @@
 //             back), the security watches that are due, the Nostr channel's notes (only while the
 //             owner has posting on); then ship
 //   daily     recheck the stalest claims, read every cited passage at its repository's head,
-//             snapshot when claims changed; then ship
+//             snapshot when claims changed; then ship, and mail the email digest to every reader
+//             whose week is over (digest.ts)
 //   weekly    the retrieval bench (free), published to knowledge/bench.json; the security lab
 //             started in its own unit (each project's own tests on its newest releases, for hours,
 //             outside the tick lock: weeklyLab); the review of the loop's week
@@ -36,6 +37,7 @@ import { refreshBipList, refreshBips } from "./bips.ts";
 import { refreshBolts } from "./bolts.ts";
 import { refreshChainparams } from "./chainparams.ts";
 import { readSettings } from "./control.ts";
+import { sendDigest } from "./digest.ts";
 import { KNOWLEDGE, LAB_LOCK, ROOT, SITE, SITE_HEADERS } from "./env.ts";
 import { feedDone, feedEvent, feedNow } from "./feed.ts";
 import { commitAsOwner, takeInOrigin } from "./git.ts";
@@ -377,6 +379,8 @@ function steps(tick: Tick): Step[] {
           async () => quiet(await snapshot({ commit: true, push: false, upgrade: false })),
         ],
         ["ship", ship],
+        // After the ship, so the deployed store holds all of yesterday (web/lib/subscribe.ts).
+        ["digest", sendDigest],
       ];
     case "weekly":
       return [

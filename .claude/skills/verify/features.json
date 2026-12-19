@@ -335,6 +335,8 @@
         "brain/test/evaluator.test.ts",
         "core/test/advisories.test.ts",
         "core/test/bipview.test.ts",
+        "core/test/disclosure.test.ts",
+        "core/test/disclosurereview.test.ts",
         "core/test/reach.test.ts"
       ]
     },
@@ -607,6 +609,38 @@
       "tests": []
     },
     {
+      "id": "api:POST /api/v1/digest/confirm",
+      "kind": "api",
+      "entry": "web/app/api/v1/digest/confirm/route.ts",
+      "reach": "POST http://localhost:3721/api/v1/digest/confirm",
+      "area": "v1",
+      "tests": []
+    },
+    {
+      "id": "api:POST /api/v1/digest/send",
+      "kind": "api",
+      "entry": "web/app/api/v1/digest/send/route.ts",
+      "reach": "POST http://localhost:3721/api/v1/digest/send",
+      "area": "v1",
+      "tests": []
+    },
+    {
+      "id": "api:POST /api/v1/digest/subscribe",
+      "kind": "api",
+      "entry": "web/app/api/v1/digest/subscribe/route.ts",
+      "reach": "POST http://localhost:3721/api/v1/digest/subscribe",
+      "area": "v1",
+      "tests": []
+    },
+    {
+      "id": "api:POST /api/v1/digest/unsubscribe",
+      "kind": "api",
+      "entry": "web/app/api/v1/digest/unsubscribe/route.ts",
+      "reach": "POST http://localhost:3721/api/v1/digest/unsubscribe",
+      "area": "v1",
+      "tests": []
+    },
+    {
       "id": "api:POST /api/v1/queue",
       "kind": "api",
       "entry": "web/app/api/v1/queue/route.ts",
@@ -732,7 +766,9 @@
       "entry": "brain/src/security/advisorylog.ts",
       "reach": "pnpm brain advisories [--nvd N | --nvd all] [--commit] [--push]",
       "area": "security",
-      "tests": []
+      "tests": [
+        "brain/test/advisories.test.ts"
+      ]
     },
     {
       "id": "cli:brain at-head",
@@ -740,7 +776,9 @@
       "entry": "brain/src/athead.ts",
       "reach": "pnpm brain at-head [--no-commit] [--push]",
       "area": "athead",
-      "tests": []
+      "tests": [
+        "brain/test/athead.test.ts"
+      ]
     },
     {
       "id": "cli:brain bench",
@@ -748,7 +786,9 @@
       "entry": "brain/src/bench.ts",
       "reach": "pnpm brain bench [--limit N] [--only kinds] [--ids g001,...] [--publish [--commit]]",
       "area": "gaps",
-      "tests": []
+      "tests": [
+        "brain/test/bench.test.ts"
+      ]
     },
     {
       "id": "cli:brain bips",
@@ -757,6 +797,7 @@
       "reach": "pnpm brain bips [--no-commit] [--push]",
       "area": "brain",
       "tests": [
+        "brain/test/bips.test.ts",
         "brain/test/athead.test.ts",
         "core/test/reach.test.ts"
       ]
@@ -768,6 +809,7 @@
       "reach": "pnpm brain bolts [--no-commit] [--push]",
       "area": "brain",
       "tests": [
+        "brain/test/bolts.test.ts",
         "core/test/athead.test.ts",
         "core/test/boltview.test.ts"
       ]
@@ -779,7 +821,8 @@
       "reach": "pnpm brain check <run dir|claim id>",
       "area": "brain",
       "tests": [
-        "brain/test/relay.ts"
+        "brain/test/recheck.test.ts",
+        "brain/test/rulecheck.test.ts"
       ]
     },
     {
@@ -788,7 +831,14 @@
       "entry": "brain/src/daemon.ts",
       "reach": "pnpm brain daemon [--cycles N] (systemd: blocklore-brain.service)",
       "area": "loop",
-      "tests": []
+      "tests": [
+        "brain/test/daemon.test.ts",
+        "brain/test/advisorymap.test.ts",
+        "brain/test/evaluator.test.ts",
+        "brain/test/nostr.test.ts",
+        "brain/test/policy.test.ts",
+        "brain/test/threatlinks.test.ts"
+      ]
     },
     {
       "id": "cli:brain embargo",
@@ -804,7 +854,10 @@
       "entry": "brain/src/evaljob.ts",
       "reach": "pnpm brain evaluate [run | apply <batch>]",
       "area": "review",
-      "tests": []
+      "tests": [
+        "brain/test/evaljob.test.ts",
+        "brain/test/evaluator.test.ts"
+      ]
     },
     {
       "id": "cli:brain gaps",
@@ -812,7 +865,11 @@
       "entry": "brain/src/plan.ts",
       "reach": "pnpm brain gaps",
       "area": "gaps",
-      "tests": []
+      "tests": [
+        "brain/test/plan.test.ts",
+        "brain/test/daemon.test.ts",
+        "brain/test/reports.test.ts"
+      ]
     },
     {
       "id": "cli:brain ingest",
@@ -821,8 +878,11 @@
       "reach": "pnpm brain ingest [--force] [--only <adapter>]",
       "area": "brain",
       "tests": [
+        "brain/test/ingest.test.ts",
+        "brain/test/beat.test.ts",
         "brain/test/daemon.test.ts",
-        "brain/test/feed.test.ts"
+        "brain/test/feed.test.ts",
+        "brain/test/text.test.ts"
       ]
     },
     {
@@ -831,7 +891,14 @@
       "entry": "brain/src/jobs.ts",
       "reach": "pnpm brain job <id> (started by the daemon)",
       "area": "loop",
-      "tests": []
+      "tests": [
+        "brain/test/advisorymap.test.ts",
+        "brain/test/daemon.test.ts",
+        "brain/test/nostr.test.ts",
+        "brain/test/policy.test.ts",
+        "brain/test/subscription.test.ts",
+        "brain/test/threatlinks.test.ts"
+      ]
     },
     {
       "id": "cli:brain lab",
@@ -843,9 +910,12 @@
         "brain/test/lab.test.ts",
         "brain/test/cln.test.ts",
         "brain/test/eclair.test.ts",
-        "brain/test/feed.test.ts",
         "brain/test/ldk.test.ts",
         "brain/test/lnd.test.ts",
+        "brain/test/beat.test.ts",
+        "brain/test/disclosurereview.test.ts",
+        "brain/test/feed.test.ts",
+        "brain/test/looplog.test.ts",
         "brain/test/security.test.ts"
       ]
     },
@@ -855,7 +925,9 @@
       "entry": "brain/src/nostr.ts",
       "reach": "pnpm brain nostr <status | preview>",
       "area": "nostr",
-      "tests": []
+      "tests": [
+        "brain/test/nostr.test.ts"
+      ]
     },
     {
       "id": "cli:brain orangecheck",
@@ -863,7 +935,11 @@
       "entry": "brain/src/orangecheck.ts",
       "reach": "pnpm brain orangecheck <keygen | status | backfill [--no-commit] [--push] | publish [--dry-run]>",
       "area": "orangecheck",
-      "tests": []
+      "tests": [
+        "brain/test/orangecheck.test.ts",
+        "brain/test/evaluator.test.ts",
+        "brain/test/nostr.test.ts"
+      ]
     },
     {
       "id": "cli:brain publish",
@@ -872,8 +948,10 @@
       "reach": "pnpm brain publish <run id> [--no-commit] [--push]",
       "area": "brain",
       "tests": [
-        "brain/test/eclair.test.ts",
         "brain/test/evaluator.test.ts",
+        "brain/test/publish.test.ts",
+        "brain/test/debates.test.ts",
+        "brain/test/eclair.test.ts",
         "brain/test/feed.test.ts",
         "brain/test/orangecheck.test.ts",
         "brain/test/redraft.test.ts",
@@ -890,6 +968,7 @@
       "reach": "pnpm brain queue <pull [--all] | list | accept <id> | research <id> <topic> | answer <id> --claims a,b | decline <id>>",
       "area": "queue",
       "tests": [
+        "brain/test/queue.test.ts",
         "core/test/gaps.test.ts",
         "core/test/reach.test.ts"
       ]
@@ -901,10 +980,12 @@
       "reach": "pnpm brain recheck [--limit 30] [--no-commit] [--push]",
       "area": "loop",
       "tests": [
+        "brain/test/recheck.test.ts",
         "brain/test/athead.test.ts",
         "brain/test/feed.test.ts",
         "brain/test/heldback.test.ts",
         "brain/test/redraft.test.ts",
+        "brain/test/reports.test.ts",
         "core/test/evaluate.test.ts",
         "core/test/loopreview.test.ts"
       ]
@@ -916,6 +997,7 @@
       "reach": "pnpm brain reports <pull [--all] | list | run [--limit N] [--no-commit] [--push]>",
       "area": "problems",
       "tests": [
+        "brain/test/reports.test.ts",
         "core/test/reach.test.ts"
       ]
     },
@@ -927,7 +1009,12 @@
       "area": "brain",
       "tests": [
         "brain/test/daemon.test.ts",
+        "brain/test/debates.test.ts",
+        "brain/test/disclosurereview.test.ts",
+        "brain/test/elsewhere.test.ts",
         "brain/test/feed.test.ts",
+        "brain/test/notescheck.test.ts",
+        "brain/test/policy.test.ts",
         "brain/test/security.test.ts",
         "brain/test/threatlinks.test.ts"
       ]
@@ -960,6 +1047,8 @@
       "area": "loop",
       "tests": [
         "brain/test/daemon.test.ts",
+        "brain/test/tick.test.ts",
+        "brain/test/beat.test.ts",
         "core/test/control.test.ts"
       ]
     },
@@ -970,6 +1059,7 @@
       "reach": "pnpm brain signaling",
       "area": "proposals",
       "tests": [
+        "brain/test/signaling.test.ts",
         "core/test/reach.test.ts"
       ]
     },
@@ -979,7 +1069,9 @@
       "entry": "brain/src/snapshot.ts",
       "reach": "pnpm brain snapshot [--upgrade] [--no-commit] [--push]",
       "area": "brain",
-      "tests": []
+      "tests": [
+        "brain/test/snapshot.test.ts"
+      ]
     },
     {
       "id": "cli:brain tick",
@@ -989,6 +1081,8 @@
       "area": "loop",
       "tests": [
         "brain/test/daemon.test.ts",
+        "brain/test/tick.test.ts",
+        "brain/test/beat.test.ts",
         "core/test/control.test.ts"
       ]
     },
@@ -999,9 +1093,13 @@
       "reach": "pnpm brain usage",
       "area": "brain",
       "tests": [
+        "brain/test/daemon.test.ts",
         "brain/test/debates.test.ts",
+        "brain/test/disclosurereview.test.ts",
         "brain/test/evaluator.test.ts",
         "brain/test/notescheck.test.ts",
+        "brain/test/orangecheck.test.ts",
+        "brain/test/security.test.ts",
         "core/test/progress.test.ts"
       ]
     },
@@ -1011,7 +1109,10 @@
       "entry": "brain/src/security/watches.ts",
       "reach": "pnpm brain watch [--only <id>] [--force] [--commit] [--push]",
       "area": "security",
-      "tests": []
+      "tests": [
+        "brain/test/security.test.ts",
+        "brain/test/signaling.test.ts"
+      ]
     },
     {
       "id": "cli:core bundle",
@@ -1019,7 +1120,20 @@
       "entry": "core/src/bundle.ts",
       "reach": "pnpm bundle",
       "area": "store",
-      "tests": []
+      "tests": [
+        "core/test/advisories.test.ts",
+        "core/test/bipview.test.ts",
+        "core/test/boltview.test.ts",
+        "core/test/debateview.test.ts",
+        "core/test/evaluate.test.ts",
+        "core/test/gaps.test.ts",
+        "core/test/nostr.test.ts",
+        "core/test/rechecks.test.ts",
+        "core/test/replay.test.ts",
+        "core/test/scorecard.test.ts",
+        "core/test/search.test.ts",
+        "core/test/security.test.ts"
+      ]
     },
     {
       "id": "cli:core validate",
@@ -1125,9 +1239,12 @@
       "area": "review",
       "tests": [
         "brain/test/daemon.test.ts",
-        "brain/test/debates.test.ts",
         "brain/test/evaluator.test.ts",
+        "brain/test/disclosurereview.test.ts",
+        "core/test/loopreview.test.ts",
+        "brain/test/debates.test.ts",
         "brain/test/notescheck.test.ts",
+        "brain/test/redraft.test.ts",
         "brain/test/security.test.ts",
         "brain/test/threatlinks.test.ts",
         "core/test/debateview.test.ts"
@@ -1219,7 +1336,13 @@
       "entry": "core/src/node/index.ts",
       "reach": "import from '@blocklore/core/node'",
       "area": "exports",
-      "tests": []
+      "tests": [
+        "core/test/advisories.test.ts",
+        "core/test/bipview.test.ts",
+        "core/test/boltview.test.ts",
+        "core/test/desk.test.ts",
+        "core/test/security.test.ts"
+      ]
     },
     {
       "id": "page:/",
@@ -1409,6 +1532,8 @@
         "brain/test/evaluator.test.ts",
         "core/test/advisories.test.ts",
         "core/test/bipview.test.ts",
+        "core/test/disclosure.test.ts",
+        "core/test/disclosurereview.test.ts",
         "core/test/reach.test.ts"
       ]
     },
@@ -1468,10 +1593,13 @@
       "area": "claims",
       "tests": [
         "brain/test/debates.test.ts",
+        "brain/test/disclosurereview.test.ts",
         "brain/test/evaluator.test.ts",
+        "brain/test/modelyaml.test.ts",
         "brain/test/nostr.test.ts",
         "brain/test/notescheck.test.ts",
         "brain/test/plan.test.ts",
+        "brain/test/security.test.ts",
         "brain/test/threatlinks.test.ts",
         "core/test/mirror.test.ts",
         "core/test/nostr.test.ts",
@@ -1525,6 +1653,7 @@
       "reach": "http://localhost:3721/digest",
       "area": "digest",
       "tests": [
+        "core/test/digestmail.test.ts",
         "core/test/nostr.test.ts"
       ]
     },
@@ -1535,7 +1664,18 @@
       "reach": "http://localhost:3721/digest/[date]",
       "area": "digest",
       "tests": [
+        "core/test/digestmail.test.ts",
         "core/test/nostr.test.ts"
+      ]
+    },
+    {
+      "id": "page:/digest/email",
+      "kind": "page",
+      "entry": "web/app/digest/email/page.tsx",
+      "reach": "http://localhost:3721/digest/email",
+      "area": "digest",
+      "tests": [
+        "core/test/digestmail.test.ts"
       ]
     },
     {
@@ -1552,7 +1692,9 @@
       "entry": "web/app/gaps/page.tsx",
       "reach": "http://localhost:3721/gaps",
       "area": "gaps",
-      "tests": []
+      "tests": [
+        "brain/test/plan.test.ts"
+      ]
     },
     {
       "id": "page:/icon.svg",
@@ -1640,6 +1782,7 @@
         "brain/test/advisories.test.ts",
         "brain/test/advisorymap.test.ts",
         "brain/test/cln.test.ts",
+        "brain/test/disclosurereview.test.ts",
         "brain/test/eclair.test.ts",
         "brain/test/evaluator.test.ts",
         "brain/test/lab.test.ts",
@@ -1649,7 +1792,8 @@
         "brain/test/threatlinks.test.ts",
         "core/test/advisories.test.ts",
         "core/test/advisoryadmin.test.ts",
-        "core/test/disclosure.test.ts"
+        "core/test/disclosure.test.ts",
+        "core/test/disclosurereview.test.ts"
       ]
     },
     {
@@ -1664,6 +1808,7 @@
         "brain/test/advisories.test.ts",
         "brain/test/advisorymap.test.ts",
         "brain/test/cln.test.ts",
+        "brain/test/disclosurereview.test.ts",
         "brain/test/eclair.test.ts",
         "brain/test/evaluator.test.ts",
         "brain/test/lab.test.ts",
@@ -1673,7 +1818,8 @@
         "brain/test/threatlinks.test.ts",
         "core/test/advisories.test.ts",
         "core/test/advisoryadmin.test.ts",
-        "core/test/disclosure.test.ts"
+        "core/test/disclosure.test.ts",
+        "core/test/disclosurereview.test.ts"
       ]
     },
     {

@@ -559,7 +559,13 @@ refers to ARCHITECTURE.md), `[-]` removed by the owner's decision, kept here as 
 
 ## Later
 
-- Email digest (Resend, the "Xaxis" team, double opt-in).
+- [x] Email digest, built 2026-12-19 (`core/src/digestmail.ts`, `web/lib/subscribe.ts`,
+  `brain/src/digest.ts`, `.claude/skills/verify/features/digest.md`). A reader asks on `/digest`
+  and confirms from a link whose page has a button, so no scanner confirms; one mail a week after
+  that, only when the week published something: corrections in full, then a few lines per topic
+  with a link to the rest. The daily tick sends it after the ship, through Resend on the "Xaxis"
+  team's sending key, at most 40 mails a day since the team is shared. Unsubscribing is a link in
+  every mail or the client's one-click button, and deletes the address.
 - [x] More topics, added to the agenda 2026-12-09: `mining-and-pools`, `stratum-v2`, `ecash`,
   `ark`, `sidechains`, `quantum-migration`, `privacy-tools`, `history`. Research reaches each
   as an agenda topic no session has touched (item 30). Regulation was left out: its sources are

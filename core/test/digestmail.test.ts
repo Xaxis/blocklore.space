@@ -9,6 +9,7 @@ import {
   dueWindow,
   MAIL_LINES,
   readAddress,
+  TOPIC_LINES,
 } from "../src/digestmail.ts";
 import type { ChangeEvent } from "../src/replay.ts";
 import type { BipChange } from "../src/schema.ts";
@@ -100,7 +101,7 @@ test("the mail lists corrections first, then new claims by topic, revisions and 
   assert.ok(m);
   assert.equal(
     m.subject,
-    "Blocklore: 1 correction, 3 new claims, 3 December 2026 to 7 December 2026",
+    "Blocklore: 1 correction, 3 new claims, 1 revision, 3 December 2026 to 7 December 2026",
   );
   const order = [
     "Corrections",
@@ -129,14 +130,34 @@ test("the mail lists corrections first, then new claims by topic, revisions and 
   );
 });
 
-test("a long week lists the first lines and links the rest", () => {
-  const many = Array.from({ length: MAIL_LINES + 5 }, (_, i) =>
-    ev(`segwit.n${String(i).padStart(2, "0")}`, "segwit", "created", "2026-12-03T10:00:00Z"),
+test("a busy topic shows a few lines and links the rest, busiest topic first", () => {
+  const many = [
+    ev("taproot.only", "taproot", "created", "2026-12-03T09:00:00Z"),
+    ...Array.from({ length: 45 }, (_, i) =>
+      ev(`segwit.n${String(i).padStart(2, "0")}`, "segwit", "created", "2026-12-03T10:00:00Z"),
+    ),
+  ];
+  const m = digestMail(digestDays(many, [], [], ["taproot", "segwit"]), links);
+  assert.ok(m);
+  assert.equal((m.text.match(/^- /gm) ?? []).length, TOPIC_LINES + 1);
+  assert.ok(m.text.indexOf("New on Segregated Witness") < m.text.indexOf("New on taproot"));
+  assert.match(
+    m.text,
+    /And 42 more on Segregated Witness: https:\/\/blocklore\.space\/topics\/segwit/,
   );
-  const m = digestMail(digestDays(many, [], [], ["segwit"]), links);
+  assert.doesNotMatch(m.text, /more on taproot/);
+});
+
+test("past the mail's lines, the remaining topics are named with their counts", () => {
+  const slugs = Array.from({ length: 25 }, (_, i) => `t${String(i).padStart(2, "0")}`);
+  const evs = slugs.flatMap((t) =>
+    [0, 1].map((k) => ev(`${t}.c${k}`, t, "created", "2026-12-03T10:00:00Z")),
+  );
+  const m = digestMail(digestDays(evs, [], [], slugs), links);
   assert.ok(m);
   assert.equal((m.text.match(/^- /gm) ?? []).length, MAIL_LINES);
-  assert.match(m.text, /And 5 more: https:\/\/blocklore\.space\/digest/);
+  assert.match(m.text, /Also new: t20 \(2\), t21 \(2\), t22 \(2\), t23 \(2\), t24 \(2\)\./);
+  assert.match(m.html, /href="https:\/\/blocklore\.space\/topics\/t24"/);
 });
 
 test("the confirmation mail carries the link and says nothing more is sent without it", () => {

@@ -31,6 +31,7 @@ a recipe covers an id that no longer exists.
 - [claims](claims.md): a claim's page: evidence, reader commands, history and record.
 - [timemachine](timemachine.md): any topic or claim as Blocklore stated it at a past block height or UTC date: the `/at/<moment>` pages, every topic at `/topics/at/<moment>`, `?at=` on the API and `at` on the MCP tools.
 - [changes](changes.md): the change log, the corrections log, the Atom and RSS feeds.
+- [digest](digest.md): the weekly email: ask, confirm and unsubscribe, the mail code builds, the daily send.
 - [progress](progress.md): each month's work counted from the public record, and the reach counts behind it (the proxy and the MCP route).
 - [pulse](pulse.md): the chain now from two explorers, BIP status moves, recent changes and the upstream wire.
 - [security](security.md): the threat map at `/security`, a threat's page, the watches, the lab's run on each maintained Bitcoin Core release, advisories, and the `threats` and `watches` MCP tools.

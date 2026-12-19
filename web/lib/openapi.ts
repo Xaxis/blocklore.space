@@ -54,8 +54,15 @@ const get = (summary: string, answer: string, parameters: Param[] = [], notFound
   },
 });
 
-/** Routes under web/app/api/v1 that are the devbox's own channel, not the public API. */
+/**
+ * Routes under web/app/api/v1 that are not the public API: the devbox's own channel, and the
+ * weekly email's routes, which a person reaches from the form on /digest and the links in a mail.
+ */
 export const INTERNAL = [
+  "/api/v1/digest/confirm",
+  "/api/v1/digest/send",
+  "/api/v1/digest/subscribe",
+  "/api/v1/digest/unsubscribe",
   "/api/v1/queue/pull",
   "/api/v1/queue/status",
   "/api/v1/reports/pull",

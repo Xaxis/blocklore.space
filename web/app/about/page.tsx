@@ -18,6 +18,7 @@ const SECTIONS = [
   { id: "claims", title: "Claims, not pages" },
   { id: "steps", title: "Each step in detail" },
   { id: "check", title: "How to check Blocklore yourself" },
+  { id: "digest", title: "The weekly email" },
   { id: "evenhanded", title: "Facts and values" },
   { id: "never", title: "What Blocklore never does" },
   { id: "bot", title: "BlockloreBot" },
@@ -194,6 +195,18 @@ export default function About() {
             </>
           )}
 
+          <h2 id="digest">The weekly email</h2>
+          <p>
+            <Link href="/digest">The digests page</Link> takes an email address for one mail a week
+            with what Blocklore published and corrected, built by code from the daily digests.
+            Nothing is sent to an address until its owner opens the link in a confirmation mail and
+            presses Confirm. Blocklore keeps the address, the day it was confirmed and the last day
+            a mail covered, in the site&apos;s own store and keyed by a hash; it is never shared,
+            shown or used for anything else. Every mail links to unsubscribe, and so does your mail
+            client&apos;s unsubscribe button; either deletes the address at once. Mail goes out
+            through <a href="https://resend.com">Resend</a>.
+          </p>
+
           <h2 id="evenhanded">Facts and values</h2>
           <p>
             Bitcoin has real disagreements, and many are about values rather than facts. Blocklore
@@ -212,7 +225,10 @@ export default function About() {
           <ul>
             <li>Hold, move or ask for coins, keys, seed phrases, xpubs or addresses.</li>
             <li>Predict prices or give financial advice.</li>
-            <li>Track you. Page counts are cookieless and nothing is stored in your browser.</li>
+            <li>
+              Track you. Page counts are cookieless and nothing is stored in your browser. The only
+              personal detail it ever keeps is an email address you confirm for the weekly mail.
+            </li>
             <li>
               Publish a contested, safety or named-person claim that has not passed the closer
               checks.

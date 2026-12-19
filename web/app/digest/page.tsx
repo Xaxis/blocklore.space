@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DigestSignup } from "@/components/DigestSignup";
 import { Page, PageHeader } from "@/components/ui";
 import { digests } from "@/lib/data";
 import { dateLong, height, plural } from "@/lib/format";
@@ -20,6 +21,7 @@ export default function Digests() {
         lede="What each UTC day changed. A digest has no prose of its own: every line is a published claim or a change to the BIP index, so it says nothing the store does not."
         meta={<span>{plural(days.length, "day")}</span>}
       />
+      <DigestSignup />
       {days.length === 0 ? (
         <p className="empty">Nothing has been published yet.</p>
       ) : (

@@ -85,7 +85,14 @@ interface Line {
 interface Section {
   title: string;
   lines: Line[];
+  /** What the section leaves out, and where all of it is. */
+  more?: { n: number; url: string; label: string };
 }
+
+/** The most lines a topic shows; the rest are on its page. */
+export const TOPIC_LINES = 3;
+const REVISED_LINES = 5;
+const BIP_LINES = 10;
 
 const longDate = (day: string) =>
   new Date(`${day}T00:00:00Z`).toLocaleDateString("en-GB", {
@@ -102,10 +109,18 @@ function bipLine(c: BipChange): string {
   return `${name}: ${c.field} changed from ${c.before ?? "none"} to ${c.after ?? "none"}.`;
 }
 
+const capped = (title: string, all: Line[], max: number, url: string, label: string): Section => ({
+  title,
+  lines: all.slice(0, max),
+  ...(all.length > max ? { more: { n: all.length - max, url, label } } : {}),
+});
+
 /**
- * The mail for the days of one window, or null when they hold nothing. Corrections first, since
- * they change what a reader may already believe; then new claims by topic, revisions and the BIP
- * index. Each line is a statement as published, with its claim's page.
+ * The mail for the days of one window, or null when they hold nothing. Corrections first and in
+ * full, since they change what a reader may already believe; then new claims by topic, the busiest
+ * first, a few lines each with a link to the rest; then revisions and the BIP index. Past
+ * MAIL_LINES, the remaining topics are named with their counts. Each line is a statement as
+ * published, with its claim's page.
  */
 export function digestMail(days: readonly DigestDay[], o: MailLinks): DigestMail | null {
   const oldestFirst = [...days].sort((a, b) => a.date.localeCompare(b.date));
@@ -120,78 +135,102 @@ export function digestMail(days: readonly DigestDay[], o: MailLinks): DigestMail
       lines.push(...g.events.map(claimLine));
       byTopic.set(g.topic, lines);
     }
-  const sections: Section[] = [
-    { title: "Corrections", lines: oldestFirst.flatMap((d) => d.corrections.map(claimLine)) },
-    ...[...byTopic].map(([topic, lines]) => ({
-      title: `New on ${o.topicTitle(topic)}`,
-      lines,
-    })),
-    { title: "Revised", lines: oldestFirst.flatMap((d) => d.revisions.map(claimLine)) },
-    {
-      title: "The BIP index",
-      lines: oldestFirst.flatMap((d) =>
-        d.bips.map((c) => ({ text: bipLine(c), url: `${o.site}/proposals/${c.n}` })),
-      ),
-    },
-  ].filter((s) => s.lines.length > 0);
-  const total = sections.reduce((n, s) => n + s.lines.length, 0);
-  if (total === 0) return null;
+  const digestUrl = `${o.site}/digest`;
+  const corrections = oldestFirst.flatMap((d) => d.corrections.map(claimLine));
+  const revised = oldestFirst.flatMap((d) => d.revisions.map(claimLine));
+  const bips = oldestFirst.flatMap((d) =>
+    d.bips.map((c) => ({ text: bipLine(c), url: `${o.site}/proposals/${c.n}` })),
+  );
+  // Busiest topic first; a stable sort keeps the store's topic order among equals.
+  const topics = [...byTopic].sort((a, b) => b[1].length - a[1].length);
+  const created = topics.reduce((n, [, l]) => n + l.length, 0);
+  if (corrections.length + created + revised.length + bips.length === 0) return null;
 
-  // Keep the first MAIL_LINES lines, in section order.
+  const sections: Section[] = [];
   let left = MAIL_LINES;
-  const shown = sections
-    .map((s) => {
-      const lines = s.lines.slice(0, Math.max(0, left));
-      left -= lines.length;
-      return { ...s, lines };
-    })
-    .filter((s) => s.lines.length > 0);
-  const more = total - shown.reduce((n, s) => n + s.lines.length, 0);
+  const add = (s: Section) => {
+    sections.push(s);
+    left -= s.lines.length;
+  };
+  if (corrections.length)
+    add(capped("Corrections", corrections, Math.max(left, 1), digestUrl, "corrections"));
+  const unshown: [string, number][] = [];
+  for (const [slug, lines] of topics) {
+    if (left <= 0) {
+      unshown.push([slug, lines.length]);
+      continue;
+    }
+    const title = o.topicTitle(slug);
+    add(
+      capped(
+        `New on ${title}`,
+        lines,
+        Math.min(TOPIC_LINES, left),
+        `${o.site}/topics/${slug}`,
+        `on ${title}`,
+      ),
+    );
+  }
+  if (revised.length && left > 0)
+    add(capped("Revised", revised, Math.min(REVISED_LINES, left), digestUrl, "revisions"));
+  if (bips.length && left > 0)
+    add(
+      capped(
+        "The BIP index",
+        bips,
+        Math.min(BIP_LINES, left),
+        `${o.site}/bips`,
+        "BIP index changes",
+      ),
+    );
 
   const first = oldestFirst[0]?.date as string;
   const last = oldestFirst.at(-1)?.date as string;
   const span = first === last ? longDate(first) : `${longDate(first)} to ${longDate(last)}`;
-  const created = [...byTopic.values()].reduce((n, l) => n + l.length, 0);
-  const corrections = sections.find((s) => s.title === "Corrections")?.lines.length ?? 0;
   const counts = [
-    corrections ? `${corrections} ${corrections === 1 ? "correction" : "corrections"}` : "",
+    corrections.length
+      ? `${corrections.length} ${corrections.length === 1 ? "correction" : "corrections"}`
+      : "",
     created ? `${created} new ${created === 1 ? "claim" : "claims"}` : "",
+    revised.length ? `${revised.length} ${revised.length === 1 ? "revision" : "revisions"}` : "",
   ].filter(Boolean);
-  const subject = `Blocklore: ${counts.length ? counts.join(", ") : `${total} changes`}, ${span}`;
-  const digestUrl = `${o.site}/digest`;
+  const subject = `Blocklore: ${counts.length ? counts.join(", ") : `${bips.length} BIP index changes`}, ${span}`;
+  const alsoText = unshown.map(([slug, n]) => `${o.topicTitle(slug)} (${n})`).join(", ");
 
   const text = [
     `Blocklore, ${span} (UTC)`,
     "Every line is a published claim or a change to the BIP index; its link has the sources.",
     "",
-    ...shown.flatMap((s) => [
+    ...sections.flatMap((s) => [
       s.title,
       ...s.lines.flatMap((l) => [`- ${l.text}`, `  ${l.url}`]),
+      ...(s.more ? [`  And ${s.more.n} more ${s.more.label}: ${s.more.url}`] : []),
       "",
     ]),
-    ...(more > 0 ? [`And ${more} more: ${digestUrl}`, ""] : []),
+    ...(unshown.length ? [`Also new: ${alsoText}. ${o.site}/topics`, ""] : []),
     `Each day in full: ${digestUrl}`,
     `You get this because you confirmed this address at blocklore.space. Unsubscribe: ${o.unsubscribe}`,
   ].join("\n");
 
   const esc = (s: string) =>
     s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const link = (url: string, label: string, color = "#0f1217") =>
+    `<a href="${esc(url)}" style="color:${color}">${esc(label)}</a>`;
   const html = `<div style="font:15px/1.6 -apple-system,Segoe UI,sans-serif;color:#0f1217;max-width:38rem">
 <p style="font-weight:600;font-size:17px;margin:0 0 4px">Blocklore, ${esc(span)}</p>
 <p style="margin:0 0 20px;color:#646c7a;font-size:13px">Every line is a published claim or a change to the BIP index; its link has the sources.</p>
-${shown
+${sections
   .map(
     (s) => `<p style="font-weight:600;margin:20px 0 6px">${esc(s.title)}</p>
-<ul style="margin:0;padding-left:18px">${s.lines
-      .map(
-        (l) =>
-          `<li style="margin:0 0 8px"><a href="${esc(l.url)}" style="color:#0f1217">${esc(l.text)}</a></li>`,
-      )
-      .join("")}</ul>`,
+<ul style="margin:0;padding-left:18px">${s.lines.map((l) => `<li style="margin:0 0 8px">${link(l.url, l.text)}</li>`).join("")}</ul>${
+      s.more
+        ? `\n<p style="margin:0 0 0 18px;font-size:13px">${link(s.more.url, `And ${s.more.n} more ${s.more.label}`, "#646c7a")}</p>`
+        : ""
+    }`,
   )
   .join("\n")}
-${more > 0 ? `<p style="margin:16px 0 0"><a href="${esc(digestUrl)}">And ${more} more</a></p>` : ""}
-<p style="margin:24px 0 0;color:#646c7a;font-size:13px">Each day in full at <a href="${esc(digestUrl)}" style="color:#646c7a">blocklore.space/digest</a>. You get this because you confirmed this address at blocklore.space. <a href="${esc(o.unsubscribe)}" style="color:#646c7a">Unsubscribe</a>.</p>
+${unshown.length ? `<p style="margin:20px 0 0">Also new: ${unshown.map(([slug, n]) => link(`${o.site}/topics/${slug}`, `${o.topicTitle(slug)} (${n})`)).join(", ")}.</p>` : ""}
+<p style="margin:24px 0 0;color:#646c7a;font-size:13px">Each day in full at ${link(digestUrl, "blocklore.space/digest", "#646c7a")}. You get this because you confirmed this address at blocklore.space. ${link(o.unsubscribe, "Unsubscribe", "#646c7a")}.</p>
 </div>`;
   return { subject, text, html };
 }

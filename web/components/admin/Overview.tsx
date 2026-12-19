@@ -33,14 +33,25 @@ export interface LoopLine {
 export function Overview({
   initial,
   online,
+  readers,
   loop,
 }: {
   initial: DaemonState | null;
   online: boolean;
+  /** Confirmed readers of the weekly email digest; null when the site's store is not reachable. */
+  readers: number | null;
   loop: LoopLine | null;
 }) {
   const b = useBrain({ initial: { state: initial, online } });
   const s = b.state;
+  // The site counts these, not the brain, so the tile shows while the brain is offline too.
+  const readersTile = (
+    <div className="stat">
+      <strong>{readers ?? "?"}</strong>
+      <span>email digest {readers === 1 ? "reader" : "readers"}</span>
+      <small>confirmed; mailed weekly by the daily tick</small>
+    </div>
+  );
   return (
     <>
       <header className="page-header bare">
@@ -74,6 +85,7 @@ export function Overview({
         </div>
       )}
 
+      {!s && <div className="stats">{readersTile}</div>}
       {s && (
         <>
           <div className="stats">
@@ -112,6 +124,7 @@ export function Overview({
                   : `devbox head; site is at ${s.live?.slice(0, 7) ?? "unknown"}`}
               </span>
             </div>
+            {readersTile}
           </div>
 
           <div className="grid-2 block">
