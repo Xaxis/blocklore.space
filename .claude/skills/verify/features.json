@@ -367,6 +367,14 @@
       "tests": []
     },
     {
+      "id": "api:GET /claims/[id]/opengraph-image",
+      "kind": "api",
+      "entry": "web/app/claims/[id]/opengraph-image.tsx",
+      "reach": "GET http://localhost:3721/claims/[id]/opengraph-image",
+      "area": "claims",
+      "tests": []
+    },
+    {
       "id": "api:GET /exports/claims.jsonl",
       "kind": "api",
       "entry": "web/app/exports/claims.jsonl/route.ts",
@@ -449,6 +457,14 @@
       ]
     },
     {
+      "id": "api:GET /scene.json",
+      "kind": "api",
+      "entry": "web/app/scene.json/route.ts",
+      "reach": "GET http://localhost:3721/scene.json",
+      "area": "scene",
+      "tests": []
+    },
+    {
       "id": "api:GET /sitemap.xml",
       "kind": "api",
       "entry": "web/app/sitemap.ts",
@@ -481,6 +497,14 @@
       "kind": "api",
       "entry": "web/app/topics/[slug]/changes.xml/route.ts",
       "reach": "GET http://localhost:3721/topics/[slug]/changes.xml",
+      "area": "topics",
+      "tests": []
+    },
+    {
+      "id": "api:GET /topics/[slug]/opengraph-image",
+      "kind": "api",
+      "entry": "web/app/topics/[slug]/opengraph-image.tsx",
+      "reach": "GET http://localhost:3721/topics/[slug]/opengraph-image",
       "area": "topics",
       "tests": []
     },

@@ -12,7 +12,7 @@ import { ConnectButton, ViewNav } from "@/components/SiteNav";
 import { Scene } from "@/components/scene/Scene";
 import { bundle } from "@/lib/data";
 import { date, height } from "@/lib/format";
-import { sceneData } from "@/lib/graph";
+import { sceneShell } from "@/lib/graph";
 import { BUILD, OVERLOOK_SITE, SITE } from "@/lib/site";
 
 const sans = IBM_Plex_Sans({
@@ -37,9 +37,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Blocklore",
-    title: "Blocklore",
-    description: SITE.promise,
-    url: SITE.url,
   },
   twitter: { card: "summary_large_image" },
   alternates: {
@@ -86,7 +83,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </div>
         </header>
         <BrainFeedProvider topics={topicTitles}>
-          <Scene data={sceneData()} />
+          <Scene shell={sceneShell()} />
           <Panel
             foot={
               <>

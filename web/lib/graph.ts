@@ -1,9 +1,11 @@
 import "server-only";
+import { type SceneShell, shellOf } from "@/components/scene/shell";
 import { bundle, topicClaims } from "@/lib/data";
 import { securityScene } from "@/lib/security";
 
-// What the 3D scene draws: the store as a structure, kept small (it ships with every page).
-// Built on the server from the bundle; the scene (components/scene) is its only reader.
+// What the 3D scene draws: the store as a structure. Built on the server from the bundle; pages
+// carry only its shell (sceneShell), and the scene fetches the rest from /scene.json with its
+// engine, since the claims grow with the store.
 
 export interface SceneData {
   tip: number | null;
@@ -51,6 +53,11 @@ function cut(s: string): string {
 }
 
 let cached: SceneData | undefined;
+
+/** The few fields a page carries for the scene: its legend and the topics, never the claims. */
+export function sceneShell(): SceneShell {
+  return shellOf(sceneData());
+}
 
 export function sceneData(): SceneData {
   if (cached) return cached;

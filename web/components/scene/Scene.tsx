@@ -7,6 +7,7 @@ import { ACTIVITY_WORD, useBrainFeed } from "@/components/brain/feed";
 import type { SceneData } from "@/lib/graph";
 import type { Engine, Hover, View } from "./engine";
 import styles from "./scene.module.css";
+import { type SceneShell, shellOf } from "./shell";
 
 // The persistent 3D scene behind every view. It lives in the root layout, so it is created once
 // (the first time a public view shows) and flies between views as the path changes. It is drawn
@@ -53,7 +54,7 @@ export function viewFor(path: string): View | null {
 
 const keyOf = (e: { at: string; kind: string; text: string }) => `${e.at}|${e.kind}|${e.text}`;
 
-export function Scene({ data }: { data: SceneData }) {
+export function Scene({ shell }: { shell: SceneShell }) {
   const path = usePathname();
   const router = useRouter();
   const view = viewFor(path);
@@ -77,7 +78,7 @@ export function Scene({ data }: { data: SceneData }) {
   const [mode, setMode] = useState<"loading" | "ready" | "fallback">("loading");
   const [hover, setHover] = useState<Hover | null>(null);
   const [used, setUsed] = useState(false);
-  const [store, setStore] = useState(data);
+  const [store, setStore] = useState(shell);
   // The brain's live feed, shared with the panel; in development the fixture's, when asked for.
   const brain = useBrainFeed();
   const [devFeed, setDevFeed] = useState<BrainFeed | undefined>(undefined);
@@ -109,7 +110,15 @@ export function Scene({ data }: { data: SceneData }) {
     const darkQ = window.matchMedia("(prefers-color-scheme: dark)");
     let stopFixture: (() => void) | undefined;
     const load = async () => {
-      let sceneData = data;
+      // The claims come with the engine, not with the page (lib/graph.ts).
+      const [mod, fetched] = await Promise.all([
+        import("./engine"),
+        fetch("/scene.json").then((r) => {
+          if (!r.ok) throw new Error(`/scene.json answered ${r.status}`);
+          return r.json() as Promise<SceneData>;
+        }),
+      ]);
+      let sceneData = fetched;
       // ?scene=fixture adds placeholder layers and replays a script of events; fixture-data
       // adds only the layers, so a check can send its own events and count them.
       const ask =
@@ -118,10 +127,9 @@ export function Scene({ data }: { data: SceneData }) {
           : null;
       if (process.env.NODE_ENV !== "production" && ask?.startsWith("fixture")) {
         const fx = await import("./fixture");
-        sceneData = fx.withFixture(data);
+        sceneData = fx.withFixture(fetched);
         if (ask === "fixture") stopFixture = fx.replay(sceneData, setDevFeed);
       }
-      const mod = await import("./engine");
       return { mod, sceneData };
     };
     load()
@@ -153,7 +161,7 @@ export function Scene({ data }: { data: SceneData }) {
           return;
         }
         engine.current = e;
-        setStore(sceneData);
+        setStore(shellOf(sceneData));
         if (process.env.NODE_ENV !== "production")
           (window as unknown as { __scene?: Engine }).__scene = e;
         const measure = () => {
@@ -197,7 +205,7 @@ export function Scene({ data }: { data: SceneData }) {
         stopFixture?.();
         setMode("fallback");
       });
-  }, [hidden, data, router]);
+  }, [hidden, router]);
 
   // Follow the path: fly to the new view, or rest while an admin page shows.
   const key = view ? JSON.stringify(view) : "hidden";
@@ -282,7 +290,7 @@ export function Scene({ data }: { data: SceneData }) {
 }
 
 /** A small key to what the view draws, only where a mark is not obvious. */
-function Legend({ kind, data }: { kind: View["kind"]; data: SceneData }) {
+function Legend({ kind, data }: { kind: View["kind"]; data: SceneShell }) {
   if (kind === "security") {
     if (!data.security.length) return null;
     return (
@@ -327,7 +335,7 @@ function Legend({ kind, data }: { kind: View["kind"]; data: SceneData }) {
     );
   }
   if (kind === "knowledge" || kind === "topic" || kind === "claim") {
-    const contested = data.claims.some((c) => c.status === "contested");
+    const contested = data.contested;
     return (
       <ul className={styles.legend}>
         <li>
