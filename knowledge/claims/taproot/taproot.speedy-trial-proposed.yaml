@@ -1,0 +1,85 @@
+id: taproot.speedy-trial-proposed
+statement: David A. Harding described the Speedy Trial method of activating Taproot on the
+  bitcoin-dev mailing list in a post dated 5 March 2021 (6 March in UTC), writing that Russell
+  O'Connor had proposed it on IRC as a modification of the "Let's see what happens" activation
+  proposal, and that its goal was to let an activation attempt either quickly succeed or quickly
+  fail.
+kind: event
+topics:
+  - taproot
+depth: researcher
+status: established
+confidence: medium
+people:
+  - David A. Harding
+  - Russell O'Connor
+attributed_to:
+  - name: David A. Harding
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/20210306034343.fhwrxmq6gbb2os5m@ganymede/
+  - name: Russell O'Connor
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/20210306034343.fhwrxmq6gbb2os5m@ganymede/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: David A. Harding, [bitcoin-dev] Taproot activation proposal "Speedy Trial"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/20210306034343.fhwrxmq6gbb2os5m@ganymede/
+    locator: Opening paragraph; sent Fri, 5 Mar 2021 17:43:43 -1000
+    quote: Russell O'Connor recently proposed a modification of the "Let's see what happens" activation
+      proposal.
+    published: 2021-03-06
+    accessed: 2026-12-19
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: David A. Harding, [bitcoin-dev] Taproot activation proposal "Speedy Trial"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/20210306034343.fhwrxmq6gbb2os5m@ganymede/
+    locator: The goal
+    quote: The goal of Speedy Trial is to allow a taproot activation attempt to either quickly succeed
+      or quickly fail
+    published: 2021-03-06
+    accessed: 2026-12-19
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: "Bitcoin Optech Newsletter #139"
+    url: https://bitcoinops.org/en/newsletters/2021/03/10/
+    locator: News, Taproot activation discussion
+    quote: based on initial discussion from the
+    published: 2021-03-10
+    accessed: 2026-12-19
+    supports: partial
+first_seen:
+  time: 2026-12-19T01:40:01Z
+  height: 980730
+last_verified:
+  time: 2026-12-19T01:40:01Z
+  height: 980730
+  run: 2026-12-19-daily-taproot
+  method: quotes 3/3
+run: 2026-12-19-daily-taproot
+related:
+  - taproot.speedy-trial-original-timeline
+  - taproot.speedy-trial
+  - taproot.speedy-trial-params-pr
+review:
+  by: evaluator
+  reasons:
+    - names David A. Harding, Russell O'Connor
+  at: 2026-12-19T01:37:52Z
+  batch: 2026-12-19-evaluate-7f04c6bf60
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, named as listed, person attributed, their words or a
+      primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-19T01:40:01Z
+      height: 980730
+    run: 2026-12-19-daily-taproot
+    change: created
