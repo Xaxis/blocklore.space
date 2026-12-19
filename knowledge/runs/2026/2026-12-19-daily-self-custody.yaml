@@ -1,0 +1,111 @@
+id: 2026-12-19-daily-self-custody
+kind: daily
+started:
+  time: 2026-12-19T02:18:20Z
+  height: 980734
+finished:
+  time: 2026-12-19T02:32:08Z
+  height: 980736
+agent: Claude Code headless, research role and verifier role (opus)
+summary: "Filled the physical-coercion gap with a definition of wrench attacks, incident data (the
+  AFT 2024 study and the physical-bitcoin-attacks index at commit 58c1f25, including in-person trade
+  robberies dated 26 November and 6 December 2026, and Ledger's 2020 customer data leak) and three
+  defenses with their costs: discretion, keys in separate places, and enforced delays. Redrafted the
+  held backup-fire-water claim on Trezor's backup guide and a 2022 metal backup review, added a
+  Curious claim on the responsibility self-custody brings, and added Builder claims on BIP 388
+  wallet policies and BIP 138 encrypted descriptor backups. Proposed a refined revision of
+  self-custody.clipboard-malware that swaps the SonicWall citation for ESET's 2019 write-up."
+read:
+  - url: https://drops.dagstuhl.de/storage/00lipics/lipics-vol316-aft2024/LIPIcs.AFT.2024.24/LIPIcs.AFT.2024.24.pdf
+    why: Wrench attack definition, dataset size, forms since 2014, P2P share, and recommended defenses
+      (sections 7.1 to 7.3)
+  - url: https://blog.casa.io/how-to-protect-your-bitcoin-from-5-wrench-attacks
+    why: Second publisher for discretion, geographic key separation and the value of time against
+      coercion
+  - url: https://raw.githubusercontent.com/jlopp/physical-bitcoin-attacks/58c1f25634d44f214a0f91a361c2fdf3aa6fefc4/README.md
+    why: Incident index at its latest commit (18 December 2026), earliest and newest rows
+  - url: https://api.github.com/repos/jlopp/physical-bitcoin-attacks/commits?per_page=3
+    why: Latest commit hash of the incident index
+  - url: https://www.ledger.com/message-Ledgers-ceo-data-leak
+    why: Ledger's 21 December 2020 statement on the leaked customer database and physical attack
+      concerns
+  - url: https://bitcoinops.org/en/topics/vaults/
+    why: Vault delay between two transactions
+  - url: https://trezor.io/guides/backups-recovery/general-standards/keeping-your-wallet-backup-safe
+    why: Environmental damage to backups and metal backups
+  - url: https://blog.lopp.net/a-treatise-on-bitcoin-seed-backup-device-design/
+    why: Second publisher on metal backups tested against fire, flood and deformation
+  - url: https://bitcoin.design/guide/how-it-works/private-key-management/manual-backup/
+    why: Checked for fire and metal backup wording; it has none, so not cited
+  - url: https://bitcoin.design/guide/how-it-works/private-key-management/introduction/
+    why: Responsibility of protecting private keys
+  - url: https://bitcoin.org/en/secure-your-wallet
+    why: Owner responsibility and limited recovery options
+  - url: https://www.sonicwall.com/blog/cryptocurrency-stealing-malware-hijacks-the-windows-clipboard
+    why: Rechecked the clipboard-malware quotes; both were found
+  - url: https://unit42.paloaltonetworks.com/crypto-clipper-targets-portuguese-speakers/
+    why: Clipper description and "visually similar" wording
+  - url: https://www.eset.com/blog/en/research/first-clipper-malware-google-play
+    why: Replacement source for clipboard-malware (redirected from welivesecurity.com)
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0388.mediawiki
+    why: BIP 388 preamble, definition and motivation
+  - url: https://bitcoinops.org/en/newsletters/2024/05/15/
+    why: Optech coverage of BIP 388
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0138.md
+    why: BIP 138 preamble, abstract and motivation
+  - url: https://bitcoinops.org/en/newsletters/2026/09/25/
+    why: Optech coverage of BIP 138
+  - url: https://bitcoinops.org/en/topics/output-script-descriptors/
+    why: Located the Optech items on BIP 388 and BIP 138
+published: []
+revised: []
+rejected:
+  - statement: "(self-custody.coercion-time-delay: withheld, it touches a gated subject)"
+    reason: "verifier: The quotes were found, but only the AFT paper supports the claim about coercion.
+      The paper's two cases are custodial exchanges whose 24-hour delay/verification let victims
+      flag transfers; it adds that such processes are not standard. Casa's \"the longer it takes to
+      complete an attack\" explains why geographically separated keys slow an attack in progress. It
+      says nothing about a wait after a transfer, so it does not support the statement's lead.
+      Optech's vaults topic describes a delay that lets a user respond to a stolen private key. It
+      never mentions coercion, and it notes some vault designs need consensus changes. Presenting
+      vaults as a wrench-attack defense is Blocklore's own inference. Drop the Casa and Optech
+      support and the claim rests on one publisher, which fails the safety rule of two independent
+      publishers. So a smaller revision would not pass either."
+  - statement: "(self-custody.tradeoff: withheld, it touches a gated subject)"
+    reason: "verifier: The Bitcoin.org quotes were found and support the narrow points that the page
+      calls protecting your money your responsibility and says Bitcoin has very limited password
+      recovery options. The second Bitcoin.org quote sits under \"Never forget your password\", not
+      \"Encrypt online backups\". The Bitcoin Design Guide source has the wrong subject: its
+      sentence is \"Protecting a user's private keys comes with no less responsibility than
+      safeguarding their bank accounts\", and the next sentences are addressed to application
+      designers (\"if your application is not secure enough, you risk losing the user's funds\"). It
+      describes the responsibility of the wallet builder, not the owner. The statement drops \"a
+      user's\" and presents it as support for the owner's responsibility. Without that source the
+      claim rests on one publisher, which does not meet the safety rule of two independent
+      publishers, so a smaller revision would not pass either. Kind would better be fact than
+      mechanism."
+  - statement: An AFT 2024 study says wallet interfaces that show the balance on the main screen are a
+      known threat in physical attacks.
+    reason: "research: Only one publisher found; safety claims need two independent ones."
+  - statement: AFT 2024 recommends avoiding carrying large sums and meeting in crowded public places for
+      in-person trades.
+    reason: "research: Single publisher; no second independent source fetched this run."
+  - statement: A metal backup addresses damage but not discovery.
+    reason: "research: Neither fetched source states the second half directly;
+      self-custody.backup-discovery covers discovery."
+  - statement: Optech's 25 September 2026 item says BIP 138 confidentiality depends on xpubs never being
+      disclosed.
+    reason: "research: Could not obtain the exact wording to quote."
+gated:
+  - topic: self-custody
+    count: 10
+    reasons:
+      - safety topic
+open:
+  - Whether enforced delays (vaults, timelocks) reduce harm in wrench attacks on self-custodied
+    coins, as opposed to exchange delays; measured incident outcomes would settle it.
+  - Why self-custody.clipboard-malware failed its recheck; the checker's fetch log for sonicwall.com
+    would show whether the host refused it.
+  - Whether the AFT 2024 PDF text extraction keeps ligatures; quotes were chosen to avoid fi, fl and
+    ff to be safe.
+injections: []
