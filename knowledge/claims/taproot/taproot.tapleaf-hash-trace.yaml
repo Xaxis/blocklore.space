@@ -1,0 +1,63 @@
+id: taproot.tapleaf-hash-trace
+statement: Bitcoin Core computes the hash of a Taproot script tree leaf in ComputeTapleafHash in
+  src/script/interpreter.cpp as a BIP 340 tagged hash with the tag "TapLeaf" over the leaf version,
+  the script's length as a compact size and the script itself (as of commit 7cdad3ba).
+kind: trace
+topics:
+  - taproot
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.cpp, ComputeTapleafHash
+    url: https://github.com/bitcoin/bitcoin/blob/7cdad3baf91c1cd12d03d46887b1e9e9cd4ad636/src/script/interpreter.cpp
+    locator: ComputeTapleafHash
+    quote: return (HashWriter{HASHER_TAPLEAF} << leaf_version << CompactSizeWriter(script.size()) <<
+      script).GetSHA256();
+    accessed: 2026-12-19
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.cpp, HASHER_TAPLEAF
+    url: https://github.com/bitcoin/bitcoin/blob/7cdad3baf91c1cd12d03d46887b1e9e9cd4ad636/src/script/interpreter.cpp
+    locator: Tagged hash writers near ComputeTapleafHash
+    quote: const HashWriter HASHER_TAPLEAF{TaggedHash("TapLeaf")};
+    accessed: 2026-12-19
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 7cdad3baf91c1cd12d03d46887b1e9e9cd4ad636
+    path: src/script/interpreter.cpp
+    text: return (HashWriter{HASHER_TAPLEAF} << leaf_version << CompactSizeWriter(script.size()) <<
+      script).GetSHA256();
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 7cdad3baf91c1cd12d03d46887b1e9e9cd4ad636
+    path: src/script/interpreter.cpp
+    text: const HashWriter HASHER_TAPLEAF{TaggedHash("TapLeaf")};
+    live: true
+first_seen:
+  time: 2026-12-19T01:02:00Z
+  height: 980728
+last_verified:
+  time: 2026-12-19T01:02:00Z
+  height: 980728
+  run: 2026-12-19-daily-taproot
+  method: quotes 2/2, code 2/2
+run: 2026-12-19-daily-taproot
+related:
+  - taproot.script-tree-leaves
+  - taproot.branch-sorting
+  - cryptography.bip340-tagged-hashes
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-19T01:02:00Z
+      height: 980728
+    run: 2026-12-19-daily-taproot
+    change: created

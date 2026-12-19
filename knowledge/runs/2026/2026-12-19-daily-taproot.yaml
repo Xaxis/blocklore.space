@@ -1,0 +1,114 @@
+id: 2026-12-19-daily-taproot
+kind: daily
+started:
+  time: 2026-12-19T00:48:07Z
+  height: 980727
+finished:
+  time: 2026-12-19T01:02:00Z
+  height: 980728
+agent: Claude Code headless, research role and verifier role (opus)
+summary: "Re-read the two published claims whose pinned files moved.
+  taproot.getdeploymentinfo-dropped still holds; its release-note fragment was folded into
+  doc/release-notes/release-notes-32.1.md, so it gets a sources revision citing that file at master
+  7cdad3ba. taproot.bip9-deployment-removed still holds at head (chainparams.cpp at 7cdad3ba has no
+  DEPLOYMENT_TAPROOT) and was left unchanged, because its third source is deliberately the file
+  before the merge. Added 14 new candidates: the Speedy Trial proposal and its first timeline, dated
+  adoption figures from a July 2025 mailing-list post, the NUMS internal key and key-only tweak in
+  BIP 341, the Tapscript rule for failed signatures, three Bitcoin Core code traces, the
+  script_flags replacement for the getdeploymentinfo taproot entry, the 32.1 release, the BIP
+  statuses and the test-network deployments."
+read:
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/7cdad3baf91c1cd12d03d46887b1e9e9cd4ad636/src/kernel/chainparams.cpp
+    why: Confirmed DEPLOYMENT_TAPROOT is absent at master, so taproot.bip9-deployment-removed still
+      holds.
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/7cdad3baf91c1cd12d03d46887b1e9e9cd4ad636/doc/release-notes/release-notes-32.1.md
+    why: New home of the PR
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/7cdad3baf91c1cd12d03d46887b1e9e9cd4ad636/doc/release-notes/release-notes-31.0.md
+    why: Checked; it does not mention the Taproot removal.
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/7cdad3baf91c1cd12d03d46887b1e9e9cd4ad636/src/rpc/blockchain.cpp
+    why: script_flags field of getdeploymentinfo.
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/7cdad3baf91c1cd12d03d46887b1e9e9cd4ad636/src/script/interpreter.cpp
+    why: Key path verification, EvalChecksigTapscript, ComputeTapleafHash.
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/7cdad3baf91c1cd12d03d46887b1e9e9cd4ad636/src/pubkey.cpp
+    why: ComputeTapTweakHash with no Merkle root.
+  - url: https://api.github.com/repos/bitcoin/bitcoin/pulls/26201
+    why: Merge date and description of the Taproot BIP 9 removal.
+  - url: https://api.github.com/repos/bitcoin/bitcoin/pulls/35183
+    why: Documentation follow-up recommending script_flags; notes it was added in v31.
+  - url: https://api.github.com/repos/bitcoin/bitcoin/pulls/32998
+    why: PR that made script flags queryable via getdeploymentinfo (merged 7 October 2025).
+  - url: https://api.github.com/repos/bitcoin/bitcoin/pulls/28806
+    why: Earlier unmerged attempt at the same field; background only.
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0341.mediawiki
+    why: Status, Deployment section, NUMS point H, key-only tweak.
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0342.mediawiki
+    why: Status and the signature-opcode rules for empty and failed signatures.
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0350.mediawiki
+    why: Status.
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/20210306034343.fhwrxmq6gbb2os5m@ganymede/
+    why: David A. Harding's Speedy Trial proposal (gnusha.org returned 403 to the research fetcher).
+  - url: https://bitcoinops.org/en/newsletters/2021/03/10/
+    why: Optech coverage of the Speedy Trial proposal.
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/a40c2b1a-1164-4794-a6d5-79d0b97296aa@murch.one/
+    why: Dated P2TR adoption figures (UTXO set and input shares).
+  - url: https://www.spark.money/research/bitcoin-taproot-adoption-metrics-2026
+    why: Considered for adoption figures; it names no data source, so not cited.
+published:
+  - taproot.bips-deployed
+  - taproot.getdeploymentinfo-script-flags
+  - taproot.key-path-trace
+  - taproot.keyonly-tweak
+  - taproot.nums-internal-key
+  - taproot.nums-rerandomized
+  - taproot.removal-shipped-32-1
+  - taproot.tapleaf-hash-trace
+  - taproot.tapscript-failed-sig
+  - taproot.test-networks
+revised:
+  - id: taproot.getdeploymentinfo-dropped
+    change: sources
+    note: "The cited fragment doc/release-notes-26201.md no longer exists at head (7cdad3ba):
+      release-note fragments are folded into a version's notes at release. The same text now sits in
+      doc/release-notes/release-notes-32.1.md under Updated RPCs, so source 1 cites that file at the
+      current master commit. The statement still holds and is unchanged."
+rejected:
+  - statement: "(taproot.input-share-july-2025: withheld, it touches a gated subject)"
+    reason: "verifier: I fetched the message (Murch, dated Fri, 11 Jul 2025 17:27:14 -0700). The numbers
+      match: under \"30-day averages as of 2025-07-10\" it lists \"P2TR input count: KP 16.0%, SP:
+      7.0%\" and cites mainnet.observer's inputs-types-by-count chart. The claim's substance,
+      though, is that 16.0% were key path spends and 7.0% script path spends, and the post never
+      expands KP and SP. The cited chart page I fetched shows no P2TR key path or script path
+      series. The reading is plausible, but it is inference, and no source I read states it. The
+      only smaller claim that would pass reports two unexplained labels. That would not inform a
+      reader, and saying they mean key path and script path would bring back the unchecked
+      inference. Research should find a source that defines the categories, such as the chart's own
+      series names or another post by Murch, and redraft."
+  - statement: P2TR made up about 21.68% of transactions in 2025 and peaked near 76% on 7 May 2023.
+    reason: "research: Only from a vendor article that names no data source and secondary reports of a
+      paper not read; no primary."
+  - statement: P2TR was 20.0% of outputs by count and 8.3% by value in 30-day averages as of 10 July 2025.
+    reason: "research: In the same Murch post, but those lines carry superscript footnote markers in a
+      quoted-printable body, so an exact quote match was uncertain; kept the input shares instead."
+  - statement: P2TR held 34.2% of UTXOs in April 2025 (mempool.space UTXO Set Report).
+    reason: "research: research.mempool.space timed out; not fetched."
+  - statement: Draft Speedy Trial implementations were written by Anthony Towns (BIP 9 based) and Andrew
+      Chow (BIP 8 based).
+    reason: "research: Only Optech's summary was read; their PRs were not fetched for attribution in
+      this run."
+  - statement: Change to taproot.bip9-deployment-removed.
+    reason: "research: It is an event claim; source 3 is intentionally the file before the merge, and
+      the statement still holds at master 7cdad3ba, so the pinned source stays."
+gated:
+  - topic: taproot
+    count: 3
+    reasons:
+      - names David A. Harding
+      - names David A. Harding, Russell O'Connor
+      - names Mark Erhardt (Murch)
+open:
+  - Adoption figures newer than July 2025 from a primary or expert source with stated method (for
+    example a dated Delving or mailing-list measurement) would update the Adoption section.
+  - The release date of Bitcoin Core 32.1 was not established from a primary source in this run.
+  - The task named head 8889a69d for the moved-passage report, while task.md lists master as
+    7cdad3ba; this run read and cited 7cdad3ba.
+injections: []

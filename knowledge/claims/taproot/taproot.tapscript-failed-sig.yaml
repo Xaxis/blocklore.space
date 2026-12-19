@@ -1,0 +1,71 @@
+id: taproot.tapscript-failed-sig
+statement: Under BIP 342, when Tapscript's OP_CHECKSIG is given a 32-byte public key, an empty
+  signature makes it push an empty vector (false) and the script continues, while a non-empty
+  signature that fails validation ends the script with failure; Bitcoin Core implements this in
+  EvalChecksigTapscript in src/script/interpreter.cpp (as of commit 7cdad3ba).
+kind: trace
+topics:
+  - taproot
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 342, Validation of Taproot Scripts
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0342.mediawiki
+    locator: Rules for signature opcodes, non-empty signature with a 32-byte public key
+    quote: Validation failure in this case immediately terminates script execution with failure.
+    accessed: 2026-12-19
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 342, Validation of Taproot Scripts
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0342.mediawiki
+    locator: Rules for signature opcodes, empty signature
+    quote: an empty vector is pushed onto the stack, and execution continues
+    accessed: 2026-12-19
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.cpp, EvalChecksigTapscript
+    url: https://github.com/bitcoin/bitcoin/blob/7cdad3baf91c1cd12d03d46887b1e9e9cd4ad636/src/script/interpreter.cpp
+    locator: EvalChecksigTapscript
+    quote: if (success && !checker.CheckSchnorrSignature(sig, pubkey, sigversion, execdata, serror)) {
+    accessed: 2026-12-19
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 7cdad3baf91c1cd12d03d46887b1e9e9cd4ad636
+    path: src/script/interpreter.cpp
+    text: if (success && !checker.CheckSchnorrSignature(sig, pubkey, sigversion, execdata, serror)) {
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 7cdad3baf91c1cd12d03d46887b1e9e9cd4ad636
+    path: src/script/interpreter.cpp
+    text: if (!VerifySchnorrSignature(sig, pubkey, sighash)) return set_error(serror,
+      SCRIPT_ERR_SCHNORR_SIG);
+    live: true
+first_seen:
+  time: 2026-12-19T01:02:00Z
+  height: 980728
+last_verified:
+  time: 2026-12-19T01:02:00Z
+  height: 980728
+  run: 2026-12-19-daily-taproot
+  method: quotes 3/3, code 2/2
+run: 2026-12-19-daily-taproot
+related:
+  - taproot.checksigadd
+  - script.tapscript-sigops-budget
+  - script.nullfail-policy
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-19T01:02:00Z
+      height: 980728
+    run: 2026-12-19-daily-taproot
+    change: created

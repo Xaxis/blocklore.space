@@ -45,18 +45,26 @@ sections:
       - taproot.other-v1-unencumbered
       - taproot.key-or-script-path
       - taproot.output-key-commitment
+      - taproot.keyonly-tweak
+      - taproot.nums-internal-key
+      - taproot.nums-rerandomized
       - taproot.script-tree-leaves
       - taproot.branch-sorting
       - taproot.checksigadd
+      - taproot.tapscript-failed-sig
       - transactions.taproot-sighash-default
       - taproot.core-bech32m-22
+      - wallet-standards.tr-descriptor
   - id: code
     title: In the code
     depth: builder
     claims:
+      - taproot.key-path-trace
       - taproot.sighash-trace
+      - taproot.tapleaf-hash-trace
       - taproot.merge-pr
       - taproot.core-version-timeline
+      - taproot.getdeploymentinfo-script-flags
   - id: tapscript-details
     title: Tapscript and tree details
     depth: researcher
@@ -75,8 +83,11 @@ sections:
       - taproot.speedy-trial
       - taproot.speedy-trial-params-pr
       - taproot.lock-in
+      - taproot.test-networks
+      - taproot.bips-deployed
       - taproot.buried-deployment
       - taproot.exception-block
       - taproot.warning-height
       - taproot.bip9-deployment-removed
       - taproot.getdeploymentinfo-dropped
+      - taproot.removal-shipped-32-1

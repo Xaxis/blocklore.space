@@ -1,0 +1,47 @@
+id: taproot.nums-rerandomized
+statement: BIP 341 recommends that a script-only Taproot output not use its example unspendable
+  point H directly as internal key but H + rG, with r a fresh random integer, so that the output
+  does not reveal that key path spending is impossible.
+kind: mechanism
+topics:
+  - taproot
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 341, Taproot
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0341.mediawiki
+    locator: Constructing and spending Taproot outputs, when key path spending is not desired
+    quote: uniformly at random and use
+    accessed: 2026-12-19
+    supports: partial
+  - tier: T1
+    kind: bip
+    title: BIP 341, Taproot
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0341.mediawiki
+    locator: Constructing and spending Taproot outputs, the reason for r
+    quote: In order to avoid leaking the information that key path spending is not possible
+    accessed: 2026-12-19
+    supports: direct
+first_seen:
+  time: 2026-12-19T01:02:00Z
+  height: 980728
+last_verified:
+  time: 2026-12-19T01:02:00Z
+  height: 980728
+  run: 2026-12-19-daily-taproot
+  method: quotes 2/2
+run: 2026-12-19-daily-taproot
+related:
+  - taproot.nums-internal-key
+  - taproot.key-path-hides-scripts
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-19T01:02:00Z
+      height: 980728
+    run: 2026-12-19-daily-taproot
+    change: created

@@ -1,0 +1,56 @@
+id: taproot.removal-shipped-32-1
+statement: "Bitcoin Core 32.1's release notes list the removal of the taproot entry from the
+  getdeploymentinfo RPC (PR #26201) under Updated RPCs, and say that Bitcoin Core 32.0, although
+  tagged, was never fully announced or released."
+kind: event
+topics:
+  - taproot
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 32.1 release notes
+    url: https://github.com/bitcoin/bitcoin/blob/7cdad3baf91c1cd12d03d46887b1e9e9cd4ad636/doc/release-notes/release-notes-32.1.md
+    locator: Opening paragraph
+    quote: Due to last-minute issues, 32.0, although tagged, was never fully announced or released.
+    accessed: 2026-12-19
+    supports: direct
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 32.1 release notes
+    url: https://github.com/bitcoin/bitcoin/blob/7cdad3baf91c1cd12d03d46887b1e9e9cd4ad636/doc/release-notes/release-notes-32.1.md
+    locator: Updated RPCs, the bullet ending (#26201)
+    quote: because its historical activation height is no longer used anywhere in the codebase.
+    accessed: 2026-12-19
+    supports: direct
+  - tier: T1
+    kind: pr
+    title: "Bitcoin Core PR #35183, doc: recommend script_flags instead of deployments.taproot"
+    url: https://github.com/bitcoin/bitcoin/pull/35183
+    locator: Pull request description; merged 2026-05-11T09:52:52Z
+    quote: "which it turns out Lnd relies on: https://github.com/lightningnetwork/lnd/pull/10683"
+    accessed: 2026-12-19
+    supports: background
+first_seen:
+  time: 2026-12-19T01:02:00Z
+  height: 980728
+last_verified:
+  time: 2026-12-19T01:02:00Z
+  height: 980728
+  run: 2026-12-19-daily-taproot
+  method: quotes 3/3
+run: 2026-12-19-daily-taproot
+related:
+  - taproot.getdeploymentinfo-dropped
+  - taproot.getdeploymentinfo-script-flags
+  - taproot.bip9-deployment-removed
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-19T01:02:00Z
+      height: 980728
+    run: 2026-12-19-daily-taproot
+    change: created

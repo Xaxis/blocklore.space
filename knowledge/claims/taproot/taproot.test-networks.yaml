@@ -1,0 +1,55 @@
+id: taproot.test-networks
+statement: BIP 341 records that it and BIP 342 are always active on signet, while on testnet3 they
+  were deployed by version bits with a threshold of 1,512 of 2,016 blocks (75%) and a minimum
+  activation height of block 0, activating at block 2,011,968.
+kind: fact
+topics:
+  - taproot
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 341, Taproot
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0341.mediawiki
+    locator: Deployment, signet
+    quote: For Bitcoin signet, these BIPs are always active.
+    accessed: 2026-12-19
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 341, Taproot
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0341.mediawiki
+    locator: Deployment, testnet3 threshold
+    quote: the threshold is 1512 blocks (75%), and the min_activation_height is block 0.
+    accessed: 2026-12-19
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 341, Taproot
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0341.mediawiki
+    locator: Deployment, testnet3 activation
+    quote: The deployment did activate at height 2011968 on Bitcoin testnet3.
+    accessed: 2026-12-19
+    supports: direct
+first_seen:
+  time: 2026-12-19T01:02:00Z
+  height: 980728
+last_verified:
+  time: 2026-12-19T01:02:00Z
+  height: 980728
+  run: 2026-12-19-daily-taproot
+  method: quotes 3/3
+run: 2026-12-19-daily-taproot
+related:
+  - taproot.speedy-trial
+  - taproot.bips-deployed
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-19T01:02:00Z
+      height: 980728
+    run: 2026-12-19-daily-taproot
+    change: created

@@ -1,0 +1,70 @@
+id: taproot.keyonly-tweak
+statement: For a Taproot output with no script path, BIP 341 recommends tweaking the internal key P
+  with a hash of P alone, Q = P + int(hash_TapTweak(bytes(P)))G, and Bitcoin Core's
+  XOnlyPubKey::ComputeTapTweakHash in src/pubkey.cpp hashes only the key under the "TapTweak" tag
+  when given no Merkle root (as of commit 7cdad3ba).
+kind: trace
+topics:
+  - taproot
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 341, Taproot
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0341.mediawiki
+    locator: Constructing and spending Taproot outputs, Initial steps
+    quote: If the spending conditions do not require a script path, the output key should commit to an
+      unspendable script path
+    accessed: 2026-12-19
+    supports: partial
+  - tier: T1
+    kind: bip
+    title: BIP 341, Taproot
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0341.mediawiki
+    locator: Constructing and spending Taproot outputs, Initial steps, the formula for Q
+    quote: This can be achieved by computing the output key point as
+    accessed: 2026-12-19
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/pubkey.cpp, XOnlyPubKey::ComputeTapTweakHash
+    url: https://github.com/bitcoin/bitcoin/blob/7cdad3baf91c1cd12d03d46887b1e9e9cd4ad636/src/pubkey.cpp
+    locator: XOnlyPubKey::ComputeTapTweakHash, the merkle_root == nullptr branch
+    quote: We have no scripts. The actual tweak does not matter, but follow BIP341 here to
+    accessed: 2026-12-19
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 7cdad3baf91c1cd12d03d46887b1e9e9cd4ad636
+    path: src/pubkey.cpp
+    text: return (HashWriter{HASHER_TAPTWEAK} << m_keydata).GetSHA256();
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 7cdad3baf91c1cd12d03d46887b1e9e9cd4ad636
+    path: src/pubkey.cpp
+    text: static const HashWriter HASHER_TAPTWEAK{TaggedHash("TapTweak")};
+    live: true
+first_seen:
+  time: 2026-12-19T01:02:00Z
+  height: 980728
+last_verified:
+  time: 2026-12-19T01:02:00Z
+  height: 980728
+  run: 2026-12-19-daily-taproot
+  method: quotes 3/3, code 2/2
+run: 2026-12-19-daily-taproot
+related:
+  - taproot.unspendable-script-path
+  - taproot.output-key-commitment
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-19T01:02:00Z
+      height: 980728
+    run: 2026-12-19-daily-taproot
+    change: created

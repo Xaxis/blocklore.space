@@ -1,0 +1,65 @@
+id: taproot.key-path-trace
+statement: "Bitcoin Core verifies a Taproot key path spend in VerifyWitnessProgram in
+  src/script/interpreter.cpp: when one witness element remains after any annex is removed, it checks
+  that element as a Schnorr signature against the 32-byte witness program with signature version
+  TAPROOT (as of commit 7cdad3ba)."
+kind: trace
+topics:
+  - taproot
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.cpp, VerifyWitnessProgram
+    url: https://github.com/bitcoin/bitcoin/blob/7cdad3baf91c1cd12d03d46887b1e9e9cd4ad636/src/script/interpreter.cpp
+    locator: VerifyWitnessProgram, witness version 1 branch, key path
+    quote: // Key path spending (stack size is 1 after removing optional annex)
+    accessed: 2026-12-19
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.cpp, VerifyWitnessProgram
+    url: https://github.com/bitcoin/bitcoin/blob/7cdad3baf91c1cd12d03d46887b1e9e9cd4ad636/src/script/interpreter.cpp
+    locator: VerifyWitnessProgram, witness version 1 branch, the signature check
+    quote: if (!checker.CheckSchnorrSignature(stack.front(), program, SigVersion::TAPROOT, execdata,
+      serror)) {
+    accessed: 2026-12-19
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 7cdad3baf91c1cd12d03d46887b1e9e9cd4ad636
+    path: src/script/interpreter.cpp
+    text: // Key path spending (stack size is 1 after removing optional annex)
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 7cdad3baf91c1cd12d03d46887b1e9e9cd4ad636
+    path: src/script/interpreter.cpp
+    text: if (!checker.CheckSchnorrSignature(stack.front(), program, SigVersion::TAPROOT, execdata,
+      serror)) {
+    live: true
+first_seen:
+  time: 2026-12-19T01:02:00Z
+  height: 980728
+last_verified:
+  time: 2026-12-19T01:02:00Z
+  height: 980728
+  run: 2026-12-19-daily-taproot
+  method: quotes 2/2, code 2/2
+run: 2026-12-19-daily-taproot
+related:
+  - taproot.key-or-script-path
+  - taproot.key-path-witness
+  - taproot.sighash-trace
+  - segwit.taproot-is-v1
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-19T01:02:00Z
+      height: 980728
+    run: 2026-12-19-daily-taproot
+    change: created

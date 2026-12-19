@@ -12,11 +12,11 @@ people: []
 sources:
   - tier: T1
     kind: release-notes
-    title: Bitcoin Core doc/release-notes-26201.md
-    url: https://github.com/bitcoin/bitcoin/blob/483769c0461b4c6d0b619de0e27c496dfc0ad734/doc/release-notes-26201.md
-    locator: RPC
-    quote: because its historical activation height is no longer used anywhere
-    accessed: 2026-12-05
+    title: Bitcoin Core 32.1 release notes
+    url: https://github.com/bitcoin/bitcoin/blob/7cdad3baf91c1cd12d03d46887b1e9e9cd4ad636/doc/release-notes/release-notes-32.1.md
+    locator: Updated RPCs, the bullet ending (#26201)
+    quote: because its historical activation height is no longer used anywhere in the codebase.
+    accessed: 2026-12-19
     supports: direct
   - tier: T1
     kind: pr
@@ -38,13 +38,15 @@ first_seen:
   time: 2026-12-05T00:54:26Z
   height: 978811
 last_verified:
-  time: 2026-12-05T00:54:26Z
-  height: 978811
-  run: 2026-12-05-daily-taproot
+  time: 2026-12-19T01:02:00Z
+  height: 980728
+  run: 2026-12-19-daily-taproot
   method: quotes 3/3
-run: 2026-12-05-daily-taproot
+run: 2026-12-19-daily-taproot
 related:
   - taproot.bip9-deployment-removed
+  - taproot.removal-shipped-32-1
+  - taproot.getdeploymentinfo-script-flags
   - taproot.buried-deployment
 revisions:
   - rev: 1
@@ -53,3 +55,39 @@ revisions:
       height: 978811
     run: 2026-12-05-daily-taproot
     change: created
+  - rev: 2
+    at:
+      time: 2026-12-19T01:02:00Z
+      height: 980728
+    run: 2026-12-19-daily-taproot
+    change: sources
+    note: "The cited fragment doc/release-notes-26201.md no longer exists at head (7cdad3ba):
+      release-note fragments are folded into a version's notes at release. The same text now sits in
+      doc/release-notes/release-notes-32.1.md under Updated RPCs, so source 1 cites that file at the
+      current master commit. The statement still holds and is unchanged."
+    before:
+      sources:
+        - tier: T1
+          kind: release-notes
+          title: Bitcoin Core doc/release-notes-26201.md
+          url: https://github.com/bitcoin/bitcoin/blob/483769c0461b4c6d0b619de0e27c496dfc0ad734/doc/release-notes-26201.md
+          locator: RPC
+          quote: because its historical activation height is no longer used anywhere
+          accessed: 2026-12-05
+          supports: direct
+        - tier: T1
+          kind: pr
+          title: "Bitcoin Core PR #26201, Remove Taproot BIP 9 deployment"
+          url: https://github.com/bitcoin/bitcoin/pull/26201
+          locator: Pull request description; merged 2026-03-20T22:22:44Z
+          quote: We drop taproot from `getdeploymentinfo` RPC, rather than mark it as `buried`,
+          accessed: 2026-12-05
+          supports: direct
+        - tier: T1
+          kind: pr
+          title: "Bitcoin Core PR #26201, Remove Taproot BIP 9 deployment"
+          url: https://github.com/bitcoin/bitcoin/pull/26201
+          locator: Pull request description, the reason
+          quote: This is because the activation height has been completely removed from the code,
+          accessed: 2026-12-05
+          supports: direct
