@@ -75,6 +75,7 @@ sections:
       - bip-process.taproot-always-enforced
       - script.standard-script-flags
       - script.nullfail-policy
+      - script.upgradable-nops-policy
   - id: limits
     title: Resource limits
     depth: builder

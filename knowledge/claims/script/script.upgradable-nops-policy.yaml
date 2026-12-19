@@ -1,0 +1,90 @@
+id: script.upgradable-nops-policy
+statement: Bitcoin Core's EvalScript fails a script that executes OP_NOP1 or any of OP_NOP4 to
+  OP_NOP10 only when the SCRIPT_VERIFY_DISCOURAGE_UPGRADABLE_NOPS flag is set, a flag that is among
+  its standard (relay policy) script flags and not among the consensus flags, as of commit e5c0f0b
+  (16 December 2026).
+kind: fact
+topics:
+  - script
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.cpp, EvalScript, upgradable NOPs
+    url: https://github.com/bitcoin/bitcoin/blob/e5c0f0b3eeaaf4e8f8beb54616b9ca0b23d09c75/src/script/interpreter.cpp
+    locator: EvalScript, case OP_NOP1, OP_NOP4 to OP_NOP10
+    quote: "case OP_NOP6: case OP_NOP7: case OP_NOP8: case OP_NOP9: case OP_NOP10:"
+    accessed: 2026-12-17
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.cpp, EvalScript, upgradable NOPs
+    url: https://github.com/bitcoin/bitcoin/blob/e5c0f0b3eeaaf4e8f8beb54616b9ca0b23d09c75/src/script/interpreter.cpp
+    locator: EvalScript, case OP_NOP1, OP_NOP4 to OP_NOP10
+    quote: return set_error(serror, SCRIPT_ERR_DISCOURAGE_UPGRADABLE_NOPS);
+    accessed: 2026-12-17
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/policy/policy.h, STANDARD_SCRIPT_VERIFY_FLAGS
+    url: https://github.com/bitcoin/bitcoin/blob/e5c0f0b3eeaaf4e8f8beb54616b9ca0b23d09c75/src/policy/policy.h
+    locator: STANDARD_SCRIPT_VERIFY_FLAGS
+    quote: SCRIPT_VERIFY_DISCOURAGE_UPGRADABLE_NOPS |
+    accessed: 2026-12-17
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/validation.cpp, GetBlockScriptFlags
+    url: https://github.com/bitcoin/bitcoin/blob/e5c0f0b3eeaaf4e8f8beb54616b9ca0b23d09c75/src/validation.cpp
+    locator: GetBlockScriptFlags, initial consensus flags
+    quote: ConsensusScriptVerifyFlags flags{SCRIPT_VERIFY_P2SH | SCRIPT_VERIFY_WITNESS |
+      SCRIPT_VERIFY_TAPROOT};
+    accessed: 2026-12-17
+    supports: partial
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: e5c0f0b3eeaaf4e8f8beb54616b9ca0b23d09c75
+    path: src/script/interpreter.cpp
+    text: "case OP_NOP1: case OP_NOP4: case OP_NOP5:"
+    live: true
+first_seen:
+  time: 2026-12-19T00:10:41Z
+  height: 980726
+last_verified:
+  time: 2026-12-19T00:10:41Z
+  height: 980726
+  run: 2026-12-17-daily-script
+  method: quotes 4/4, code 1/1
+run: 2026-12-17-daily-script
+related:
+  - script.cltv
+  - script.csv
+  - script.bip119-ctv
+  - script.standard-script-flags
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2026-12-19T00:08:54Z
+  batch: 2026-12-19-evaluate-7b663ce4e6
+  checks:
+    - every quote and check confirmed again (quotes 4/4, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-19-evaluate-ae6ef6b402, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-19T00:10:41Z
+      height: 980726
+    run: 2026-12-17-daily-script
+    change: created
