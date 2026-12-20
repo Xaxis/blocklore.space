@@ -1,18 +1,13 @@
 {
- "updated": "2026-12-20T01:06:15Z",
+ "updated": "2026-12-20T03:02:18Z",
  "watches": [
   {
    "id": "hashrate",
-   "at": "2026-12-20T01:06:15Z",
+   "at": "2026-12-20T03:02:18Z",
    "height": null,
    "status": "ok",
-   "value": 25.2,
+   "value": 24.7,
    "history": [
-    {
-     "at": "2026-12-17T09:03:25Z",
-     "value": 25.4,
-     "status": "ok"
-    },
     {
      "at": "2026-12-17T10:01:10Z",
      "value": 25.3,
@@ -247,18 +242,23 @@
      "at": "2026-12-20T01:06:15Z",
      "value": 25.2,
      "status": "ok"
+    },
+    {
+     "at": "2026-12-20T03:02:18Z",
+     "value": 24.7,
+     "status": "ok"
     }
    ],
    "data": {
-    "blocks": 965,
+    "blocks": 955,
     "pools": [
      {
       "name": "Foundry USA",
-      "blocks": 243
+      "blocks": 236
      },
      {
       "name": "AntPool",
-      "blocks": 204
+      "blocks": 202
      },
      {
       "name": "F2Pool",
@@ -278,27 +278,22 @@
      },
      {
       "name": "SECPOOL",
-      "blocks": 50
+      "blocks": 51
      },
      {
       "name": "Luxor",
-      "blocks": 42
+      "blocks": 40
      }
     ]
    }
   },
   {
    "id": "block-gaps",
-   "at": "2026-12-20T01:06:15Z",
-   "height": 980860,
+   "at": "2026-12-20T03:02:18Z",
+   "height": 980868,
    "status": "ok",
-   "value": 53.9,
+   "value": 71.2,
    "history": [
-    {
-     "at": "2026-11-25T08:03:51Z",
-     "value": 68.6,
-     "status": "ok"
-    },
     {
      "at": "2026-11-26T05:00:28Z",
      "value": 36.9,
@@ -533,22 +528,27 @@
      "at": "2026-12-19T10:01:08Z",
      "value": 53.9,
      "status": "ok"
+    },
+    {
+     "at": "2026-12-20T03:02:18Z",
+     "value": 71.2,
+     "status": "ok"
     }
    ],
    "data": {
-    "from": 980716,
-    "to": 980860,
+    "from": 980724,
+    "to": 980868,
     "longest": {
-     "height": 980724,
-     "minutes": 53.9
+     "height": 980861,
+     "minutes": 71.2
     },
-    "median": 7.5
+    "median": 7.6
    }
   },
   {
    "id": "timestamps",
-   "at": "2026-12-20T01:06:15Z",
-   "height": 980860,
+   "at": "2026-12-20T03:02:18Z",
+   "height": 980868,
    "status": "ok",
    "value": 2.4,
    "history": [
@@ -794,8 +794,8 @@
     }
    ],
    "data": {
-    "from": 980716,
-    "to": 980860,
+    "from": 980724,
+    "to": 980868,
     "backward": [
      {
       "height": 980830,
@@ -811,8 +811,8 @@
   },
   {
    "id": "difficulty",
-   "at": "2026-12-20T01:06:15Z",
-   "height": 980860,
+   "at": "2026-12-20T03:02:18Z",
+   "height": 980868,
    "status": "ok",
    "value": -7.18,
    "history": [
@@ -965,8 +965,8 @@
    "data": {
     "period": 979776,
     "last": -7.18,
-    "projected": -2.63,
-    "minutes": 10.27,
+    "projected": -3.1,
+    "minutes": 10.32,
     "adjustments": [
      {
       "height": 957600,
@@ -1021,8 +1021,8 @@
   },
   {
    "id": "reorgs",
-   "at": "2026-12-20T01:06:15Z",
-   "height": 980860,
+   "at": "2026-12-20T03:02:18Z",
+   "height": 980868,
    "status": "ok",
    "value": 0,
    "history": [
@@ -1485,10 +1485,10 @@
   },
   {
    "id": "node-versions",
-   "at": "2026-12-19T03:04:32Z",
-   "height": 980737,
+   "at": "2026-12-20T03:02:18Z",
+   "height": 980868,
    "status": "elevated",
-   "value": 33.7,
+   "value": 33.8,
    "history": [
     {
      "at": "2026-11-21T23:38:50Z",
@@ -1624,31 +1624,36 @@
      "at": "2026-12-19T03:04:32Z",
      "value": 33.7,
      "status": "elevated"
+    },
+    {
+     "at": "2026-12-20T03:02:18Z",
+     "value": 33.8,
+     "status": "elevated"
     }
    ],
    "data": {
-    "nodes": 23151,
-    "core": 23065,
-    "eol": 7778,
+    "nodes": 23197,
+    "core": 23111,
+    "eol": 7801,
     "below": 30,
     "newest": "32.1",
-    "crawled": "2026-12-19T02:51:55Z",
+    "crawled": "2026-12-20T02:53:41Z",
     "crawls": [
      {
       "source": "bitnodes",
-      "nodes": 23151,
-      "core": 23065,
-      "eol": 7778,
-      "share": 33.7,
-      "crawled": "2026-12-19T02:51:55Z"
+      "nodes": 23197,
+      "core": 23111,
+      "eol": 7801,
+      "share": 33.8,
+      "crawled": "2026-12-20T02:53:41Z"
      },
      {
       "source": "dashjr",
-      "nodes": 4844,
-      "core": 4807,
-      "eol": 2113,
-      "share": 44,
-      "crawled": "2026-12-19T03:00:10Z"
+      "nodes": 4865,
+      "core": 4830,
+      "eol": 2122,
+      "share": 43.9,
+      "crawled": "2026-12-20T03:00:10Z"
      }
     ]
    }
