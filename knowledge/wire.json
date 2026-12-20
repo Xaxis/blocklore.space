@@ -1,6 +1,34 @@
 {
- "updated": "2026-12-20T20:04:42Z",
+ "updated": "2026-12-20T21:01:00Z",
  "items": [
+  {
+   "source": "delving",
+   "title": "[BIP drafts] Opcode-free hash locks + Trifold hash-based signatures, running on a live fork",
+   "url": "https://delvingbitcoin.org/t/bip-drafts-opcode-free-hash-locks-trifold-hash-based-signatures-running-on-a-live-fork/3863/1",
+   "published": "2026-12-20T20:56:36Z",
+   "tier": "T1"
+  },
+  {
+   "source": "delving",
+   "title": "A cryptographic bill of materials (CBOM) for Bitcoin Core v32.1",
+   "url": "https://delvingbitcoin.org/t/a-cryptographic-bill-of-materials-cbom-for-bitcoin-core-v32-1/3862/1",
+   "published": "2026-12-20T20:48:05Z",
+   "tier": "T1"
+  },
+  {
+   "source": "delving",
+   "title": "Waystone: Bitcoin cryptography upgrade proposal",
+   "url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/128",
+   "published": "2026-12-20T20:45:17Z",
+   "tier": "T1"
+  },
+  {
+   "source": "delving",
+   "title": "Private proofs of P2MR spending rules before the first deposit",
+   "url": "https://delvingbitcoin.org/t/private-proofs-of-p2mr-spending-rules-before-the-first-deposit/3861/1",
+   "published": "2026-12-20T20:31:32Z",
+   "tier": "T1"
+  },
   {
    "source": "delving",
    "title": "[BIP Draft] PSBT fields for BIP 445 FROST signing",
@@ -31,13 +59,6 @@
   },
   {
    "source": "delving",
-   "title": "Waystone: Bitcoin cryptography upgrade proposal",
-   "url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/125",
-   "published": "2026-12-20T19:20:41Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
    "title": "Querying For Balances Without Public Keys",
    "url": "https://delvingbitcoin.org/t/querying-for-balances-without-public-keys/3858/1",
    "published": "2026-12-20T18:32:33Z",
@@ -58,10 +79,24 @@
    "tier": "T1"
   },
   {
+   "source": "core-releases",
+   "title": "bitcoin/bitcoin v31.4",
+   "url": "https://github.com/bitcoin/bitcoin/releases/tag/v31.4",
+   "published": "2026-12-20T15:29:16Z",
+   "tier": "T1"
+  },
+  {
    "source": "core",
    "title": "Merge bitcoin/bitcoin#37248: iwyu: Fix warnings in `src/policy` and treat such warnings as errors",
    "url": "https://github.com/bitcoin/bitcoin/commit/9ab12903885e3b1309d643fd5c15e8790d31831f",
    "published": "2026-12-20T15:25:35Z",
+   "tier": "T1"
+  },
+  {
+   "source": "core-releases",
+   "title": "bitcoin/bitcoin v32.2",
+   "url": "https://github.com/bitcoin/bitcoin/releases/tag/v32.2",
+   "published": "2026-12-20T15:20:12Z",
    "tier": "T1"
   },
   {
@@ -524,41 +559,6 @@
    "title": "[bitcoindev] RFC: Supporting SHRINCS through stateless-authenticated state reservation and defense in depth",
    "url": "https://gnusha.org/pi/bitcoindev/CABBAQRscbD=OB=Qhr+=gmcimQWVu-dzOJj9iEt3=sGEhmR0Cgg@mail.gmail.com/",
    "published": "2026-12-18T11:50:58Z",
-   "tier": "T1"
-  },
-  {
-   "source": "bitcoindev",
-   "title": "[bitcoindev] Stateful signatures are the wrong tradeoff for Bitcoin",
-   "url": "https://gnusha.org/pi/bitcoindev/b4bb636b-819b-4039-a7ee-c45886181477n@googlegroups.com/",
-   "published": "2026-12-18T11:49:16Z",
-   "tier": "T1"
-  },
-  {
-   "source": "stackexchange",
-   "title": "Can Waystone prove quantum resistance without revealing spending paths?",
-   "url": "https://bitcoin.stackexchange.com/questions/133255/can-waystone-prove-quantum-resistance-without-revealing-spending-paths",
-   "published": "2026-12-18T11:22:28Z",
-   "tier": "T2"
-  },
-  {
-   "source": "bitcoindev",
-   "title": "[bitcoindev] Independent wallet implementations and responsible disclosure",
-   "url": "https://gnusha.org/pi/bitcoindev/06f69b67-b79e-4684-aa8d-da2228d5dd00n@googlegroups.com/",
-   "published": "2026-12-18T11:19:33Z",
-   "tier": "T1"
-  },
-  {
-   "source": "bitcoindev",
-   "title": "[bitcoindev] Survey: exposure measurement and combination scoring for post-quantum migration (BIP-360/BIP-361)",
-   "url": "https://gnusha.org/pi/bitcoindev/CABiOu2+Du9whpJqSbV592JU8jUA5nmMT7oDSwUCDmG2zi8oSdw@mail.gmail.com/",
-   "published": "2026-12-18T11:17:39Z",
-   "tier": "T1"
-  },
-  {
-   "source": "bitcoindev",
-   "title": "[bitcoindev] [RFC] 36- and 48-word Bitcoin wallet backups and ambiguous restores",
-   "url": "https://gnusha.org/pi/bitcoindev/4927d6bd-fedd-4b1c-9f74-bd087d4dbc77n@googlegroups.com/",
-   "published": "2026-12-18T11:13:14Z",
    "tier": "T1"
   }
  ]
