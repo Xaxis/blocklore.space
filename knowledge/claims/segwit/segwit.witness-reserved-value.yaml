@@ -1,0 +1,57 @@
+id: segwit.witness-reserved-value
+statement: BIP 141 requires the coinbase input's witness in a block with a witness commitment to be
+  a single 32-byte witness reserved value, hashed with the witness root to form the commitment; BIP
+  141 says the value has no consensus meaning yet but allows new commitments for future soft forks.
+kind: mechanism
+topics:
+  - segwit
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 141, Segregated Witness (Consensus layer)
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0141.mediawiki
+    locator: Specification, Commitment structure
+    quote: and the coinbase's input's witness must consist of a single 32-byte array for the
+    accessed: 2026-12-20
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 141, Segregated Witness (Consensus layer)
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0141.mediawiki
+    locator: Specification, Commitment structure
+    quote: Double-SHA256(witness root hash|witness reserved value)
+    accessed: 2026-12-20
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 141, Segregated Witness (Consensus layer)
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0141.mediawiki
+    locator: Extensible commitment structure
+    quote: currently has no consensus meaning, but in the future allows new commitment values for future
+      softforks
+    accessed: 2026-12-20
+    supports: direct
+first_seen:
+  time: 2026-12-20T02:34:05Z
+  height: 980864
+last_verified:
+  time: 2026-12-20T02:34:05Z
+  height: 980864
+  run: 2026-12-20-daily-segwit
+  method: quotes 3/3
+run: 2026-12-20-daily-segwit
+related:
+  - segwit.witness-commitment
+  - mining-and-pools.bip141-commitment-format
+  - segwit.nonce-size-check
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-20T02:34:05Z
+      height: 980864
+    run: 2026-12-20-daily-segwit
+    change: created

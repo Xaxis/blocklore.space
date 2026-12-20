@@ -1,0 +1,114 @@
+id: 2026-12-20-daily-segwit
+kind: daily
+started:
+  time: 2026-12-20T02:20:34Z
+  height: 980864
+finished:
+  time: 2026-12-20T02:34:05Z
+  height: 980864
+agent: Claude Code headless, research role and verifier role (opus)
+summary: "The SegWit topic already had 48 published claims covering the scope in task.md, including
+  the activation at block 481,824 with its chain.block-hash check, so this run filled gaps. It added
+  18 candidates: BIP 173's address rationale and QR guidance, Optech's multisig savings figures, the
+  consensus details of witness program length, witness item size and the coinbase witness reserved
+  value with their Bitcoin Core code paths, the getblocktemplate segwit rule and the 2018 dip in
+  SegWit blocks, relay of payments to future witness versions, current BIP statuses, BIP 173's
+  authors and lineage, the December 2015 Scaling Bitcoin talk, and the 2025 witnessless sync
+  analysis. The layout drops segwit.early-signaling, which the old layout listed but which is not
+  among the published claims in context/existing/."
+read:
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0141.mediawiki
+    why: Witness program length rule, 520-byte witness items, witness reserved value, status
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0143.mediawiki
+    why: Preamble status
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0144.mediawiki
+    why: Preamble status
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0145.mediawiki
+    why: Preamble status
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0173.mediawiki
+    why: Authors, assignment date, Replaces and Proposed-Replacement, motivation, QR uppercase rule
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c/src/script/interpreter.cpp
+    why: VerifyWitnessProgram and ExecuteWitnessScript checks
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c/src/script/script.h
+    why: MAX_SCRIPT_ELEMENT_SIZE
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c/src/validation.cpp
+    why: CheckWitnessMalleation and ContextualCheckBlock weight check
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c/src/rpc/mining.cpp
+    why: getblocktemplate segwit rule check
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c/src/policy/policy.cpp
+    why: How outputs and inputs of unknown witness versions are treated by policy
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c/src/protocol.h
+    why: NODE_WITNESS and MSG_WITNESS_FLAG
+  - url: https://github.com/bitcoin/bitcoin/pull/14811
+    why: getblocktemplate segwit rule rationale
+  - url: https://github.com/bitcoin/bitcoin/pull/15846
+    why: Relay of payments to future witness versions
+  - url: https://bitcoinops.org/en/topics/segregated-witness/
+    why: Optech mentions list, coverage of PRs
+  - url: https://bitcoinops.org/en/newsletters/2018/11/06/
+    why: Temporary reduction in segwit block production
+  - url: https://bitcoinops.org/en/newsletters/2019/01/08/
+    why: PR
+  - url: https://bitcoinops.org/en/newsletters/2019/04/30/
+    why: PR
+  - url: https://bitcoinops.org/en/newsletters/2019/04/16/
+    why: Multisig savings figures
+  - url: https://bitcoinops.org/en/newsletters/2019/05/14/
+    why: QR code efficiency of uppercase bech32
+  - url: https://bitcoinops.org/en/bech32-sending-support/
+    why: Index of the bech32 sending support series
+  - url: https://bitcoinops.org/en/newsletters/2025/06/06/
+    why: Coverage of the witnessless sync analysis
+  - url: https://delvingbitcoin.org/t/witnessless-sync-for-pruned-nodes/1742/1
+    why: Primary post of the witnessless sync analysis
+  - url: https://btctranscripts.com/scalingbitcoin/hong-kong-2015/segregated-witness-and-its-impact-on-scalability
+    why: Transcript of the December 2015 segwit talk
+  - url: https://hongkong2015.scalingbitcoin.org/transcript/hongkong2015/segregated-witness-and-its-impact-on-scalability
+    why: Official transcript of the same talk
+  - url: https://hongkong2015.scalingbitcoin.org/
+    why: Workshop dates and schedule
+published:
+  - segwit.base58-motivation
+  - segwit.bip173-replaces-142
+  - segwit.bips-deployed-status
+  - segwit.future-versions-sendable
+  - segwit.gbt-segwit-rule
+  - segwit.multisig-savings
+  - segwit.nonce-size-check
+  - segwit.qr-uppercase
+  - segwit.segwit-block-dip-2018
+  - segwit.unexpected-witness
+  - segwit.v0-wrong-length
+  - segwit.weight-check-order
+  - segwit.witness-item-520
+  - segwit.witness-reserved-value
+revised: []
+rejected:
+  - statement: BIP 91 locked in at block 476,784 and activated at block 477,120 on 23 July 2017.
+    reason: "research: Only found in media, a Steemit post and a personal gist, which disagree on the
+      lock-in block (476,768 against 476,784); no primary record fetched."
+  - statement: In his December 2015 talk Pieter Wuille said signatures account for 60% of blockchain data.
+    reason: "research: The full sentence could not be quoted verbatim and the figure is a 2015 estimate
+      better left out than half-quoted."
+  - statement: Mark Erhardt's 2019 analysis found about 0.03% of non-empty blocks in the prior year had
+      no SegWit transactions.
+    reason: "research: Only the Optech summary was read, not the Stack Exchange answer itself; left for
+      a run that cites the answer."
+  - statement: Bitcoin Core PR
+    reason: "research: Largely covered by transactions.empty-witness-old-format."
+gated:
+  - topic: segwit
+    count: 4
+    reasons:
+      - names Pieter Wuille, Greg Maxwell
+      - contested topic
+      - names Pieter Wuille
+      - names Jose SK
+open:
+  - Exact BIP 91 lock-in and activation heights; settle with block versions on bit 4 over blocks
+    476,448 to 477,119 read from the chain source, or a primary deployment record.
+  - segwit.early-signaling is in the previous layout but not among the published claims; the owner
+    may want to check whether it was withdrawn or never published.
+  - The SegWit share of transactions and inputs as of a recent block has no sourced claim; a
+    measurement with published method (for example from an expert research blog) would settle it.
+injections: []

@@ -24,7 +24,9 @@ sections:
       - segwit.activation-height
       - segwit.native-address-prefix
       - script.address-bc1q
+      - segwit.base58-motivation
       - segwit.bech32-error-detection
+      - segwit.qr-uppercase
       - segwit.virtual-size
       - fees-and-mempool.fee-rate-units
       - segwit.spend-size-comparison
@@ -37,6 +39,7 @@ sections:
       - segwit.core-016-wallet
       - segwit.core-default-bech32
       - wallet-standards.purpose-paths
+      - segwit.multisig-savings
       - segwit.input-value-signed
       - self-custody.fee-overpayment
   - id: how-it-works
@@ -52,24 +55,33 @@ sections:
       - segwit.lightning-funding-p2wsh
       - segwit.witness-program
       - segwit.v0-program-types
+      - segwit.v0-wrong-length
       - cryptography.p2wsh-32-byte-hash
+      - segwit.witness-item-520
       - segwit.witness-versions-upgrade
+      - segwit.future-versions-sendable
       - segwit.taproot-is-v1
       - segwit.bech32m-for-v1
   - id: specifications
     title: The specifications
     depth: builder
     claims:
+      - segwit.bips-deployed-status
       - segwit.bip143-sighash
       - transactions.bip143-digest
       - segwit.compressed-keys-policy
       - segwit.bip144-p2p
       - segwit.bip145-gbt
+      - segwit.gbt-segwit-rule
   - id: code
     title: In the code
     depth: researcher
     claims:
       - segwit.witness-commitment
+      - segwit.witness-reserved-value
+      - segwit.nonce-size-check
+      - segwit.unexpected-witness
+      - segwit.weight-check-order
       - transactions.witness-unexpected
       - segwit.unknown-versions-policy
       - segwit.buried-deployment
@@ -79,6 +91,7 @@ sections:
     depth: researcher
     claims:
       - segwit.bip141-authors
+      - segwit.bip173-replaces-142
       - segwit.core-implementation-pr
       - segwit.bip9-deployment
       - segwit.uasf-proposal-post
@@ -91,3 +104,4 @@ sections:
       - segwit.bip91-outcome
       - segwit.lock-in-period
       - segwit.activation-causes-debated
+      - segwit.segwit-block-dip-2018

@@ -1,0 +1,70 @@
+id: segwit.witness-item-520
+statement: BIP 141 limits each witness stack item passed to a P2WSH witness script to 520 bytes;
+  Bitcoin Core's ExecuteWitnessScript fails the spend with SCRIPT_ERR_PUSH_SIZE when any item
+  exceeds MAX_SCRIPT_ELEMENT_SIZE, which src/script/script.h sets to 520 bytes (as of commit
+  97d3e0c9).
+kind: trace
+topics:
+  - segwit
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 141, Segregated Witness (Consensus layer)
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0141.mediawiki
+    locator: Specification, P2WSH
+    quote: executed after normal script evaluation with the remaining witness stack (≤ 520 bytes for
+      each stack item)
+    accessed: 2026-12-20
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.cpp, ExecuteWitnessScript
+    url: https://github.com/bitcoin/bitcoin/blob/97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c/src/script/interpreter.cpp
+    locator: ExecuteWitnessScript, stack item size check
+    quote: // Disallow stack item size > MAX_SCRIPT_ELEMENT_SIZE in witness stack
+    accessed: 2026-12-20
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/script.h, MAX_SCRIPT_ELEMENT_SIZE
+    url: https://github.com/bitcoin/bitcoin/blob/97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c/src/script/script.h
+    locator: MAX_SCRIPT_ELEMENT_SIZE
+    quote: inline constexpr unsigned int MAX_SCRIPT_ELEMENT_SIZE = 520;
+    accessed: 2026-12-20
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c
+    path: src/script/interpreter.cpp
+    text: if (elem.size() > MAX_SCRIPT_ELEMENT_SIZE) return set_error(serror, SCRIPT_ERR_PUSH_SIZE);
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c
+    path: src/script/script.h
+    text: inline constexpr unsigned int MAX_SCRIPT_ELEMENT_SIZE = 520;
+    live: true
+first_seen:
+  time: 2026-12-20T02:34:05Z
+  height: 980864
+last_verified:
+  time: 2026-12-20T02:34:05Z
+  height: 980864
+  run: 2026-12-20-daily-segwit
+  method: quotes 3/3, code 2/2
+run: 2026-12-20-daily-segwit
+related:
+  - script.p2sh-520-p2wsh-10000
+  - script.policy-script-sizes
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-20T02:34:05Z
+      height: 980864
+    run: 2026-12-20-daily-segwit
+    change: created

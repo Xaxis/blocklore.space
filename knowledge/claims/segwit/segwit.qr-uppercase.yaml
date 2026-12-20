@@ -1,0 +1,54 @@
+id: segwit.qr-uppercase
+statement: BIP 173 says native SegWit (bech32) addresses are usually best shown in lowercase but
+  should be written in uppercase inside QR codes, because the uppercase character set lets a QR code
+  encode each character with fewer bits.
+kind: fact
+topics:
+  - segwit
+depth: user
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 173, Base32 address format for native v0-16 witness outputs
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0173.mediawiki
+    locator: Specification, Uppercase/lowercase
+    quote: For presentation, lowercase is usually preferable, but inside QR codes uppercase SHOULD be
+      used, as those permit the use of
+    accessed: 2026-12-20
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter
+    url: https://bitcoinops.org/en/newsletters/2019/05/14/
+    locator: Bech32 sending support, Creating more efficient QR codes with bech32 addresses
+    quote: it uses fewer bits to encode each character in a QR code
+    published: 2019-05-14
+    accessed: 2026-12-20
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 173
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-12-20T02:34:05Z
+  height: 980864
+last_verified:
+  time: 2026-12-20T02:34:05Z
+  height: 980864
+  run: 2026-12-20-daily-segwit
+  method: quotes 2/2, code 1/1
+run: 2026-12-20-daily-segwit
+related:
+  - segwit.native-address-prefix
+  - segwit.base58-motivation
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-20T02:34:05Z
+      height: 980864
+    run: 2026-12-20-daily-segwit
+    change: created

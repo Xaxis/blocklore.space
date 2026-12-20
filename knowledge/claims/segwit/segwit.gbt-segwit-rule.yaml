@@ -1,0 +1,65 @@
+id: segwit.gbt-segwit-rule
+statement: "Since Bitcoin Core PR #14811, which Bitcoin Optech reported on 8 January 2019, Bitcoin
+  Core's getblocktemplate RPC fails unless the caller passes the segwit rule, so mining software
+  cannot leave SegWit transactions out of its templates by omission; as of commit 97d3e0c9 the check
+  is in src/rpc/mining.cpp."
+kind: trace
+topics:
+  - segwit
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: pr
+    title: "Bitcoin Core PR #14811, Mining: Enforce that segwit option must be set in GBT"
+    url: https://github.com/bitcoin/bitcoin/pull/14811
+    locator: PR description
+    quote: Prevent this client error by failing getblocktemplate if called without the segwit rule
+      specified.
+    accessed: 2026-12-20
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/rpc/mining.cpp, getblocktemplate
+    url: https://github.com/bitcoin/bitcoin/blob/97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c/src/rpc/mining.cpp
+    locator: getblocktemplate, client rules check
+    quote: // GBT must be called with 'segwit' set in the rules
+    accessed: 2026-12-20
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: "Bitcoin Optech Newsletter #28, Notable code changes"
+    url: https://bitcoinops.org/en/newsletters/2019/01/08/
+    locator: Notable code and documentation changes, Bitcoin Core
+    quote: Bitcoin Core
+    published: 2019-01-08
+    accessed: 2026-12-20
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c
+    path: src/rpc/mining.cpp
+    text: getblocktemplate must be called with the segwit rule set
+    live: true
+first_seen:
+  time: 2026-12-20T02:34:05Z
+  height: 980864
+last_verified:
+  time: 2026-12-20T02:34:05Z
+  height: 980864
+  run: 2026-12-20-daily-segwit
+  method: quotes 3/3, code 1/1
+run: 2026-12-20-daily-segwit
+related:
+  - segwit.bip145-gbt
+  - segwit.segwit-block-dip-2018
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-20T02:34:05Z
+      height: 980864
+    run: 2026-12-20-daily-segwit
+    change: created

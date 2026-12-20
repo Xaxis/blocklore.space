@@ -1,0 +1,50 @@
+id: segwit.future-versions-sendable
+statement: "Bitcoin Core PR #15846, merged on 27 April 2019, made transactions that pay native
+  SegWit outputs of witness versions not yet defined standard for relay, mempool acceptance and
+  mining; the PR says the earlier restriction could interfere with the smooth adoption of future
+  SegWit versions."
+kind: trace
+topics:
+  - segwit
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: pr
+    title: "Bitcoin Core PR #15846, [POLICY] Make sending to future native witness outputs standard"
+    url: https://github.com/bitcoin/bitcoin/pull/15846
+    locator: PR description
+    quote: This makes sending to future Segwit versions via native outputs (bech32) standard for relay,
+      mempool acceptance, and mining.
+    accessed: 2026-12-20
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, Segregated witness
+    url: https://bitcoinops.org/en/topics/segregated-witness/
+    locator: Optech newsletter and website mentions, 2019
+    quote: Bitcoin Core
+    accessed: 2026-12-20
+    supports: direct
+first_seen:
+  time: 2026-12-20T02:34:05Z
+  height: 980864
+last_verified:
+  time: 2026-12-20T02:34:05Z
+  height: 980864
+  run: 2026-12-20-daily-segwit
+  method: quotes 2/2
+run: 2026-12-20-daily-segwit
+related:
+  - segwit.witness-versions-upgrade
+  - segwit.unknown-versions-policy
+  - taproot.bech32m-breaks-old-senders
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-20T02:34:05Z
+      height: 980864
+    run: 2026-12-20-daily-segwit
+    change: created

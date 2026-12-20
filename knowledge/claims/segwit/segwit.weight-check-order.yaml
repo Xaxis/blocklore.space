@@ -1,0 +1,68 @@
+id: segwit.weight-check-order
+statement: Bitcoin Core's ContextualCheckBlock checks a block against the 4,000,000 weight unit
+  limit only after verifying its witness commitment and coinbase witness reserved value; a code
+  comment explains that filling the coinbase witness could otherwise make a block too heavy without
+  changing its hash, so the block could not be marked permanently failed (as of commit 97d3e0c9).
+kind: trace
+topics:
+  - segwit
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/validation.cpp, ContextualCheckBlock
+    url: https://github.com/bitcoin/bitcoin/blob/97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c/src/validation.cpp
+    locator: ContextualCheckBlock, comment above the block weight check
+    quote: // After the coinbase witness reserved value and commitment are verified,
+    accessed: 2026-12-20
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/validation.cpp, ContextualCheckBlock
+    url: https://github.com/bitcoin/bitcoin/blob/97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c/src/validation.cpp
+    locator: ContextualCheckBlock, comment above the block weight check
+    quote: large by filling up the coinbase witness, which doesn't change
+    accessed: 2026-12-20
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/validation.cpp, ContextualCheckBlock
+    url: https://github.com/bitcoin/bitcoin/blob/97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c/src/validation.cpp
+    locator: ContextualCheckBlock, comment above the block weight check
+    quote: the block hash, so we couldn't mark the block as permanently
+    accessed: 2026-12-20
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c
+    path: src/validation.cpp
+    text: if (GetBlockWeight(block) > MAX_BLOCK_WEIGHT) {
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c
+    path: src/validation.cpp
+    text: '"bad-blk-weight"'
+first_seen:
+  time: 2026-12-20T02:34:05Z
+  height: 980864
+last_verified:
+  time: 2026-12-20T02:34:05Z
+  height: 980864
+  run: 2026-12-20-daily-segwit
+  method: quotes 3/3, code 2/2
+run: 2026-12-20-daily-segwit
+related:
+  - segwit.block-weight
+  - segwit.nonce-size-check
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-20T02:34:05Z
+      height: 980864
+    run: 2026-12-20-daily-segwit
+    change: created

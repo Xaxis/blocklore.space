@@ -1,0 +1,52 @@
+id: segwit.multisig-savings
+statement: For multisignature spends, Bitcoin Optech calculated in April 2019 that moving from
+  legacy P2SH multisig to P2SH-wrapped SegWit (P2SH-P2WSH) reduces size by about 40% (1-of-2) to
+  about 70% (15-of-15), and that native P2WSH saves about 35 more bytes per transaction.
+kind: fact
+topics:
+  - segwit
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter
+    url: https://bitcoinops.org/en/newsletters/2019/04/16/
+    locator: Bech32 sending support, multisig comparison
+    quote: We can see that switching to P2SH-P2WSH can save from about 40% (1-of-2 multisig) to about
+      70% (15-of-15).
+    published: 2019-04-16
+    accessed: 2026-12-20
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter
+    url: https://bitcoinops.org/en/newsletters/2019/04/16/
+    locator: Bech32 sending support, multisig comparison
+    quote: We can then compare P2SH-P2WSH to native P2WSH to see the additional constant-sized savings
+      of about 35 bytes per transaction
+    published: 2019-04-16
+    accessed: 2026-12-20
+    supports: direct
+first_seen:
+  time: 2026-12-20T02:34:05Z
+  height: 980864
+last_verified:
+  time: 2026-12-20T02:34:05Z
+  height: 980864
+  run: 2026-12-20-daily-segwit
+  method: quotes 2/2
+run: 2026-12-20-daily-segwit
+related:
+  - segwit.spend-size-comparison
+  - segwit.witness-discount
+  - cryptography.p2wsh-32-byte-hash
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-20T02:34:05Z
+      height: 980864
+    run: 2026-12-20-daily-segwit
+    change: created

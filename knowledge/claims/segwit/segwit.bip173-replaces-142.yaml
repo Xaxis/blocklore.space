@@ -1,0 +1,47 @@
+id: segwit.bip173-replaces-142
+statement: BIP 173, the Bech32 address format for native SegWit outputs, states that it replaces BIP
+  142, and as of BIPs repository commit 0920e606 its preamble names BIP 350 (Bech32m) as its
+  proposed replacement.
+kind: fact
+topics:
+  - segwit
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 173, Base32 address format for native v0-16 witness outputs
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0173.mediawiki
+    locator: Introduction, Motivation
+    quote: This replaces BIP142, and was previously discussed
+    accessed: 2026-12-20
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 173, Base32 address format for native v0-16 witness outputs
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0173.mediawiki
+    locator: Preamble, Proposed-Replacement
+    quote: "Proposed-Replacement: 350"
+    accessed: 2026-12-20
+    supports: direct
+first_seen:
+  time: 2026-12-20T02:34:05Z
+  height: 980864
+last_verified:
+  time: 2026-12-20T02:34:05Z
+  height: 980864
+  run: 2026-12-20-daily-segwit
+  method: quotes 2/2
+run: 2026-12-20-daily-segwit
+related:
+  - segwit.bech32m-for-v1
+  - segwit.bip173-authors
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-20T02:34:05Z
+      height: 980864
+    run: 2026-12-20-daily-segwit
+    change: created
