@@ -67,9 +67,12 @@ sections:
     title: Physical threats
     depth: holder
     claims:
+      - self-custody.wrench-attacks
       - self-custody.physical-attack-list
       - self-custody.physical-attack-list-recent
+      - self-custody.coercion-data-leaks
       - self-custody.coercion-low-profile
+      - self-custody.coercion-time-delay
   - id: keys-and-derivation
     title: Keys and derivation
     depth: builder
@@ -86,6 +89,7 @@ sections:
     claims:
       - self-custody.descriptors
       - wallet-standards.descriptor-checksum
+      - self-custody.wallet-policies
       - self-custody.encrypted-descriptor-backup
       - self-custody.decaying-multisig-example
       - wallet-standards.descriptor-wallet-history

@@ -1,0 +1,26 @@
+id: 2026-12-20-evaluate-d3890700de
+kind: review
+started:
+  time: 2026-12-20T01:36:11Z
+  height: 980860
+finished:
+  time: 2026-12-20T01:40:47Z
+  height: 980860
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 7 waiting claim(s): 5 published, 2 rejected, 0 held."
+read: []
+published:
+  - self-custody.wallet-policies
+  - self-custody.coercion-data-leaks
+  - self-custody.coercion-time-delay
+  - self-custody.clipboard-malware
+  - self-custody.wrench-attacks
+revised: []
+rejected:
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

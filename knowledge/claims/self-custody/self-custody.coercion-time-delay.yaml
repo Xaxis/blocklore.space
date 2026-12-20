@@ -1,0 +1,92 @@
+id: self-custody.coercion-time-delay
+statement: Against wrench attacks, delays that slow a coerced transfer are described as a defense. A
+  Casa security guide says the longer an attack takes, the more likely the attacker gets caught, and
+  an AFT 2024 study reports two news cases in which exchanges with a 24-hour delay let coerced
+  victims stop the transfers. The same guide says time-locking coins does not give the same
+  protections as slowing an attacker and adds potential for failure and loss.
+kind: mechanism
+topics:
+  - self-custody
+depth: holder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Casa Blog, How to protect your bitcoin from $5 wrench attacks
+    url: https://blog.casa.io/how-to-protect-your-bitcoin-from-5-wrench-attacks
+    locator: Physical security, list of what separation gives
+    quote: the longer it takes to complete an attack, the more likely the attacker will get caught.
+    accessed: 2026-12-20
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Casa Blog, How to protect your bitcoin from $5 wrench attacks
+    url: https://blog.casa.io/how-to-protect-your-bitcoin-from-5-wrench-attacks
+    locator: Digital security, time locks
+    quote: introduces new complexities and thus potential for failure and loss
+    accessed: 2026-12-20
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Casa Blog, How to protect your bitcoin from $5 wrench attacks
+    url: https://blog.casa.io/how-to-protect-your-bitcoin-from-5-wrench-attacks
+    locator: Digital security, time locks
+    quote: Time locking doesn't give you the same protections that slowing down an attacker does.
+    accessed: 2026-12-20
+    supports: direct
+  - tier: T2
+    kind: paper
+    title: "Ordekian, Atondo-Siu, Hutchings and Vasek, Investigating Wrench Attacks: Physical Attacks
+      Targeting Cryptocurrency Users, AFT 2024 (LIPIcs vol. 316)"
+    url: https://drops.dagstuhl.de/storage/00lipics/lipics-vol316-aft2024/LIPIcs.AFT.2024.24/LIPIcs.AFT.2024.24.pdf
+    locator: Section 7.2.2, Cryptocurrency Exchanges, page 24:20
+    quote: In two incidents from the news articles dataset, the wrench attackers, who successfully
+      coerced the victims to initiate a transfer
+    accessed: 2026-12-20
+    supports: direct
+  - tier: T2
+    kind: paper
+    title: "Ordekian, Atondo-Siu, Hutchings and Vasek, Investigating Wrench Attacks: Physical Attacks
+      Targeting Cryptocurrency Users, AFT 2024 (LIPIcs vol. 316)"
+    url: https://drops.dagstuhl.de/storage/00lipics/lipics-vol316-aft2024/LIPIcs.AFT.2024.24/LIPIcs.AFT.2024.24.pdf
+    locator: Section 7.2.2, Cryptocurrency Exchanges, page 24:20
+    quote: had a 24-hour delay/verification feature which enabled victims to flag the transactions and
+      stop them.
+    accessed: 2026-12-20
+    supports: direct
+first_seen:
+  time: 2026-12-20T01:40:47Z
+  height: 980860
+last_verified:
+  time: 2026-12-20T01:40:47Z
+  height: 980860
+  run: 2026-12-20-daily-self-custody
+  method: quotes 5/5
+run: 2026-12-20-daily-self-custody
+related:
+  - self-custody.inheritance-costs
+  - covenants.vault-purpose
+  - script.holder-timelock
+review:
+  by: evaluator
+  reasons:
+    - "safety topic: self-custody"
+  at: 2026-12-20T01:36:11Z
+  batch: 2026-12-20-evaluate-d3890700de
+  checks:
+    - every quote and check confirmed again (quotes 5/5)
+    - "structural rules held: primary evidence, independent sources, no advice voice, no accusation"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-20T01:40:47Z
+      height: 980860
+    run: 2026-12-20-daily-self-custody
+    change: created

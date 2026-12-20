@@ -1,0 +1,80 @@
+id: self-custody.wallet-policies
+statement: "BIP 388, Complete as of bips commit 0920e60, specifies wallet policies: a wallet
+  descriptor template together with a vector of key information items, built on output script
+  descriptors to represent a wallet account in a compact, reviewable way. The BIP number request
+  posted to the bitcoindev mailing list on 16 December 2023 called wallet policies a standard for
+  implementing support for output descriptors in hardware signing devices."
+kind: trace
+topics:
+  - self-custody
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 388, Wallet Policies for Descriptor Wallets
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0388.mediawiki
+    locator: Specification, wallet policy
+    quote: A wallet policy is composed of a wallet descriptor template, together with a vector of key
+      information items.
+    accessed: 2026-12-20
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 388, Wallet Policies for Descriptor Wallets
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0388.mediawiki
+    locator: Abstract
+    quote: Wallet policies build on top of output script descriptors to represent such accounts in a
+      compact, reviewable way.
+    accessed: 2026-12-20
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: bitcoindev mailing list, BIP number request for wallet policies, 16 December 2023
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/qCTW51rFF01GBS4D2xALWGMI_OTJavtqEJ5ztfOD1E65mA-Iwzc0Z8OqmGbGCmi2WxNq85cIMvOXD6qYvGOYGKF_QT5ACRd_E9UmisdIet4=@protonmail.com/
+    locator: Opening paragraph
+    quote: Wallet policies, a standard for implementing support for output descriptors in hardware
+      signing devices
+    published: 2023-12-16
+    accessed: 2026-12-20
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 388
+    field: Status
+    expect: Complete
+first_seen:
+  time: 2026-12-20T01:40:47Z
+  height: 980860
+last_verified:
+  time: 2026-12-20T01:40:47Z
+  height: 980860
+  run: 2026-12-20-daily-self-custody
+  method: quotes 3/3, code 1/1
+run: 2026-12-20-daily-self-custody
+related:
+  - self-custody.untrusted-host
+  - self-custody.descriptors
+review:
+  by: evaluator
+  reasons:
+    - "safety topic: self-custody"
+  at: 2026-12-20T01:36:11Z
+  batch: 2026-12-20-evaluate-d3890700de
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, independent sources, no advice voice, no accusation"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-20T01:40:47Z
+      height: 980860
+    run: 2026-12-20-daily-self-custody
+    change: created
