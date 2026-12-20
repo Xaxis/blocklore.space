@@ -1,0 +1,21 @@
+id: 2026-12-20-evaluate-8619db4a73
+kind: review
+started:
+  time: 2026-12-20T00:12:17Z
+  height: 980859
+finished:
+  time: 2026-12-20T00:13:51Z
+  height: 980859
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 2 waiting claim(s): 0 published, 2 rejected, 0 held."
+read: []
+published: []
+revised: []
+rejected:
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: "rejected by the structural rules: independent sources, it has 1 (github.com/bitcoin)"
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: "rejected by the structural rules: independent sources, it has 1 (drops.dagstuhl.de)"
+gated: []
+open: []
+injections: []
