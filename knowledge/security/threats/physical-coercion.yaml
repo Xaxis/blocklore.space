@@ -3,8 +3,8 @@ title: "Threats and violence to force someone to hand over bitcoin"
 layer: people
 status: open
 topic: self-custody
-claims: [self-custody.physical-attack-list-recent, self-custody.physical-attack-list]
-mitigations: [self-custody.coercion-low-profile]
+claims: [self-custody.physical-attack-list-recent, self-custody.physical-attack-list, self-custody.wrench-attacks, self-custody.coercion-data-leaks]
+mitigations: [self-custody.coercion-low-profile, self-custody.coercion-key-distribution, self-custody.coercion-time-delay]
 history:
   - ref: "Known physical attacks"
     url: https://github.com/jlopp/physical-bitcoin-attacks
