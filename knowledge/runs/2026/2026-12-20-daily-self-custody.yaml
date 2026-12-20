@@ -1,0 +1,85 @@
+id: 2026-12-20-daily-self-custody
+kind: daily
+started:
+  time: 2026-12-20T00:50:13Z
+  height: 980860
+finished:
+  time: 2026-12-20T01:01:23Z
+  height: 980860
+agent: Claude Code headless, research role and verifier role (opus)
+summary: The topic already had 44 published claims across all five depths, so this run filled the
+  gaps the task named. It drafted defenses against physical coercion (keys in separate places,
+  delays that slow a transfer), what a wrench attack is, how leaked customer data and in-person
+  trades expose holders, the self-custody tradeoff, and BIP 388 wallet policies. Each of these now
+  has two independent publishers. It also proposes a sources revision for
+  self-custody.clipboard-malware, whose recheck had failed.
+read:
+  - url: https://drops.dagstuhl.de/storage/00lipics/lipics-vol316-aft2024/LIPIcs.AFT.2024.24/LIPIcs.AFT.2024.24.pdf
+    why: AFT 2024 wrench attack study, definition, P2P share, KYC data breaches, multisig cost, exchange
+      delays
+  - url: https://blog.casa.io/how-to-protect-your-bitcoin-from-5-wrench-attacks
+    why: Casa guide on geographic key separation, time as a defense, time lock costs
+  - url: https://www.ledger.com/academy/glossary/wrench-attack
+    why: Second publisher for the wrench attack definition and for multisig keys in separate locations
+  - url: https://www.ledger.com/message-ledgers-ceo-data-leak
+    why: Ledger's 21 December 2020 statement on the dumped customer database and physical attack
+      concerns
+  - url: https://www.ledger.com/addressing-the-july-2020-e-commerce-and-marketing-data-breach
+    why: Background on the June and July 2020 breach (not cited)
+  - url: https://raw.githubusercontent.com/jlopp/physical-bitcoin-attacks/e1754d8415417069c6462269290a7b417e0912d6/README.md
+    why: Incident index at commit e1754d8, Brooklyn 27 May 2015 P2P trade row
+  - url: https://api.github.com/repos/jlopp/physical-bitcoin-attacks/commits?per_page=1
+    why: Current commit of the incident index
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0388.mediawiki
+    why: BIP 388 status, abstract and wallet policy definition
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/qCTW51rFF01GBS4D2xALWGMI_OTJavtqEJ5ztfOD1E65mA-Iwzc0Z8OqmGbGCmi2WxNq85cIMvOXD6qYvGOYGKF_QT5ACRd_E9UmisdIet4=@protonmail.com/
+    why: BIP number request for wallet policies, 16 December 2023, second publisher for BIP 388
+  - url: https://river.com/learn/terms/s/self-custody/
+    why: Self-custodian responsibility
+  - url: https://bitcoin.design/guide/how-it-works/private-key-management/introduction/
+    why: Responsibility of protecting private keys
+  - url: https://www.sonicwall.com/blog/cryptocurrency-stealing-malware-hijacks-the-windows-clipboard
+    why: Re-read for the clipboard-malware recheck. Not cited, because the checker cannot read the page
+  - url: https://unit42.paloaltonetworks.com/crypto-clipper-targets-portuguese-speakers/
+    why: Re-read for the clipboard-malware recheck, address replacement passage
+  - url: https://www.eset.com/blog/en/research/first-clipper-malware-google-play
+    why: Added independent source for clipper malware (redirect target of the welivesecurity URL)
+published: []
+revised: []
+rejected:
+  - statement: "(self-custody.tradeoff: withheld, it touches a gated subject)"
+    reason: "verifier: Both quotes are found, but the second one has the wrong subject. The Bitcoin
+      Design Guide context is addressed to wallet application designers: protecting a user's private
+      keys is the app's responsibility, and \"if your application is not secure enough, you risk
+      losing the user's funds.\" The statement uses it as support for the owner being in charge of
+      their own keys, which the guide does not say. Dropping it leaves only River, a single
+      publisher (and a broker selling bitcoin), which fails the safety rule of two independent
+      publishers. What River supports, that the self-custodian holds the keys, is already said by
+      the published self-custody.what-it-is (\"with the private keys or recovery phrase in the
+      owner's full control\"). The id promises a tradeoff the statement never states."
+  - statement: Ledger's CEO advised in December 2020 against keeping the recovery sheet in a safe at home.
+    reason: "research: Advice from one publisher only. No second independent source found this run."
+  - statement: The AFT 2024 study's precautions for P2P meetups (vetting the counterparty, smaller
+      transactions first, carrying only what is needed).
+    reason: "research: Only one publisher supports it. It would also be a second idea in the in-person
+      trades claim."
+  - statement: SonicWall described a clipboard-swapping program in August 2018 (part of
+      self-custody.clipboard-malware).
+    reason: "research: The checker reads no text at sonicwall.com, so its quotes cannot be verified. The
+      claim now names ESET's February 2019 report instead."
+gated:
+  - topic: self-custody
+    count: 7
+    reasons:
+      - safety topic
+open:
+  - Gnusha.org returned HTTP 403 to the fetcher. The BIP 388 mailing-list source is cited at
+    mailing-list.bitcoindevs.xyz, which CLAIMS.md also allows. A gnusha read would confirm the same
+    message.
+  - The checker reads no text at sonicwall.com (closest match 0% against an empty page), though the
+    fetcher still shows the SonicWall passages. The SonicWall 2018 report is dropped from
+    self-custody.clipboard-malware; a checker that renders sonicwall.com would let it be cited
+    again.
+  - No Bitcoin Optech coverage of BIP 388 was found. An Optech newsletter item would add T2 expert
+    coverage to the wallet-policies claim.
+injections: []

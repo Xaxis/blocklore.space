@@ -62,6 +62,7 @@ sections:
     claims:
       - self-custody.inheritance-timelock
       - self-custody.inheritance-costs
+      - script.holder-timelock
   - id: physical-threats
     title: Physical threats
     depth: holder
