@@ -1,0 +1,28 @@
+id: 2026-12-20-evaluate-1e203935db
+kind: review
+started:
+  time: 2026-12-20T00:08:29Z
+  height: 980858
+finished:
+  time: 2026-12-20T00:12:12Z
+  height: 980859
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 6 waiting claim(s): 1 published, 5 rejected, 0 held."
+read: []
+published:
+  - self-custody.physical-attack-list
+revised: []
+rejected:
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said reject
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said reject
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []
