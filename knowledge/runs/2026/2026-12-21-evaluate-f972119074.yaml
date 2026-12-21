@@ -1,0 +1,19 @@
+id: 2026-12-21-evaluate-f972119074
+kind: review
+started:
+  time: 2026-12-21T01:42:28Z
+  height: 981002
+finished:
+  time: 2026-12-21T01:44:02Z
+  height: 981003
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 1 waiting claim(s): 0 published, 1 rejected, 0 held."
+read: []
+published: []
+revised: []
+rejected:
+  - statement: "(halvings-and-supply: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise
+gated: []
+open: []
+injections: []
