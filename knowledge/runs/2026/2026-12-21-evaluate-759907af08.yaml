@@ -1,0 +1,20 @@
+id: 2026-12-21-evaluate-759907af08
+kind: review
+started:
+  time: 2026-12-21T00:07:20Z
+  height: 980996
+finished:
+  time: 2026-12-21T00:09:05Z
+  height: 980996
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 2 waiting claim(s): 1 published, 1 rejected, 0 held."
+read: []
+published:
+  - segwit.bip173-authors
+revised: []
+rejected:
+  - statement: "(segwit: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise
+gated: []
+open: []
+injections: []
