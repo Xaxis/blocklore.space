@@ -1,6 +1,51 @@
 {
  "runs": [
   {
+   "at": "2026-12-21T05:59:02Z",
+   "project": "eclair",
+   "version": "0.14.10",
+   "platform": "x86_64-linux-gnu",
+   "verified": {
+    "sha256": true,
+    "signatures": 1,
+    "signers": 1
+   },
+   "jobs": 3,
+   "seconds": 1874.4,
+   "tests": [
+    {
+     "name": "eclair/blockchain/bitcoind/ZmqWatcherSpec",
+     "ok": true,
+     "seconds": 88
+    },
+    {
+     "name": "eclair/channel/publish",
+     "ok": true,
+     "seconds": 1616
+    },
+    {
+     "name": "eclair/channel/states",
+     "ok": true,
+     "seconds": 126
+    },
+    {
+     "name": "eclair/crypto",
+     "ok": true,
+     "seconds": 6.4
+    },
+    {
+     "name": "eclair/router",
+     "ok": true,
+     "seconds": 33.8
+    },
+    {
+     "name": "eclair/transactions",
+     "ok": true,
+     "seconds": 4.2
+    }
+   ]
+  },
+  {
    "at": "2026-12-21T05:44:55Z",
    "project": "ldk",
    "version": "0.2.9",
