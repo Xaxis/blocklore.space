@@ -26,6 +26,13 @@ sections:
       - bip-process.users-decide
       - bip-process.repository-does-not-track-adoption
       - bip-process.controversial-closed
+  - id: what-belongs-in-a-bip
+    title: What belongs in a BIP
+    depth: user
+    claims:
+      - bip-process.scope-topics
+      - bip-process.single-project-out-of-scope
+      - bip-process.ownership-transfer-reasons
   - id: your-software
     title: What your software implements
     depth: holder
@@ -40,12 +47,23 @@ sections:
     claims:
       - bip-process.bip3-in-force
       - bip-process.bip2-closed
+      - bip-process.scope-principle
       - bip-process.mailing-list-first
       - bip-process.numbers-assigned-by-editors
+      - bip-process.number-criteria
+      - bip-process.stalled-prs-closed
       - bip-process.assigned-header
       - bip-process.editors-role
       - bip-process.deputies
+      - bip-process.ownership-unresponsive-authors
+  - id: format
+    title: How a BIP is written
+    depth: builder
+    claims:
+      - bip-process.required-sections
       - bip-process.file-formats
+      - bip-process.auxiliary-files
+      - bip-process.replacement-headers
       - bip-process.license-requirement
   - id: statuses-types-layers
     title: Statuses, types and layers
@@ -65,8 +83,12 @@ sections:
     title: How the process changed
     depth: researcher
     claims:
+      - bip-process.bip1-origin
+      - bip-process.bip2-final-criteria
       - bip-process.status-mapping
       - bip-process.comments-abolished
+      - bip-process.bip3-drafting-history
+      - bip-process.bip3-requires-bip123
       - bip-process.process-bip-rough-consensus
       - bip-process.bip3-activated
   - id: activation
@@ -77,6 +99,7 @@ sections:
       - bip-process.deployed-after-activation
       - bip-process.activation-bips-informational
       - bip-process.bip34-supermajority
+      - history.soft-fork-sequence
       - bip-process.bip9-mechanism
       - bip-process.bip8-mechanism
       - bip-process.bip9-deployment-list

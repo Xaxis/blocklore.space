@@ -1,0 +1,63 @@
+id: bip-process.ownership-transfer-reasons
+statement: BIP 3 calls it a good reason to transfer a BIP's ownership when its original authors no
+  longer have the time or interest to update it or are unreachable, and a bad reason when someone
+  disagrees with the BIP's direction; such dissenters should instead supply a competing BIP.
+kind: mechanism
+topics:
+  - bip-process
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: "BIP 3: Updated BIP Process"
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0003.md
+    locator: Workflow, Transferring BIP Ownership
+    quote: to transfer ownership is because the original authors no longer have the time or interest in
+      updating it
+    accessed: 2026-12-21
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: "BIP 3: Updated BIP Process"
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0003.md
+    locator: Workflow, Transferring BIP Ownership
+    quote: to transfer ownership is because someone doesn't agree with the direction of the BIP.
+    accessed: 2026-12-21
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: "BIP 3: Updated BIP Process"
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0003.md
+    locator: Workflow, Transferring BIP Ownership
+    quote: rather than fighting over control, the dissenters should supply a competing BIP.
+    accessed: 2026-12-21
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bips
+    ref: 0920e60638546bbb982dd5f2b7ad21a9f4617ea6
+    path: bip-0003.md
+    text: the dissenters should supply a
+    live: true
+first_seen:
+  time: 2026-12-21T02:30:45Z
+  height: 981005
+last_verified:
+  time: 2026-12-21T02:30:45Z
+  height: 981005
+  run: 2026-12-21-daily-bip-process
+  method: quotes 3/3, code 1/1
+run: 2026-12-21-daily-bip-process
+related:
+  - bip-process.ownership-unresponsive-authors
+  - bip-process.deputies
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-21T02:30:45Z
+      height: 981005
+    run: 2026-12-21-daily-bip-process
+    change: created

@@ -1,0 +1,45 @@
+id: bip-process.stalled-prs-closed
+statement: Under BIP 3, a pull request to the bitcoin/bips repository that proposes an off-topic
+  idea or has stopped making progress may be closed without the draft being published as a BIP.
+kind: mechanism
+topics:
+  - bip-process
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: "BIP 3: Updated BIP Process"
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0003.md
+    locator: Workflow, Progression through BIP Statuses, Draft
+    quote: Pull requests that are proposing off-topic ideas or have stopped making progress may be closed.
+    accessed: 2026-12-21
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bips
+    ref: 0920e60638546bbb982dd5f2b7ad21a9f4617ea6
+    path: bip-0003.md
+    text: Pull requests that are proposing off-topic ideas or
+    live: true
+first_seen:
+  time: 2026-12-21T02:30:45Z
+  height: 981005
+last_verified:
+  time: 2026-12-21T02:30:45Z
+  height: 981005
+  run: 2026-12-21-daily-bip-process
+  method: quotes 1/1, code 1/1
+run: 2026-12-21-daily-bip-process
+related:
+  - bip-process.number-criteria
+  - bip-process.closed-status
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-21T02:30:45Z
+      height: 981005
+    run: 2026-12-21-daily-bip-process
+    change: created

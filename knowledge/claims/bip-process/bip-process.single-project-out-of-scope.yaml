@@ -1,0 +1,47 @@
+id: bip-process.single-project-out-of-scope
+statement: Not every software change needs a BIP. BIP 3 says minor improvements and matters
+  concerning only a single project usually do not require standardization and should be brought up
+  directly with the relevant project instead.
+kind: fact
+topics:
+  - bip-process
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: "BIP 3: Updated BIP Process"
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0003.md
+    locator: Workflow, Ideation
+    quote: Minor improvements and matters concerning only a single project usually do not require
+      standardization
+    accessed: 2026-12-21
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bips
+    ref: 0920e60638546bbb982dd5f2b7ad21a9f4617ea6
+    path: bip-0003.md
+    text: matters concerning only a single project usually do not require standardization
+    live: true
+first_seen:
+  time: 2026-12-21T02:30:45Z
+  height: 981005
+last_verified:
+  time: 2026-12-21T02:30:45Z
+  height: 981005
+  run: 2026-12-21-daily-bip-process
+  method: quotes 1/1, code 1/1
+run: 2026-12-21-daily-bip-process
+related:
+  - bip-process.scope-topics
+  - bip-process.check-your-software
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-21T02:30:45Z
+      height: 981005
+    run: 2026-12-21-daily-bip-process
+    change: created

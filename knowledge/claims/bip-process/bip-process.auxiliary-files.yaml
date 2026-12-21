@@ -1,0 +1,54 @@
+id: bip-process.auxiliary-files
+statement: Under BIP 3, a BIP's auxiliary files, such as diagrams or source code, must sit in a
+  subdirectory of the bitcoin/bips repository named bip-XXXX, where XXXX is the BIP number
+  zero-padded to four digits.
+kind: mechanism
+topics:
+  - bip-process
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: "BIP 3: Updated BIP Process"
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0003.md
+    locator: BIP Format and Structure, Specification, Auxiliary Files
+    quote: Auxiliary files must be included in a subdirectory
+    accessed: 2026-12-21
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: "BIP 3: Updated BIP Process"
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0003.md
+    locator: BIP Format and Structure, Specification, Auxiliary Files
+    quote: is the BIP number zero-padded to four digits.
+    accessed: 2026-12-21
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bips
+    ref: 0920e60638546bbb982dd5f2b7ad21a9f4617ea6
+    path: bip-0003.md
+    text: is the BIP number zero-padded to four digits
+    live: true
+first_seen:
+  time: 2026-12-21T02:30:45Z
+  height: 981005
+last_verified:
+  time: 2026-12-21T02:30:45Z
+  height: 981005
+  run: 2026-12-21-daily-bip-process
+  method: quotes 2/2, code 1/1
+run: 2026-12-21-daily-bip-process
+related:
+  - bip-process.bip9-deployment-list
+  - bip-process.required-sections
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-21T02:30:45Z
+      height: 981005
+    run: 2026-12-21-daily-bip-process
+    change: created

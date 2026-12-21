@@ -1,0 +1,69 @@
+id: bip-process.bip2-final-criteria
+statement: Under BIP 2, the process document replaced by BIP 3 in January 2026, a soft fork BIP
+  could reach Final status only with a clear miner majority expressed by blockchain voting, such as
+  BIP 9 signaling, while a hard fork BIP required adoption from the entire Bitcoin economy.
+kind: fact
+topics:
+  - bip-process
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: "BIP 2: BIP process, revised"
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0002.mediawiki
+    locator: BIP status field, Specification, Progression to Final status
+    quote: A soft-fork BIP strictly requires a clear miner majority expressed by blockchain voting (eg,
+      using BIP 9).
+    accessed: 2026-12-21
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: "BIP 2: BIP process, revised"
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0002.mediawiki
+    locator: BIP status field, Specification, Progression to Final status
+    quote: A hard-fork BIP requires adoption from the entire Bitcoin economy, particularly including
+      those selling desirable goods
+    accessed: 2026-12-21
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 16 January 2026
+    url: https://bitcoinops.org/en/newsletters/2026/01/16/#bip-process-updated
+    locator: BIP process updated
+    quote: With BIP3’s deployment on Wednesday, it replaced BIP2 as the guideline for the BIP process.
+    published: 2026-01-16
+    accessed: 2026-12-21
+    supports: background
+checks:
+  - type: code.contains
+    repo: bitcoin/bips
+    ref: 0920e60638546bbb982dd5f2b7ad21a9f4617ea6
+    path: bip-0002.mediawiki
+    text: A soft-fork BIP strictly requires a clear miner majority expressed by blockchain voting
+  - type: bip.field
+    bip: 2
+    field: Status
+    expect: Closed
+first_seen:
+  time: 2026-12-21T02:30:45Z
+  height: 981005
+last_verified:
+  time: 2026-12-21T02:30:45Z
+  height: 981005
+  run: 2026-12-21-daily-bip-process
+  method: quotes 3/3, code 2/2
+run: 2026-12-21-daily-bip-process
+related:
+  - bip-process.status-mapping
+  - bip-process.deployed-after-activation
+  - bip-process.bip9-mechanism
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-21T02:30:45Z
+      height: 981005
+    run: 2026-12-21-daily-bip-process
+    change: created

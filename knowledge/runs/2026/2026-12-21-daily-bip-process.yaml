@@ -1,0 +1,66 @@
+id: 2026-12-21-daily-bip-process
+kind: daily
+started:
+  time: 2026-12-21T02:20:24Z
+  height: 981005
+finished:
+  time: 2026-12-21T02:30:45Z
+  height: 981005
+agent: Claude Code headless, research role and verifier role (opus)
+summary: "The topic already had 53 published claims covering most of the scope, so this run filled
+  gaps in BIP 3 at bips commit 0920e60: what a BIP may cover, the scope limit, required sections,
+  number criteria, closing stalled pull requests, ownership transfer, auxiliary files and the
+  Replaces and Proposed-Replacement headers. It also added process history: BIP 1's origin in
+  Python's PEP-0001, BIP 2's Final criteria for soft and hard forks, BIP 3's drafting from PR #1712,
+  and its dependency on BIP 123. Fourteen candidates; the layout gains two sections and links
+  history.soft-fork-sequence for past supermajority activations."
+read:
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0003.md
+    why: BIP 3 text for scope, format, numbering, ownership, headers and preamble
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/README.mediawiki
+    why: Checked the README's current wording and status column; nothing new beyond published claims
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0001.mediawiki
+    why: BIP 1 preamble and history section
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0002.mediawiki
+    why: BIP 2 preamble and Progression to Final status rules
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0123.mediawiki
+    why: BIP 123 preamble and abstract
+  - url: https://bitcoinops.org/en/newsletters/2026/01/16/
+    why: Optech item on BIP 3 replacing BIP 2
+  - url: https://github.com/bitcoin/bips/pull/1712
+    why: BIP 3's original pull request, merge date
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/458a5831-a1a2-4c21-ab61-dccd00ed5219@murch.one/
+    why: BIP 3 author's dated account of its drafting (gnusha.org returned 403 to the fetcher)
+published:
+  - bip-process.auxiliary-files
+  - bip-process.bip1-origin
+  - bip-process.bip2-final-criteria
+  - bip-process.bip3-drafting-history
+  - bip-process.bip3-requires-bip123
+  - bip-process.number-criteria
+  - bip-process.ownership-transfer-reasons
+  - bip-process.ownership-unresponsive-authors
+  - bip-process.replacement-headers
+  - bip-process.required-sections
+  - bip-process.scope-principle
+  - bip-process.scope-topics
+  - bip-process.single-project-out-of-scope
+  - bip-process.stalled-prs-closed
+revised: []
+rejected:
+  - statement: BIP 3 limits a BIP title to 50 characters
+    reason: "research: The only quotable text is a short template line; minor detail"
+  - statement: BIP 3 lists five BIP Editors
+    reason: "research: Would invite naming people; the editors' role is already covered"
+  - statement: BIP 3 was recommended for advancement to Proposed in March 2025 via PR 1794
+    reason: "research: Only seen in a search summary, PR not fetched"
+  - statement: Further past activations (BIP 16 timestamp switchover, BIP 65 and BIP 66 supermajority)
+    reason: "research: Already published in other topics (script.p2sh-activation,
+      history.soft-fork-sequence, consensus-security.bip66-activation-height)"
+gated: []
+open:
+  - Whether BIP 3 describes how BIP Editors are added or removed; the fetched summary said it does
+    not, and a full read of the BIP Editors section would settle it.
+  - The bitcoin/bips README status column has no legend; whether one exists elsewhere in the
+    repository was not checked.
+injections: []

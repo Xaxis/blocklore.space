@@ -1,0 +1,63 @@
+id: bip-process.bip3-drafting-history
+statement: 'BIP 3 was submitted to the bitcoin/bips repository as pull request #1712, "BIP3: Updated
+  BIP Process", opened in December 2024. Its preamble records the number as assigned on 9 January
+  2025, and the pull request was merged with BIP 3 in Draft status on 20 February 2025.'
+kind: event
+topics:
+  - bip-process
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: pr
+    title: "bitcoin/bips PR #1712: BIP3: Updated BIP Process"
+    url: https://github.com/bitcoin/bips/pull/1712
+    locator: PR description; opened 10 December 2024, merged 20 February 2025
+    quote: proposes new guidelines for the preparation of BIPs and policies relating to the publication
+      of BIPs.
+    accessed: 2026-12-21
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: "Re: Finished planned work on BIP 3: Updated BIP Process"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/458a5831-a1a2-4c21-ab61-dccd00ed5219@murch.one/
+    locator: Message of 18 March 2025
+    quote: BIP3 got merged as Draft on the 20th of February and got one more minor update since then.
+    published: 2025-03-18
+    accessed: 2026-12-21
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: "BIP 3: Updated BIP Process"
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0003.md
+    locator: Preamble
+    quote: "Assigned: 2025-01-09"
+    accessed: 2026-12-21
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bips
+    ref: 0920e60638546bbb982dd5f2b7ad21a9f4617ea6
+    path: bip-0003.md
+    text: "Assigned: 2025-01-09"
+first_seen:
+  time: 2026-12-21T02:30:45Z
+  height: 981005
+last_verified:
+  time: 2026-12-21T02:30:45Z
+  height: 981005
+  run: 2026-12-21-daily-bip-process
+  method: quotes 3/3, code 1/1
+run: 2026-12-21-daily-bip-process
+related:
+  - bip-process.bip3-activated
+  - bip-process.bip3-in-force
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-21T02:30:45Z
+      height: 981005
+    run: 2026-12-21-daily-bip-process
+    change: created

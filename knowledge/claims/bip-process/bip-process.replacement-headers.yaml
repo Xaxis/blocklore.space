@@ -1,0 +1,67 @@
+id: bip-process.replacement-headers
+statement: "BIP 3 records succession between BIPs in two preamble headers: a newer BIP lists in its
+  Replaces header the prior BIPs it recommends superseding, and the older BIP's Proposed-Replacement
+  header receives the newer BIP's number to point to the potential successor."
+kind: mechanism
+topics:
+  - bip-process
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: "BIP 3: Updated BIP Process"
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0003.md
+    locator: BIP Header Preamble, Header Descriptions, Replaces
+    quote: BIP authors may put the numbers of one or more prior BIPs in the Replaces header to recommend
+      that their BIP succeeds, supersedes, or renders obsolete those prior BIPs.
+    accessed: 2026-12-21
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: "BIP 3: Updated BIP Process"
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0003.md
+    locator: BIP Header Preamble, Header Descriptions, Proposed-Replacement
+    quote: number is added to the Proposed-Replacement header of the existing BIP to indicate the
+    accessed: 2026-12-21
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: "BIP 2: BIP process, revised"
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0002.mediawiki
+    locator: Preamble
+    quote: "Proposed-Replacement: 3"
+    accessed: 2026-12-21
+    supports: partial
+checks:
+  - type: code.contains
+    repo: bitcoin/bips
+    ref: 0920e60638546bbb982dd5f2b7ad21a9f4617ea6
+    path: bip-0003.md
+    text: "Replaces: 2"
+  - type: code.contains
+    repo: bitcoin/bips
+    ref: 0920e60638546bbb982dd5f2b7ad21a9f4617ea6
+    path: bip-0002.mediawiki
+    text: "Proposed-Replacement: 3"
+first_seen:
+  time: 2026-12-21T02:30:45Z
+  height: 981005
+last_verified:
+  time: 2026-12-21T02:30:45Z
+  height: 981005
+  run: 2026-12-21-daily-bip-process
+  method: quotes 3/3, code 2/2
+run: 2026-12-21-daily-bip-process
+related:
+  - bip-process.bip2-closed
+  - bip-process.deployed-no-breaking-changes
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-21T02:30:45Z
+      height: 981005
+    run: 2026-12-21-daily-bip-process
+    change: created
