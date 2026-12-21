@@ -1,0 +1,26 @@
+id: 2026-12-21-evaluate-567d9a4da2
+kind: review
+started:
+  time: 2026-12-21T01:39:14Z
+  height: 981002
+finished:
+  time: 2026-12-21T01:42:23Z
+  height: 981002
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 7 published, 1 rejected, 0 held."
+read: []
+published:
+  - halvings-and-supply.lost-coins-stay-in-utxo-set
+  - halvings-and-supply.argument-cap-defines-bitcoin-tromp
+  - halvings-and-supply.argument-consolidation-micah541
+  - halvings-and-supply.argument-founding-choice-wuille
+  - halvings-and-supply.argument-miners-already-optimise-sho
+  - halvings-and-supply.argument-three-categories-choirzooh
+  - halvings-and-supply.argument-tail-emission-lost-coins-todd
+revised: []
+rejected:
+  - statement: "(halvings-and-supply: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

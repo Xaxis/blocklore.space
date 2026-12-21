@@ -1,0 +1,84 @@
+id: halvings-and-supply.argument-cap-defines-bitcoin-tromp
+statement: Replying to Peter Todd on the bitcoin-dev mailing list on 9 July 2022, John Tromp argued
+  that a tail emission is best described as disinflationary, and that removing Bitcoin's 21 million
+  limit results in something that can no longer be called Bitcoin.
+kind: argument
+topics:
+  - halvings-and-supply
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - John Tromp
+  - Peter Todd
+attributed_to:
+  - name: John Tromp
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAOU__fz8XSfEdOS9U7_H4A4jpCgtQepKxaW4jT5go91rhY-VQg@mail.gmail.com/
+  - name: Peter Todd
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/Ysl4t9K8lfxRSsNM@petertodd.org/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: "bitcoin-dev, John Tromp, Re: Surprisingly, Tail Emission Is Not Inflationary"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAOU__fz8XSfEdOS9U7_H4A4jpCgtQepKxaW4jT5go91rhY-VQg@mail.gmail.com/
+    locator: Message of 9 July 2022
+    quote: A Tail Emission is best described as disinflationary; the yearly supply inflation steadily
+      decreases toward zero.
+    published: 2022-07-09
+    accessed: 2026-12-21
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: "bitcoin-dev, John Tromp, Re: Surprisingly, Tail Emission Is Not Inflationary"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAOU__fz8XSfEdOS9U7_H4A4jpCgtQepKxaW4jT5go91rhY-VQg@mail.gmail.com/
+    locator: Message of 9 July 2022
+    quote: removing this limit results in something that can no longer be called Bitcoin.
+    published: 2022-07-09
+    accessed: 2026-12-21
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: bitcoin-dev, Peter Todd, Surprisingly, Tail Emission Is Not Inflationary
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/Ysl4t9K8lfxRSsNM@petertodd.org/
+    locator: Message of 9 July 2022, the message replied to
+    quote: Due to lost coins, a tail emission/fixed reward actually results in a stable money supply.
+    published: 2022-07-09
+    accessed: 2026-12-21
+    supports: background
+first_seen:
+  time: 2026-12-21T01:42:23Z
+  height: 981002
+last_verified:
+  time: 2026-12-21T01:42:23Z
+  height: 981002
+  run: 2026-12-21-daily-halvings-and-supply
+  method: quotes 3/3
+run: 2026-12-21-daily-halvings-and-supply
+related:
+  - halvings-and-supply.argument-tail-emission-lost-coins-todd
+  - halvings-and-supply.argument-founding-choice-wuille
+review:
+  by: evaluator
+  reasons:
+    - contested status
+    - an argument
+    - names John Tromp, Peter Todd
+  at: 2026-12-21T01:39:14Z
+  batch: 2026-12-21-evaluate-567d9a4da2
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-21T01:42:23Z
+      height: 981002
+    run: 2026-12-21-daily-halvings-and-supply
+    change: created
