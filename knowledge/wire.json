@@ -1,11 +1,32 @@
 {
- "updated": "2026-12-21T08:03:44Z",
+ "updated": "2026-12-21T09:03:23Z",
  "items": [
+  {
+   "source": "core",
+   "title": "Merge bitcoin/bitcoin#37286: iwyu: Do not expose private Boost headers",
+   "url": "https://github.com/bitcoin/bitcoin/commit/33ef812fcaa650c3baa28ac8717ed7a5ec3923d1",
+   "published": "2026-12-21T08:38:54Z",
+   "tier": "T1"
+  },
   {
    "source": "delving",
    "title": "Is public-key confidentiality desirable, important, or even possible?",
-   "url": "https://delvingbitcoin.org/t/is-public-key-confidentiality-desirable-important-or-even-possible/3802/19",
-   "published": "2026-12-21T07:34:14Z",
+   "url": "https://delvingbitcoin.org/t/is-public-key-confidentiality-desirable-important-or-even-possible/3802/20",
+   "published": "2026-12-21T08:32:55Z",
+   "tier": "T1"
+  },
+  {
+   "source": "core",
+   "title": "Merge bitcoin/bitcoin#37236: depends: add _LIBCPP_HARDENING_MODE_DEBUG to darwin DEBUG flags",
+   "url": "https://github.com/bitcoin/bitcoin/commit/d8becf8ee463ba787f460eebff8ca2852f19c755",
+   "published": "2026-12-21T08:31:06Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bitcoindev",
+   "title": "Re: [bitcoindev] [BIP Proposal] Canonical Form for Output Script Descriptors",
+   "url": "https://gnusha.org/pi/bitcoindev/CAPR5oBMOo5zg=5Wcup_g_b9pdV_RJr6YFHZicY5vZXzmvZaZmQ@mail.gmail.com/",
+   "published": "2026-12-21T08:27:06Z",
    "tier": "T1"
   },
   {
@@ -146,6 +167,27 @@
    "title": "Querying For Balances Without Public Keys",
    "url": "https://delvingbitcoin.org/t/querying-for-balances-without-public-keys/3858/1",
    "published": "2026-12-20T18:32:33Z",
+   "tier": "T1"
+  },
+  {
+   "source": "core",
+   "title": "refactor: Export <boost/multi_index/hashed_index.hpp> from txmempool.h",
+   "url": "https://github.com/bitcoin/bitcoin/commit/20700adf6da4e282d542cf800760bdef57b3332c",
+   "published": "2026-12-20T18:26:33Z",
+   "tier": "T1"
+  },
+  {
+   "source": "core",
+   "title": "iwyu: Fix warnings in sources where private Boost headers were used",
+   "url": "https://github.com/bitcoin/bitcoin/commit/2752b0f0bcf7eb7d5c67beedbf073a7edabb389e",
+   "published": "2026-12-20T18:26:23Z",
+   "tier": "T1"
+  },
+  {
+   "source": "core",
+   "title": "iwyu: Add mappings for Boost.MultiIndex",
+   "url": "https://github.com/bitcoin/bitcoin/commit/d09e4d24e10fe55761542cdc689bf2029b86678b",
+   "published": "2026-12-20T18:26:11Z",
    "tier": "T1"
   },
   {
@@ -493,13 +535,6 @@
   },
   {
    "source": "bitcoindev",
-   "title": "Re: [bitcoindev] [BIP Proposal] Canonical Form for Output Script Descriptors",
-   "url": "https://gnusha.org/pi/bitcoindev/d25d0b73-9f7a-4ea7-b542-7878997201c8n@googlegroups.com/",
-   "published": "2026-12-18T15:47:11Z",
-   "tier": "T1"
-  },
-  {
-   "source": "bitcoindev",
    "title": "[bitcoindev] Idea vetting: MSE-1, a migration-safety envelope for post-quantum Bitcoin migration",
    "url": "https://gnusha.org/pi/bitcoindev/CAHC0vspTpKyzdFNH9k6ZSnO2RdfbP=Arx=FrUm53RaJ3AZxjRQ@mail.gmail.com/",
    "published": "2026-12-18T15:46:39Z",
@@ -524,41 +559,6 @@
    "title": "The ages stuck with me",
    "url": "https://delvingbitcoin.org/t/the-ages-stuck-with-me/3801/1",
    "published": "2026-12-18T15:45:09Z",
-   "tier": "T1"
-  },
-  {
-   "source": "bitcoindev",
-   "title": "[bitcoindev] Re: Calendar-slotted stateful signing and role-encoded seed phrases for SHRINCS",
-   "url": "https://gnusha.org/pi/bitcoindev/179756592340.25396.11538079453865755470@gmail.com/",
-   "published": "2026-12-18T15:44:37Z",
-   "tier": "T1"
-  },
-  {
-   "source": "bitcoindev",
-   "title": "[bitcoindev] Re: Draft BIPs: P2QOP, a gated Schnorr leaf and a hash-based one-time key in one output",
-   "url": "https://gnusha.org/pi/bitcoindev/179756506924.51792.11504507631260371839@gmail.com/",
-   "published": "2026-12-18T15:44:13Z",
-   "tier": "T1"
-  },
-  {
-   "source": "bitcoindev",
-   "title": "[bitcoindev] Re: Unaudited regtest prototype: P2MR + post-quantum signature opcodes (ML-DSA-44, SLH-DSA-SHA2-128s, Falcon-512)",
-   "url": "https://gnusha.org/pi/bitcoindev/179756303719.46640.9168949985439773583@gmail.com/",
-   "published": "2026-12-18T15:43:41Z",
-   "tier": "T1"
-  },
-  {
-   "source": "bitcoindev",
-   "title": "[bitcoindev] Re: [Proposal] P2MR ML-DSA-65 Transaction Authorization",
-   "url": "https://gnusha.org/pi/bitcoindev/179756304011.46640.16139985104275233944@gmail.com/",
-   "published": "2026-12-18T15:43:20Z",
-   "tier": "T1"
-  },
-  {
-   "source": "bitcoindev",
-   "title": "[bitcoindev] Re: [BIP draft] Post-Quantum Signature Opcode for P2MR (v1: ML-DSA-44)",
-   "url": "https://gnusha.org/pi/bitcoindev/179756312624.51900.210102842240706348@gmail.com/",
-   "published": "2026-12-18T15:43:11Z",
    "tier": "T1"
   }
  ]
