@@ -1,0 +1,59 @@
+id: halvings-and-supply.subsidy-limit-test
+statement: Bitcoin Core's unit test subsidy_limit_test (src/test/validation_tests.cpp) takes
+  GetBlockSubsidy at every 1,000th height below 14,000,000, counts each value for 1,000 blocks, and
+  asserts that the sum is exactly 2,099,999,997,690,000 sats, as of commit af55b30.
+kind: trace
+topics:
+  - halvings-and-supply
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/test/validation_tests.cpp, subsidy_limit_test
+    url: https://github.com/bitcoin/bitcoin/blob/af55b3046f19efea911b13c12198934d18750537/src/test/validation_tests.cpp#L57-L67
+    locator: subsidy_limit_test, final assertion
+    quote: BOOST_CHECK_EQUAL(nSum, CAmount{2099999997690000});
+    accessed: 2026-12-21
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/test/validation_tests.cpp, subsidy_limit_test
+    url: https://github.com/bitcoin/bitcoin/blob/af55b3046f19efea911b13c12198934d18750537/src/test/validation_tests.cpp#L57-L67
+    locator: subsidy_limit_test, loop over heights
+    quote: for (int nHeight = 0; nHeight < 14000000; nHeight += 1000) {
+    accessed: 2026-12-21
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: af55b3046f19efea911b13c12198934d18750537
+    path: src/test/validation_tests.cpp
+    text: BOOST_CHECK_EQUAL(nSum, CAmount{2099999997690000});
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: af55b3046f19efea911b13c12198934d18750537
+    path: src/test/validation_tests.cpp
+    text: nSum += nSubsidy * 1000;
+first_seen:
+  time: 2026-12-21T01:03:06Z
+  height: 980998
+last_verified:
+  time: 2026-12-21T01:03:06Z
+  height: 980998
+  run: 2026-12-21-daily-halvings-and-supply
+  method: quotes 2/2, code 2/2
+run: 2026-12-21-daily-halvings-and-supply
+related:
+  - halvings-and-supply.total-under-21-million
+  - halvings-and-supply.subsidy-rule
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-21T01:03:06Z
+      height: 980998
+    run: 2026-12-21-daily-halvings-and-supply
+    change: created

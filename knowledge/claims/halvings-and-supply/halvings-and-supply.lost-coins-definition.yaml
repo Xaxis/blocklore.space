@@ -1,0 +1,47 @@
+id: halvings-and-supply.lost-coins-definition
+statement: Bitcoin is lost when the conditions required to spend it are no longer known to anyone.
+  The Bitcoin Wiki's example is a private key written down on a piece of paper that was then lost,
+  so the coins it controlled may be considered lost.
+kind: definition
+topics:
+  - halvings-and-supply
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Bitcoin Wiki, Controlled supply
+    url: https://en.bitcoin.it/wiki/Controlled_supply
+    locator: Section on lost coins
+    quote: Bitcoins may be lost if the conditions required to spend them are no longer known.
+    accessed: 2026-12-21
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Wiki, Controlled supply
+    url: https://en.bitcoin.it/wiki/Controlled_supply
+    locator: Section on lost coins, the lost paper key example
+    quote: had written that private key down on a piece of paper, but that piece of paper was lost.
+    accessed: 2026-12-21
+    supports: direct
+first_seen:
+  time: 2026-12-21T01:03:06Z
+  height: 980998
+last_verified:
+  time: 2026-12-21T01:03:06Z
+  height: 980998
+  run: 2026-12-21-daily-halvings-and-supply
+  method: quotes 2/2
+run: 2026-12-21-daily-halvings-and-supply
+related:
+  - halvings-and-supply.lost-coins-stay-in-utxo-set
+  - halvings-and-supply.chainalysis-2017-lost-estimate
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-21T01:03:06Z
+      height: 980998
+    run: 2026-12-21-daily-halvings-and-supply
+    change: created

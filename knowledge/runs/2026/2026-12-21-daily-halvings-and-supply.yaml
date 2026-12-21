@@ -1,0 +1,125 @@
+id: 2026-12-21-daily-halvings-and-supply
+kind: daily
+started:
+  time: 2026-12-21T00:45:52Z
+  height: 980997
+finished:
+  time: 2026-12-21T01:03:06Z
+  height: 980998
+agent: Claude Code headless, research role and verifier role (opus)
+summary: The topic already had 37 published claims covering the halvings, the code and the supply
+  limit, so this run filled gaps. It added lost coins (what the term means, why lost coins stay in
+  the UTXO set, and two dated Chainalysis estimates from Fortune, labeled media-only), the amount
+  allowed as of block 980,997, Bitcoin Core's subsidy_limit_test and the coinstatsindex
+  unclaimed-rewards trace, three dated Cambridge findings on fees versus subsidy, and seven
+  attributed arguments on the security budget question from 2022 (bitcoin-dev) and 2026 (Delving
+  Bitcoin). It also revised total-under-21-million to cite the unit test that asserts the exact
+  total, raising its confidence from low to high. The layout dropped two ids that were not published
+  (argument-finite-supply-wuille, argument-fee-optimisation-towns) and replaced them with new,
+  freshly sourced claims under new ids.
+read:
+  - url: https://delvingbitcoin.org/t/addressing-the-diminishing-block-subsidy/2640.json
+    why: Thread overview, authors and dates of posts 1 to 20
+  - url: https://delvingbitcoin.org/raw/2640/6
+    why: Pieter Wuille's argument, exact quotes
+  - url: https://delvingbitcoin.org/raw/2640/7
+    why: Anthony Towns's argument, exact quotes
+  - url: https://delvingbitcoin.org/raw/2640/9
+    why: Sho's reply to Towns, exact quotes
+  - url: https://delvingbitcoin.org/raw/2640/14
+    why: Choirzooh's three categories, exact quotes
+  - url: https://delvingbitcoin.org/raw/2640/18
+    why: Micah541's threat model argument, exact quotes
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/Ysl4t9K8lfxRSsNM@petertodd.org/
+    why: Peter Todd's 2022 tail emission message
+  - url: https://mirror.b10c.me/lists/bitcoindev/20220710021040.GB10595@aerus/T/
+    why: Thread listing and a second reading of Peter Todd's message
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAOU__fz8XSfEdOS9U7_H4A4jpCgtQepKxaW4jT5go91rhY-VQg@mail.gmail.com/
+    why: John Tromp's reply
+  - url: https://bitcoinops.org/en/newsletters/2022/07/06/
+    why: Optech coverage of the 2022 long-term block reward discussion
+  - url: https://bitcoinops.org/en/newsletters/2022/07/20/
+    why: Optech follow-up, links to further messages (not cited)
+  - url: https://www.jbs.cam.ac.uk/faculty-research/centres/alternative-finance/publications/funding-bitcoins-future-paying-for-security-as-the-block-subsidy-fades/
+    why: Dated fee share, fee volatility, congestion and subsidy value findings
+  - url: https://en.bitcoin.it/wiki/Controlled_supply
+    why: Lost coin definition, 2140 projections, 20,999,999.9769 BTC total
+  - url: https://fortune.com/2017/11/25/lost-bitcoins
+    why: Chainalysis 2017 lost coin estimate
+  - url: https://fortune.com/crypto/2024/04/24/bitcoin-wallets-waking-up-lost-coins-satoshi
+    why: Chainalysis 2024 dormant coin count
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/af55b3046f19efea911b13c12198934d18750537/src/test/validation_tests.cpp
+    why: subsidy_limit_test
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/af55b3046f19efea911b13c12198934d18750537/src/index/coinstatsindex.cpp
+    why: Unclaimed rewards computation
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/af55b3046f19efea911b13c12198934d18750537/src/script/script.h
+    why: IsUnspendable and MAX_SCRIPT_SIZE
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/af55b3046f19efea911b13c12198934d18750537/src/coins.cpp
+    why: AddCoin skips unspendable outputs
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/af55b3046f19efea911b13c12198934d18750537/src/rpc/blockchain.cpp
+    why: gettxoutsetinfo field descriptions at the current commit
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/af55b3046f19efea911b13c12198934d18750537/src/validation.cpp
+    why: GetBlockSubsidy at the current commit
+  - url: https://www.theblock.co/post/383997/2026-bitcoin-mining-outlook
+    why: Checked for an annual fee share figure; not cited
+published:
+  - halvings-and-supply.allowed-by-block-980997
+  - halvings-and-supply.chainalysis-2017-lost-estimate
+  - halvings-and-supply.chainalysis-2024-dormant-count
+  - halvings-and-supply.coinstatsindex-unclaimed
+  - halvings-and-supply.fee-volatility-cambridge
+  - halvings-and-supply.fees-in-congestion-cambridge
+  - halvings-and-supply.last-subsidy-date-estimate
+  - halvings-and-supply.lost-coins-definition
+  - halvings-and-supply.subsidy-limit-test
+  - halvings-and-supply.subsidy-value-growth-cambridge
+revised:
+  - id: halvings-and-supply.total-under-21-million
+    change: sources
+    note: Added Bitcoin Core's subsidy_limit_test, which asserts that the summed subsidy equals
+      2,099,999,997,690,000 sats, as a direct T1 source with a live code check, re-cited
+      GetBlockSubsidy at commit af55b30, and dropped the Strike page, a media source no longer
+      needed. The total is now verified against the code, so confidence rises from low to high.
+rejected:
+  - statement: Fees fell from about 7% of miner revenue in 2024 to about 1% in 2025 (The Block, 30
+      December 2025).
+    reason: "research: The article gives no period or data source for the figures, and it is a media
+      source only."
+  - statement: Glassnode-reported fee share lows of 0.52% and 0.69% in 2025 and 2026.
+    reason: "research: Only secondary media coverage found, with conflicting dates; the Cambridge figure
+      already covers 2026."
+  - statement: An Optech event claim on the June and July 2022 bitcoin-dev long-term block reward discussion.
+    reason: "research: Folded into the Peter Todd argument as Optech coverage rather than a separate
+      claim."
+  - statement: Gregory Maxwell's 2022 position that a finite subsidy is preferable.
+    reason: "research: Stated on BitcoinTalk (T4); the primary is not a T1 or T2 source, so it cannot
+      carry a gated claim."
+  - statement: Coins sent to well-known burn addresses as provably lost.
+    reason: "research: No primary or T2 source fetched; nodes cannot prove such coins unspendable, so
+      only the UTXO-set mechanism was claimed."
+gated:
+  - topic: halvings-and-supply
+    count: 8
+    reasons:
+      - contested status
+      - an argument
+      - names John Tromp, Peter Todd
+      - names Micah541
+      - a security subject in its sources' own words
+      - names Pieter Wuille
+      - names Sho, Anthony Towns
+      - names Peter Todd
+      - names Choirzooh
+      - names Anthony Towns
+      - contested subject
+open:
+  - A primary, dated series of annual fee share of miner revenue (for example from a public dataset
+    with a stated method) would let Blocklore state fees versus subsidy year by year; only the
+    Cambridge 90-day figure and one block are sourced so far.
+  - A chain check for block fees (a chain.fees type) would let fee claims about specific blocks be
+    verified mechanically.
+  - A current, published Chainalysis estimate of lost coins from Chainalysis itself would replace
+    the Fortune reports.
+  - The layout earlier listed argument-finite-supply-wuille and argument-fee-optimisation-towns,
+    which are not published and not waiting; their history is unknown to this run.
+injections: []

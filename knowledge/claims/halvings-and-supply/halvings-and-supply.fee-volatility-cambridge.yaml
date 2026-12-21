@@ -1,0 +1,40 @@
+id: halvings-and-supply.fee-volatility-cambridge
+statement: The Cambridge Centre for Alternative Finance's 2026 report on Bitcoin's security budget
+  found that daily transaction fee revenue to miners was far more volatile than the bitcoin price in
+  the 90 days to 4 October 2026, exceeding price volatility by a factor of 11.7.
+kind: fact
+topics:
+  - halvings-and-supply
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: paper
+    title: "Cambridge Centre for Alternative Finance, Funding Bitcoin's Future: Paying for Security as
+      the Block Subsidy Fades (2026)"
+    url: https://www.jbs.cam.ac.uk/faculty-research/centres/alternative-finance/publications/funding-bitcoins-future-paying-for-security-as-the-block-subsidy-fades/
+    locator: Publication page, key findings on fee volatility
+    quote: exceeding price volatility by a factor of 11.7 over that same 90-day period
+    accessed: 2026-12-21
+    supports: direct
+first_seen:
+  time: 2026-12-21T01:03:06Z
+  height: 980998
+last_verified:
+  time: 2026-12-21T01:03:06Z
+  height: 980998
+  run: 2026-12-21-daily-halvings-and-supply
+  method: quotes 1/1
+run: 2026-12-21-daily-halvings-and-supply
+related:
+  - halvings-and-supply.fee-share-of-revenue
+  - halvings-and-supply.fees-in-congestion-cambridge
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-21T01:03:06Z
+      height: 980998
+    run: 2026-12-21-daily-halvings-and-supply
+    change: created

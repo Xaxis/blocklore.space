@@ -16,6 +16,7 @@ sections:
       - halvings-and-supply.about-four-years
       - halvings-and-supply.started-at-50-btc
       - halvings-and-supply.first-era-half
+      - halvings-and-supply.last-subsidy-date-estimate
       - halvings-and-supply.whitepaper-incentive
   - id: halvings-so-far
     title: The halvings so far
@@ -34,20 +35,30 @@ sections:
     claims:
       - halvings-and-supply.max-money-not-supply
       - halvings-and-supply.allowed-by-fourth-halving
+      - halvings-and-supply.allowed-by-block-980997
       - halvings-and-supply.total-under-21-million
       - halvings-and-supply.subsidy-reaches-zero
       - halvings-and-supply.unspendable-amounts
       - halvings-and-supply.exact-supply-needs-node
+  - id: lost-coins
+    title: Lost coins
+    depth: holder
+    claims:
+      - halvings-and-supply.lost-coins-definition
+      - halvings-and-supply.chainalysis-2017-lost-estimate
+      - halvings-and-supply.chainalysis-2024-dormant-count
   - id: in-the-code
     title: In the code
     depth: builder
     claims:
       - halvings-and-supply.subsidy-rule
+      - halvings-and-supply.subsidy-limit-test
       - halvings-and-supply.regtest-interval
       - halvings-and-supply.miner-template-subsidy
       - halvings-and-supply.getblockstats-subsidy
       - utxo-model.coinbase-maturity
       - halvings-and-supply.unclaimed-rewards
+      - halvings-and-supply.coinstatsindex-unclaimed
       - halvings-and-supply.block-124724-underpaid
       - halvings-and-supply.genesis-unspendable
       - halvings-and-supply.bip30-duplicate-coinbases
@@ -60,13 +71,22 @@ sections:
       - halvings-and-supply.bip42-pr-3842
       - halvings-and-supply.bip34-height-in-coinbase
       - halvings-and-supply.bip54-future-duplicates
-  - id: fees-and-security
-    title: Fees, subsidy and security
+      - consensus-security.value-overflow-2010
+      - consensus-security.value-overflow-fix-2010
+  - id: fees-and-subsidy
+    title: Fees and subsidy over time
     depth: researcher
     claims:
       - halvings-and-supply.fee-share-of-revenue
+      - halvings-and-supply.fees-in-congestion-cambridge
       - halvings-and-supply.halving-block-fees
+      - halvings-and-supply.fee-volatility-cambridge
+      - halvings-and-supply.subsidy-value-growth-cambridge
+  - id: security-budget
+    title: The security budget question
+    depth: researcher
+    claims:
       - halvings-and-supply.security-budget-question
+      - halvings-and-supply.argument-unknown-budget-haddad
       - halvings-and-supply.argument-tail-emission-sho
       - halvings-and-supply.argument-dynamic-block-size-lopp
-      - halvings-and-supply.argument-unknown-budget-haddad
