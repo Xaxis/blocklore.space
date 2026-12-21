@@ -71,6 +71,7 @@ sections:
       - transactions.bip143-digest
       - segwit.compressed-keys-policy
       - segwit.bip144-p2p
+      - segwit.node-witness-service-bit
       - segwit.bip145-gbt
       - segwit.gbt-segwit-rule
   - id: code
@@ -90,6 +91,7 @@ sections:
     title: Deployment history
     depth: researcher
     claims:
+      - segwit.scaling-bitcoin-2015-talk
       - segwit.bip141-authors
       - segwit.bip173-replaces-142
       - segwit.core-implementation-pr

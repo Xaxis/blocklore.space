@@ -1,0 +1,77 @@
+id: segwit.scaling-bitcoin-2015-talk
+statement: At the Scaling Bitcoin workshop in Hong Kong, held on 6 and 7 December 2015, Pieter
+  Wuille presented segregated witness in a talk titled "Segregated witness and its impact on
+  scalability", saying the design could now be deployed as a soft fork.
+kind: event
+topics:
+  - segwit
+  - history
+depth: researcher
+status: established
+confidence: medium
+people:
+  - Pieter Wuille
+attributed_to:
+  - name: Pieter Wuille
+    url: https://btctranscripts.com/scalingbitcoin/hong-kong-2015/segregated-witness-and-its-impact-on-scalability
+sources:
+  - tier: T2
+    kind: transcript
+    title: "Bitcoin Transcripts, Scaling Bitcoin Hong Kong 2015: Segregated Witness And Its Impact On
+      Scalability (Pieter Wuille)"
+    url: https://btctranscripts.com/scalingbitcoin/hong-kong-2015/segregated-witness-and-its-impact-on-scalability
+    locator: Talk transcript, section on deploying as a soft fork
+    quote: This gives us almost the same power, except now it can be deployed as a soft-fork.
+    accessed: 2026-12-20
+    supports: direct
+  - tier: T2
+    kind: transcript
+    title: Scaling Bitcoin Hong Kong 2015, official transcript of the segregated witness talk
+    url: https://hongkong2015.scalingbitcoin.org/transcript/hongkong2015/segregated-witness-and-its-impact-on-scalability
+    locator: Talk transcript
+    quote: except now it can be deployed as a soft-fork.
+    accessed: 2026-12-20
+    supports: direct
+  - tier: T3
+    kind: media
+    title: Scaling Bitcoin 2015 Phase II, Hong Kong, workshop site and schedule
+    url: https://hongkong2015.scalingbitcoin.org/
+    locator: Page header and schedule, December 7th, Layer 2, etc
+    quote: The current Scaling Bitcoin Workshop will take place December 6th -7th
+    accessed: 2026-12-20
+    supports: partial
+first_seen:
+  time: 2026-12-21T00:07:14Z
+  height: 980996
+last_verified:
+  time: 2026-12-21T00:07:14Z
+  height: 980996
+  run: 2026-12-20-daily-segwit
+  method: quotes 3/3
+run: 2026-12-20-daily-segwit
+related:
+  - history.maxwell-capacity-roadmap
+  - segwit.bip141-authors
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: history"
+    - names Pieter Wuille
+  at: 2026-12-21T00:04:42Z
+  batch: 2026-12-21-evaluate-f4154ce07e
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-21T00:07:14Z
+      height: 980996
+    run: 2026-12-20-daily-segwit
+    change: created
