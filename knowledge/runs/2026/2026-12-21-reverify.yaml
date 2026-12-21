@@ -1,0 +1,75 @@
+id: 2026-12-21-reverify
+kind: reverify
+started:
+  time: 2026-12-21T04:27:36Z
+  height: 981016
+finished:
+  time: 2026-12-21T04:27:47Z
+  height: 981016
+agent: "Deterministic recheck (no model): the same checks a claim passed to publish"
+summary: Checked the 30 least recently verified claims again against their sources and the chain.
+  All still hold as cited.
+read:
+  - url: https://github.com/bitcoinbook/bitcoinbook/blob/275c4eb8eab8800c6adc39f8def8e8f8fa356a57/ch09_fees.adoc
+    why: recheck of transactions.cpfp-more-block-space
+  - url: https://github.com/bitcoin/bitcoin/blob/1ea904d983f8841c28cb8240c576e46ac2efe529/src/script/interpreter.cpp
+    why: recheck of transactions.witness-malleated-check
+  - url: https://github.com/bitcoin/bitcoin/blob/1ea904d983f8841c28cb8240c576e46ac2efe529/src/primitives/transaction.cpp
+    why: recheck of transactions.wtxid-equals-txid
+  - url: https://bitcoincore.org/en/download/
+    why: recheck of bitcoin-core-development.latest-version
+  - url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0350.mediawiki
+    why: recheck of wallet-standards.bech32m-constant
+  - url: https://github.com/bitcoin/bitcoin/blob/1ea904d983f8841c28cb8240c576e46ac2efe529/src/bech32.cpp
+    why: recheck of wallet-standards.bech32m-constant
+  - url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0032.mediawiki
+    why: recheck of wallet-standards.bip32-master-key
+  - url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0039.mediawiki
+    why: recheck of wallet-standards.bip39-checksum
+  - url: https://github.com/bitcoin/bitcoin/blob/1ea904d983f8841c28cb8240c576e46ac2efe529/doc/release-notes/release-notes-30.0.md
+    why: recheck of wallet-standards.core-legacy-removed
+  - url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0380.mediawiki
+    why: recheck of wallet-standards.descriptor-checksum
+  - url: https://github.com/bitcoin/bitcoin/blob/1ea904d983f8841c28cb8240c576e46ac2efe529/src/script/descriptor.cpp
+    why: recheck of wallet-standards.descriptor-checksum
+  - url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0044.mediawiki
+    why: recheck of wallet-standards.gap-limit
+  - url: https://developer.bitcoin.org/devguide/wallets.html
+    why: recheck of wallet-standards.hardened-derivation
+  - url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0379.md
+    why: recheck of wallet-standards.miniscript
+  - url: https://bitcoinops.org/en/topics/miniscript/
+    why: recheck of wallet-standards.miniscript
+  - url: https://github.com/bitcoin/bitcoin/blob/1ea904d983f8841c28cb8240c576e46ac2efe529/src/script/miniscript.h
+    why: recheck of wallet-standards.miniscript-sane
+  - url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0386.mediawiki
+    why: recheck of wallet-standards.tr-descriptor
+  - url: https://github.com/bitcoin/bitcoin/blob/1ea904d983f8841c28cb8240c576e46ac2efe529/doc/descriptors.md
+    why: recheck of wallet-standards.core-psbt-flow
+  - url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0383.mediawiki
+    why: recheck of wallet-standards.multisig-descriptor
+  - url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0174.mediawiki
+    why: recheck of wallet-standards.psbt-magic
+  - url: https://github.com/bitcoin/bitcoin/blob/1ea904d983f8841c28cb8240c576e46ac2efe529/src/psbt.h
+    why: recheck of wallet-standards.psbt-magic
+  - url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0371.mediawiki
+    why: recheck of wallet-standards.psbt-taproot-fields
+  - url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0049.mediawiki
+    why: recheck of wallet-standards.purpose-paths
+  - url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0084.mediawiki
+    why: recheck of wallet-standards.purpose-paths
+  - url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0086.mediawiki
+    why: recheck of wallet-standards.purpose-paths
+  - url: https://bitcoinops.org/en/newsletters/2026/10/02/#bitcoin-core-35301
+    why: recheck of wallet-standards.silent-payments-core
+  - url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0352.mediawiki
+    why: recheck of wallet-standards.silent-payments-scanning
+published: []
+revised: []
+rejected: []
+gated: []
+open:
+  - "cryptography.bip461-deterministic-ecdsa: check 1 (bip.field): BIP 461 Status: Complete"
+  - "self-custody.clipboard-malware: source 1: quote not found at the locator; source 2: quote not
+    found at the locator"
+injections: []
