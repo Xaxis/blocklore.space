@@ -1,0 +1,64 @@
+id: wallet-standards.bip32-interchange
+statement: BIP 32 states that it is intended to set a standard for deterministic wallets that can be
+  interchanged between different clients, while adding that not all of its features are required by
+  supporting clients, so a wallet can support BIP 32 without supporting every feature it describes.
+kind: fact
+topics:
+  - wallet-standards
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 32, Hierarchical Deterministic Wallets
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0032.mediawiki#abstract
+    locator: Abstract, second paragraph
+    quote: The specification is intended to set a standard for deterministic wallets that can be
+      interchanged between different clients.
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 32, Hierarchical Deterministic Wallets
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0032.mediawiki#abstract
+    locator: Abstract, second paragraph
+    quote: Although the wallets described here have many features, not all are required by supporting
+      clients.
+    accessed: 2026-12-22
+    supports: direct
+first_seen:
+  time: 2026-12-22T02:30:25Z
+  height: 981126
+last_verified:
+  time: 2026-12-22T02:30:25Z
+  height: 981126
+  run: 2026-12-22-daily-wallet-standards
+  method: quotes 2/2
+run: 2026-12-22-daily-wallet-standards
+related:
+  - wallet-standards.restore-needs-path
+  - bip-process.check-your-software
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-22T02:25:46Z
+  batch: 2026-12-22-evaluate-e1f8361a19
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-22T02:30:25Z
+      height: 981126
+    run: 2026-12-22-daily-wallet-standards
+    change: created

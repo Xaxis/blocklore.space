@@ -1,0 +1,80 @@
+id: wallet-standards.core-default-descriptors
+statement: As of commit b391b5ce, when Bitcoin Core sets up a new descriptor wallet from a master
+  key, SetupDescriptorScriptPubKeyMans in src/wallet/wallet.cpp loops over receiving and change use
+  and, for each, over the four output types in OUTPUT_TYPES (legacy, P2SH-SegWit, bech32 and
+  bech32m), setting up one descriptor for each pair, eight in all.
+kind: trace
+topics:
+  - wallet-standards
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/wallet/wallet.cpp, SetupDescriptorScriptPubKeyMans
+    url: https://github.com/bitcoin/bitcoin/blob/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/src/wallet/wallet.cpp
+    locator: CWallet::SetupDescriptorScriptPubKeyMans
+    quote: "for (bool internal : {false, true}) {"
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/outputtype.h, OUTPUT_TYPES
+    url: https://github.com/bitcoin/bitcoin/blob/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/src/outputtype.h
+    locator: OUTPUT_TYPES
+    quote: inline constexpr auto OUTPUT_TYPES = std::array{
+    accessed: 2026-12-22
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: b391b5ce5bf1c019654acbb9e1c0074e82cebad2
+    path: src/wallet/wallet.cpp
+    text: "for (bool internal : {false, true}) {"
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: b391b5ce5bf1c019654acbb9e1c0074e82cebad2
+    path: src/wallet/wallet.cpp
+    text: SetupDescriptorScriptPubKeyMan(batch, master_key, t, internal);
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: b391b5ce5bf1c019654acbb9e1c0074e82cebad2
+    path: src/outputtype.h
+    text: OutputType::BECH32M,
+first_seen:
+  time: 2026-12-22T02:30:25Z
+  height: 981126
+last_verified:
+  time: 2026-12-22T02:30:25Z
+  height: 981126
+  run: 2026-12-22-daily-wallet-standards
+  method: quotes 2/2, code 3/3
+run: 2026-12-22-daily-wallet-standards
+related:
+  - wallet-standards.core-descriptor-paths
+  - taproot.core-wallet-tr-default
+  - wallet-standards.core-descriptor-spkm
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-22T02:25:46Z
+  batch: 2026-12-22-evaluate-e1f8361a19
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-22T02:30:25Z
+      height: 981126
+    run: 2026-12-22-daily-wallet-standards
+    change: created

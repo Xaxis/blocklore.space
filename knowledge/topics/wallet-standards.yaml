@@ -22,7 +22,10 @@ sections:
     depth: user
     claims:
       - self-custody.seed-phrase
+      - wallet-standards.bip39-not-brainwallet
+      - wallet-standards.bip32-interchange
       - wallet-standards.restore-needs-path
+      - wallet-standards.bip84-common-scheme
       - wallet-standards.bip39-no-version
       - wallet-standards.bip39-english-wordlist
       - wallet-standards.bip39-wordlist-design
@@ -74,6 +77,7 @@ sections:
       - wallet-standards.descriptor-checksum
       - wallet-standards.key-origin
       - wallet-standards.descriptor-wildcard
+      - wallet-standards.combo-descriptor
       - wallet-standards.tr-descriptor
       - self-custody.musig-descriptor
       - wallet-standards.miniscript
@@ -83,6 +87,7 @@ sections:
     title: Bitcoin Core's descriptor wallet
     depth: builder
     claims:
+      - wallet-standards.core-default-descriptors
       - wallet-standards.core-descriptor-spkm
       - wallet-standards.core-legacy-removed
       - wallet-standards.core-watch-only-multisig

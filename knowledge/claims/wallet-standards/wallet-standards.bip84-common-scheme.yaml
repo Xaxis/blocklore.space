@@ -1,0 +1,64 @@
+id: wallet-standards.bip84-common-scheme
+statement: BIP 84 gives native SegWit (P2WPKH) accounts a common derivation scheme so a user can
+  move between different HD wallets with the same master seed seamlessly, and it puts those coins in
+  dedicated accounts so that only wallets compatible with BIP 84 detect them.
+kind: fact
+topics:
+  - wallet-standards
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 84, Derivation scheme for P2WPKH based accounts
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0084.mediawiki#motivation
+    locator: Motivation, first paragraph
+    quote: It allows the user to use different HD wallets with the same masterseed and/or a single
+      account seamlessly.
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 84, Derivation scheme for P2WPKH based accounts
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0084.mediawiki#motivation
+    locator: Motivation, second paragraph
+    quote: which ensures that only wallets compatible with this BIP will detect the accounts and handle
+      them appropriately.
+    accessed: 2026-12-22
+    supports: direct
+first_seen:
+  time: 2026-12-22T02:30:25Z
+  height: 981126
+last_verified:
+  time: 2026-12-22T02:30:25Z
+  height: 981126
+  run: 2026-12-22-daily-wallet-standards
+  method: quotes 2/2
+run: 2026-12-22-daily-wallet-standards
+related:
+  - wallet-standards.purpose-paths
+  - wallet-standards.restore-needs-path
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-22T02:25:46Z
+  batch: 2026-12-22-evaluate-e1f8361a19
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-22T02:30:25Z
+      height: 981126
+    run: 2026-12-22-daily-wallet-standards
+    change: created
