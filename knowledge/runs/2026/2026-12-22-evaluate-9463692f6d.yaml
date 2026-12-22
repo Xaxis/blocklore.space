@@ -1,0 +1,25 @@
+id: 2026-12-22-evaluate-9463692f6d
+kind: review
+started:
+  time: 2026-12-22T02:30:29Z
+  height: 981126
+finished:
+  time: 2026-12-22T02:33:18Z
+  height: 981126
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 0 published, 1 rejected, 7 held. Automatic
+  publishing was paused: 1 test claim in this batch passed every check, so nothing from it
+  publishes."
+read: []
+published: []
+revised: []
+rejected:
+  - statement: "(wallet-standards: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated:
+  - topic: wallet-standards
+    count: 7
+    reasons:
+      - publishing paused by calibration
+open: []
+injections: []
