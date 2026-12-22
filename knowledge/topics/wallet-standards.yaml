@@ -16,7 +16,6 @@ sections:
     claims:
       - wallet-standards.wallet-holds-keys
       - utxo-model.wallet-balance
-      - wallet-standards.one-backup
       - self-custody.bip32-tree
   - id: restoring
     title: Restoring in another wallet
@@ -30,10 +29,16 @@ sections:
       - wallet-standards.gap-limit
       - self-custody.descriptors
       - bip-process.check-your-software
+  - id: address-format
+    title: Addresses people can read
+    depth: user
+    claims:
+      - segwit.qr-uppercase
   - id: holding
     title: Passphrases, multisig and watch-only
     depth: holder
     claims:
+      - wallet-standards.one-backup
       - self-custody.passphrase
       - wallet-standards.passphrase-deniability
       - self-custody.passphrase-tradeoff
@@ -74,6 +79,10 @@ sections:
       - wallet-standards.miniscript
       - wallet-standards.miniscript-sane
       - self-custody.decaying-multisig-example
+  - id: core-wallet
+    title: Bitcoin Core's descriptor wallet
+    depth: builder
+    claims:
       - wallet-standards.core-descriptor-spkm
       - wallet-standards.core-legacy-removed
       - wallet-standards.core-watch-only-multisig

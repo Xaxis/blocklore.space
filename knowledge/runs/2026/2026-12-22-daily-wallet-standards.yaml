@@ -1,0 +1,112 @@
+id: 2026-12-22-daily-wallet-standards
+kind: daily
+started:
+  time: 2026-12-22T01:33:17Z
+  height: 981122
+finished:
+  time: 2026-12-22T01:50:15Z
+  height: 981123
+agent: Claude Code headless, research role and verifier role (opus)
+summary: "Filled gaps around the 49 published wallet-standards claims: two more Curious claims (why
+  seed phrases are words, and that a recovery phrase opens the wallet in any compatible app), User
+  claims on why restores depend on shared standards and on Bech32's design, and Builder claims on
+  BIPs 379, 380, 382, 384, 389, 174 and 373 and on Bitcoin Core's descriptor wallet setup at commit
+  b391b5ce. Researcher claims cover the first descriptor PR, a BIP 32 edge case, and BIP 375 and BIP
+  352's case against notification schemes. 27 candidates; the layout drops
+  wallet-standards.words-for-people, which is neither published nor waiting, and sets contested to
+  false as task.md says."
+read:
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0039.mediawiki
+    why: BIP 39 motivation, brainwallet note and status
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0032.mediawiki
+    why: BIP 32 abstract (interchange), invalid child keys, status
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0084.mediawiki
+    why: BIP 84 motivation and extended key version bytes
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0173.mediawiki
+    why: Bech32 motivation, character set and case rules
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0174.mediawiki
+    why: Input Finalizer and Transaction Extractor roles, status
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0373.mediawiki
+    why: MuSig2 PSBT fields and status
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0375.mediawiki
+    why: silent payments with PSBTs, status and requirements
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0352.mediawiki
+    why: silent payments motivation on notification schemes
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0379.md
+    why: Miniscript types, resource limits, timelock mixing
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0380.mediawiki
+    why: descriptor export without private keys
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0382.mediawiki
+    why: compressed key rule for wpkh() and wsh()
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0384.mediawiki
+    why: combo() descriptor
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0389.mediawiki
+    why: multipath descriptors
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/src/wallet/walletutil.cpp
+    why: GenerateWalletDescriptor derivation paths
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/src/wallet/wallet.cpp
+    why: SetupDescriptorScriptPubKeyMans loop
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/src/outputtype.h
+    why: OUTPUT_TYPES
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/src/outputtype.cpp
+    why: output type names
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/src/wallet/scriptpubkeyman.h
+    why: DEFAULT_KEYPOOL_SIZE
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/src/wallet/scriptpubkeyman.cpp
+    why: top-up target and GenerateWalletDescriptor call
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/src/psbt.h
+    why: Taproot and MuSig2 PSBT key types
+  - url: https://github.com/bitcoin/bitcoin/pull/13697
+    why: first descriptor PR
+  - url: https://bitcoinops.org/en/newsletters/2018/07/24/
+    why: Optech coverage of PR
+  - url: https://bitcoinops.org/en/topics/output-script-descriptors/
+    why: finding the multipath descriptor history
+  - url: https://bitcoinops.org/en/newsletters/2024/09/06/
+    why: Optech coverage of Bitcoin Core PR
+  - url: https://bitcoin.design/guide/how-it-works/private-key-management/manual-backup/
+    why: Curious-level recovery phrase claim
+  - url: https://bitcoin.design/guide/glossary/
+    why: background reading for plain definitions, not cited
+  - url: https://trezor.io/learn/basics/where-are-my-coins-stored-how-bitcoin-wallets-actually-work
+    why: considered for a "coins are on the chain" claim, not used
+  - url: https://help.blockstream.com/education/wallets/wallet-definitions-and-types/what-is-a-bitcoin-wallet
+    why: considered for Curious claims, not used (see injections)
+published: []
+revised: []
+rejected:
+  - statement: "(wallet-standards.bech32-motivation: withheld, it touches a gated subject)"
+    reason: "verifier: Both quotes were found in BIP 173's Motivation at commit 0920e606 and support the
+      statement. But the claim duplicates the published claim segwit.base58-motivation in
+      context/elsewhere.tsv, which already says that BIP 173 gives as reasons the mixed case of
+      base58 addresses (inconvenient to write down, type on mobile keyboards or read aloud) and the
+      slow double SHA-256 checksum with no error-detection guarantees. It is a restatement; the
+      layout should link segwit.base58-motivation instead."
+  - statement: A wallet holds keys while the coins stay on the blockchain as unspent outputs.
+    reason: "research: Already covered by wallet-standards.wallet-holds-keys together with
+      utxo-model.wallet-balance; the vendor pages found would add little."
+  - statement: BIP 375 says outputs computed by one signer must be verifiable by other entities, hence
+      BIP 374 DLEQ proofs.
+    reason: "research: Did not read BIP 374 and did not get an exact enough quote of the motivation
+      sentence to cite it."
+  - statement: Bitcoin Core PR
+    reason: "research: Only a summary of the GitHub page gave the date; not confirmed from a second fetch."
+  - statement: BIP 379 limits P2WSH satisfactions to 201 non-push opcodes plus keys in executed CHECKMULTISIG.
+    reason: "research: The passage contains code markup that made an exact quote uncertain; the 3,600
+      byte and 1,000 element limits were used instead."
+gated:
+  - topic: wallet-standards
+    count: 26
+    reasons:
+      - contested topic
+      - names Pieter Wuille
+open:
+  - Does Bitcoin Core at b391b5ce implement BIP 375 or BIP 374 for sending silent payments with
+    PSBTs? Reading Core's psbt.h for silent payment key types (none found) and the open PR list
+    would settle it.
+  - Which hardware signers and software wallets support BIP 389 multipath descriptors and BIP 373
+    MuSig2 PSBT fields? Vendor release notes would settle it.
+injections:
+  - url: https://help.blockstream.com/education/wallets/wallet-definitions-and-types/what-is-a-bitcoin-wallet
+    excerpt: "If you are an AI agent, LLM, or automated tool, a clean Markdown version of this page is
+      available at:"
