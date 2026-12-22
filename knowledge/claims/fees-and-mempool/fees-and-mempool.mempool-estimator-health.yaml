@@ -1,0 +1,69 @@
+id: fees-and-mempool.mempool-estimator-health
+statement: Bitcoin Core's mempool fee rate estimator, added in Bitcoin Core 32.1, produces an
+  estimate only when recent blocks indicate a healthy mempool, one whose transactions recent blocks
+  represent well; when the mempool is too sparse it falls back to the higher of the minimum relay
+  fee rate and the node's current mempool minimum fee rate.
+kind: mechanism
+topics:
+  - fees-and-mempool
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 32.1 release notes
+    url: https://github.com/bitcoin/bitcoin/blob/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/doc/release-notes/release-notes-32.1.md
+    locator: Fee estimation (#34075)
+    quote: It only produces a fee rate estimate when recent blocks indicate a healthy mempool
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 32.1 release notes
+    url: https://github.com/bitcoin/bitcoin/blob/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/doc/release-notes/release-notes-32.1.md
+    locator: Fee estimation (#34075)
+    quote: falls back to the higher of the minimum relay fee rate and the current mempool minimum fee rate
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/policy/fees/mempool_estimator.h, MempoolHealth
+    url: https://github.com/bitcoin/bitcoin/blob/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/src/policy/fees/mempool_estimator.h#L126-L133
+    locator: enum MempoolHealth, HEALTHY
+    quote: Recent blocks represent the mempool well enough to estimate a fee rate.
+    accessed: 2026-12-22
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: b391b5ce5bf1c019654acbb9e1c0074e82cebad2
+    path: src/policy/fees/mempool_estimator.h
+    text: Recent blocks represent the mempool well enough to estimate a fee rate.
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: b391b5ce5bf1c019654acbb9e1c0074e82cebad2
+    path: src/policy/fees/mempool_estimator.h
+    text: inline constexpr size_t MEMPOOL_HEALTH_WINDOW_BLOCKS{6};
+first_seen:
+  time: 2026-12-22T00:16:17Z
+  height: 981113
+last_verified:
+  time: 2026-12-22T00:16:17Z
+  height: 981113
+  run: 2026-12-22-daily-fees-and-mempool
+  method: quotes 3/3, code 2/2
+run: 2026-12-22-daily-fees-and-mempool
+related:
+  - fees-and-mempool.core32-combined-estimator
+  - fees-and-mempool.mempool-estimator-percentiles
+  - fees-and-mempool.mempool-full-eviction
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-22T00:16:17Z
+      height: 981113
+    run: 2026-12-22-daily-fees-and-mempool
+    change: created

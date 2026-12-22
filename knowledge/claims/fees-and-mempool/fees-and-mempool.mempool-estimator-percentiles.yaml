@@ -1,0 +1,71 @@
+id: fees-and-mempool.mempool-estimator-percentiles
+statement: "As of commit b391b5c (22 December 2026), Bitcoin Core's MemPoolFeeRateEstimator, in
+  src/policy/fees/mempool_estimator.h, builds a block template from the mempool with Bitcoin Core's
+  block-building algorithm and takes percentile fee rates of the selected chunks: the 75th
+  percentile as its economical estimate and the 50th percentile as its conservative estimate."
+kind: trace
+topics:
+  - fees-and-mempool
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/policy/fees/mempool_estimator.h, MemPoolFeeRateEstimator
+    url: https://github.com/bitcoin/bitcoin/blob/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/src/policy/fees/mempool_estimator.h#L82-L88
+    locator: Doc comment above class MemPoolFeeRateEstimator
+    quote: "then calculates percentile fee rates from the selected chunks: the 75th percentile is
+      returned"
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/policy/fees/mempool_estimator.h, MemPoolFeeRateEstimator
+    url: https://github.com/bitcoin/bitcoin/blob/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/src/policy/fees/mempool_estimator.h#L82-L88
+    locator: Doc comment above class MemPoolFeeRateEstimator
+    quote: as the economical estimate and the 50th percentile as the conservative estimate.
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter
+    url: https://bitcoinops.org/en/newsletters/2026/08/28/#bitcoin-core-34075
+    locator: Notable code and documentation changes, Bitcoin Core
+    quote: The new estimator uses the chunk fee rates in the middle and at the last quartile of the next
+      block for conservative and economical estimates, respectively.
+    accessed: 2026-12-22
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: b391b5ce5bf1c019654acbb9e1c0074e82cebad2
+    path: src/policy/fees/mempool_estimator.h
+    text: class MemPoolFeeRateEstimator
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: b391b5ce5bf1c019654acbb9e1c0074e82cebad2
+    path: src/policy/fees/mempool_estimator.h
+    text: as the economical estimate and the 50th percentile as the conservative estimate.
+first_seen:
+  time: 2026-12-22T00:16:17Z
+  height: 981113
+last_verified:
+  time: 2026-12-22T00:16:17Z
+  height: 981113
+  run: 2026-12-22-daily-fees-and-mempool
+  method: quotes 3/3, code 2/2
+run: 2026-12-22-daily-fees-and-mempool
+related:
+  - fees-and-mempool.core32-combined-estimator
+  - fees-and-mempool.mempool-estimator-health
+  - mining-and-pools.core-addchunks-selection
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-22T00:16:17Z
+      height: 981113
+    run: 2026-12-22-daily-fees-and-mempool
+    change: created

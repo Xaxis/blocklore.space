@@ -1,0 +1,63 @@
+id: fees-and-mempool.estimator-min-bucket-core31
+statement: Since Bitcoin Core 31.0, the block policy fee estimator's lowest tracked fee rate bucket
+  is 0.1 sat/vB instead of 1 sat/vB, matching the default minimum relay fee rate, so it can return
+  estimates below 1 sat/vB; the change invalidated previously saved estimates in fee_estimates.dat.
+kind: event
+topics:
+  - fees-and-mempool
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 31.0 release notes
+    url: https://github.com/bitcoin/bitcoin/blob/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/doc/release-notes/release-notes-31.0.md
+    locator: Fee estimation
+    quote: The Bitcoin Core fee estimator minimum fee rate bucket was updated from **1 sat/vB** to **0.1
+      sat/vB**
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 31.0 release notes
+    url: https://github.com/bitcoin/bitcoin/blob/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/doc/release-notes/release-notes-31.0.md
+    locator: Fee estimation
+    quote: Restarting a node with this change invalidates previously saved estimates
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/policy/fees/block_policy_estimator.h, MIN_BUCKET_FEERATE
+    url: https://github.com/bitcoin/bitcoin/blob/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/src/policy/fees/block_policy_estimator.h
+    locator: MIN_BUCKET_FEERATE (in satoshis per 1,000 vB)
+    quote: static constexpr double MIN_BUCKET_FEERATE = 100;
+    accessed: 2026-12-22
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: b391b5ce5bf1c019654acbb9e1c0074e82cebad2
+    path: src/policy/fees/block_policy_estimator.h
+    text: static constexpr double MIN_BUCKET_FEERATE = 100;
+    live: true
+first_seen:
+  time: 2026-12-22T00:16:17Z
+  height: 981113
+last_verified:
+  time: 2026-12-22T00:16:17Z
+  height: 981113
+  run: 2026-12-22-daily-fees-and-mempool
+  method: quotes 3/3, code 1/1
+run: 2026-12-22-daily-fees-and-mempool
+related:
+  - fees-and-mempool.fee-estimator
+  - fees-and-mempool.min-relay-fee
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-22T00:16:17Z
+      height: 981113
+    run: 2026-12-22-daily-fees-and-mempool
+    change: created

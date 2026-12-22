@@ -1,0 +1,69 @@
+id: fees-and-mempool.cluster-rpcs-core31
+statement: "Bitcoin Core 31.0 added two RPCs for its cluster mempool: getmempoolcluster returns the
+  transactions in a given transaction's cluster with their ordering and grouping into chunks, and
+  getmempoolfeeratediagram returns the fee rate diagram of the whole mempool."
+kind: trace
+topics:
+  - fees-and-mempool
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 31.0 release notes
+    url: https://github.com/bitcoin/bitcoin/blob/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/doc/release-notes/release-notes-31.0.md
+    locator: New RPCs
+    quote: as the given transaction, along with the ordering of those transactions and grouping into
+      chunks; and
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 31.0 release notes
+    url: https://github.com/bitcoin/bitcoin/blob/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/doc/release-notes/release-notes-31.0.md
+    locator: New RPCs
+    quote: will return the feerate diagram of the entire mempool.
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/rpc/mempool.cpp, getmempoolfeeratediagram
+    url: https://github.com/bitcoin/bitcoin/blob/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/src/rpc/mempool.cpp
+    locator: RPCMethod getmempoolfeeratediagram
+    quote: Returns the feerate diagram for the whole mempool.
+    accessed: 2026-12-22
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: b391b5ce5bf1c019654acbb9e1c0074e82cebad2
+    path: src/rpc/mempool.cpp
+    text: return RPCMethod{"getmempoolcluster",
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: b391b5ce5bf1c019654acbb9e1c0074e82cebad2
+    path: src/rpc/mempool.cpp
+    text: return RPCMethod{"getmempoolfeeratediagram",
+    live: true
+first_seen:
+  time: 2026-12-22T00:16:17Z
+  height: 981113
+last_verified:
+  time: 2026-12-22T00:16:17Z
+  height: 981113
+  run: 2026-12-22-daily-fees-and-mempool
+  method: quotes 3/3, code 2/2
+run: 2026-12-22-daily-fees-and-mempool
+related:
+  - fees-and-mempool.cluster-mempool
+  - fees-and-mempool.rbf-feerate-diagram
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-22T00:16:17Z
+      height: 981113
+    run: 2026-12-22-daily-fees-and-mempool
+    change: created

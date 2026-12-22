@@ -1,0 +1,71 @@
+id: fees-and-mempool.tx-relay-rate-global
+statement: "Since Bitcoin Core 32.1 (Bitcoin Core PR #34628), a node rate-limits the transactions it
+  announces to peers with a global backlog instead of per peer, keeping a default rate limit of 14
+  transactions per second, boosted 2.5 times for outbound peers and changeable with -txsendrate, and
+  adding a bandwidth limit of 12 MB of transactions per 10 minutes."
+kind: event
+topics:
+  - fees-and-mempool
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 32.1 release notes
+    url: https://github.com/bitcoin/bitcoin/blob/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/doc/release-notes/release-notes-32.1.md
+    locator: Transaction relay rate limiting note (#34628)
+    quote: changed to use a global backlog instead of being done on a per-peer basis.
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 32.1 release notes
+    url: https://github.com/bitcoin/bitcoin/blob/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/doc/release-notes/release-notes-32.1.md
+    locator: Transaction relay rate limiting note (#34628)
+    quote: The default rate-limit remains as 14 tx/s (boosted by 2.5x for outbound peers), though this
+      can be changed via the `-txsendrate` configuration option.
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 32.1 release notes
+    url: https://github.com/bitcoin/bitcoin/blob/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/doc/release-notes/release-notes-32.1.md
+    locator: Transaction relay rate limiting note (#34628)
+    quote: An additional bandwidth rate-limit has also been introduced at 12MB of transactions per 10
+      minutes
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/net_processing.cpp, transaction send size bucket
+    url: https://github.com/bitcoin/bitcoin/blob/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/src/net_processing.cpp
+    locator: Size bucket constants (SIZE_INIT, SIZE_REFILL)
+    quote: 20kB/s = 12MB/600s
+    accessed: 2026-12-22
+    supports: partial
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: b391b5ce5bf1c019654acbb9e1c0074e82cebad2
+    path: src/net_processing.cpp
+    text: static constexpr double SIZE_REFILL{20'000};
+first_seen:
+  time: 2026-12-22T00:16:17Z
+  height: 981113
+last_verified:
+  time: 2026-12-22T00:16:17Z
+  height: 981113
+  run: 2026-12-22-daily-fees-and-mempool
+  method: quotes 4/4, code 1/1
+run: 2026-12-22-daily-fees-and-mempool
+related:
+  - p2p-network.private-broadcast
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-22T00:16:17Z
+      height: 981113
+    run: 2026-12-22-daily-fees-and-mempool
+    change: created

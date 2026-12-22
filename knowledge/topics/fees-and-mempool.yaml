@@ -19,6 +19,7 @@ sections:
     depth: user
     claims:
       - fees-and-mempool.fee-rate-units
+      - fees-and-mempool.fee-estimation-definition
       - fees-and-mempool.stuck-transaction
       - fees-and-mempool.mempool-full-eviction
       - fees-and-mempool.mempool-expiry
@@ -31,12 +32,14 @@ sections:
       - transactions.rbf-sender-only
       - transactions.cpfp-sender-change
       - fees-and-mempool.bumpfee-rpc
+      - fees-and-mempool.bumpfee-no-signal-core30
       - fees-and-mempool.wallet-rbf-default
   - id: wallet-fees
     title: How a wallet picks a fee
     depth: holder
     claims:
       - fees-and-mempool.wallet-confirm-target
+      - fees-and-mempool.wallet-combined-estimate
       - fees-and-mempool.paytxfee-removed
   - id: policy
     title: Consensus and relay policy
@@ -49,12 +52,20 @@ sections:
       - fees-and-mempool.blockmintxfee-core30
       - fees-and-mempool.knots-fee-floors
       - utxo-model.dust-threshold
+      - fees-and-mempool.vsize-adjusted-fields
+      - fees-and-mempool.orphanage-limits-core30
+      - fees-and-mempool.tx-relay-rate-global
   - id: fee-estimation
     title: Fee estimation
     depth: builder
     claims:
       - fees-and-mempool.fee-estimator
       - fees-and-mempool.estimatesmartfee-economical
+      - fees-and-mempool.estimator-min-bucket-core31
+      - fees-and-mempool.core32-combined-estimator
+      - fees-and-mempool.mempool-estimator-percentiles
+      - fees-and-mempool.mempool-estimator-health
+      - fees-and-mempool.fee-rate-estimator-option
   - id: replacement
     title: Replacement rules
     depth: builder
@@ -77,8 +88,9 @@ sections:
       - fees-and-mempool.pay-to-anchor
       - fees-and-mempool.ephemeral-dust
       - fees-and-mempool.cluster-mempool
+      - fees-and-mempool.cluster-rpcs-core31
   - id: design-history
-    title: Pinning and cluster mempool design
+    title: Pinning, clusters and estimation design
     depth: researcher
     claims:
       - fees-and-mempool.pinning
@@ -87,6 +99,7 @@ sections:
       - fees-and-mempool.cluster-eviction-motivation
       - fees-and-mempool.rbf-feerate-diagram
       - fees-and-mempool.cpfp-carveout-removed
+      - fees-and-mempool.mempool-estimator-max-target
   - id: data-carrier-policy
     title: Data-carrier policy by implementation
     depth: researcher

@@ -1,0 +1,40 @@
+id: fees-and-mempool.fee-estimation-definition
+statement: Fee estimation, as Bitcoin Optech defines it, is estimating the fee rate a transaction
+  will need to pay to have a high probability of being confirmed within a chosen number of blocks.
+kind: definition
+topics:
+  - fees-and-mempool
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, Fee estimation
+    url: https://bitcoinops.org/en/topics/fee-estimation/
+    locator: Topic description, first paragraph
+    quote: Fee estimation is the process of estimating the feerate a transaction will need to pay to
+      have a high probability of being confirmed within a certain number of blocks.
+    accessed: 2026-12-22
+    supports: direct
+first_seen:
+  time: 2026-12-22T00:16:17Z
+  height: 981113
+last_verified:
+  time: 2026-12-22T00:16:17Z
+  height: 981113
+  run: 2026-12-22-daily-fees-and-mempool
+  method: quotes 1/1
+run: 2026-12-22-daily-fees-and-mempool
+related:
+  - fees-and-mempool.fee-rate-units
+  - fees-and-mempool.wallet-confirm-target
+  - fees-and-mempool.core32-combined-estimator
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-22T00:16:17Z
+      height: 981113
+    run: 2026-12-22-daily-fees-and-mempool
+    change: created

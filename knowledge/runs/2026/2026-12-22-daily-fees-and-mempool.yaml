@@ -1,0 +1,122 @@
+id: 2026-12-22-daily-fees-and-mempool
+kind: daily
+started:
+  time: 2026-12-22T00:00:13Z
+  height: 981112
+finished:
+  time: 2026-12-22T00:16:17Z
+  height: 981113
+agent: Claude Code headless, research role and verifier role (opus)
+summary: "Filled gaps left by the 54 published claims: Bitcoin Core 32.1 (published 27 October 2026,
+  32.0 never released) added a mempool-based fee estimator that can only lower estimatesmartfee
+  results, new vsize fields and a global transaction relay rate limit; Core 30.0 and 31.0 changed
+  the orphanage limits, bumpfee signaling, the estimator's lowest bucket and added cluster RPCs. On
+  the data-carrier dispute, added BIP 110's rules, deployment and Closed status, two code traces
+  showing that Knots' default 29.x-knots branch now carries BIP 110 flag-day and Blake2b
+  proof-of-work parameters, and one attributed argument per side (Peter Todd, Dathon Ohm). 21
+  candidates, no debate map (topic not contested under the owner's policy)."
+read:
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/doc/release-notes/release-notes-30.0.md
+    why: orphanage limits (#31829), bumpfee without BIP 125 signaling (#31953); checked that 30.0 does
+      not deprecate -datacarrier
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/doc/release-notes/release-notes-31.0.md
+    why: fee estimator minimum bucket, getmempoolcluster and getmempoolfeeratediagram
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/doc/release-notes/release-notes-32.1.md
+    why: combined fee estimation (#34075), vsize fields (#32800), relay rate limiting (#34628), 32.0
+      never released
+  - url: https://bitcoincore.org/en/releases/32.1/
+    why: publication date of 32.1
+  - url: https://bitcoincore.org/en/releases/
+    why: release list (no 32.0 entry)
+  - url: https://github.com/bitcoin/bitcoin/pull/34075
+    why: mempool fee estimation PR
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/src/policy/fees/mempool_estimator.h
+    why: MemPoolFeeRateEstimator percentiles, health states, max target
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/src/policy/fees/estimator_man.cpp
+    why: std::min combination of the two estimates
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/src/policy/fees/block_policy_estimator.h
+    why: MIN_BUCKET_FEERATE
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/src/node/txorphanage.h
+    why: orphanage default limits
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/src/rpc/mempool.cpp
+    why: cluster RPC definitions, vsize_adjusted description
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/src/net_processing.cpp
+    why: transaction send size bucket constants (first 100,000 characters only)
+  - url: https://bitcoinops.org/en/newsletters/2026/08/28/
+    why: Optech coverage of Bitcoin Core
+  - url: https://bitcoinops.org/en/topics/fee-estimation/
+    why: definition of fee estimation
+  - url: https://raw.githubusercontent.com/bitcoin/bips/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0110.mediawiki
+    why: BIP 110 preamble, specification, deployment, motivation
+  - url: https://github.com/bitcoin/bips/pull/2245
+    why: BIP 110 status change to Closed
+  - url: https://raw.githubusercontent.com/bitcoinknots/bitcoin/b4c8f9f4aa5715c98d0d550fc1395c2cc7a416f1/src/kernel/chainparams.cpp
+    why: RDTS flag-day comment, Blake2bHeight, BIP110 checkpoints
+  - url: https://mempool.space/api/block-height/961632
+    why: main-chain hash at 961,632 (compared with Knots checkpoint)
+  - url: https://blockstream.info/api/block-height/961632
+    why: second explorer, agreed with mempool.space
+  - url: https://github.com/bitcoin/bitcoin/pull/32359
+    why: Peter Todd's argument for removing OP_RETURN limits
+published:
+  - fees-and-mempool.bumpfee-no-signal-core30
+  - fees-and-mempool.cluster-rpcs-core31
+  - fees-and-mempool.core32-combined-estimator
+  - fees-and-mempool.estimator-min-bucket-core31
+  - fees-and-mempool.fee-estimation-definition
+  - fees-and-mempool.fee-rate-estimator-option
+  - fees-and-mempool.mempool-estimator-health
+  - fees-and-mempool.mempool-estimator-max-target
+  - fees-and-mempool.mempool-estimator-percentiles
+  - fees-and-mempool.orphanage-limits-core30
+  - fees-and-mempool.tx-relay-rate-global
+  - fees-and-mempool.vsize-adjusted-fields
+  - fees-and-mempool.wallet-combined-estimate
+revised: []
+rejected:
+  - statement: Bitcoin Core 32.0 was tagged but, according to the Bitcoin Core 32.1 release notes, never
+      fully announced or released because of last-minute issues; the policy and fee estimation
+      changes of the 32 series therefore reached users in Bitcoin Core 32.1, published on 27 October
+      2026.
+    reason: "verifier: The quotes were found: the 32.1 release notes and release page say 32.0, although
+      tagged, was never fully announced or released, and the page dates 32.1 to 27 October 2026. But
+      the published claim taproot.removal-shipped-32-1 (context/elsewhere.tsv) already says that
+      32.0, although tagged, was never fully announced or released, so this restates it. What the
+      candidate adds, \"the policy and fee estimation changes of the 32 series therefore reached
+      users in Bitcoin Core 32.1\", is the researcher's inference, not something a source says; a
+      tagged 32.0 could still have been built by some users. High confidence also rests on the same
+      text in two places from one publisher, which are not independent sources, and there is no
+      mechanical check. Link taproot.removal-shipped-32-1 from the layout instead."
+  - statement: Optech podcast recap of
+    reason: "research: Podcast recap not fetched verbatim; a rationale attributed to the PR author would
+      need his words quoted from the PR or Delving."
+  - statement: PR
+    reason: "research: Closing comment not quoted verbatim in this run."
+  - statement: Bitcoin Core 32.1 limits transaction-relaying peers to 50% of inbound slots and caps
+      private broadcast queues.
+    reason: "research: P2P topic rather than fees and mempool; exact quotes not taken."
+gated:
+  - topic: fees-and-mempool
+    count: 7
+    reasons:
+      - contested subject
+      - contested status
+      - an argument
+      - names Dathon Ohm
+      - names Peter Todd
+      - a security subject in its sources' own words
+open:
+  - Knots' default branch (29.x-knots at b4c8f9f) carries BIP 110 flag-day rules, a Blake2bHeight of
+    961,640 and a 961,632 checkpoint that differs from the chain the Esplora explorers follow. The
+    published Knots policy claims (knots-fee-floors, knots-datacarrier-default,
+    knots-reject-filters, knots-rbf-policy, knots-baremultisig-default, knots-datacarrier-fullcount)
+    compare Knots with Core as if on one network; the owner may want them re-researched with a note
+    on which chain that branch follows, and a governance or history topic for the BIP 110 split and
+    the Blake2b change.
+  - "BIP 110 status: a commenter on bips PR #2245 argued for Deployed rather than Closed; the
+    bip.field check will flag any later change."
+  - Does the mempool fee rate estimator apply MEMPOOL_FEE_ESTIMATOR_MAX_TARGET in the RPC layer?
+    estimator_man.cpp does not compare targets; reading src/rpc/fees.cpp at b391b5c would settle it.
+  - Arguments from Knots maintainers or BIP 110 supporters on the August 2026 split, in their own
+    words on a T1 venue, would balance the debate section's post-2025 coverage.
+injections: []

@@ -1,0 +1,54 @@
+id: fees-and-mempool.mempool-estimator-max-target
+statement: As of commit b391b5c (22 December 2026), Bitcoin Core sets
+  MEMPOOL_FEE_ESTIMATOR_MAX_TARGET to 2 blocks in src/policy/fees/mempool_estimator.h, with a code
+  comment that a fee rate estimate from the mempool for a confirmation target above this is not
+  reliable, as mempool conditions are likely to change.
+kind: trace
+topics:
+  - fees-and-mempool
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/policy/fees/mempool_estimator.h, MEMPOOL_FEE_ESTIMATOR_MAX_TARGET
+    url: https://github.com/bitcoin/bitcoin/blob/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/src/policy/fees/mempool_estimator.h#L34-L36
+    locator: MEMPOOL_FEE_ESTIMATOR_MAX_TARGET and the comment above it
+    quote: inline constexpr int MEMPOOL_FEE_ESTIMATOR_MAX_TARGET{2};
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/policy/fees/mempool_estimator.h, MEMPOOL_FEE_ESTIMATOR_MAX_TARGET
+    url: https://github.com/bitcoin/bitcoin/blob/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/src/policy/fees/mempool_estimator.h#L34-L36
+    locator: Comment above MEMPOOL_FEE_ESTIMATOR_MAX_TARGET
+    quote: as mempool conditions are likely to change.
+    accessed: 2026-12-22
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: b391b5ce5bf1c019654acbb9e1c0074e82cebad2
+    path: src/policy/fees/mempool_estimator.h
+    text: inline constexpr int MEMPOOL_FEE_ESTIMATOR_MAX_TARGET{2};
+first_seen:
+  time: 2026-12-22T00:16:17Z
+  height: 981113
+last_verified:
+  time: 2026-12-22T00:16:17Z
+  height: 981113
+  run: 2026-12-22-daily-fees-and-mempool
+  method: quotes 2/2, code 1/1
+run: 2026-12-22-daily-fees-and-mempool
+related:
+  - fees-and-mempool.mempool-estimator-percentiles
+  - fees-and-mempool.wallet-confirm-target
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-22T00:16:17Z
+      height: 981113
+    run: 2026-12-22-daily-fees-and-mempool
+    change: created

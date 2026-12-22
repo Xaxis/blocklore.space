@@ -1,0 +1,40 @@
+id: fees-and-mempool.bumpfee-no-signal-core30
+statement: "Since Bitcoin Core 30.0 (Bitcoin Core PR #31953), the wallet's bumpfee and psbtbumpfee
+  commands can replace a transaction that did not signal BIP 125 replaceability, relying on full
+  replace-by-fee relay instead of the opt-in signal."
+kind: event
+topics:
+  - fees-and-mempool
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 30.0 release notes
+    url: https://github.com/bitcoin/bitcoin/blob/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/doc/release-notes/release-notes-30.0.md
+    locator: RPC changes, psbtbumpfee and bumpfee item (#31953)
+    quote: allow a replacement under fullrbf and no longer require BIP-125 signalling.
+    accessed: 2026-12-22
+    supports: direct
+first_seen:
+  time: 2026-12-22T00:16:17Z
+  height: 981113
+last_verified:
+  time: 2026-12-22T00:16:17Z
+  height: 981113
+  run: 2026-12-22-daily-fees-and-mempool
+  method: quotes 1/1
+run: 2026-12-22-daily-fees-and-mempool
+related:
+  - fees-and-mempool.bumpfee-rpc
+  - fees-and-mempool.full-rbf-option-removed
+  - fees-and-mempool.wallet-rbf-default
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-22T00:16:17Z
+      height: 981113
+    run: 2026-12-22-daily-fees-and-mempool
+    change: created

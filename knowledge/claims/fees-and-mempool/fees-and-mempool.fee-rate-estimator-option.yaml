@@ -1,0 +1,48 @@
+id: fees-and-mempool.fee-rate-estimator-option
+statement: Since Bitcoin Core 32.1, the estimatesmartfee RPC accepts an options object whose
+  fee_rate_estimator field selects "auto" (the default, combined estimate), "block_policy" or
+  "mempool_policy"; the release notes say users who want the earlier behavior can select the block
+  policy estimator explicitly, and unknown values are rejected.
+kind: fact
+topics:
+  - fees-and-mempool
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 32.1 release notes
+    url: https://github.com/bitcoin/bitcoin/blob/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/doc/release-notes/release-notes-32.1.md
+    locator: Fee estimation (#34075)
+    quote: Users who want the previous behavior can select the block policy fee rate estimator explicitly.
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 32.1 release notes
+    url: https://github.com/bitcoin/bitcoin/blob/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/doc/release-notes/release-notes-32.1.md
+    locator: Fee estimation (#34075)
+    quote: All unknown values are rejected.
+    accessed: 2026-12-22
+    supports: partial
+first_seen:
+  time: 2026-12-22T00:16:17Z
+  height: 981113
+last_verified:
+  time: 2026-12-22T00:16:17Z
+  height: 981113
+  run: 2026-12-22-daily-fees-and-mempool
+  method: quotes 2/2
+run: 2026-12-22-daily-fees-and-mempool
+related:
+  - fees-and-mempool.core32-combined-estimator
+  - fees-and-mempool.estimatesmartfee-economical
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-22T00:16:17Z
+      height: 981113
+    run: 2026-12-22-daily-fees-and-mempool
+    change: created
