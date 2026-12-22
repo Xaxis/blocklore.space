@@ -1,0 +1,78 @@
+id: fees-and-mempool.argument-todd-limits-bypassed
+statement: "Peter Todd, opening Bitcoin Core PR #32359 on 27 April 2025 to remove Bitcoin Core's
+  limits on OP_RETURN (data carrier) outputs and the code enforcing them, argued that the limits
+  \"are easily bypassed\" by direct submission to miners and by forks of Bitcoin Core that do not
+  enforce them."
+kind: argument
+topics:
+  - fees-and-mempool
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - Peter Todd
+attributed_to:
+  - name: Peter Todd
+    url: https://github.com/bitcoin/bitcoin/pull/32359
+sources:
+  - tier: T1
+    kind: pr
+    title: "Bitcoin Core PR #32359: Remove arbitrary limits on OP_Return (datacarrier) outputs"
+    url: https://github.com/bitcoin/bitcoin/pull/32359
+    locator: PR description by petertodd
+    quote: These limits are easily bypassed by both direct submission to miner mempools (e.g. MARA
+      Slipstream), and forks of Bitcoin Core that do not enforce them (e.g. Libre Relay).
+    published: 2025-04-27
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: pr
+    title: "Bitcoin Core PR #32359: Remove arbitrary limits on OP_Return (datacarrier) outputs"
+    url: https://github.com/bitcoin/bitcoin/pull/32359
+    locator: PR description by petertodd
+    quote: Also removes the code to enforce those limits, including the
+    published: 2025-04-27
+    accessed: 2026-12-22
+    supports: direct
+first_seen:
+  time: 2026-12-22T00:54:42Z
+  height: 981120
+last_verified:
+  time: 2026-12-22T00:54:42Z
+  height: 981120
+  run: 2026-12-22-daily-fees-and-mempool
+  method: quotes 2/2
+run: 2026-12-22-daily-fees-and-mempool
+related:
+  - fees-and-mempool.argument-poinsot-nudge-ineffective
+  - fees-and-mempool.argument-dashjr-filters-effective
+  - fees-and-mempool.argument-bip110-motivation
+  - fees-and-mempool.open-question-filter-effectiveness
+  - fees-and-mempool.core30-op-return-outputs
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: OP_RETURN"
+    - "contested subject: data carrier"
+    - contested status
+    - an argument
+    - names Peter Todd
+  at: 2026-12-22T00:51:43Z
+  batch: 2026-12-22-evaluate-2bac2bad45
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-22T00:54:42Z
+      height: 981120
+    run: 2026-12-22-daily-fees-and-mempool
+    change: created

@@ -1,0 +1,25 @@
+id: 2026-12-22-evaluate-2bac2bad45
+kind: review
+started:
+  time: 2026-12-22T00:51:43Z
+  height: 981120
+finished:
+  time: 2026-12-22T00:54:42Z
+  height: 981120
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 7 waiting claim(s): 6 published, 1 rejected, 0 held."
+read: []
+published:
+  - fees-and-mempool.argument-bip110-motivation
+  - fees-and-mempool.bip110-output-limit
+  - fees-and-mempool.knots-blake2b-height
+  - fees-and-mempool.knots-rdts-flag-day
+  - fees-and-mempool.bip110-deployment
+  - fees-and-mempool.argument-todd-limits-bypassed
+revised: []
+rejected:
+  - statement: "(fees-and-mempool: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

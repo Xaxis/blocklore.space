@@ -1,0 +1,91 @@
+id: fees-and-mempool.knots-rdts-flag-day
+statement: As of commit b4c8f9f on its 29.x-knots branch (checked 22 December 2026), Bitcoin Knots
+  applies the RDTS (BIP 110) rules by a flag-day activation until median time past reaches 1
+  September 2027; a code comment says the earlier version-bits deployment never reached ACTIVE
+  because of "the stall at 961633" and has been removed.
+kind: trace
+topics:
+  - fees-and-mempool
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Knots src/kernel/chainparams.cpp, CMainParams, RDTS
+    url: https://github.com/bitcoinknots/bitcoin/blob/b4c8f9f4aa5715c98d0d550fc1395c2cc7a416f1/src/kernel/chainparams.cpp
+    locator: CMainParams, comment above consensus.RdtsExpiryTime
+    quote: via versionbits; the stall at 961633 prevented it from ever
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Knots src/kernel/chainparams.cpp, CMainParams, RDTS
+    url: https://github.com/bitcoinknots/bitcoin/blob/b4c8f9f4aa5715c98d0d550fc1395c2cc7a416f1/src/kernel/chainparams.cpp
+    locator: CMainParams, comment above consensus.RdtsExpiryTime
+    quote: flag-day activation, set at release cut
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 110, Reduced Data Temporary Softfork
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0110.mediawiki
+    locator: Preamble, Title
+    quote: Reduced Data Temporary Softfork
+    accessed: 2026-12-22
+    supports: background
+  - tier: T1
+    kind: code
+    title: Bitcoin Knots src/kernel/chainparams.cpp, CMainParams, RDTS
+    url: https://github.com/bitcoinknots/bitcoin/blob/b4c8f9f4aa5715c98d0d550fc1395c2cc7a416f1/src/kernel/chainparams.cpp
+    locator: CMainParams, consensus.RdtsExpiryTime
+    quote: consensus.RdtsExpiryTime = 1819756800; // September 1st, 2027 00:00 UTC
+    accessed: 2026-12-22
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoinknots/bitcoin
+    ref: b4c8f9f4aa5715c98d0d550fc1395c2cc7a416f1
+    path: src/kernel/chainparams.cpp
+    text: consensus.RdtsExpiryTime = 1819756800; // September 1st, 2027 00:00 UTC
+  - type: code.contains
+    repo: bitcoinknots/bitcoin
+    ref: b4c8f9f4aa5715c98d0d550fc1395c2cc7a416f1
+    path: src/kernel/chainparams.cpp
+    text: via versionbits; the stall at 961633 prevented it from ever
+first_seen:
+  time: 2026-12-22T00:54:42Z
+  height: 981120
+last_verified:
+  time: 2026-12-22T00:54:42Z
+  height: 981120
+  run: 2026-12-22-daily-fees-and-mempool
+  method: quotes 4/4, code 2/2
+run: 2026-12-22-daily-fees-and-mempool
+related:
+  - fees-and-mempool.bip110-closed
+  - fees-and-mempool.knots-blake2b-height
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: Bitcoin Knots"
+    - "contested subject: BIP 110"
+  at: 2026-12-22T00:51:43Z
+  batch: 2026-12-22-evaluate-2bac2bad45
+  checks:
+    - every quote and check confirmed again (quotes 4/4, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-22T00:54:42Z
+      height: 981120
+    run: 2026-12-22-daily-fees-and-mempool
+    change: created

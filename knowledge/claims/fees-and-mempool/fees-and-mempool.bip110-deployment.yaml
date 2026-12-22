@@ -1,0 +1,86 @@
+id: fees-and-mempool.bip110-deployment
+statement: BIP 110's deployment parameters set version bit 4, an activation threshold of 1,109 of
+  2,016 blocks (55%), a maximum activation height of block 965,664 (about 1 September 2026), and an
+  active duration of 52,416 blocks (about one year) after which its rules stop being enforced.
+kind: fact
+topics:
+  - fees-and-mempool
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 110, Reduced Data Temporary Softfork
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0110.mediawiki
+    locator: Deployment
+    quote: "* '''max_activation_height''': 965664 (~September 1, 2026)"
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 110, Reduced Data Temporary Softfork
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0110.mediawiki
+    locator: Deployment
+    quote: "* '''bit''': 4"
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 110, Reduced Data Temporary Softfork
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0110.mediawiki
+    locator: Deployment
+    quote: "* '''threshold''': 1109/2016 (55%)"
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 110, Reduced Data Temporary Softfork
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0110.mediawiki
+    locator: Deployment
+    quote: "* '''active_duration''': 52416 blocks (~1 year after activation)"
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 110, Reduced Data Temporary Softfork
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0110.mediawiki
+    locator: Deployment
+    quote: Once EXPIRED, the rules cease to be enforced and UTXOs are once again unrestricted.
+    accessed: 2026-12-22
+    supports: direct
+first_seen:
+  time: 2026-12-22T00:54:42Z
+  height: 981120
+last_verified:
+  time: 2026-12-22T00:54:42Z
+  height: 981120
+  run: 2026-12-22-daily-fees-and-mempool
+  method: quotes 5/5
+run: 2026-12-22-daily-fees-and-mempool
+related:
+  - fees-and-mempool.bip110-output-limit
+  - fees-and-mempool.bip110-closed
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: BIP 110"
+  at: 2026-12-22T00:51:43Z
+  batch: 2026-12-22-evaluate-2bac2bad45
+  checks:
+    - every quote and check confirmed again (quotes 5/5)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-22T00:54:42Z
+      height: 981120
+    run: 2026-12-22-daily-fees-and-mempool
+    change: created

@@ -1,0 +1,92 @@
+id: fees-and-mempool.bip110-output-limit
+statement: BIP 110, the "Reduced Data Temporary Softfork", specifies consensus rules, not relay
+  policy, for a temporary one-year deployment that among other limits make new output scripts longer
+  than 34 bytes invalid unless they begin with OP_RETURN, in which case up to 83 bytes are valid,
+  and make OP_PUSHDATA payloads and script argument witness items over 256 bytes invalid, except BIP
+  16 redeemScript pushes.
+kind: fact
+topics:
+  - fees-and-mempool
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 110, Reduced Data Temporary Softfork
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0110.mediawiki
+    locator: Specification
+    quote: New output scriptPubKeys exceeding 34 bytes are invalid, unless the first opcode is OP_RETURN
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 110, Reduced Data Temporary Softfork
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0110.mediawiki
+    locator: Specification
+    quote: in which case up to 83 bytes are valid.
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 110, Reduced Data Temporary Softfork
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0110.mediawiki
+    locator: Specification
+    quote: exceeding 256 bytes are invalid, except for the redeemScript push in BIP16 scriptSigs.
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 110, Reduced Data Temporary Softfork
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0110.mediawiki
+    locator: Specification, opening sentence
+    quote: "Blocks during a temporary, one-year deployment are checked with these additional rules:"
+    accessed: 2026-12-22
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 110
+    field: Title
+    expect: Reduced Data Temporary Softfork
+  - type: bip.field
+    bip: 110
+    field: Layer
+    expect: Consensus (soft fork)
+first_seen:
+  time: 2026-12-22T00:54:42Z
+  height: 981120
+last_verified:
+  time: 2026-12-22T00:54:42Z
+  height: 981120
+  run: 2026-12-22-daily-fees-and-mempool
+  method: quotes 4/4, code 2/2
+run: 2026-12-22-daily-fees-and-mempool
+related:
+  - fees-and-mempool.bip110-deployment
+  - fees-and-mempool.bip110-closed
+  - fees-and-mempool.knots-datacarrier-default
+  - fees-and-mempool.consensus-versus-policy
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: OP_RETURN"
+    - "contested subject: BIP 110"
+  at: 2026-12-22T00:51:43Z
+  batch: 2026-12-22-evaluate-2bac2bad45
+  checks:
+    - every quote and check confirmed again (quotes 4/4, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-22T00:54:42Z
+      height: 981120
+    run: 2026-12-22-daily-fees-and-mempool
+    change: created

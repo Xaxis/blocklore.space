@@ -1,0 +1,89 @@
+id: fees-and-mempool.argument-bip110-motivation
+statement: Dathon Ohm, author of BIP 110 (number assigned on 3 December 2025), argues in its
+  motivation that data embedding "must be resisted at all times" so it does not become load-bearing,
+  and that limiting it reinforces Bitcoin as a payment system because "data storage competes
+  unfairly with payments, making Bitcoin payments unnecessarily costly."
+kind: argument
+topics:
+  - fees-and-mempool
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - Dathon Ohm
+attributed_to:
+  - name: Dathon Ohm
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0110.mediawiki
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 110, Reduced Data Temporary Softfork
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0110.mediawiki
+    locator: Motivation
+    quote: Such data embedding must be resisted at all times in order to ensure it doesn't become
+      load-bearing and start to produce negative externalities, especially for node operators.
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 110, Reduced Data Temporary Softfork
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0110.mediawiki
+    locator: Motivation
+    quote: because data storage competes unfairly with payments, making Bitcoin payments unnecessarily
+      costly.
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 110, Reduced Data Temporary Softfork
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0110.mediawiki
+    locator: Preamble, Authors and Assigned
+    quote: "Assigned: 2025-12-03"
+    published: 2025-12-03
+    accessed: 2026-12-22
+    supports: partial
+checks:
+  - type: bip.field
+    bip: 110
+    field: Authors
+    expect: Dathon Ohm <dathonohm+bip@proton.me>
+first_seen:
+  time: 2026-12-22T00:54:42Z
+  height: 981120
+last_verified:
+  time: 2026-12-22T00:54:42Z
+  height: 981120
+  run: 2026-12-22-daily-fees-and-mempool
+  method: quotes 3/3, code 1/1
+run: 2026-12-22-daily-fees-and-mempool
+related:
+  - fees-and-mempool.argument-wuille-public-network
+  - fees-and-mempool.argument-todd-limits-bypassed
+  - fees-and-mempool.argument-relay-statement
+  - fees-and-mempool.bip110-output-limit
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: BIP 110"
+    - contested status
+    - an argument
+    - names Dathon Ohm
+  at: 2026-12-22T00:51:43Z
+  batch: 2026-12-22-evaluate-2bac2bad45
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-22T00:54:42Z
+      height: 981120
+    run: 2026-12-22-daily-fees-and-mempool
+    change: created

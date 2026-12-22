@@ -1,0 +1,95 @@
+id: fees-and-mempool.knots-blake2b-height
+statement: As of commit b4c8f9f on its 29.x-knots branch, Bitcoin Knots sets a mainnet Blake2bHeight
+  of 961,640 and lists block 961,639 as its "last SHA256d block". Its checkpoint for its "first
+  BIP110 block" at height 961,632 has a different hash from the block at that height on the chain
+  that the mempool.space and blockstream.info explorers report.
+kind: trace
+topics:
+  - fees-and-mempool
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Knots src/kernel/chainparams.cpp, CMainParams
+    url: https://github.com/bitcoinknots/bitcoin/blob/b4c8f9f4aa5715c98d0d550fc1395c2cc7a416f1/src/kernel/chainparams.cpp
+    locator: CMainParams, consensus.Blake2bHeight
+    quote: consensus.Blake2bHeight = 961640;
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Knots src/kernel/chainparams.cpp, mainnet checkpoints
+    url: https://github.com/bitcoinknots/bitcoin/blob/b4c8f9f4aa5715c98d0d550fc1395c2cc7a416f1/src/kernel/chainparams.cpp
+    locator: checkpointData, heights 961632 and 961639
+    quote: '{961632, uint256{"0000000000000000000169eb6f811ddbd0daf343af7b62180cdb13e7c78dbc16"}},  //
+      first BIP110 block'
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Knots src/kernel/chainparams.cpp, mainnet checkpoints
+    url: https://github.com/bitcoinknots/bitcoin/blob/b4c8f9f4aa5715c98d0d550fc1395c2cc7a416f1/src/kernel/chainparams.cpp
+    locator: checkpointData, height 961639
+    quote: '{961639, uint256{"00000000000000000001bbc439e13f749dca850d32c7a2834165338713027e65"}},  //
+      last SHA256d block'
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: chain
+    title: Block 961,632 on the chain the Esplora explorers follow
+    url: https://mempool.space/block/00000000000000000000d1e01392faa65ceeaed307f0a3159144b84146ff24ba
+    locator: Block at height 961,632
+    accessed: 2026-12-22
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoinknots/bitcoin
+    ref: b4c8f9f4aa5715c98d0d550fc1395c2cc7a416f1
+    path: src/kernel/chainparams.cpp
+    text: consensus.Blake2bHeight = 961640;
+  - type: code.contains
+    repo: bitcoinknots/bitcoin
+    ref: b4c8f9f4aa5715c98d0d550fc1395c2cc7a416f1
+    path: src/kernel/chainparams.cpp
+    text: 0000000000000000000169eb6f811ddbd0daf343af7b62180cdb13e7c78dbc16
+  - type: chain.block-hash
+    height: 961632
+    expect: 00000000000000000000d1e01392faa65ceeaed307f0a3159144b84146ff24ba
+first_seen:
+  time: 2026-12-22T00:54:42Z
+  height: 981120
+last_verified:
+  time: 2026-12-22T00:54:42Z
+  height: 981120
+  run: 2026-12-22-daily-fees-and-mempool
+  method: quotes 4/4, code 2/2, chain 1/1 (esplora pair agreed)
+run: 2026-12-22-daily-fees-and-mempool
+related:
+  - fees-and-mempool.knots-rdts-flag-day
+  - fees-and-mempool.bip110-closed
+  - fees-and-mempool.knots-fee-floors
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: Bitcoin Knots"
+  at: 2026-12-22T00:51:43Z
+  batch: 2026-12-22-evaluate-2bac2bad45
+  checks:
+    - every quote and check confirmed again (quotes 4/4, code 2/2, chain 1/1 (esplora pair agreed))
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-22T00:54:42Z
+      height: 981120
+    run: 2026-12-22-daily-fees-and-mempool
+    change: created

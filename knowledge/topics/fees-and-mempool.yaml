@@ -112,14 +112,24 @@ sections:
       - fees-and-mempool.knots-datacarrier-fullcount
       - fees-and-mempool.knots-reject-filters
       - fees-and-mempool.knots-baremultisig-default
+  - id: bip110
+    title: BIP 110 and the Knots chain
+    depth: researcher
+    claims:
+      - fees-and-mempool.bip110-output-limit
+      - fees-and-mempool.bip110-deployment
+      - fees-and-mempool.knots-rdts-flag-day
+      - fees-and-mempool.knots-blake2b-height
   - id: data-carrier-debate
     title: The OP_RETURN debate
     depth: researcher
     claims:
       - fees-and-mempool.argument-poinsot-nudge-ineffective
+      - fees-and-mempool.argument-todd-limits-bypassed
       - fees-and-mempool.argument-dashjr-filters-effective
       - fees-and-mempool.argument-wuille-public-network
       - fees-and-mempool.argument-hughes-not-file-storage
       - fees-and-mempool.argument-relay-statement
       - fees-and-mempool.argument-guida-filters-outlast-funding
+      - fees-and-mempool.argument-bip110-motivation
       - fees-and-mempool.open-question-filter-effectiveness
