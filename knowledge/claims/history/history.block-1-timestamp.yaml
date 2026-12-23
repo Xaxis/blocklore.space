@@ -1,0 +1,66 @@
+id: history.block-1-timestamp
+statement: Block 1, the first block mined after Bitcoin's genesis block, carries the header
+  timestamp 1231469665 (9 January 2009 at 02:54:25 UTC), 5 days, 8 hours, 39 minutes and 20 seconds
+  after the genesis block's timestamp, and holds a single transaction, its coinbase.
+kind: event
+topics:
+  - history
+depth: user
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: chain
+    title: Block 1 on mempool.space
+    url: https://mempool.space/block/00000000839a8e6886ab5951d76f411475428afc90947ee320161bbf18eb6048
+    locator: Block 1 header (timestamp 1231469665, tx_count 1, previous block 000000000019d6...e26f)
+    accessed: 2026-12-23
+    supports: direct
+checks:
+  - type: chain.block-hash
+    height: 1
+    expect: 00000000839a8e6886ab5951d76f411475428afc90947ee320161bbf18eb6048
+  - type: chain.header
+    height: 1
+    field: time
+    expect: 1231469665
+  - type: chain.header
+    height: 0
+    field: time
+    expect: 1231006505
+first_seen:
+  time: 2026-12-23T02:35:17Z
+  height: 981262
+last_verified:
+  time: 2026-12-23T02:35:17Z
+  height: 981262
+  run: 2026-12-23-daily-history
+  method: quotes 1/1, chain 3/3 (esplora pair agreed)
+run: 2026-12-23-daily-history
+related:
+  - history.genesis-block
+  - history.v01-release
+  - history.block-170-transactions
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: history"
+  at: 2026-12-23T02:31:24Z
+  batch: 2026-12-23-evaluate-8c1575ba56
+  checks:
+    - every quote and check confirmed again (quotes 1/1, chain 3/3 (esplora pair agreed))
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T02:35:17Z
+      height: 981262
+    run: 2026-12-23-daily-history
+    change: created

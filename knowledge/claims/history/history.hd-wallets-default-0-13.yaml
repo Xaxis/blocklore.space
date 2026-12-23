@@ -1,0 +1,80 @@
+id: history.hd-wallets-default-0-13
+statement: Bitcoin Core 0.13.0, published on 23 August 2016, made newly created wallets use BIP 32
+  hierarchical deterministic key generation, while existing wallets kept traditional key generation.
+  Its release notes said a backup of an HD wallet can regenerate every possible private key, even
+  keys not yet generated when the backup was made.
+kind: event
+topics:
+  - history
+depth: holder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 0.13.0 release notes, doc/release-notes/release-notes-0.13.0.md
+    url: https://github.com/bitcoin/bitcoin/blob/8261ea557ccd135beec6848c048f302988c37a60/doc/release-notes/release-notes-0.13.0.md
+    locator: Hierarchical Deterministic Key Generation
+    quote: Newly created wallets will use hierarchical deterministic key generation according to BIP32
+    accessed: 2026-12-23
+    supports: direct
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 0.13.0 release notes, doc/release-notes/release-notes-0.13.0.md
+    url: https://github.com/bitcoin/bitcoin/blob/8261ea557ccd135beec6848c048f302988c37a60/doc/release-notes/release-notes-0.13.0.md
+    locator: Hierarchical Deterministic Key Generation
+    quote: can therefore be used to re-generate all possible private keys, even the ones which haven't
+      already been generated during the time of the backup.
+    accessed: 2026-12-23
+    supports: direct
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 0.13.0 release page on bitcoincore.org
+    url: https://bitcoincore.org/en/releases/0.13.0/
+    locator: Opening line and Hierarchical Deterministic Key Generation
+    quote: Bitcoin Core 0.13.0 was published on August 23, 2016.
+    published: 2016-08-23
+    accessed: 2026-12-23
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 8261ea557ccd135beec6848c048f302988c37a60
+    path: doc/release-notes/release-notes-0.13.0.md
+    text: Existing wallets will still use traditional key generation.
+first_seen:
+  time: 2026-12-23T02:35:17Z
+  height: 981262
+last_verified:
+  time: 2026-12-23T02:35:17Z
+  height: 981262
+  run: 2026-12-23-daily-history
+  method: quotes 3/3, code 1/1
+run: 2026-12-23-daily-history
+related:
+  - history.hd-encryption-new-seed
+  - history.bip32-bip39-assigned
+  - self-custody.bip32-tree
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: history"
+  at: 2026-12-23T02:31:24Z
+  batch: 2026-12-23-evaluate-8c1575ba56
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T02:35:17Z
+      height: 981262
+    run: 2026-12-23-daily-history
+    change: created

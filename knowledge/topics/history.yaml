@@ -23,6 +23,7 @@ sections:
     title: Early years and incidents
     depth: user
     claims:
+      - history.block-1-timestamp
       - history.block-170-transactions
       - consensus-security.value-overflow-2010
       - history.cve-2010-5139-record
@@ -36,6 +37,7 @@ sections:
     title: Lessons for holders
     depth: holder
     claims:
+      - history.hd-wallets-default-0-13
       - consensus-security.bip50-double-spend
       - cryptography.android-securerandom-2013
       - cryptography.android-2013-key-rotation
