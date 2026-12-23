@@ -31,6 +31,7 @@ sections:
       - consensus-security.chain-split-definition
       - consensus-security.bip50-resolution
       - history.bip50-temporary-rules
+      - consensus-security.alert-2013-what-users-did
   - id: lessons-for-holders
     title: Lessons for holders
     depth: holder
@@ -38,6 +39,7 @@ sections:
       - consensus-security.bip50-double-spend
       - cryptography.android-securerandom-2013
       - cryptography.android-2013-key-rotation
+      - consensus-security.alert-2015-extra-confirmations
   - id: in-the-chain-and-code
     title: In the chain and the code
     depth: builder
@@ -46,6 +48,8 @@ sections:
       - halvings-and-supply.genesis-unspendable
       - history.overflow-block-replaced
       - consensus-security.bip50-root-cause
+      - consensus-security.release-notes-0-8-1
+      - consensus-security.bip50-upgrade-path
       - history.soft-fork-sequence
       - script.p2sh-activation
       - history.bip34-enforced-date
@@ -69,8 +73,11 @@ sections:
       - history.argument-bip101-growth
       - history.maxwell-capacity-roadmap
       - history.argument-maxwell-validation-cost
+      - segwit.scaling-bitcoin-2015-talk
       - history.bip109-proposal
+      - segwit.uasf-proposal-post
       - segwit.bip148
+      - segwit.bip91-proposal-post
       - segwit.bip91
       - segwit.two-step-proposal
       - history.uahf-fork-block

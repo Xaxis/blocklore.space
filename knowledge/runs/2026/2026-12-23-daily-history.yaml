@@ -1,0 +1,49 @@
+id: 2026-12-23-daily-history
+kind: daily
+started:
+  time: 2026-12-23T01:36:15Z
+  height: 981257
+finished:
+  time: 2026-12-23T01:52:30Z
+  height: 981258
+agent: Claude Code headless, research role and verifier role (opus)
+summary: The notes of this run are withheld, since part of it was held as a possible security finding.
+read: []
+published: []
+revised: []
+rejected:
+  - statement: Hal Finney received the 10 BTC paid in block 170's transaction, as he wrote on
+      Bitcointalk on 19 March 2013.
+    reason: "research: The only first-person source found is a Bitcointalk forum post (T4); other
+      coverage is media (Guinness, Decrypt, T3). A gated claim naming a person needs T1 or T2 direct
+      support, and none was found. Block 170's contents are already published as
+      history.block-170-transactions."
+  - statement: Segwit2x organizers suspended the planned 2 MB hard fork on 8 November 2017.
+    reason: "research: The bitcoin-segwit2x list archive at lists.linuxfoundation.org redirects to
+      gnusha.org, which returned 403 to the fetcher, so the primary message could not be read; media
+      only otherwise."
+  - statement: The Bitcoin white paper's abstract proposes a solution to the double-spending problem
+      using a peer-to-peer network.
+    reason: "research: bitcoin.org/bitcoin.pdf came back as compressed PDF streams the fetcher could not
+      extract, so no exact quote could be confirmed."
+  - statement: The Bitcoin Core capacity statement was signed by 57 people.
+    reason: "research: The count came from a model summary of the page, not a verifiable passage. Left
+      out of history.core-capacity-statement."
+  - statement: Changes to history.max-block-size-consensus-2010 and history.max-block-size-constant-2010
+      for the moved files.
+    reason: "research: Both claims describe what main.cpp and main.h said at 2010 commits, not what the
+      code says now, so under the task's rule they keep their pinned sources. Neither reads as
+      current."
+gated:
+  - topic: history
+    count: 18
+    reasons:
+      - contested topic
+      - contested status
+      - an argument
+      - names Jeff Garzik, Tom Harding, Dagur Valberg Johannsson
+      - names Pieter Wuille
+      - names Jeff Garzik
+      - a stance
+open: []
+injections: []
