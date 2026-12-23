@@ -1,0 +1,63 @@
+id: history.wallet-encryption-keys-only
+statement: The release notes of Bitcoin 0.4.0 said its wallet encryption covered only the keys
+  needed to send bitcoins, not the whole wallet, so someone who stole the wallet file could still
+  see its addresses and transactions, and was only stopped from spending the coins.
+kind: fact
+topics:
+  - history
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin 0.4.0 release notes, doc/release-notes/release-notes-0.4.0.md
+    url: https://github.com/bitcoin/bitcoin/blob/8261ea557ccd135beec6848c048f302988c37a60/doc/release-notes/release-notes-0.4.0.md
+    locator: Wallet Encryption, second paragraph
+    quote: only encrypts the actual keys which are required to send your bitcoins, not the full wallet.
+    accessed: 2026-12-23
+    supports: direct
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin 0.4.0 release notes, doc/release-notes/release-notes-0.4.0.md
+    url: https://github.com/bitcoin/bitcoin/blob/8261ea557ccd135beec6848c048f302988c37a60/doc/release-notes/release-notes-0.4.0.md
+    locator: Wallet Encryption, second paragraph
+    quote: be able to see all the addresses which belong to you, as well as the relevant transactions,
+      you are only protected from someone spending your coins.
+    accessed: 2026-12-23
+    supports: direct
+first_seen:
+  time: 2026-12-23T02:40:49Z
+  height: 981263
+last_verified:
+  time: 2026-12-23T02:40:49Z
+  height: 981263
+  run: 2026-12-23-daily-history
+  method: quotes 2/2
+run: 2026-12-23-daily-history
+related:
+  - history.wallet-encryption-0-4
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: history"
+  at: 2026-12-23T02:39:06Z
+  batch: 2026-12-23-evaluate-b4ced26a65
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-23-evaluate-631ae9a4bb, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T02:40:49Z
+      height: 981263
+    run: 2026-12-23-daily-history
+    change: created

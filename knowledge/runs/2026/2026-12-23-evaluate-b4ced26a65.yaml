@@ -1,0 +1,20 @@
+id: 2026-12-23-evaluate-b4ced26a65
+kind: review
+started:
+  time: 2026-12-23T02:39:06Z
+  height: 981263
+finished:
+  time: 2026-12-23T02:40:49Z
+  height: 981263
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 2 waiting claim(s): 1 published, 1 rejected, 0 held."
+read: []
+published:
+  - history.wallet-encryption-keys-only
+revised: []
+rejected:
+  - statement: "(history: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise
+gated: []
+open: []
+injections: []
