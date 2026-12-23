@@ -1,0 +1,86 @@
+id: history.bip103-proposal
+statement: BIP 103, by Pieter Wuille and assigned on 21 July 2015, proposed a hard fork raising the
+  maximum block size in steps of 4.4%, one about every 97 days between January 2017 and July 2063,
+  an overall growth of 17.7% per year. As of block 981,257 its status is Closed.
+kind: event
+topics:
+  - history
+depth: researcher
+status: established
+confidence: high
+people:
+  - Pieter Wuille
+attributed_to:
+  - name: Pieter Wuille
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0103.mediawiki
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 103, Block size following technological growth
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0103.mediawiki
+    locator: Specification
+    quote: each increasing the maximum block size by 4.4%.
+    accessed: 2026-12-23
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 103, Block size following technological growth
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0103.mediawiki
+    locator: Specification, overall growth
+    quote: This allows an overall growth of 17.7% per year.
+    accessed: 2026-12-23
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 103, Block size following technological growth
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0103.mediawiki
+    locator: Preamble, Assigned
+    quote: "Assigned: 2015-07-21"
+    accessed: 2026-12-23
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 103
+    field: Status
+    expect: Closed
+  - type: code.contains
+    repo: bitcoin/bips
+    ref: 79c931ea252c154f3afee2e2ca2c174f329e97cc
+    path: bip-0103.mediawiki
+    text: This allows an overall growth of 17.7% per year.
+first_seen:
+  time: 2026-12-23T02:31:18Z
+  height: 981261
+last_verified:
+  time: 2026-12-23T02:31:18Z
+  height: 981261
+  run: 2026-12-23-daily-history
+  method: quotes 3/3, code 2/2
+run: 2026-12-23-daily-history
+related:
+  - history.argument-bip103-fee-market
+  - history.argument-bip103-gradual
+  - history.bip101-proposal
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: history"
+    - names Pieter Wuille
+  at: 2026-12-23T02:27:46Z
+  batch: 2026-12-23-evaluate-355c61e217
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T02:31:18Z
+      height: 981261
+    run: 2026-12-23-daily-history
+    change: created

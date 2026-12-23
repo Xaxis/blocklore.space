@@ -1,0 +1,86 @@
+id: history.bip102-proposal
+statement: BIP 102, by Jeff Garzik and assigned on 23 June 2015, proposed a one-time hard fork
+  raising the maximum block size from 1,000,000 to 2,000,000 bytes, triggered at a flag day only if
+  95% of the last 1,000 blocks had signaled support. As of block 981,257 its status is Closed.
+kind: event
+topics:
+  - history
+depth: researcher
+status: established
+confidence: high
+people:
+  - Jeff Garzik
+attributed_to:
+  - name: Jeff Garzik
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0102.mediawiki
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 102, Block size increase to 2MB
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0102.mediawiki
+    locator: Specification, item 1
+    quote: MAX_BLOCK_SIZE increased to 2,000,000 bytes at trigger point.
+    accessed: 2026-12-23
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 102, Block size increase to 2MB
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0102.mediawiki
+    locator: Specification, trigger
+    quote: 95% of the last 1,000 blocks have signaled support.
+    accessed: 2026-12-23
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 102, Block size increase to 2MB
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0102.mediawiki
+    locator: Preamble, Assigned
+    quote: "Assigned: 2015-06-23"
+    accessed: 2026-12-23
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 102
+    field: Status
+    expect: Closed
+  - type: code.contains
+    repo: bitcoin/bips
+    ref: 79c931ea252c154f3afee2e2ca2c174f329e97cc
+    path: bip-0102.mediawiki
+    text: MAX_BLOCK_SIZE increased to 2,000,000 bytes at trigger point.
+first_seen:
+  time: 2026-12-23T02:31:18Z
+  height: 981261
+last_verified:
+  time: 2026-12-23T02:31:18Z
+  height: 981261
+  run: 2026-12-23-daily-history
+  method: quotes 3/3, code 2/2
+run: 2026-12-23-daily-history
+related:
+  - history.bip100-proposal
+  - history.bip101-proposal
+  - history.bip109-proposal
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: history"
+    - names Jeff Garzik
+  at: 2026-12-23T02:27:46Z
+  batch: 2026-12-23-evaluate-355c61e217
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T02:31:18Z
+      height: 981261
+    run: 2026-12-23-daily-history
+    change: created

@@ -1,0 +1,29 @@
+id: 2026-12-23-evaluate-355c61e217
+kind: review
+started:
+  time: 2026-12-23T02:27:46Z
+  height: 981261
+finished:
+  time: 2026-12-23T02:31:18Z
+  height: 981261
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 9 waiting claim(s): 6 published, 3 rejected, 0 held."
+read: []
+published:
+  - history.bip102-proposal
+  - history.bip100-proposal
+  - history.argument-bip100-miners-proxy
+  - history.argument-bip103-fee-market
+  - history.bip103-proposal
+  - history.argument-garzik-choice-reply
+revised: []
+rejected:
+  - statement: "(history: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(history: withheld, rejected by the evaluator)"
+    reason: "rejected by the structural rules: counted with care"
+  - statement: "(history: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

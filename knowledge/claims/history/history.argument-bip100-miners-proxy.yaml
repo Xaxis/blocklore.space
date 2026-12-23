@@ -1,0 +1,82 @@
+id: history.argument-bip100-miners-proxy
+statement: In BIP 100 (assigned 11 June 2015), Jeff Garzik, Tom Harding and Dagur Valberg Johannsson
+  argued that miners should vote on the maximum block size because they directly feel the effects of
+  any change to it and act as an efficient proxy for the rest of the ecosystem, being paid in the
+  tokens collected for the blocks they create.
+kind: argument
+topics:
+  - history
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - Jeff Garzik
+  - Tom Harding
+  - Dagur Valberg Johannsson
+attributed_to:
+  - name: Jeff Garzik
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0100.mediawiki
+  - name: Tom Harding
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0100.mediawiki
+  - name: Dagur Valberg Johannsson
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0100.mediawiki
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 100, Dynamic maximum block size by miner vote
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0100.mediawiki
+    locator: Motivation, first sentence
+    quote: Miners directly feel the effects, both positive and negative, of any maximum block size
+      change imposed by their peers.
+    published: 2015-06-11
+    accessed: 2026-12-23
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 100, Dynamic maximum block size by miner vote
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0100.mediawiki
+    locator: Motivation, proxy sentence
+    quote: Miners also act as an efficient proxy for the rest of the ecosystem, since they are paid in
+      the tokens collected for the blocks they create.
+    published: 2015-06-11
+    accessed: 2026-12-23
+    supports: direct
+first_seen:
+  time: 2026-12-23T02:31:18Z
+  height: 981261
+last_verified:
+  time: 2026-12-23T02:31:18Z
+  height: 981261
+  run: 2026-12-23-daily-history
+  method: quotes 2/2
+run: 2026-12-23-daily-history
+related:
+  - history.bip100-proposal
+  - history.argument-bip101-growth
+  - history.argument-bip103-fee-market
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: history"
+    - contested status
+    - an argument
+    - names Jeff Garzik, Tom Harding, Dagur Valberg Johannsson
+  at: 2026-12-23T02:27:46Z
+  batch: 2026-12-23-evaluate-355c61e217
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T02:31:18Z
+      height: 981261
+    run: 2026-12-23-daily-history
+    change: created

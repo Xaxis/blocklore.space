@@ -69,11 +69,17 @@ sections:
     claims:
       - history.max-block-size-constant-2010
       - history.max-block-size-consensus-2010
+      - history.bip100-proposal
+      - history.argument-bip100-miners-proxy
       - history.bip101-proposal
       - history.argument-bip101-growth
+      - history.bip102-proposal
+      - history.bip103-proposal
+      - history.argument-bip103-fee-market
       - history.maxwell-capacity-roadmap
       - history.argument-maxwell-validation-cost
       - segwit.scaling-bitcoin-2015-talk
+      - history.argument-garzik-choice-reply
       - history.bip109-proposal
       - segwit.uasf-proposal-post
       - segwit.bip148

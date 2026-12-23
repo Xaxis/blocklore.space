@@ -1,0 +1,73 @@
+id: history.argument-garzik-choice-reply
+statement: "In a reply on the bitcoin-dev mailing list on 16 December 2015, Jeff Garzik argued that
+  avoiding a choice is still a choice: failing to approve a MAX_BLOCK_SIZE increase still created
+  real economic risk, and if Bitcoin Core would not accept a short-term hard fork increase, its
+  developers should communicate that position plainly to users and media."
+kind: argument
+topics:
+  - history
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - Jeff Garzik
+attributed_to:
+  - name: Jeff Garzik
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CADm_Wcae7OK7kyXkfh+7XFrc2WYsv7T1Va3_E=5om+XYrL9pOw@mail.gmail.com/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: "Jeff Garzik, Re: [bitcoin-dev] Block size: It's economics & user preparation & moral hazard"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CADm_Wcae7OK7kyXkfh+7XFrc2WYsv7T1Va3_E=5om+XYrL9pOw@mail.gmail.com/
+    locator: Message of Wed, 16 Dec 2015 16:08:29 -0500, reply in thread
+    quote: failing to ACK a MAX_BLOCK_SIZE increase still creates very real Economic Change Event risk.
+    published: 2015-12-16
+    accessed: 2026-12-23
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: "Jeff Garzik, Re: [bitcoin-dev] Block size: It's economics & user preparation & moral hazard"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CADm_Wcae7OK7kyXkfh+7XFrc2WYsv7T1Va3_E=5om+XYrL9pOw@mail.gmail.com/
+    locator: Message of Wed, 16 Dec 2015 16:08:29 -0500, reply in thread
+    quote: the core dev team should communicate that position clearly to users and media.
+    published: 2015-12-16
+    accessed: 2026-12-23
+    supports: direct
+first_seen:
+  time: 2026-12-23T02:31:18Z
+  height: 981261
+last_verified:
+  time: 2026-12-23T02:31:18Z
+  height: 981261
+  run: 2026-12-23-daily-history
+  method: quotes 2/2
+run: 2026-12-23-daily-history
+related:
+  - history.argument-wuille-hard-fork-agreement
+  - history.argument-garzik-conscious-choice
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: history"
+    - contested status
+    - an argument
+    - names Jeff Garzik
+  at: 2026-12-23T02:27:46Z
+  batch: 2026-12-23-evaluate-355c61e217
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T02:31:18Z
+      height: 981261
+    run: 2026-12-23-daily-history
+    change: created

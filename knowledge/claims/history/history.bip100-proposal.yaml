@@ -1,0 +1,99 @@
+id: history.bip100-proposal
+statement: BIP 100, by Jeff Garzik, Tom Harding and Dagur Valberg Johannsson and assigned on 11 June
+  2015, proposed a hard fork replacing the fixed 1,000,000-byte block size limit with one set by
+  miners' votes in the coinbase, changeable every 2,016 blocks by a 75% supermajority by at most 5%
+  each time. As of block 981,257 its status is Closed.
+kind: event
+topics:
+  - history
+depth: researcher
+status: established
+confidence: high
+people:
+  - Jeff Garzik
+  - Tom Harding
+  - Dagur Valberg Johannsson
+attributed_to:
+  - name: Jeff Garzik
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0100.mediawiki
+  - name: Tom Harding
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0100.mediawiki
+  - name: Dagur Valberg Johannsson
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0100.mediawiki
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 100, Dynamic maximum block size by miner vote
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0100.mediawiki
+    locator: Abstract
+    quote: Replace the static 1M block size hard limit with a hard limit set by coinbase vote,
+    accessed: 2026-12-23
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 100, Dynamic maximum block size by miner vote
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0100.mediawiki
+    locator: Motivation
+    quote: whereby a 75% mining supermajority may activate a change to the maximum block size each 2016
+      blocks.
+    accessed: 2026-12-23
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 100, Dynamic maximum block size by miner vote
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0100.mediawiki
+    locator: Motivation, 5% change limit
+    quote: Each change is limited to a 5% increase from the previous block size hard limit, or a
+      decrease of similar magnitude.
+    accessed: 2026-12-23
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 100, Dynamic maximum block size by miner vote
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0100.mediawiki
+    locator: Preamble, Assigned
+    quote: "Assigned: 2015-06-11"
+    accessed: 2026-12-23
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 100
+    field: Status
+    expect: Closed
+first_seen:
+  time: 2026-12-23T02:31:18Z
+  height: 981261
+last_verified:
+  time: 2026-12-23T02:31:18Z
+  height: 981261
+  run: 2026-12-23-daily-history
+  method: quotes 4/4, code 1/1
+run: 2026-12-23-daily-history
+related:
+  - history.argument-bip100-miners-proxy
+  - history.bip101-proposal
+  - history.bip102-proposal
+  - history.bip103-proposal
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: history"
+    - names Jeff Garzik, Tom Harding, Dagur Valberg Johannsson
+  at: 2026-12-23T02:27:46Z
+  batch: 2026-12-23-evaluate-355c61e217
+  checks:
+    - every quote and check confirmed again (quotes 4/4, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T02:31:18Z
+      height: 981261
+    run: 2026-12-23-daily-history
+    change: created
