@@ -1,0 +1,73 @@
+id: history.core-faq-no-hard-fork-in-roadmap
+statement: Asked whether a hard fork would come before or as part of segregated witness, the Bitcoin
+  Core project's capacity increases FAQ of 23 December 2015 answered that it was not part of the
+  roadmap, while saying elsewhere that the project did expect to make hard forks in the future.
+kind: stance
+topics:
+  - history
+depth: researcher
+status: contested
+confidence: medium
+people: []
+attributed_to:
+  - name: Bitcoin Core project (bitcoincore.org capacity increases FAQ)
+    url: https://bitcoincore.org/en/2015/12/23/capacity-increases-faq/
+sources:
+  - tier: T2
+    kind: docs
+    title: Bitcoin Capacity Increases FAQ (bitcoincore.org, 23 December 2015)
+    url: https://bitcoincore.org/en/2015/12/23/capacity-increases-faq/
+    locator: Will there be a hard fork before or as part of the segregated witness implementation?
+    quote: That is not part of the roadmap.
+    published: 2015-12-23
+    accessed: 2026-12-23
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Capacity Increases FAQ (bitcoincore.org, 23 December 2015)
+    url: https://bitcoincore.org/en/2015/12/23/capacity-increases-faq/
+    locator: Answer on why segwit rather than raising the maximum block size
+    quote: none of them is fatal to a hard fork, and we do expect to make hard forks in the future.
+    published: 2015-12-23
+    accessed: 2026-12-23
+    supports: direct
+first_seen:
+  time: 2026-12-23T02:38:59Z
+  height: 981263
+last_verified:
+  time: 2026-12-23T02:38:59Z
+  height: 981263
+  run: 2026-12-23-daily-history
+  method: quotes 2/2
+run: 2026-12-23-daily-history
+related:
+  - history.core-faq-hard-fork-risks
+  - history.core-capacity-statement
+  - segwit.scaling-bitcoin-2015-talk
+  - history.argument-bip101-growth
+  - history.argument-garzik-choice-reply
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: history"
+    - contested status
+    - a stance
+  at: 2026-12-23T02:35:23Z
+  batch: 2026-12-23-evaluate-631ae9a4bb
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-23-evaluate-8c1575ba56, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T02:38:59Z
+      height: 981263
+    run: 2026-12-23-daily-history
+    change: created

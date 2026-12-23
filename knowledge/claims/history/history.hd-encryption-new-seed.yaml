@@ -1,0 +1,61 @@
+id: history.hd-encryption-new-seed
+statement: The Bitcoin Core 0.13.0 release notes, which introduced hierarchical deterministic (HD)
+  wallets as the default for new wallets, warned that encrypting such a wallet would create a new
+  seed, which required a new backup.
+kind: fact
+topics:
+  - history
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 0.13.0 release notes, doc/release-notes/release-notes-0.13.0.md
+    url: https://github.com/bitcoin/bitcoin/blob/8261ea557ccd135beec6848c048f302988c37a60/doc/release-notes/release-notes-0.13.0.md
+    locator: Hierarchical Deterministic Key Generation
+    quote: Encrypting the wallet will create a new seed which requires a new backup!
+    accessed: 2026-12-23
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 8261ea557ccd135beec6848c048f302988c37a60
+    path: doc/release-notes/release-notes-0.13.0.md
+    text: "**Attention:** Encrypting the wallet will create a new seed which requires"
+first_seen:
+  time: 2026-12-23T02:38:59Z
+  height: 981263
+last_verified:
+  time: 2026-12-23T02:38:59Z
+  height: 981263
+  run: 2026-12-23-daily-history
+  method: quotes 1/1, code 1/1
+run: 2026-12-23-daily-history
+related:
+  - history.hd-wallets-default-0-13
+  - history.wallet-encryption-0-4
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: history"
+  at: 2026-12-23T02:35:23Z
+  batch: 2026-12-23-evaluate-631ae9a4bb
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-23-evaluate-8c1575ba56, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T02:38:59Z
+      height: 981263
+    run: 2026-12-23-daily-history
+    change: created

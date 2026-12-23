@@ -37,7 +37,9 @@ sections:
     title: Lessons for holders
     depth: holder
     claims:
+      - history.bip32-bip39-assigned
       - history.hd-wallets-default-0-13
+      - history.hd-encryption-new-seed
       - consensus-security.bip50-double-spend
       - cryptography.android-securerandom-2013
       - cryptography.android-2013-key-rotation
@@ -78,10 +80,15 @@ sections:
       - history.bip102-proposal
       - history.bip103-proposal
       - history.argument-bip103-fee-market
+      - history.argument-bip103-gradual
       - history.maxwell-capacity-roadmap
       - history.argument-maxwell-validation-cost
       - segwit.scaling-bitcoin-2015-talk
+      - history.argument-garzik-conscious-choice
       - history.argument-garzik-choice-reply
+      - history.core-capacity-statement
+      - history.core-faq-hard-fork-risks
+      - history.core-faq-no-hard-fork-in-roadmap
       - history.bip109-proposal
       - segwit.uasf-proposal-post
       - segwit.bip148

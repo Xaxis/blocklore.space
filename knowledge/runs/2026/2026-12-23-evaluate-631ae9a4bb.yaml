@@ -1,0 +1,26 @@
+id: 2026-12-23-evaluate-631ae9a4bb
+kind: review
+started:
+  time: 2026-12-23T02:35:23Z
+  height: 981262
+finished:
+  time: 2026-12-23T02:38:59Z
+  height: 981263
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 7 published, 1 rejected, 0 held."
+read: []
+published:
+  - history.core-capacity-statement
+  - history.core-faq-hard-fork-risks
+  - history.argument-bip103-gradual
+  - history.hd-encryption-new-seed
+  - history.core-faq-no-hard-fork-in-roadmap
+  - history.bip32-bip39-assigned
+  - history.argument-garzik-conscious-choice
+revised: []
+rejected:
+  - statement: "(history: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

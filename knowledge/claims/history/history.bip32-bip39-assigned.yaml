@@ -1,0 +1,84 @@
+id: history.bip32-bip39-assigned
+statement: "The standards for hierarchical deterministic wallets and mnemonic seed phrases date from
+  2012 and 2013: BIP 32 (hierarchical deterministic wallets) was assigned its number on 11 February
+  2012 and BIP 39 (mnemonic seed phrases) on 10 September 2013. As of 23 December 2026, both have
+  status Deployed."
+kind: fact
+topics:
+  - history
+depth: holder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 32, Hierarchical Deterministic Wallets
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0032.mediawiki
+    locator: Preamble, Assigned
+    quote: "Assigned: 2012-02-11"
+    accessed: 2026-12-23
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 39, Mnemonic code for generating deterministic keys
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0039.mediawiki
+    locator: Preamble, Assigned
+    quote: "Assigned: 2013-09-10"
+    accessed: 2026-12-23
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 32
+    field: Status
+    expect: Deployed
+  - type: bip.field
+    bip: 39
+    field: Status
+    expect: Deployed
+  - type: code.contains
+    repo: bitcoin/bips
+    ref: 79c931ea252c154f3afee2e2ca2c174f329e97cc
+    path: bip-0032.mediawiki
+    text: "Assigned: 2012-02-11"
+  - type: code.contains
+    repo: bitcoin/bips
+    ref: 79c931ea252c154f3afee2e2ca2c174f329e97cc
+    path: bip-0039.mediawiki
+    text: "Assigned: 2013-09-10"
+first_seen:
+  time: 2026-12-23T02:38:59Z
+  height: 981263
+last_verified:
+  time: 2026-12-23T02:38:59Z
+  height: 981263
+  run: 2026-12-23-daily-history
+  method: quotes 2/2, code 4/4
+run: 2026-12-23-daily-history
+related:
+  - history.hd-wallets-default-0-13
+  - self-custody.seed-phrase
+  - self-custody.bip32-tree
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: history"
+  at: 2026-12-23T02:35:23Z
+  batch: 2026-12-23-evaluate-631ae9a4bb
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 4/4)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-23-evaluate-8c1575ba56, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T02:38:59Z
+      height: 981263
+    run: 2026-12-23-daily-history
+    change: created

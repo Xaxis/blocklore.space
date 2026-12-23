@@ -1,0 +1,81 @@
+id: history.core-faq-hard-fork-risks
+statement: "The Bitcoin Core project's capacity increases FAQ of 23 December 2015 argued that a hard
+  fork raising the maximum block size was not simple: no non-emergency hard fork had been deployed,
+  every full node would have to upgrade, and in 2 MB blocks a 2 MB transaction could be constructed
+  that might take over 10 minutes to validate."
+kind: argument
+topics:
+  - history
+depth: researcher
+status: contested
+confidence: medium
+people: []
+attributed_to:
+  - name: Bitcoin Core project (bitcoincore.org capacity increases FAQ)
+    url: https://bitcoincore.org/en/2015/12/23/capacity-increases-faq/
+sources:
+  - tier: T2
+    kind: docs
+    title: Bitcoin Capacity Increases FAQ (bitcoincore.org, 23 December 2015)
+    url: https://bitcoincore.org/en/2015/12/23/capacity-increases-faq/
+    locator: Answer on why segwit rather than raising the maximum block size
+    quote: Hard forks require all full nodes to upgrade or everyone who uses that node may lose money.
+    published: 2015-12-23
+    accessed: 2026-12-23
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Capacity Increases FAQ (bitcoincore.org, 23 December 2015)
+    url: https://bitcoincore.org/en/2015/12/23/capacity-increases-faq/
+    locator: Answer on why segwit rather than raising the maximum block size
+    quote: In 2 MB blocks, a 2 MB transaction can be constructed that may take over 10 minutes to validate
+    published: 2015-12-23
+    accessed: 2026-12-23
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Capacity Increases FAQ (bitcoincore.org, 23 December 2015)
+    url: https://bitcoincore.org/en/2015/12/23/capacity-increases-faq/
+    locator: Answer on why segwit rather than raising the maximum block size
+    quote: Miners, merchants, developers, and users have never deployed a non-emergency hard fork,
+    published: 2015-12-23
+    accessed: 2026-12-23
+    supports: direct
+first_seen:
+  time: 2026-12-23T02:38:59Z
+  height: 981263
+last_verified:
+  time: 2026-12-23T02:38:59Z
+  height: 981263
+  run: 2026-12-23-daily-history
+  method: quotes 3/3
+run: 2026-12-23-daily-history
+related:
+  - history.core-faq-no-hard-fork-in-roadmap
+  - history.argument-garzik-choice-reply
+  - history.argument-bip101-growth
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: history"
+    - contested status
+    - an argument
+  at: 2026-12-23T02:35:23Z
+  batch: 2026-12-23-evaluate-631ae9a4bb
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-23-evaluate-8c1575ba56, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T02:38:59Z
+      height: 981263
+    run: 2026-12-23-daily-history
+    change: created
