@@ -1,0 +1,57 @@
+id: wallet-standards.sp-notification-cost
+statement: BIP 352 says that proposed protocols using a static payment address and notifications
+  sent via the blockchain eliminate the need for interaction, but at the expense of increased costs
+  for one-time payments and a noticeable footprint in the blockchain.
+kind: fact
+topics:
+  - wallet-standards
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 352, Silent Payments
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0352.mediawiki#motivation
+    locator: Motivation, second paragraph
+    quote: at the expense of increased costs for one-time payments and a noticeable footprint in the
+      blockchain,
+    accessed: 2026-12-22
+    supports: direct
+first_seen:
+  time: 2026-12-23T00:54:27Z
+  height: 981254
+last_verified:
+  time: 2026-12-23T00:54:27Z
+  height: 981254
+  run: 2026-12-22-daily-wallet-standards
+  method: quotes 1/1
+run: 2026-12-22-daily-wallet-standards
+related:
+  - wallet-standards.silent-payments
+  - wallet-standards.silent-payments-scanning
+  - privacy-tools.sp-no-notifications
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-23T00:50:54Z
+  batch: 2026-12-23-evaluate-008e7a64c6
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-23-evaluate-1f68eb9047, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T00:54:27Z
+      height: 981254
+    run: 2026-12-22-daily-wallet-standards
+    change: created

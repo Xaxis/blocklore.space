@@ -37,6 +37,7 @@ sections:
     title: Addresses people can read
     depth: user
     claims:
+      - wallet-standards.bech32-charset
       - segwit.qr-uppercase
   - id: holding
     title: Passphrases, multisig and watch-only
@@ -78,6 +79,9 @@ sections:
       - wallet-standards.descriptor-checksum
       - wallet-standards.key-origin
       - wallet-standards.descriptor-wildcard
+      - wallet-standards.multipath-descriptor
+      - wallet-standards.descriptor-export-hardened
+      - wallet-standards.wpkh-compressed
       - wallet-standards.combo-descriptor
       - wallet-standards.tr-descriptor
       - self-custody.musig-descriptor
@@ -124,11 +128,17 @@ sections:
     claims:
       - wallet-standards.descriptor-wallet-history
       - wallet-standards.miniscript-core-history
+  - id: edge-cases
+    title: Edge cases
+    depth: researcher
+    claims:
+      - wallet-standards.bip32-invalid-child
   - id: silent-payments
     title: Silent payments
     depth: researcher
     claims:
       - wallet-standards.silent-payments
+      - wallet-standards.sp-notification-cost
       - wallet-standards.silent-payments-address
       - wallet-standards.silent-payments-inputs
       - wallet-standards.silent-payments-labels

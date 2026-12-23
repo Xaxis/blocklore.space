@@ -1,0 +1,56 @@
+id: wallet-standards.bip32-invalid-child
+statement: "BIP 32 handles a rare edge case in child key derivation: when the HMAC-SHA512 output
+  gives a value not below the curve order n, or yields a zero private key or the point at infinity,
+  the child key is invalid and BIP 32 says one should proceed with the next index; it puts the
+  chance below 1 in 2^127."
+kind: mechanism
+topics:
+  - wallet-standards
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 32, Hierarchical Deterministic Wallets
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0032.mediawiki#private-parent-key--private-child-key
+    locator: Child key derivation functions, Private parent key to private child key
+    quote: the resulting key is invalid, and one should proceed with the next value for i.
+    accessed: 2026-12-22
+    supports: direct
+first_seen:
+  time: 2026-12-23T00:54:27Z
+  height: 981254
+last_verified:
+  time: 2026-12-23T00:54:27Z
+  height: 981254
+  run: 2026-12-22-daily-wallet-standards
+  method: quotes 1/1
+run: 2026-12-22-daily-wallet-standards
+related:
+  - wallet-standards.hardened-derivation
+  - self-custody.core-bip32-derive
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-23T00:50:54Z
+  batch: 2026-12-23-evaluate-008e7a64c6
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-22-evaluate-e1f8361a19, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T00:54:27Z
+      height: 981254
+    run: 2026-12-22-daily-wallet-standards
+    change: created

@@ -1,0 +1,63 @@
+id: wallet-standards.bech32-charset
+statement: The data part of a BIP 173 Bech32 string consists only of alphanumeric characters other
+  than "1", "b", "i" and "o", a character set that BIP 173 says was chosen to minimize ambiguity
+  according to visual similarity data.
+kind: definition
+topics:
+  - wallet-standards
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 173, Base32 address format for native v0-16 witness outputs
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0173.mediawiki#bech32
+    locator: Specification, Bech32, data part
+    quote: only consists of alphanumeric characters excluding "1", "b", "i", and "o"
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 173, Base32 address format for native v0-16 witness outputs
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0173.mediawiki#bech32
+    locator: Specification, Bech32, footnote on the character set
+    quote: is chosen to minimize ambiguity according to
+    accessed: 2026-12-22
+    supports: direct
+first_seen:
+  time: 2026-12-23T00:54:27Z
+  height: 981254
+last_verified:
+  time: 2026-12-23T00:54:27Z
+  height: 981254
+  run: 2026-12-22-daily-wallet-standards
+  method: quotes 2/2
+run: 2026-12-22-daily-wallet-standards
+related:
+  - wallet-standards.bech32-structure
+  - segwit.qr-uppercase
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-23T00:50:54Z
+  batch: 2026-12-23-evaluate-008e7a64c6
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-22-evaluate-e1f8361a19, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T00:54:27Z
+      height: 981254
+    run: 2026-12-22-daily-wallet-standards
+    change: created

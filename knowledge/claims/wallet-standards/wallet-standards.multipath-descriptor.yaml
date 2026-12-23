@@ -1,0 +1,80 @@
+id: wallet-standards.multipath-descriptor
+statement: BIP 389 lets a descriptor key expression indicate a BIP 32 derivation step that can have
+  multiple values, so that a single descriptor string can specify both a wallet's receiving and
+  change derivation paths instead of two separate descriptors.
+kind: mechanism
+topics:
+  - wallet-standards
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 389, Multipath Descriptor Key Expressions
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0389.mediawiki
+    locator: Abstract
+    quote: This modification allows Key Expressions to indicate BIP 32 derivation path steps that can
+      have multiple values.
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 389, Multipath Descriptor Key Expressions
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0389.mediawiki
+    locator: Motivation
+    quote: Wallets typically have one descriptor for producing receiving addresses, and the other for
+      change addresses.
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 6 September 2024, Bitcoin Core
+    url: https://bitcoinops.org/en/newsletters/2024/09/06/#bitcoin-core-22838
+    locator: Notable code and documentation changes, Bitcoin Core
+    quote: allows a single descriptor string to specify two related derivation paths, the first for
+      receiving payments,
+    published: 2024-09-06
+    accessed: 2026-12-22
+    supports: partial
+checks:
+  - type: bip.field
+    bip: 389
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-12-23T00:54:27Z
+  height: 981254
+last_verified:
+  time: 2026-12-23T00:54:27Z
+  height: 981254
+  run: 2026-12-22-daily-wallet-standards
+  method: quotes 3/3, code 1/1
+run: 2026-12-22-daily-wallet-standards
+related:
+  - wallet-standards.descriptor-wildcard
+  - wallet-standards.bip44-levels
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-23T00:50:54Z
+  batch: 2026-12-23-evaluate-008e7a64c6
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-23-evaluate-1f68eb9047, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T00:54:27Z
+      height: 981254
+    run: 2026-12-22-daily-wallet-standards
+    change: created

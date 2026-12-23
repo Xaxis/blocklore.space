@@ -1,0 +1,62 @@
+id: wallet-standards.wpkh-compressed
+statement: "BIP 382, which specifies the wpkh() and wsh() descriptors for SegWit version 0 outputs,
+  allows only compressed public keys in them: a wpkh() key must be or have a compressed public key,
+  and every key expression inside a wsh() expression must produce compressed public keys."
+kind: definition
+topics:
+  - wallet-standards
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 382, wpkh() and wsh() descriptors
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0382.mediawiki
+    locator: Specification, wpkh()
+    quote: Only keys which are/have compressed public keys can be contained in a
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 382, wpkh() and wsh() descriptors
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0382.mediawiki
+    locator: Specification, wsh()
+    quote: must only produce compressed public keys.
+    accessed: 2026-12-22
+    supports: direct
+first_seen:
+  time: 2026-12-23T00:54:27Z
+  height: 981254
+last_verified:
+  time: 2026-12-23T00:54:27Z
+  height: 981254
+  run: 2026-12-22-daily-wallet-standards
+  method: quotes 2/2
+run: 2026-12-22-daily-wallet-standards
+related:
+  - segwit.compressed-keys-policy
+  - wallet-standards.descriptor-bips
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-23T00:50:54Z
+  batch: 2026-12-23-evaluate-008e7a64c6
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T00:54:27Z
+      height: 981254
+    run: 2026-12-22-daily-wallet-standards
+    change: created
