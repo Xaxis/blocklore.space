@@ -1,0 +1,27 @@
+id: 2026-12-23-evaluate-1f68eb9047
+kind: review
+started:
+  time: 2026-12-23T00:47:32Z
+  height: 981253
+finished:
+  time: 2026-12-23T00:50:50Z
+  height: 981254
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 6 published, 2 rejected, 0 held."
+read: []
+published:
+  - wallet-standards.psbt-musig2-fields
+  - wallet-standards.psbt-taproot-keytypes-core
+  - wallet-standards.psbt-extractor
+  - wallet-standards.sp-psbt
+  - wallet-standards.psbt-finalizer
+  - wallet-standards.phrase-restores-anywhere
+revised: []
+rejected:
+  - statement: "(wallet-standards: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(wallet-standards: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

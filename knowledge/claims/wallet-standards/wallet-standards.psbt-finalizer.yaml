@@ -1,0 +1,71 @@
+id: wallet-standards.psbt-finalizer
+statement: In BIP 174, the Input Finalizer checks each input for enough data to pass validation, and
+  if so builds its final scriptSig and scriptWitness, then clears the input's other data except the
+  UTXO and unknown fields; the UTXO is kept so a Transaction Extractor can verify the final
+  transaction.
+kind: mechanism
+topics:
+  - wallet-standards
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 174, Partially Signed Bitcoin Transaction Format
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0174.mediawiki#input-finalizer
+    locator: Roles, Input Finalizer
+    quote: For each input, the Input Finalizer determines if the input has enough data to pass validation.
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 174, Partially Signed Bitcoin Transaction Format
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0174.mediawiki#input-finalizer
+    locator: Roles, Input Finalizer
+    quote: The UTXO should be kept to allow Transaction Extractors to verify the final network
+      serialized transaction.
+    accessed: 2026-12-22
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: b391b5ce5bf1c019654acbb9e1c0074e82cebad2
+    path: src/psbt.h
+    text: inline constexpr uint8_t PSBT_IN_SCRIPTWITNESS = 0x08;
+first_seen:
+  time: 2026-12-23T00:50:50Z
+  height: 981254
+last_verified:
+  time: 2026-12-23T00:50:50Z
+  height: 981254
+  run: 2026-12-22-daily-wallet-standards
+  method: quotes 2/2, code 1/1
+run: 2026-12-22-daily-wallet-standards
+related:
+  - self-custody.psbt
+  - wallet-standards.psbt-extractor
+  - wallet-standards.psbt-combiner
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-23T00:47:32Z
+  batch: 2026-12-23-evaluate-1f68eb9047
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T00:50:50Z
+      height: 981254
+    run: 2026-12-22-daily-wallet-standards
+    change: created

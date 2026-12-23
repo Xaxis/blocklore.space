@@ -1,0 +1,64 @@
+id: wallet-standards.phrase-restores-anywhere
+statement: The Bitcoin Design Guide describes a wallet's 12 or 24 word recovery phrase as the source
+  from which all of the wallet's keys can be derived, so the owner can reach the wallet from any
+  compatible wallet application with that phrase, even after losing the original device or software.
+kind: mechanism
+topics:
+  - wallet-standards
+depth: curious
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Bitcoin Design Guide, Manual backup
+    url: https://bitcoin.design/guide/how-it-works/private-key-management/manual-backup/
+    locator: Manual backup, introduction
+    quote: The wallet application will generate a 12 or 24 word recovery phrase from which all the
+      wallet's keys can be derived.
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Design Guide, Manual backup
+    url: https://bitcoin.design/guide/how-it-works/private-key-management/manual-backup/
+    locator: Manual backup, introduction
+    quote: This means the user can have access to the wallet from any compatible wallet application with
+      the recovery phrase,
+    accessed: 2026-12-22
+    supports: direct
+first_seen:
+  time: 2026-12-23T00:50:50Z
+  height: 981254
+last_verified:
+  time: 2026-12-23T00:50:50Z
+  height: 981254
+  run: 2026-12-22-daily-wallet-standards
+  method: quotes 2/2
+run: 2026-12-22-daily-wallet-standards
+related:
+  - wallet-standards.bip32-interchange
+  - wallet-standards.restore-needs-path
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-23T00:47:32Z
+  batch: 2026-12-23-evaluate-1f68eb9047
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T00:50:50Z
+      height: 981254
+    run: 2026-12-22-daily-wallet-standards
+    change: created

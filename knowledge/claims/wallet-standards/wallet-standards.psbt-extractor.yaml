@@ -1,0 +1,64 @@
+id: wallet-standards.psbt-extractor
+statement: In BIP 174, the Transaction Extractor checks whether every input of a PSBT has its
+  finalized scriptSig and scriptWitness records; if so, it constructs the network serialized
+  transaction, and otherwise it must not modify the PSBT. BIP 174 says it does not need to know how
+  to interpret scripts to do so.
+kind: mechanism
+topics:
+  - wallet-standards
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 174, Partially Signed Bitcoin Transaction Format
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0174.mediawiki#transaction-extractor
+    locator: Roles, Transaction Extractor
+    quote: Otherwise the Extractor must not modify the PSBT.
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 174, Partially Signed Bitcoin Transaction Format
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0174.mediawiki#transaction-extractor
+    locator: Roles, Transaction Extractor
+    quote: The Transaction Extractor does not need to know how to interpret scripts in order to extract
+      the network serialized transaction.
+    accessed: 2026-12-22
+    supports: direct
+first_seen:
+  time: 2026-12-23T00:50:50Z
+  height: 981254
+last_verified:
+  time: 2026-12-23T00:50:50Z
+  height: 981254
+  run: 2026-12-22-daily-wallet-standards
+  method: quotes 2/2
+run: 2026-12-22-daily-wallet-standards
+related:
+  - wallet-standards.psbt-finalizer
+  - wallet-standards.core-psbt-flow
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-23T00:47:32Z
+  batch: 2026-12-23-evaluate-1f68eb9047
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T00:50:50Z
+      height: 981254
+    run: 2026-12-22-daily-wallet-standards
+    change: created

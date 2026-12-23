@@ -16,6 +16,7 @@ sections:
     claims:
       - wallet-standards.wallet-holds-keys
       - utxo-model.wallet-balance
+      - wallet-standards.phrase-restores-anywhere
       - self-custody.bip32-tree
   - id: restoring
     title: Restoring in another wallet
@@ -100,9 +101,13 @@ sections:
       - wallet-standards.psbt-updater
       - wallet-standards.psbt-signer-rule
       - wallet-standards.psbt-combiner
+      - wallet-standards.psbt-finalizer
+      - wallet-standards.psbt-extractor
       - self-custody.psbt-v2
       - wallet-standards.psbt-v2-constructor
       - wallet-standards.psbt-taproot-fields
+      - wallet-standards.psbt-taproot-keytypes-core
+      - wallet-standards.psbt-musig2-fields
       - wallet-standards.core-psbt-flow
       - self-custody.untrusted-host
   - id: addresses
@@ -129,4 +134,5 @@ sections:
       - wallet-standards.silent-payments-labels
       - wallet-standards.silent-payments-scanning
       - wallet-standards.sp-descriptor
+      - wallet-standards.sp-psbt
       - wallet-standards.silent-payments-core

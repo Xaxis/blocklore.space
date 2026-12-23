@@ -1,0 +1,69 @@
+id: wallet-standards.sp-psbt
+statement: BIP 375, a Draft as of bips commit 0920e606, proposes additional fields and updated role
+  responsibilities for PSBT version 2 (BIP 370) so that PSBTs can send to BIP 352 silent payment
+  addresses; its preamble lists BIPs 352, 370 and 374 as requirements.
+kind: fact
+topics:
+  - wallet-standards
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 375, Sending Silent Payments with PSBTs
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0375.mediawiki
+    locator: Abstract
+    quote: This document proposes additional fields and updated role responsibilities for BIP370 PSBTv2
+      which adds support for sending to silent payments as described in BIP352.
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 375, Sending Silent Payments with PSBTs
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0375.mediawiki
+    locator: Preamble, Requires
+    quote: "Requires: 352, 370, 374"
+    accessed: 2026-12-22
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 375
+    field: Status
+    expect: Draft
+first_seen:
+  time: 2026-12-23T00:50:50Z
+  height: 981254
+last_verified:
+  time: 2026-12-23T00:50:50Z
+  height: 981254
+  run: 2026-12-22-daily-wallet-standards
+  method: quotes 2/2, code 1/1
+run: 2026-12-22-daily-wallet-standards
+related:
+  - wallet-standards.silent-payments
+  - self-custody.psbt-v2
+  - wallet-standards.silent-payments-core
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-23T00:47:32Z
+  batch: 2026-12-23-evaluate-1f68eb9047
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T00:50:50Z
+      height: 981254
+    run: 2026-12-22-daily-wallet-standards
+    change: created
