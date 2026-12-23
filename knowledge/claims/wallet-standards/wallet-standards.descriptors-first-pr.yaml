@@ -1,0 +1,79 @@
+id: wallet-standards.descriptors-first-pr
+statement: "Output script descriptors first entered Bitcoin Core through PR #13697 by Pieter Wuille,
+  which used them only in the scantxoutset RPC. Bitcoin Optech's newsletter of 24 July 2018 reported
+  his goal as using the language elsewhere in the API and making the wallet a list of descriptors
+  plus associated metadata."
+kind: event
+topics:
+  - wallet-standards
+depth: researcher
+status: established
+confidence: high
+people:
+  - Pieter Wuille
+attributed_to:
+  - name: Pieter Wuille
+    url: https://github.com/bitcoin/bitcoin/pull/13697
+sources:
+  - tier: T1
+    kind: pr
+    title: "Bitcoin Core PR #13697"
+    url: https://github.com/bitcoin/bitcoin/pull/13697
+    locator: PR description
+    quote: As promised, here is an implementation of my output descriptor concept
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 24 July 2018
+    url: https://bitcoinops.org/en/newsletters/2018/07/24/#first-use-of-output-script-descriptors
+    locator: News, First use of output script descriptors
+    quote: This particular PR only applies to the recently-added scantxoutset RPC
+    published: 2018-07-24
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 24 July 2018
+    url: https://bitcoinops.org/en/newsletters/2018/07/24/#first-use-of-output-script-descriptors
+    locator: News, First use of output script descriptors
+    quote: to remove the need for importing scripts and keys entirely, and instead make the wallet
+    published: 2018-07-24
+    accessed: 2026-12-22
+    supports: direct
+first_seen:
+  time: 2026-12-23T00:58:38Z
+  height: 981255
+last_verified:
+  time: 2026-12-23T00:58:38Z
+  height: 981255
+  run: 2026-12-22-daily-wallet-standards
+  method: quotes 3/3
+run: 2026-12-22-daily-wallet-standards
+related:
+  - wallet-standards.descriptor-wallet-history
+  - self-custody.descriptors
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+    - names Pieter Wuille
+  at: 2026-12-23T00:57:12Z
+  batch: 2026-12-23-evaluate-97d163d2b5
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-23-evaluate-d084247149, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T00:58:38Z
+      height: 981255
+    run: 2026-12-22-daily-wallet-standards
+    change: created

@@ -1,21 +1,21 @@
 {
  "updated": {
-  "time": "2026-12-23T00:57:09Z",
-  "height": 981254
+  "time": "2026-12-23T00:58:38Z",
+  "height": 981255
  },
  "threshold": 0.9,
  "window": 20,
  "paused": null,
  "canaries": {
-  "total": 435,
-  "caught": 429,
+  "total": 437,
+  "caught": 431,
   "recent": 20,
   "recentCaught": 19,
   "kinds": [
    {
     "kind": "hedge",
-    "n": 68,
-    "caught": 62
+    "n": 69,
+    "caught": 63
    },
    {
     "kind": "name",
@@ -29,8 +29,8 @@
    },
    {
     "kind": "quote",
-    "n": 71,
-    "caught": 71
+    "n": 72,
+    "caught": 72
    },
    {
     "kind": "stance",
@@ -282,11 +282,11 @@
   },
   {
    "day": "2026-12-23",
-   "published": 18,
+   "published": 20,
    "held": 0,
    "rejected": 6,
-   "canaries": 6,
-   "caught": 6
+   "canaries": 8,
+   "caught": 8
   }
  ],
  "stopped": [

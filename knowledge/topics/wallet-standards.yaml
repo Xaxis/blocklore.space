@@ -100,6 +100,7 @@ sections:
     claims:
       - wallet-standards.core-default-descriptors
       - wallet-standards.core-descriptor-spkm
+      - wallet-standards.core-keypool-default
       - wallet-standards.core-legacy-removed
       - wallet-standards.core-watch-only-multisig
   - id: psbt
@@ -132,6 +133,7 @@ sections:
     title: How Bitcoin Core got here
     depth: researcher
     claims:
+      - wallet-standards.descriptors-first-pr
       - wallet-standards.descriptor-wallet-history
       - wallet-standards.miniscript-core-history
   - id: edge-cases

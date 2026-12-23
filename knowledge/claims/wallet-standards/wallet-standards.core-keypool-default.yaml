@@ -1,0 +1,61 @@
+id: wallet-standards.core-keypool-default
+statement: As of commit b391b5ce, Bitcoin Core's default for its -keypool option is 1,000, set by
+  DEFAULT_KEYPOOL_SIZE in src/wallet/scriptpubkeyman.h.
+kind: trace
+topics:
+  - wallet-standards
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/wallet/scriptpubkeyman.h, DEFAULT_KEYPOOL_SIZE
+    url: https://github.com/bitcoin/bitcoin/blob/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/src/wallet/scriptpubkeyman.h
+    locator: DEFAULT_KEYPOOL_SIZE
+    quote: inline constexpr unsigned int DEFAULT_KEYPOOL_SIZE = 1000;
+    accessed: 2026-12-22
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: b391b5ce5bf1c019654acbb9e1c0074e82cebad2
+    path: src/wallet/scriptpubkeyman.h
+    text: inline constexpr unsigned int DEFAULT_KEYPOOL_SIZE = 1000;
+first_seen:
+  time: 2026-12-23T00:58:38Z
+  height: 981255
+last_verified:
+  time: 2026-12-23T00:58:38Z
+  height: 981255
+  run: 2026-12-22-daily-wallet-standards
+  method: quotes 1/1, code 1/1
+run: 2026-12-22-daily-wallet-standards
+related:
+  - wallet-standards.one-backup
+  - wallet-standards.core-descriptor-spkm
+  - wallet-standards.gap-limit
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-23T00:57:12Z
+  batch: 2026-12-23-evaluate-97d163d2b5
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-23-evaluate-d084247149, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T00:58:38Z
+      height: 981255
+    run: 2026-12-22-daily-wallet-standards
+    change: created
