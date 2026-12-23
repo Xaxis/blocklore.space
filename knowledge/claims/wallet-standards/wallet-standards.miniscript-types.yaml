@@ -1,0 +1,79 @@
+id: wallet-standards.miniscript-types
+statement: "BIP 379 gives each Miniscript expression one of four basic types: B expressions push a
+  nonzero value when satisfied, V expressions continue without pushing anything and cannot be
+  dissatisfied, K expressions push a public key that still needs a signature, and W expressions take
+  their inputs from one below the top of the stack."
+kind: definition
+topics:
+  - wallet-standards
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 379, Miniscript
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0379.md
+    locator: Type system, basic types
+    quote: When satisfied, they push a nonzero value of up to 4 bytes onto the stack.
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 379, Miniscript
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0379.md
+    locator: Type system, basic types, V
+    quote: They cannot be dissatisfied (will abort instead).
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 379, Miniscript
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0379.md
+    locator: Type system, basic types, K
+    quote: instead of verifying a condition directly they always push a public key onto the stack,
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 379, Miniscript
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0379.md
+    locator: Type system, basic types, W
+    quote: They take their inputs from one below the top of the stack
+    accessed: 2026-12-22
+    supports: direct
+first_seen:
+  time: 2026-12-23T00:57:09Z
+  height: 981254
+last_verified:
+  time: 2026-12-23T00:57:09Z
+  height: 981254
+  run: 2026-12-22-daily-wallet-standards
+  method: quotes 4/4
+run: 2026-12-22-daily-wallet-standards
+related:
+  - wallet-standards.miniscript
+  - wallet-standards.miniscript-sane
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-23T00:54:32Z
+  batch: 2026-12-23-evaluate-d084247149
+  checks:
+    - every quote and check confirmed again (quotes 4/4)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T00:57:09Z
+      height: 981254
+    run: 2026-12-22-daily-wallet-standards
+    change: created

@@ -1,0 +1,27 @@
+id: 2026-12-23-evaluate-d084247149
+kind: review
+started:
+  time: 2026-12-23T00:54:32Z
+  height: 981254
+finished:
+  time: 2026-12-23T00:57:09Z
+  height: 981254
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 6 published, 2 rejected, 0 held."
+read: []
+published:
+  - wallet-standards.core-descriptor-paths
+  - wallet-standards.miniscript-resource-limits
+  - wallet-standards.miniscript-timelock-mixing
+  - wallet-standards.mnemonic-for-humans
+  - wallet-standards.zpub-prefix
+  - wallet-standards.miniscript-types
+revised: []
+rejected:
+  - statement: "(wallet-standards: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(wallet-standards: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

@@ -1,0 +1,65 @@
+id: wallet-standards.miniscript-resource-limits
+statement: BIP 379 lists resource limits that affect otherwise valid Miniscripts, among them that
+  P2WSH scripts larger than 3,600 bytes are invalid by standardness and that, in both Tapscript and
+  P2WSH, satisfactions making the stack exceed 1,000 elements before or during execution are
+  invalid.
+kind: fact
+topics:
+  - wallet-standards
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 379, Miniscript
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0379.md
+    locator: Resource limitations
+    quote: In P2WSH, scripts larger than 3600 bytes are invalid by standardness.
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 379, Miniscript
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0379.md
+    locator: Resource limitations
+    quote: In both Tapscript and P2WSH, script satisfactions which make the stack exceed 1000 elements
+      before or during execution are invalid.
+    accessed: 2026-12-22
+    supports: direct
+first_seen:
+  time: 2026-12-23T00:57:09Z
+  height: 981254
+last_verified:
+  time: 2026-12-23T00:57:09Z
+  height: 981254
+  run: 2026-12-22-daily-wallet-standards
+  method: quotes 2/2
+run: 2026-12-22-daily-wallet-standards
+related:
+  - wallet-standards.miniscript-sane
+  - wallet-standards.miniscript
+  - script.policy-script-sizes
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-23T00:54:32Z
+  batch: 2026-12-23-evaluate-d084247149
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T00:57:09Z
+      height: 981254
+    run: 2026-12-22-daily-wallet-standards
+    change: created

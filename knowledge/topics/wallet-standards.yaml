@@ -17,6 +17,7 @@ sections:
       - wallet-standards.wallet-holds-keys
       - utxo-model.wallet-balance
       - wallet-standards.phrase-restores-anywhere
+      - wallet-standards.mnemonic-for-humans
       - self-custody.bip32-tree
   - id: restoring
     title: Restoring in another wallet
@@ -53,6 +54,7 @@ sections:
       - wallet-standards.watch-only
       - wallet-standards.webserver-receiver
       - wallet-standards.xpub-plus-child-key
+      - wallet-standards.zpub-prefix
   - id: keys
     title: HD keys and seed phrases
     depth: builder
@@ -71,6 +73,7 @@ sections:
     claims:
       - wallet-standards.bip44-levels
       - wallet-standards.purpose-paths
+      - wallet-standards.core-descriptor-paths
   - id: descriptors
     title: Descriptors and miniscript
     depth: builder
@@ -86,7 +89,10 @@ sections:
       - wallet-standards.tr-descriptor
       - self-custody.musig-descriptor
       - wallet-standards.miniscript
+      - wallet-standards.miniscript-types
       - wallet-standards.miniscript-sane
+      - wallet-standards.miniscript-timelock-mixing
+      - wallet-standards.miniscript-resource-limits
       - self-custody.decaying-multisig-example
   - id: core-wallet
     title: Bitcoin Core's descriptor wallet

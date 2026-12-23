@@ -1,0 +1,64 @@
+id: wallet-standards.zpub-prefix
+statement: BIP 84 specifies alternate version bytes for serializing the extended keys of its native
+  SegWit accounts, giving mainnet extended public keys a "zpub" prefix and extended private keys a
+  "zprv" prefix, and their testnet counterparts "vpub" and "vprv".
+kind: fact
+topics:
+  - wallet-standards
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 84, Derivation scheme for P2WPKH based accounts
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0084.mediawiki#extended-key-version
+    locator: Extended Key Version
+    quote: When serializing extended keys, this scheme uses alternate version bytes.
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 84, Derivation scheme for P2WPKH based accounts
+    url: https://github.com/bitcoin/bips/blob/0920e60638546bbb982dd5f2b7ad21a9f4617ea6/bip-0084.mediawiki#extended-key-version
+    locator: Extended Key Version
+    quote: Extended public keys use <code>0x04b24746</code> to produce a "zpub" prefix,
+    accessed: 2026-12-22
+    supports: direct
+first_seen:
+  time: 2026-12-23T00:57:09Z
+  height: 981254
+last_verified:
+  time: 2026-12-23T00:57:09Z
+  height: 981254
+  run: 2026-12-22-daily-wallet-standards
+  method: quotes 2/2
+run: 2026-12-22-daily-wallet-standards
+related:
+  - wallet-standards.extended-key
+  - wallet-standards.purpose-paths
+  - wallet-standards.watch-only
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-23T00:54:32Z
+  batch: 2026-12-23-evaluate-d084247149
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-23-evaluate-008e7a64c6, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T00:57:09Z
+      height: 981254
+    run: 2026-12-22-daily-wallet-standards
+    change: created

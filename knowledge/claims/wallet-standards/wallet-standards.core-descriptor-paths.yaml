@@ -1,0 +1,98 @@
+id: wallet-standards.core-descriptor-paths
+statement: As of commit b391b5ce, Bitcoin Core's GenerateWalletDescriptor in
+  src/wallet/walletutil.cpp builds a new wallet's descriptors on the BIP 44, 49, 84 and 86 purposes
+  (pkh, sh(wpkh), wpkh and tr), with coin type 0h on mainnet and 1h on test chains, account 0h, then
+  0 for receiving or 1 for change and a final wildcard.
+kind: trace
+topics:
+  - wallet-standards
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/wallet/walletutil.cpp, GenerateWalletDescriptor
+    url: https://github.com/bitcoin/bitcoin/blob/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/src/wallet/walletutil.cpp
+    locator: GenerateWalletDescriptor, switch on addr_type
+    quote: desc_prefix = "wpkh(" + xpub + "/84h";
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/wallet/walletutil.cpp, GenerateWalletDescriptor
+    url: https://github.com/bitcoin/bitcoin/blob/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/src/wallet/walletutil.cpp
+    locator: GenerateWalletDescriptor, network and account levels
+    quote: // Mainnet derives at 0', testnet and regtest derive at 1'
+    accessed: 2026-12-22
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/wallet/walletutil.cpp, GenerateWalletDescriptor
+    url: https://github.com/bitcoin/bitcoin/blob/b391b5ce5bf1c019654acbb9e1c0074e82cebad2/src/wallet/walletutil.cpp
+    locator: GenerateWalletDescriptor, change level
+    quote: std::string desc_str = desc_prefix + "/0h" + internal_path + desc_suffix;
+    accessed: 2026-12-22
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: b391b5ce5bf1c019654acbb9e1c0074e82cebad2
+    path: src/wallet/walletutil.cpp
+    text: desc_prefix = "pkh(" + xpub + "/44h";
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: b391b5ce5bf1c019654acbb9e1c0074e82cebad2
+    path: src/wallet/walletutil.cpp
+    text: desc_prefix = "sh(wpkh(" + xpub + "/49h";
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: b391b5ce5bf1c019654acbb9e1c0074e82cebad2
+    path: src/wallet/walletutil.cpp
+    text: desc_prefix = "wpkh(" + xpub + "/84h";
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: b391b5ce5bf1c019654acbb9e1c0074e82cebad2
+    path: src/wallet/walletutil.cpp
+    text: desc_prefix = "tr(" + xpub + "/86h";
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: b391b5ce5bf1c019654acbb9e1c0074e82cebad2
+    path: src/wallet/walletutil.cpp
+    text: 'std::string internal_path = internal ? "/1" : "/0";'
+first_seen:
+  time: 2026-12-23T00:57:09Z
+  height: 981254
+last_verified:
+  time: 2026-12-23T00:57:09Z
+  height: 981254
+  run: 2026-12-22-daily-wallet-standards
+  method: quotes 3/3, code 5/5
+run: 2026-12-22-daily-wallet-standards
+related:
+  - wallet-standards.purpose-paths
+  - wallet-standards.bip44-levels
+  - wallet-standards.core-default-descriptors
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: wallet-standards"
+  at: 2026-12-23T00:54:32Z
+  batch: 2026-12-23-evaluate-d084247149
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 5/5)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T00:57:09Z
+      height: 981254
+    run: 2026-12-22-daily-wallet-standards
+    change: created
