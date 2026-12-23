@@ -1,0 +1,56 @@
+id: utxo-model.utxo-set-hash-types
+statement: Bitcoin Core's gettxoutsetinfo RPC returns statistics about the UTXO set and can compute
+  a hash of the whole set by one of two algorithms, hash_serialized_3 (the legacy one) or MuHash, or
+  skip hashing with the option none, as of commit 8261ea5.
+kind: fact
+topics:
+  - utxo-model
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/rpc/blockchain.cpp, gettxoutsetinfo
+    url: https://github.com/bitcoin/bitcoin/blob/8261ea557ccd135beec6848c048f302988c37a60/src/rpc/blockchain.cpp
+    locator: gettxoutsetinfo RPC help, hash_type argument
+    quote: "Which UTXO set hash should be calculated. Options: 'hash_serialized_3' (the legacy
+      algorithm), 'muhash', 'none'."
+    accessed: 2026-12-23
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/rpc/blockchain.cpp, gettxoutsetinfo
+    url: https://github.com/bitcoin/bitcoin/blob/8261ea557ccd135beec6848c048f302988c37a60/src/rpc/blockchain.cpp
+    locator: gettxoutsetinfo RPC help, description
+    quote: Returns statistics about the unspent transaction output set.
+    accessed: 2026-12-23
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 8261ea557ccd135beec6848c048f302988c37a60
+    path: src/rpc/blockchain.cpp
+    text: "Options: 'hash_serialized_3' (the legacy algorithm), 'muhash', 'none'."
+    live: true
+first_seen:
+  time: 2026-12-23T00:12:14Z
+  height: 981246
+last_verified:
+  time: 2026-12-23T00:12:14Z
+  height: 981246
+  run: 2026-12-23-daily-utxo-model
+  method: quotes 2/2, code 1/1
+run: 2026-12-23-daily-utxo-model
+related:
+  - utxo-model.muhash
+  - utxo-model.coinstatsindex
+  - halvings-and-supply.exact-supply-needs-node
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T00:12:14Z
+      height: 981246
+    run: 2026-12-23-daily-utxo-model
+    change: created

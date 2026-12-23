@@ -1,0 +1,72 @@
+id: utxo-model.undo-data
+statement: Bitcoin Core saves, for each block it connects, undo data holding the coins that the
+  block's non-coinbase transactions spent (CBlockUndo and CTxUndo in src/undo.h). When a
+  reorganization disconnects the block, DisconnectBlock reads that undo data to put the spent
+  outputs back into the UTXO set, as of commit 8261ea5.
+kind: trace
+topics:
+  - utxo-model
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/undo.h, CBlockUndo
+    url: https://github.com/bitcoin/bitcoin/blob/8261ea557ccd135beec6848c048f302988c37a60/src/undo.h
+    locator: class CBlockUndo
+    quote: std::vector<CTxUndo> vtxundo; // for all but the coinbase
+    accessed: 2026-12-23
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/validation.cpp, DisconnectBlock
+    url: https://github.com/bitcoin/bitcoin/blob/8261ea557ccd135beec6848c048f302988c37a60/src/validation.cpp
+    locator: Doc comment of DisconnectBlock
+    quote: Undo the effects of this block (with given index) on the UTXO set represented by coins.
+    accessed: 2026-12-23
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/validation.cpp, ApplyTxInUndo
+    url: https://github.com/bitcoin/bitcoin/blob/8261ea557ccd135beec6848c048f302988c37a60/src/validation.cpp
+    locator: Doc comment of ApplyTxInUndo
+    quote: Restore the UTXO in a Coin at a given COutPoint
+    accessed: 2026-12-23
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 8261ea557ccd135beec6848c048f302988c37a60
+    path: src/undo.h
+    text: std::vector<CTxUndo> vtxundo; // for all but the coinbase
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 8261ea557ccd135beec6848c048f302988c37a60
+    path: src/validation.cpp
+    text: if (!m_blockman.ReadBlockUndo(blockUndo, *pindex)) {
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 8261ea557ccd135beec6848c048f302988c37a60
+    path: src/validation.cpp
+    text: if (!m_blockman.WriteBlockUndo(blockundo, state, *pindex)) {
+first_seen:
+  time: 2026-12-23T00:12:14Z
+  height: 981246
+last_verified:
+  time: 2026-12-23T00:12:14Z
+  height: 981246
+  run: 2026-12-23-daily-utxo-model
+  method: quotes 3/3, code 3/3
+run: 2026-12-23-daily-utxo-model
+related:
+  - utxo-model.node-data-kinds
+  - utxo-model.ccoinsview
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T00:12:14Z
+      height: 981246
+    run: 2026-12-23-daily-utxo-model
+    change: created

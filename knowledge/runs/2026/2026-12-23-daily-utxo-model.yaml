@@ -1,0 +1,45 @@
+id: 2026-12-23-daily-utxo-model
+kind: daily
+started:
+  time: 2026-12-23T00:00:10Z
+  height: 981245
+finished:
+  time: 2026-12-23T00:12:14Z
+  height: 981246
+agent: Claude Code headless, research role and verifier role (opus)
+summary: The notes of this run are withheld, since part of it was held as a possible security finding.
+read: []
+published:
+  - utxo-model.cache-fresh-flag
+  - utxo-model.chainstate-key-format
+  - utxo-model.chainstate-obfuscation
+  - utxo-model.coinstatsindex
+  - utxo-model.consolidate-feerate
+  - utxo-model.dumptxoutset-rpc
+  - utxo-model.gettxout-rpc
+  - utxo-model.muhash
+  - utxo-model.node-data-kinds
+  - utxo-model.pruned-node
+  - utxo-model.scantxoutset-rpc
+  - utxo-model.undo-data
+  - utxo-model.utxo-set-hash-types
+  - utxo-model.waste-metric
+  - utxo-model.whitepaper-reclaiming-disk-space
+  - utxo-model.whitepaper-split-and-combine
+revised: []
+rejected:
+  - statement: The UTXO set held N unspent outputs at block 910,000 and at block 935,000.
+    reason: "research: No reviewer's dumptxoutset output with coins_written was found in the readable
+      parts of PR"
+  - statement: Cumulative transaction counts from m_chain_tx_count in the assumeutxo parameters.
+    reason: "research: Off the UTXO model's scope and adds little beyond the existing assumeutxo claims."
+  - statement: Consolidating UTXOs when fees are low cuts future fees (Optech Newsletter of 31 July
+      2018, Xapo field report).
+    reason: "research: The support is a named person's field report, which would gate the claim. The
+      -consolidatefeerate code claim covers the mechanism."
+  - statement: Bitcoin Core's chainstate database is opened with obfuscation enabled today.
+    reason: "research: The DBParams line setting obfuscate for the coins database was not found in the
+      fetched portions, so the claim is limited to the PR and the key generation code."
+gated: []
+open: []
+injections: []

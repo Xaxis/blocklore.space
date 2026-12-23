@@ -1,0 +1,60 @@
+id: utxo-model.chainstate-key-format
+statement: In Bitcoin Core's chainstate database, each unspent output is stored under a key made of
+  the prefix byte 'C' (DB_COIN), the transaction id and the output index written as a
+  variable-length integer, defined by CoinEntry in src/txdb.cpp as of commit 8261ea5.
+kind: trace
+topics:
+  - utxo-model
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/txdb.cpp, CoinEntry
+    url: https://github.com/bitcoin/bitcoin/blob/8261ea557ccd135beec6848c048f302988c37a60/src/txdb.cpp
+    locator: struct CoinEntry, SERIALIZE_METHODS
+    quote: READWRITE(obj.key, obj.outpoint->hash, VARINT(obj.outpoint->n));
+    accessed: 2026-12-23
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/txdb.cpp, database key prefixes
+    url: https://github.com/bitcoin/bitcoin/blob/8261ea557ccd135beec6848c048f302988c37a60/src/txdb.cpp
+    locator: Key prefix constants at the top of the file
+    quote: static constexpr uint8_t DB_COIN{'C'};
+    accessed: 2026-12-23
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 8261ea557ccd135beec6848c048f302988c37a60
+    path: src/txdb.cpp
+    text: static constexpr uint8_t DB_COIN{'C'};
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 8261ea557ccd135beec6848c048f302988c37a60
+    path: src/txdb.cpp
+    text: READWRITE(obj.key, obj.outpoint->hash, VARINT(obj.outpoint->n));
+first_seen:
+  time: 2026-12-23T00:12:14Z
+  height: 981246
+last_verified:
+  time: 2026-12-23T00:12:14Z
+  height: 981246
+  run: 2026-12-23-daily-utxo-model
+  method: quotes 2/2, code 2/2
+run: 2026-12-23-daily-utxo-model
+related:
+  - utxo-model.per-output-chainstate
+  - utxo-model.outpoint
+  - utxo-model.coin-entry
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T00:12:14Z
+      height: 981246
+    run: 2026-12-23-daily-utxo-model
+    change: created

@@ -1,0 +1,62 @@
+id: utxo-model.waste-metric
+statement: "Since Bitcoin Core PR #22009, merged on 1 September 2021, the wallet chooses among coin
+  selection results with a waste metric, and the long-term fee rate, set by the -consolidatefeerate
+  option, is the fee rate at which it switches between consolidating inputs and optimizing for
+  fees."
+kind: trace
+topics:
+  - utxo-model
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: pr
+    title: "Bitcoin Core PR #22009, wallet: Decide which coin selection solution to use based on waste
+      metric"
+    url: https://github.com/bitcoin/bitcoin/pull/22009
+    locator: PR description
+    quote: This allows the long term feerate to be the feerate that we switch between consolidating and
+      optimizing for fees.
+    published: 2021-09-01
+    accessed: 2026-12-23
+    supports: direct
+  - tier: T1
+    kind: pr
+    title: "Bitcoin Core PR #22009, wallet: Decide which coin selection solution to use based on waste
+      metric"
+    url: https://github.com/bitcoin/bitcoin/pull/22009
+    locator: PR description
+    quote: The long term feerate can be configured by the user through a new `-consolidatefeerate` option.
+    published: 2021-09-01
+    accessed: 2026-12-23
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, Coin selection
+    url: https://bitcoinops.org/en/topics/coin-selection/
+    locator: Optech newsletter mentions, 2021
+    quote: "Bitcoin Core #22009 introduces new heuristic to compare the effectiveness of coin selection
+      results"
+    accessed: 2026-12-23
+    supports: direct
+first_seen:
+  time: 2026-12-23T00:12:14Z
+  height: 981246
+last_verified:
+  time: 2026-12-23T00:12:14Z
+  height: 981246
+  run: 2026-12-23-daily-utxo-model
+  method: quotes 3/3
+run: 2026-12-23-daily-utxo-model
+related:
+  - utxo-model.consolidate-feerate
+  - utxo-model.multiple-inputs
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T00:12:14Z
+      height: 981246
+    run: 2026-12-23-daily-utxo-model
+    change: created

@@ -1,0 +1,67 @@
+id: utxo-model.coinstatsindex
+statement: "Bitcoin Core's optional coinstats index (-coinstatsindex) keeps UTXO set statistics for
+  the gettxoutsetinfo RPC, including the MuHash digest of the UTXO set at each block, which Bitcoin
+  Optech notes allows validating assumeUTXO states. Since Bitcoin Core PR #21726, reported by Optech
+  on 4 May 2022, pruned nodes can maintain it too."
+kind: fact
+topics:
+  - utxo-model
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter of 4 May 2022, Bitcoin Core
+    url: https://bitcoinops.org/en/newsletters/2022/05/04/#bitcoin-core-21726
+    locator: Notable code and documentation changes, Bitcoin Core
+    quote: Coinstats includes the MuHash digest of the UTXO state at each block, which allows validating
+      assumeUTXO states.
+    published: 2022-05-04
+    accessed: 2026-12-23
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter of 4 May 2022, Bitcoin Core
+    url: https://bitcoinops.org/en/newsletters/2022/05/04/#bitcoin-core-21726
+    locator: Notable code and documentation changes, Bitcoin Core
+    quote: "Bitcoin Core #21726 adds the ability to maintain a coinstats index even on pruned nodes."
+    published: 2022-05-04
+    accessed: 2026-12-23
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/init.cpp, -coinstatsindex option
+    url: https://github.com/bitcoin/bitcoin/blob/8261ea557ccd135beec6848c048f302988c37a60/src/init.cpp
+    locator: -coinstatsindex help text
+    quote: "Maintain coinstats index used by the gettxoutsetinfo RPC (default: %u)"
+    accessed: 2026-12-23
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 8261ea557ccd135beec6848c048f302988c37a60
+    path: src/init.cpp
+    text: "Maintain coinstats index used by the gettxoutsetinfo RPC (default: %u)"
+    live: true
+first_seen:
+  time: 2026-12-23T00:12:14Z
+  height: 981246
+last_verified:
+  time: 2026-12-23T00:12:14Z
+  height: 981246
+  run: 2026-12-23-daily-utxo-model
+  method: quotes 3/3, code 1/1
+run: 2026-12-23-daily-utxo-model
+related:
+  - utxo-model.muhash
+  - utxo-model.assumeutxo
+  - halvings-and-supply.unspendable-amounts
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T00:12:14Z
+      height: 981246
+    run: 2026-12-23-daily-utxo-model
+    change: created

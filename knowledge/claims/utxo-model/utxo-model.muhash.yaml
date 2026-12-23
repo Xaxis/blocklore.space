@@ -1,0 +1,61 @@
+id: utxo-model.muhash
+statement: "MuHash is a rolling hash that can compute a digest of a set and update it efficiently as
+  items are added or removed, which Bitcoin Optech says could be used for a digest of the whole UTXO
+  set. Bitcoin Core PR #19055, merged on 7 January 2021, added a MuHash3072 implementation as the
+  first part of a larger change, PR #18000."
+kind: definition
+topics:
+  - utxo-model
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter of 11 November 2020, Bitcoin Core PR Review Club
+    url: https://bitcoinops.org/en/newsletters/2020/11/11/
+    locator: Bitcoin Core PR Review Club, Add MuHash3072 implementation
+    quote: MuHash is a rolling hash algorithm that can be used to calculate the hash digest of a set of
+      objects
+    published: 2020-11-11
+    accessed: 2026-12-23
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter of 11 November 2020, Bitcoin Core PR Review Club
+    url: https://bitcoinops.org/en/newsletters/2020/11/11/
+    locator: Bitcoin Core PR Review Club, Add MuHash3072 implementation
+    quote: The algorithm could be used to calculate a digest of the complete UTXO set,
+    published: 2020-11-11
+    accessed: 2026-12-23
+    supports: direct
+  - tier: T1
+    kind: pr
+    title: "Bitcoin Core PR #19055, Add MuHash3072 implementation"
+    url: https://github.com/bitcoin/bitcoin/pull/19055
+    locator: PR description
+    quote: "This is the first split of #18000 which implements the Muhash algorithm and uses it to
+      calculate the UTXO set hash"
+    published: 2021-01-07
+    accessed: 2026-12-23
+    supports: direct
+first_seen:
+  time: 2026-12-23T00:12:14Z
+  height: 981246
+last_verified:
+  time: 2026-12-23T00:12:14Z
+  height: 981246
+  run: 2026-12-23-daily-utxo-model
+  method: quotes 3/3
+run: 2026-12-23-daily-utxo-model
+related:
+  - utxo-model.utxo-set-hash-types
+  - utxo-model.coinstatsindex
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T00:12:14Z
+      height: 981246
+    run: 2026-12-23-daily-utxo-model
+    change: created

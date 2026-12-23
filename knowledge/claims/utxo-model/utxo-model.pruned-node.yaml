@@ -1,0 +1,64 @@
+id: utxo-model.pruned-node
+statement: "Since Bitcoin Core 0.11.0, a node can run fully validating with pruning: it deletes raw
+  block and undo data once validated and used to build its databases, keeping the UTXO set. As of
+  commit 8261ea5, the space allotted for block and undo files must be at least 550 MiB."
+kind: mechanism
+topics:
+  - utxo-model
+depth: holder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 0.11.0 release notes, Block file pruning
+    url: https://github.com/bitcoin/bitcoin/blob/8261ea557ccd135beec6848c048f302988c37a60/doc/release-notes/release-notes-0.11.0.md
+    locator: Notable changes, Block file pruning
+    quote: This release supports running a fully validating node without maintaining a copy of the raw
+      block and undo data on disk.
+    accessed: 2026-12-23
+    supports: direct
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 0.11.0 release notes, Block file pruning
+    url: https://github.com/bitcoin/bitcoin/blob/8261ea557ccd135beec6848c048f302988c37a60/doc/release-notes/release-notes-0.11.0.md
+    locator: Notable changes, Block file pruning
+    quote: Block pruning allows Bitcoin Core to delete the raw block and undo data once it's been
+      validated
+    accessed: 2026-12-23
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/validation.h, MIN_DISK_SPACE_FOR_BLOCK_FILES
+    url: https://github.com/bitcoin/bitcoin/blob/8261ea557ccd135beec6848c048f302988c37a60/src/validation.h
+    locator: MIN_DISK_SPACE_FOR_BLOCK_FILES
+    quote: inline constexpr uint64_t MIN_DISK_SPACE_FOR_BLOCK_FILES{550_MiB};
+    accessed: 2026-12-23
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 8261ea557ccd135beec6848c048f302988c37a60
+    path: src/validation.h
+    text: inline constexpr uint64_t MIN_DISK_SPACE_FOR_BLOCK_FILES{550_MiB};
+    live: true
+first_seen:
+  time: 2026-12-23T00:12:14Z
+  height: 981246
+last_verified:
+  time: 2026-12-23T00:12:14Z
+  height: 981246
+  run: 2026-12-23-daily-utxo-model
+  method: quotes 3/3, code 1/1
+run: 2026-12-23-daily-utxo-model
+related:
+  - utxo-model.whitepaper-reclaiming-disk-space
+  - utxo-model.node-data-kinds
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T00:12:14Z
+      height: 981246
+    run: 2026-12-23-daily-utxo-model
+    change: created

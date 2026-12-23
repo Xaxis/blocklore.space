@@ -1,0 +1,45 @@
+id: utxo-model.scantxoutset-rpc
+statement: Bitcoin Core's scantxoutset RPC searches the node's set of unspent transaction outputs,
+  rather than its stored blocks, for entries matching given output descriptors, as of commit
+  8261ea5.
+kind: fact
+topics:
+  - utxo-model
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/rpc/blockchain.cpp, scantxoutset
+    url: https://github.com/bitcoin/bitcoin/blob/8261ea557ccd135beec6848c048f302988c37a60/src/rpc/blockchain.cpp
+    locator: scantxoutset RPC help
+    quote: Scans the unspent transaction output set for entries that match certain output descriptors.
+    accessed: 2026-12-23
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 8261ea557ccd135beec6848c048f302988c37a60
+    path: src/rpc/blockchain.cpp
+    text: Scans the unspent transaction output set for entries that match certain output descriptors.
+    live: true
+first_seen:
+  time: 2026-12-23T00:12:14Z
+  height: 981246
+last_verified:
+  time: 2026-12-23T00:12:14Z
+  height: 981246
+  run: 2026-12-23-daily-utxo-model
+  method: quotes 1/1, code 1/1
+run: 2026-12-23-daily-utxo-model
+related:
+  - wallet-standards.descriptors-first-pr
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T00:12:14Z
+      height: 981246
+    run: 2026-12-23-daily-utxo-model
+    change: created

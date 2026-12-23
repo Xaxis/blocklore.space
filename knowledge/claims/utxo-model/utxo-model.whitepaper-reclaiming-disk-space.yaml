@@ -1,0 +1,39 @@
+id: utxo-model.whitepaper-reclaiming-disk-space
+statement: "The Bitcoin white paper anticipates that a node need not keep every old transaction:
+  once the latest transaction in a coin is buried under enough blocks, the spent transactions before
+  it can be discarded to save disk space."
+kind: mechanism
+topics:
+  - utxo-model
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: paper
+    title: "Bitcoin: A Peer-to-Peer Electronic Cash System (white paper)"
+    url: https://bitcoin.org/bitcoin.pdf
+    locator: Section 7, Reclaiming Disk Space, first sentence
+    quote: Once the latest transaction in a coin is buried under enough blocks, the spent transactions
+      before it can be discarded to save disk space.
+    accessed: 2026-12-23
+    supports: direct
+first_seen:
+  time: 2026-12-23T00:12:14Z
+  height: 981246
+last_verified:
+  time: 2026-12-23T00:12:14Z
+  height: 981246
+  run: 2026-12-23-daily-utxo-model
+  method: quotes 1/1
+run: 2026-12-23-daily-utxo-model
+related:
+  - utxo-model.pruned-node
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T00:12:14Z
+      height: 981246
+    run: 2026-12-23-daily-utxo-model
+    change: created

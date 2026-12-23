@@ -17,6 +17,7 @@ sections:
       - utxo-model.chain-of-signatures
       - utxo-model.spending-consumes-outputs
       - utxo-model.spent-in-full
+      - utxo-model.whitepaper-split-and-combine
       - utxo-model.change
   - id: in-your-wallet
     title: In your wallet
@@ -27,6 +28,7 @@ sections:
       - utxo-model.fee-is-difference
       - utxo-model.double-spend-check
       - utxo-model.confirmations
+      - utxo-model.whitepaper-reclaiming-disk-space
   - id: privacy-and-coin-control
     title: Privacy and coin control
     depth: holder
@@ -40,8 +42,14 @@ sections:
       - utxo-model.dust-attack
       - utxo-model.coin-control
       - utxo-model.avoid-partial-spends
+      - utxo-model.consolidate-feerate
       - utxo-model.dust-threshold
       - fees-and-mempool.ephemeral-dust
+  - id: running-a-node
+    title: Running a node
+    depth: holder
+    claims:
+      - utxo-model.pruned-node
   - id: in-the-code
     title: In the code
     depth: builder
@@ -52,10 +60,23 @@ sections:
       - utxo-model.coinbase-maturity
       - utxo-model.coin-entry
       - utxo-model.coin-compression
+      - utxo-model.node-data-kinds
       - utxo-model.ccoinsview
       - utxo-model.chainstate-database
+      - utxo-model.chainstate-key-format
       - utxo-model.per-output-chainstate
+      - utxo-model.chainstate-obfuscation
+      - utxo-model.undo-data
       - utxo-model.dbcache-default
+      - utxo-model.waste-metric
+  - id: querying-the-set
+    title: Querying the UTXO set
+    depth: builder
+    claims:
+      - utxo-model.gettxout-rpc
+      - utxo-model.scantxoutset-rpc
+      - utxo-model.utxo-set-hash-types
+      - utxo-model.dumptxoutset-rpc
   - id: outside-the-set
     title: Coins outside the set
     depth: builder
@@ -74,6 +95,11 @@ sections:
       - halvings-and-supply.bip30-overwritten-coinbases
       - utxo-model.bip34-limit
       - utxo-model.consensus-cleanup-coinbase
+  - id: cache-and-consistency
+    title: Cache and crash safety
+    depth: researcher
+    claims:
+      - utxo-model.cache-fresh-flag
   - id: utxo-set-scaling
     title: Size of the UTXO set
     depth: researcher
@@ -82,6 +108,8 @@ sections:
       - utxo-model.utxo-set-growth
       - utxo-model.utxo-count-965000
       - utxo-model.utxo-set-size-2024
+      - utxo-model.muhash
+      - utxo-model.coinstatsindex
       - utxo-model.assumeutxo
       - utxo-model.assumeutxo-mainnet
       - utxo-model.assumeutxo-heights

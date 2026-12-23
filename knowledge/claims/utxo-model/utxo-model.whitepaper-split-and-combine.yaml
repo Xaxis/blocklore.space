@@ -1,0 +1,40 @@
+id: utxo-model.whitepaper-split-and-combine
+statement: "The Bitcoin white paper gives the reason a transaction can have several inputs and
+  outputs: handling coins individually would be unwieldy, needing a separate transaction for every
+  cent in a transfer, so transactions let value be split and combined."
+kind: mechanism
+topics:
+  - utxo-model
+depth: curious
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: paper
+    title: "Bitcoin: A Peer-to-Peer Electronic Cash System (white paper)"
+    url: https://bitcoin.org/bitcoin.pdf
+    locator: Section 9, Combining and Splitting Value, first sentence
+    quote: Although it would be possible to handle coins individually, it would be unwieldy to make a
+      separate transaction for every cent in a transfer.
+    accessed: 2026-12-23
+    supports: direct
+first_seen:
+  time: 2026-12-23T00:12:14Z
+  height: 981246
+last_verified:
+  time: 2026-12-23T00:12:14Z
+  height: 981246
+  run: 2026-12-23-daily-utxo-model
+  method: quotes 1/1
+run: 2026-12-23-daily-utxo-model
+related:
+  - utxo-model.multiple-inputs
+  - utxo-model.change
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T00:12:14Z
+      height: 981246
+    run: 2026-12-23-daily-utxo-model
+    change: created

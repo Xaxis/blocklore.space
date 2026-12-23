@@ -1,0 +1,64 @@
+id: utxo-model.dumptxoutset-rpc
+statement: Bitcoin Core's dumptxoutset RPC writes the node's serialized UTXO set to a file, which
+  loadtxoutset can use if the snapshot's height is supported in the chain parameters. When asked for
+  an earlier height, it rolls back in a temporary UTXO database, keeping the main chain intact, as
+  of commit 8261ea5.
+kind: fact
+topics:
+  - utxo-model
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/rpc/blockchain.cpp, dumptxoutset
+    url: https://github.com/bitcoin/bitcoin/blob/8261ea557ccd135beec6848c048f302988c37a60/src/rpc/blockchain.cpp
+    locator: dumptxoutset RPC help
+    quote: This can be used in loadtxoutset afterwards if this snapshot height is supported in the
+      chainparams as well.
+    accessed: 2026-12-23
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/rpc/blockchain.cpp, dumptxoutset
+    url: https://github.com/bitcoin/bitcoin/blob/8261ea557ccd135beec6848c048f302988c37a60/src/rpc/blockchain.cpp
+    locator: dumptxoutset RPC help, rollback
+    quote: This creates a temporary UTXO database when rolling back, keeping the main chain intact.
+    accessed: 2026-12-23
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/rpc/blockchain.cpp, loadtxoutset
+    url: https://github.com/bitcoin/bitcoin/blob/8261ea557ccd135beec6848c048f302988c37a60/src/rpc/blockchain.cpp
+    locator: loadtxoutset RPC help
+    quote: Load the serialized UTXO set from a file.
+    accessed: 2026-12-23
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 8261ea557ccd135beec6848c048f302988c37a60
+    path: src/rpc/blockchain.cpp
+    text: This creates a temporary UTXO database when rolling back, keeping the main chain intact.
+    live: true
+first_seen:
+  time: 2026-12-23T00:12:14Z
+  height: 981246
+last_verified:
+  time: 2026-12-23T00:12:14Z
+  height: 981246
+  run: 2026-12-23-daily-utxo-model
+  method: quotes 3/3, code 1/1
+run: 2026-12-23-daily-utxo-model
+related:
+  - utxo-model.assumeutxo
+  - utxo-model.assumeutxo-release-process
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T00:12:14Z
+      height: 981246
+    run: 2026-12-23-daily-utxo-model
+    change: created

@@ -1,0 +1,63 @@
+id: utxo-model.gettxout-rpc
+statement: Bitcoin Core's gettxout RPC looks up one output by transaction id and output index and
+  returns its details only if the output is unspent; otherwise it returns null. When asked to
+  include the mempool, an output already spent by a mempool transaction does not appear (as of
+  commit 8261ea5).
+kind: fact
+topics:
+  - utxo-model
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/rpc/blockchain.cpp, gettxout
+    url: https://github.com/bitcoin/bitcoin/blob/8261ea557ccd135beec6848c048f302988c37a60/src/rpc/blockchain.cpp
+    locator: gettxout RPC help
+    quote: Returns details about an unspent transaction output.
+    accessed: 2026-12-23
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/rpc/blockchain.cpp, gettxout
+    url: https://github.com/bitcoin/bitcoin/blob/8261ea557ccd135beec6848c048f302988c37a60/src/rpc/blockchain.cpp
+    locator: gettxout RPC help, null result
+    quote: If the UTXO was not found
+    accessed: 2026-12-23
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/rpc/blockchain.cpp, gettxout
+    url: https://github.com/bitcoin/bitcoin/blob/8261ea557ccd135beec6848c048f302988c37a60/src/rpc/blockchain.cpp
+    locator: gettxout RPC help, include_mempool argument
+    quote: Note that an unspent output that is spent in the mempool won't appear.
+    accessed: 2026-12-23
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 8261ea557ccd135beec6848c048f302988c37a60
+    path: src/rpc/blockchain.cpp
+    text: Returns details about an unspent transaction output.
+    live: true
+first_seen:
+  time: 2026-12-23T00:12:14Z
+  height: 981246
+last_verified:
+  time: 2026-12-23T00:12:14Z
+  height: 981246
+  run: 2026-12-23-daily-utxo-model
+  method: quotes 3/3, code 1/1
+run: 2026-12-23-daily-utxo-model
+related:
+  - utxo-model.outpoint
+  - utxo-model.double-spend-check
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T00:12:14Z
+      height: 981246
+    run: 2026-12-23-daily-utxo-model
+    change: created

@@ -1,0 +1,53 @@
+id: utxo-model.cache-fresh-flag
+statement: An entry in Bitcoin Core's in-memory UTXO cache can carry a FRESH flag, meaning the
+  parent view does not hold that coin unspent. If a FRESH coin is later spent, the cache can delete
+  it entirely and never needs to flush it to the parent, a performance optimization the src/coins.h
+  comments describe as of commit 8261ea5.
+kind: mechanism
+topics:
+  - utxo-model
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/coins.h, CCoinsCacheEntry flags
+    url: https://github.com/bitcoin/bitcoin/blob/8261ea557ccd135beec6848c048f302988c37a60/src/coins.h
+    locator: CCoinsCacheEntry, comment on the FRESH flag
+    quote: FRESH means the parent cache does not have this coin or that it is a
+    accessed: 2026-12-23
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/coins.h, CCoinsCacheEntry flags
+    url: https://github.com/bitcoin/bitcoin/blob/8261ea557ccd135beec6848c048f302988c37a60/src/coins.h
+    locator: CCoinsCacheEntry, comment on the FRESH flag
+    quote: later spent, it can be deleted entirely and doesn't ever need to be
+    accessed: 2026-12-23
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 8261ea557ccd135beec6848c048f302988c37a60
+    path: src/coins.h
+    text: later spent, it can be deleted entirely and doesn't ever need to be
+first_seen:
+  time: 2026-12-23T00:12:14Z
+  height: 981246
+last_verified:
+  time: 2026-12-23T00:12:14Z
+  height: 981246
+  run: 2026-12-23-daily-utxo-model
+  method: quotes 2/2, code 1/1
+run: 2026-12-23-daily-utxo-model
+related:
+  - utxo-model.ccoinsview
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-23T00:12:14Z
+      height: 981246
+    run: 2026-12-23-daily-utxo-model
+    change: created
