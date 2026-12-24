@@ -1,5 +1,5 @@
-// The lab (ARCHITECTURE.md, "The security watch"): weekly, fully local. For the newest point
-// release of each major version Bitcoin Core maintains (three: MAINTAINED_MAJORS), one after
+// The lab (ARCHITECTURE.md, "The security watch"): weekly, fully local. For the newest published
+// point release of each major version Bitcoin Core maintains (three: MAINTAINED_MAJORS), one after
 // another, it downloads the release, verifies it (SHA256SUMS, and the builders' gpg signatures
 // when gpg is installed), then runs that release's own upstream functional tests that replay known
 // attack classes (the `lab` tests the threat map names, as far as that release has them) in regtest
@@ -104,7 +104,8 @@ import { underLock } from "../lock.ts";
 import {
   CLN_REPO,
   type ClnRecord,
-  newestClnRelease,
+  clnFiles,
+  clnReleases,
   previousClnRelease,
   runCln,
   selectClnGroups,
@@ -113,7 +114,7 @@ import {
 import {
   ECLAIR_REPO,
   type EclairRecord,
-  newestEclairRelease,
+  eclairReleases,
   runEclair,
   selectEclairSuites,
   tidyEclair,
@@ -129,8 +130,22 @@ import {
   selectLdkModules,
   tidyLdk,
 } from "./ldk.ts";
-import { LND_REPO, type LndRecord, newestLndRelease, runLnd, selectLndPackages } from "./lnd.ts";
-import { download, extract, parseSums, sha256File } from "./release.ts";
+import {
+  LND_REPO,
+  type LndRecord,
+  lndFiles,
+  lndReleases,
+  runLnd,
+  selectLndPackages,
+} from "./lnd.ts";
+import {
+  download,
+  extract,
+  filesPublished,
+  newestPublished,
+  parseSums,
+  sha256File,
+} from "./release.ts";
 import { runSecp256k1, type SecpRecord } from "./secp256k1.ts";
 
 export interface LabOptions {
@@ -197,19 +212,52 @@ export function runnerArgs(input: {
 // Pure pieces (tested in brain/test/lab.test.ts)
 
 /**
- * The releases the lab tests, from `git ls-remote --tags` lines: the newest final release (vX.Y or
- * vX.Y.Z, never an rc) of each of the newest `majors` major versions that have one, newest first.
- * A major with only release candidates is not out yet, so it does not count.
+ * Bitcoin Core's final releases (vX.Y or vX.Y.Z, never an rc) from `git ls-remote --tags` lines,
+ * grouped by major: the newest major first, and the newest release first within each. A major
+ * with only release candidates is not out yet, so it has no group.
  */
-export function maintainedReleases(lsRemote: string, majors = MAINTAINED_MAJORS): string[] {
+export function coreMajors(lsRemote: string): string[][] {
   const versions = new Set<string>();
   for (const m of lsRemote.matchAll(/refs\/tags\/v(\d+\.\d+(?:\.\d+)?)$/gm))
     versions.add(m[1] as string);
-  const newest = new Map<number, string>();
+  const byMajor = new Map<number, string[]>();
   for (const v of [...versions].sort((a, b) => compareVersions(b, a)))
-    if (!newest.has(releaseMajor(v))) newest.set(releaseMajor(v), v);
-  return [...newest.values()].slice(0, majors);
+    byMajor.set(releaseMajor(v), [...(byMajor.get(releaseMajor(v)) ?? []), v]);
+  return [...byMajor.values()];
 }
+
+/**
+ * The Core releases the lab tests: of each of the newest `majors` majors that have one out, the
+ * newest release whose files are up (`isUp`), newest first; and the newer tags still waiting for
+ * theirs. Core tags a release days before its builders' binaries are published, and a new major
+ * whose releases all wait is not out yet.
+ */
+export async function maintainedReleases(
+  lsRemote: string,
+  isUp: (version: string) => Promise<boolean>,
+  majors = MAINTAINED_MAJORS,
+): Promise<{ releases: string[]; waiting: string[] }> {
+  const releases: string[] = [];
+  const waiting: string[] = [];
+  for (const group of coreMajors(lsRemote)) {
+    if (releases.length >= majors) break;
+    const r = await newestPublished(group, isUp);
+    waiting.push(...r.waiting);
+    if (r.version) releases.push(r.version);
+  }
+  return { releases, waiting };
+}
+
+/**
+ * The signed list each project's lab downloads first, so a release is out once it is up. LDK's
+ * lab builds from its signed tag and downloads nothing of the release, so its tag is the release.
+ */
+export const RELEASE_LIST: Record<Exclude<LabProject, "ldk">, (version: string) => string> = {
+  "bitcoin-core": (v) => `${RELEASES}/bitcoin-core-${v}/SHA256SUMS`,
+  lnd: (v) => `${LND_REPO}/releases/download/v${v}/${lndFiles(v).manifest}`,
+  eclair: (v) => `${ECLAIR_REPO}/releases/download/v${v}/SHA256SUMS.asc`,
+  cln: (v) => `${CLN_REPO}/releases/download/v${v}/${clnFiles(v).sums}`,
+};
 
 /** The release tarball's platform triple for this machine. */
 export function platformTriple(arch = process.arch, platform = process.platform): string {
@@ -870,19 +918,43 @@ export async function lab(opts: LabOptions): Promise<string> {
   const triple = platformTriple();
   const projects = opts.projects?.length ? opts.projects : LAB_PROJECTS;
   const named = splitVersions(opts.versions ?? []);
-  const releases = opts.versions?.length
+  // A tag whose files are not up yet waits for next week; a project with nothing out in its newest
+  // tags cannot run, which fails the lab at the end like any release that could not run.
+  const waiting: { project: LabProject; version: string }[] = [];
+  const unpublished: LabOutcome[] = [];
+  const newestOut = async (
+    project: Exclude<LabProject, "ldk" | "bitcoin-core">,
+    versions: string[],
+  ) => {
+    const r = await newestPublished(versions, (v) => filesPublished(RELEASE_LIST[project](v)));
+    waiting.push(...r.waiting.map((version) => ({ project, version })));
+    if (r.version) return [{ project, version: r.version }];
+    if (r.waiting.length)
+      unpublished.push({
+        project,
+        version: r.waiting[0] as string,
+        result: "error",
+        passed: null,
+        run: null,
+        seconds: null,
+        wall: 0,
+        note: `none of ${r.waiting.join(", ")} has its signed list at ${RELEASE_LIST[project](r.waiting[0] as string)}; has the download layout changed?`,
+      });
+    return [];
+  };
+  const core =
+    !opts.versions?.length && projects.includes("bitcoin-core")
+      ? await maintainedReleases(lsRemote(CORE_REPO), (v) =>
+          filesPublished(RELEASE_LIST["bitcoin-core"](v)),
+        )
+      : { releases: [], waiting: [] };
+  waiting.push(...core.waiting.map((version) => ({ project: "bitcoin-core" as const, version })));
+  const releases: { project: LabProject; version: string }[] = opts.versions?.length
     ? named.releases
     : [
-        ...(projects.includes("bitcoin-core")
-          ? maintainedReleases(lsRemote(CORE_REPO)).map((version) => ({
-              project: "bitcoin-core" as const,
-              version,
-            }))
-          : []),
+        ...core.releases.map((version) => ({ project: "bitcoin-core" as const, version })),
         ...(projects.includes("lnd")
-          ? [newestLndRelease(lsRemote(LND_REPO))]
-              .filter((v): v is string => v !== null)
-              .map((version) => ({ project: "lnd" as const, version }))
+          ? await newestOut("lnd", lndReleases(lsRemote(LND_REPO)))
           : []),
         ...(projects.includes("ldk")
           ? [newestLdkRelease(lsRemote(LDK_REPO))]
@@ -890,21 +962,21 @@ export async function lab(opts: LabOptions): Promise<string> {
               .map((version) => ({ project: "ldk" as const, version }))
           : []),
         ...(projects.includes("eclair")
-          ? [newestEclairRelease(lsRemote(ECLAIR_REPO))]
-              .filter((v): v is string => v !== null)
-              .map((version) => ({ project: "eclair" as const, version }))
+          ? await newestOut("eclair", eclairReleases(lsRemote(ECLAIR_REPO)))
           : []),
         ...(projects.includes("cln")
-          ? [newestClnRelease(lsRemote(CLN_REPO))]
-              .filter((v): v is string => v !== null)
-              .map((version) => ({ project: "cln" as const, version }))
+          ? await newestOut("cln", clnReleases(lsRemote(CLN_REPO)))
           : []),
       ];
-  if (!releases.length || named.bad.length)
+  if (waiting.length)
+    console.log(
+      `lab: ${labReleaseList(waiting)} tagged, files not published yet; testing the newest release that is out`,
+    );
+  if ((!releases.length && !unpublished.length) || named.bad.length)
     throw new Error(`no release to test (${named.bad.join(", ") || "none found"})`);
   const jobs = Math.max(1, Math.min(opts.jobs ?? DEFAULT_JOBS, 6));
   console.log(`lab: ${labReleaseList(releases)} (${triple}), one after another, ${jobs} jobs each`);
-  const outcomes: LabOutcome[] = [];
+  const outcomes: LabOutcome[] = [...unpublished];
   for (const { project, version } of releases) {
     const started = Date.now();
     try {

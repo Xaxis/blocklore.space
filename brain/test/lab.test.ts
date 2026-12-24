@@ -33,7 +33,11 @@ const { securityEvents } = await import("../src/security/events.ts");
 
 const DASH = new RegExp(`[${String.fromCharCode(0x2013, 0x2014, 0x2015)}]`);
 
-test("the lab tests the newest final release of each of the newest three majors", () => {
+const allUp = async () => true;
+const pick = async (lines: string, majors?: number) =>
+  (await lab.maintainedReleases(lines, allUp, majors)).releases;
+
+test("the lab tests the newest final release of each of the newest three majors", async () => {
   const lines = [
     "aaa\trefs/tags/v31.3",
     "bbb\trefs/tags/v32.0rc4",
@@ -49,17 +53,73 @@ test("the lab tests the newest final release of each of the newest three majors"
     "lll\trefs/tags/noversion",
   ].join("\n");
   // 33 has only a release candidate, so it is not out; 30.10 is newer than 30.9.
-  assert.deepEqual(lab.maintainedReleases(lines), ["32.1", "31.3", "30.10"]);
-  assert.deepEqual(lab.maintainedReleases(lines, 1), ["32.1"]);
+  assert.deepEqual(await pick(lines), ["32.1", "31.3", "30.10"]);
+  assert.deepEqual(await pick(lines, 1), ["32.1"]);
   // Before 22.0 a major was 0.x.
   assert.deepEqual(
-    lab.maintainedReleases("x\trefs/tags/v0.21.2\ny\trefs/tags/v0.21.10\nz\trefs/tags/v0.20.2"),
+    await pick("x\trefs/tags/v0.21.2\ny\trefs/tags/v0.21.10\nz\trefs/tags/v0.20.2"),
     ["0.21.10", "0.20.2"],
   );
-  assert.deepEqual(lab.maintainedReleases(""), []);
+  assert.deepEqual(await pick(""), []);
 });
 
-test("on the real tag list of 2026-11-23 the lab tests 32.1, 31.3 and 30.5", () => {
+test("a tag whose files are not published yet waits, and the release before it is tested", async () => {
+  // As on 2026-12-21: v32.2 and v31.4 were tagged, and bitcoincore.org had no SHA256SUMS for them.
+  const lines = ["v33.0", "v32.2", "v32.1", "v32.0", "v31.4", "v31.3", "v30.10", "v30.9"]
+    .map((t, i) => `${i}\trefs/tags/${t}`)
+    .join("\n");
+  const asked: string[] = [];
+  const up = async (v: string) => {
+    asked.push(v);
+    return !["33.0", "32.2", "31.4"].includes(v);
+  };
+  const r = await lab.maintainedReleases(lines, up);
+  // 33.0 is tagged with nothing out, so 33 is not out yet and 30 is still maintained.
+  assert.deepEqual(r.releases, ["32.1", "31.3", "30.10"]);
+  assert.deepEqual(r.waiting, ["33.0", "32.2", "31.4"]);
+  // Each major stops at its newest release that is out; nothing older is asked.
+  assert.deepEqual(asked, ["33.0", "32.2", "32.1", "31.4", "31.3", "30.10"]);
+  assert.deepEqual(lab.coreMajors(lines), [
+    ["33.0"],
+    ["32.2", "32.1", "32.0"],
+    ["31.4", "31.3"],
+    ["30.10", "30.9"],
+  ]);
+});
+
+test("only the newest three tags are asked, so a changed download layout fails loudly", async () => {
+  const none = async () => false;
+  assert.deepEqual(await release.newestPublished(["0.4", "0.3", "0.2", "0.1"], none), {
+    version: null,
+    waiting: ["0.4", "0.3", "0.2"],
+  });
+  assert.deepEqual(await release.newestPublished(["0.4", "0.3"], async (v) => v === "0.3"), {
+    version: "0.3",
+    waiting: ["0.4"],
+  });
+  assert.deepEqual(await release.newestPublished([], none), { version: null, waiting: [] });
+});
+
+test("each project's signed list is where its lab downloads it from", () => {
+  assert.equal(
+    lab.RELEASE_LIST["bitcoin-core"]("32.1"),
+    "https://bitcoincore.org/bin/bitcoin-core-32.1/SHA256SUMS",
+  );
+  assert.equal(
+    lab.RELEASE_LIST.lnd("0.21.8-beta"),
+    "https://github.com/lightningnetwork/lnd/releases/download/v0.21.8-beta/manifest-v0.21.8-beta.txt",
+  );
+  assert.equal(
+    lab.RELEASE_LIST.eclair("0.14.6"),
+    "https://github.com/ACINQ/eclair/releases/download/v0.14.6/SHA256SUMS.asc",
+  );
+  assert.equal(
+    lab.RELEASE_LIST.cln("26.06.10"),
+    "https://github.com/ElementsProject/lightning/releases/download/v26.06.10/SHA256SUMS-v26.06.10",
+  );
+});
+
+test("on the real tag list of 2026-11-23 the lab tests 32.1, 31.3 and 30.5", async () => {
   // `git ls-remote --tags https://github.com/bitcoin/bitcoin` as it stood: rc tags, peeled tags,
   // v27-final and noversion among them.
   const real = readFileSync(
@@ -67,7 +127,7 @@ test("on the real tag list of 2026-11-23 the lab tests 32.1, 31.3 and 30.5", () 
     "utf8",
   );
   assert.ok(real.includes("refs/tags/v32.0rc4") && real.includes("refs/tags/v27-final"));
-  assert.deepEqual(lab.maintainedReleases(real), ["32.1", "31.3", "30.5"]);
+  assert.deepEqual(await pick(real), ["32.1", "31.3", "30.5"]);
 });
 
 test("SHA256SUMS parses into file names and digests", () => {

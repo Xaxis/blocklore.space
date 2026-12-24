@@ -353,7 +353,11 @@ and never publishes something that could be an undisclosed vulnerability.
 - **The lab** (`brain/src/security/lab.ts`) runs weekly under `heavy` on the newest point release
   of each major version Bitcoin Core maintains (three, `MAINTAINED_MAJORS`, per
   https://bitcoincore.org/en/lifecycle/; `maintainedReleases` picks them from `git ls-remote`,
-  skipping a major with only release candidates), one after another, with a modest `-j`. For
+  skipping a major with only release candidates), one after another, with a modest `-j`. A
+  release is out when its signed list is up (`RELEASE_LIST`, `filesPublished`): Core tags a
+  release days before its builders' binaries are published, so a tag without them waits for next
+  week and the release before it is tested; only the newest three tags are asked, so a changed
+  download layout still fails the lab. LND, Eclair and Core Lightning are picked the same way. For
   each it downloads the release, checks `SHA256SUMS` and the builder signatures, and runs that
   release's own functional tests for known vulnerability classes in regtest against its binaries:
   the threat map's tests as far as that release has them, so an older release is never failed

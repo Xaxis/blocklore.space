@@ -74,6 +74,41 @@ export async function download(
   return true;
 }
 
+/**
+ * Whether a release's signed list is up. A project tags a release before it publishes the files:
+ * Bitcoin Core's builders attest for days after the tag, and a GitHub release is drafted after its
+ * tag is pushed. Only a 404 means "not yet"; any other answer is an error, so a network fault is
+ * never read as a release that is not out.
+ */
+export async function filesPublished(url: string): Promise<boolean> {
+  const res = await fetch(url, {
+    method: "HEAD",
+    headers: { "user-agent": USER_AGENT },
+    redirect: "follow",
+  });
+  if (res.ok) return true;
+  if (res.status === 404) return false;
+  throw new Error(`${url}: HTTP ${res.status}`);
+}
+
+/**
+ * The newest of `versions` (newest first) that is out, and the newer tags still waiting for their
+ * files. Only the newest `tries` are asked: a release whose files are still missing three tags
+ * later is a changed download layout, which must fail loudly rather than test something old.
+ */
+export async function newestPublished(
+  versions: readonly string[],
+  isUp: (version: string) => Promise<boolean>,
+  tries = 3,
+): Promise<{ version: string | null; waiting: string[] }> {
+  const waiting: string[] = [];
+  for (const v of versions.slice(0, tries)) {
+    if (await isUp(v)) return { version: v, waiting };
+    waiting.push(v);
+  }
+  return { version: null, waiting };
+}
+
 /** Every symlink under a folder must resolve inside it. */
 function linksStayInside(dir: string): boolean {
   const root = realpathSync(dir);

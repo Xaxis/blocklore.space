@@ -100,13 +100,17 @@ const STEP_LIMIT_S = 45 * 60;
 // ---------------------------------------------------------------------------------------------
 // Pure pieces (tested in brain/test/lnd.test.ts)
 
-/** The newest final LND release from `git ls-remote --tags`: "0.21.8-beta", never an rc. */
-export function newestLndRelease(lsRemote: string): string | null {
-  const versions = [...lsRemote.matchAll(/refs\/tags\/v(\d+\.\d+\.\d+-beta)$/gm)].map(
-    (m) => m[1] as string,
+/** LND's final releases from `git ls-remote --tags`, newest first: "0.21.8-beta", never an rc. */
+export function lndReleases(lsRemote: string): string[] {
+  const versions = new Set(
+    [...lsRemote.matchAll(/refs\/tags\/v(\d+\.\d+\.\d+-beta)$/gm)].map((m) => m[1] as string),
   );
-  return versions.sort((a, b) => compareVersions(b, a))[0] ?? null;
+  return [...versions].sort((a, b) => compareVersions(b, a));
 }
+
+/** The newest final LND release, "0.21.8-beta", or null. */
+export const newestLndRelease = (lsRemote: string): string | null =>
+  lndReleases(lsRemote)[0] ?? null;
 
 /**
  * Whether a file is the one the manifest names: the manifest lists it, and its SHA-256 is the
