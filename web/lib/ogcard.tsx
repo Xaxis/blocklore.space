@@ -73,7 +73,7 @@ export interface Card {
 }
 
 export async function ogCard(c: Card): Promise<ImageResponse> {
-  return new ImageResponse(
+  const res = new ImageResponse(
     <div
       style={{
         width: "100%",
@@ -170,6 +170,11 @@ export async function ogCard(c: Card): Promise<ImageResponse> {
     </div>,
     { ...OG_SIZE, fonts: await loadFonts() },
   );
+  // ImageResponse says `max-age=0, must-revalidate`, which keeps Next from saying how long the
+  // route's cached card lasts; Vercel then read every card drawn on request as stale at once and
+  // drew it again on each fetch. Without it Next sends the static route's `s-maxage`.
+  res.headers.delete("cache-control");
+  return res;
 }
 
 export const count = (n: number, one: string, many = `${one}s`) =>

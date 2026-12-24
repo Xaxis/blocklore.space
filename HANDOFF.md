@@ -69,8 +69,9 @@ owner can still overrule any of it from the admin.
   attack and confirmation time; a topic's own definition first for "what is" that topic; lone
   letters from apostrophes dropped. Bench: hit@1 44.4% to 46.9%, MRR 0.593 to 0.617.
 - **Link preview cards are drawn once**: the claim and topic cards were STALE on every fetch, so
-  each scraper drew the card again in a function; `dynamic = "force-static"` keeps them until the
-  next deploy.
+  each scraper drew the card again in a function. `ImageResponse` sets `max-age=0,
+  must-revalidate`, which Vercel reads as the lifetime of a card drawn on request; `ogCard` drops
+  it so Next sends the static route's `s-maxage`, and the cards stay until the next deploy.
 
 - **Crawlers stay out of the time machine** (2d9503d): every claim and topic at every past height
   was a page that crawlers rendered and nothing indexed. `robots.txt` disallows them, anchored so a
