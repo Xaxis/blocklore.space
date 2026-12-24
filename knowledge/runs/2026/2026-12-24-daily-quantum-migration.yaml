@@ -1,0 +1,47 @@
+id: 2026-12-24-daily-quantum-migration
+kind: daily
+started:
+  time: 2026-12-24T01:50:47Z
+  height: 981375
+finished:
+  time: 2026-12-24T02:05:37Z
+  height: 981379
+agent: Claude Code headless, research role and verifier role (opus)
+summary: The notes of this run are withheld, since part of it was held as a possible security finding.
+read: []
+published: []
+revised: []
+rejected:
+  - statement: "(quantum-migration.gri-timeline-2026: not a valid candidate)"
+    reason: "(file): Invalid input: expected object, received null"
+  - statement: The Global Risk Institute's Quantum Threat Timeline Report 2025, posted 9 March 2026, and
+      its likelihood ranges for 10 and 15 years (quantum-migration.gri-timeline-2026)
+    reason: "research: unverifiable by the checker, which could not connect to the institute's site
+      (HTTP 0), and only secondary coverage of the figures was found elsewhere"
+  - statement: The byte sizes of SHRINCS signatures and of the P-521 scheme in Waystone
+    reason: "research: no BIP text for SHRINCS was found at the commit read, and the sizes may change
+      with the draft"
+  - statement: QSAVE's second factor for unmigrated coins
+    reason: "research: the author's own drafts were not read, and a published claim already covers the
+      proposal"
+gated:
+  - topic: quantum-migration
+    count: 20
+    reasons:
+      - contested subject
+      - contested topic
+      - contested status
+      - an argument
+      - names calle, Antoine Poinsot
+      - names Tadge Dryja
+      - a stance
+      - names Ryan Babbush, Hartmut Neven
+      - a security subject in its sources' own words
+      - names Ryan Babbush, Craig Gidney
+      - names Vincent
+      - names Tim Ruffing
+      - names friendsofbitcoin
+      - names darioAnongba
+      - names Pieter Wuille
+open: []
+injections: []
