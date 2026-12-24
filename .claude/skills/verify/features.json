@@ -6,7 +6,7 @@
       "id": "check:lint",
       "kind": "lint",
       "run": "pnpm lint",
-      "script": "biome check . && pnpm -r run typecheck && node tools/style.ts && node tools/openapi-check.ts && node core/cli.ts validate"
+      "script": "biome check . && pnpm -r run typecheck && node tools/style.ts && node tools/openapi-check.ts && node tools/client-check.ts && node core/cli.ts validate"
     },
     {
       "id": "check:test",
@@ -337,7 +337,8 @@
         "core/test/bipview.test.ts",
         "core/test/disclosure.test.ts",
         "core/test/disclosurereview.test.ts",
-        "core/test/reach.test.ts"
+        "core/test/reach.test.ts",
+        "core/test/search.test.ts"
       ]
     },
     {
@@ -823,7 +824,8 @@
       "tests": [
         "brain/test/bips.test.ts",
         "brain/test/athead.test.ts",
-        "core/test/reach.test.ts"
+        "core/test/reach.test.ts",
+        "core/test/search.test.ts"
       ]
     },
     {
@@ -1152,6 +1154,7 @@
         "core/test/evaluate.test.ts",
         "core/test/gaps.test.ts",
         "core/test/nostr.test.ts",
+        "core/test/queue.test.ts",
         "core/test/rechecks.test.ts",
         "core/test/replay.test.ts",
         "core/test/scorecard.test.ts",
@@ -1558,7 +1561,8 @@
         "core/test/bipview.test.ts",
         "core/test/disclosure.test.ts",
         "core/test/disclosurereview.test.ts",
-        "core/test/reach.test.ts"
+        "core/test/reach.test.ts",
+        "core/test/search.test.ts"
       ]
     },
     {
@@ -1598,6 +1602,14 @@
       "kind": "page",
       "entry": "web/app/changes/corrections/page.tsx",
       "reach": "http://localhost:3721/changes/corrections",
+      "area": "changes",
+      "tests": []
+    },
+    {
+      "id": "page:/changes/page/[n]",
+      "kind": "page",
+      "entry": "web/app/changes/page/[n]/page.tsx",
+      "reach": "http://localhost:3721/changes/page/[n]",
       "area": "changes",
       "tests": []
     },

@@ -63,6 +63,9 @@ owner can still overrule any of it from the admin.
   SHA256SUMS, which Overlook showed as down. A tag is now out once its signed list answers
   (`RELEASE_LIST`, `filesPublished`), for LND, Eclair and Core Lightning too; only the newest three
   tags are asked, so a changed download layout still fails.
+- **Changes come 100 to a page**: `/changes` had grown to 2.5 MB of HTML (357 KB on the wire)
+  at 1,373 changes and grows with every claim. It now shows the newest 100, and
+  `/changes/page/<n>` the older ones, drawn at build.
 - **Breadcrumbs for search results**: `PageHeader` turns its crumbs into a schema.org
   `BreadcrumbList` on every page that has them.
 - **Search answers newcomers' plain questions**: the store's words for the supply cap, a majority

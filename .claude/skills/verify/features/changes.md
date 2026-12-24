@@ -2,11 +2,11 @@
 
 A reader follows every published, corrected or refined claim, newest first, in the page, as Atom or RSS, or a UTC day at a time in the digest.
 
-<!-- covers: page:/changes, page:/changes/corrections, page:/changes/since/[moment], api:GET /changes/since, api:GET /changes.xml, api:GET /topics/[slug]/changes.xml, api:GET /rss.xml, page:/digest, page:/digest/[date] -->
+<!-- covers: page:/changes, page:/changes/page/[n], page:/changes/corrections, page:/changes/since/[moment], api:GET /changes/since, api:GET /changes.xml, api:GET /topics/[slug]/changes.xml, api:GET /rss.xml, page:/digest, page:/digest/[date] -->
 
 ## Sub-features
 
-- log: every change event with time, block, the change, the statement, what it said before, the note, the run.
+- log: every change event with time, block, the change, the statement, what it said before, the note, the run. 100 to a page (`web/components/ChangesView.tsx`), newest first: `/changes` is the first, `/changes/page/<n>` the older ones, drawn at build (`dynamicParams = false`, so a page past the last, page 1 or a non-number is 404). The header says "page n of N"; the pager at the foot links "Newer" and "Older". One page of every change had grown to 2.5 MB of HTML at 1,373 changes.
 - corrections: only `corrected` events; an empty state says none yet. Below them a "Reader reports" block (`#reports`, `ReportLog`) lists every reader report with its outcome, fetched in the browser ([problems](problems.md)).
 - atom: up to 200 newest events as Atom entries, `application/atom+xml`. `web/lib/feeds.ts` writes it.
 - topic-atom: `/topics/<slug>/changes.xml`, the same writer over the events filed under that topic; a "Follow this topic" rail block on the live topic page (not on `/at/`) links it, and the page's `<link rel="alternate" type="application/atom+xml">` names it. An unknown slug is 404 (`dynamicParams = false`). Reach counts it as `feed` and `feed:topic`.
@@ -26,7 +26,11 @@ Static: `pnpm lint`; `pnpm test` (core/test/digest.test.ts).
 Runtime:
 
 ```sh
-curl -s localhost:3721/changes | grep -o 'class="change created"' | wc -l
+curl -s localhost:3721/changes | grep -o 'class="feed-when"' | wc -l
+N=$(node -e 'console.log(Math.ceil(require("./web/.generated/bundle.json").events.length/100))'); echo "pages $N"
+T=0; for k in $(seq 2 $N); do c=$(curl -s localhost:3721/changes/page/$k | grep -o 'class="feed-when"' | wc -l); T=$((T+c)); done; echo "older pages hold $T"
+curl -s localhost:3721/changes/page/2 | grep -oE 'page 2 of [0-9]+|Newer|Older' | sort -u
+for k in 1 $((N+1)) x; do curl -s -o /dev/null -w "%{http_code} " localhost:3721/changes/page/$k; done; echo
 curl -s localhost:3721/changes/corrections | grep -o 'No corrections yet'
 curl -sI localhost:3721/changes.xml | grep -i content-type
 curl -s localhost:3721/changes.xml | grep -c '<entry>'
@@ -52,7 +56,7 @@ node -e 'const e=require("./web/.generated/bundle.json").events;const d=process.
 curl -s localhost:3721/digest/$D | grep -oE '<li><a href="/claims/' | wc -l
 ```
 
-Proves it when: the created count (all events are creations until a revision lands) and the Atom entry count both equal the bundle's event count (up to 200), corrections shows its empty state while there are none, the feed type is `application/atom+xml`, and RSS answers `application/rss+xml` with min(events, 100) items. The digest for the newest day answers 200 and 2000-01-01 answers 404; its claim lines (`<li><a href="/claims/`) equal that day's event count from the bundle. The topic feed's entry count equals that topic's event count (up to 200), the API's topic answer names the topic with every event on it, both unknown slugs answer 404, and the taproot page shows "Follow this topic" and the feed link (the link appears twice: the rail and the `<head>` alternate). The since page's item count equals the bundle's count of events after the median height, its title names that block, the no-script form answers 303 to `/changes/since/<H>`, a height past the edition is 404, and Changes shows "Since a moment".
+Proves it when: `/changes` lists 100 changes (fewer only below 100 in all), the older pages hold the rest (100 plus the older pages' sum equals the bundle's event count), page 2 says "page 2 of N" with both "Newer" and "Older" (only "Newer" on the last), `/changes/page/1`, one past the last and `x` are 404, the Atom entry count equals the bundle's event count up to 200, corrections shows its empty state while there are none, the feed type is `application/atom+xml`, and RSS answers `application/rss+xml` with min(events, 100) items. The digest for the newest day answers 200 and 2000-01-01 answers 404; its claim lines (`<li><a href="/claims/`) equal that day's event count from the bundle. The topic feed's entry count equals that topic's event count (up to 200), the API's topic answer names the topic with every event on it, both unknown slugs answer 404, and the taproot page shows "Follow this topic" and the feed link (the link appears twice: the rail and the `<head>` alternate). The since page's item count equals the bundle's count of events after the median height, its title names that block, the no-script form answers 303 to `/changes/since/<H>`, a height past the edition is 404, and Changes shows "Since a moment".
 
 ## Gotchas
 
