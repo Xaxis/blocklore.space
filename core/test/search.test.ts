@@ -248,6 +248,7 @@ test("a reader's plain words bring the store's terms, and their other senses do 
     ["has segwit gone live yet", "activated activation enforced"],
     ["when was segwit enforced", "activated mainnet at block mined on"],
     ["can the block zero coins be moved", "genesis"],
+    ["how far apart were the past halvings", "halving first second third fourth"],
     ["I misspelled one letter of a bech32 address", "error detection checksum"],
     ["is a pay to taproot output private", "p2tr bc1p"],
     ["what share of a miner\u2019s income is fees", "miner revenue"],
@@ -269,6 +270,7 @@ test("a reader's plain words bring the store's terms, and their other senses do 
   // The same words in their other senses bring nothing of the kind.
   const not: [string, string][] = [
     ["how does lightning find a route", "routing fee"],
+    ["what does a halving cut", "first second third"],
     ["what changed in the first block after genesis was mined", "error detection"],
     ["is coinjoin a dead idea", "stalled closed"],
     ["can I print my seed words on paper", "coinbase claim"],

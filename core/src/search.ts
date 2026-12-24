@@ -144,6 +144,8 @@ const SYNONYMS: [RegExp, string][] = [
     /\bwhen (did|was|were|is|will) .*\b(activat\w*|go(es)? live|went live|enforced)\b/i,
     "activated mainnet at block mined on",
   ],
+  // The claims say "halving"; a plural asks for the list of them.
+  [/\bhalvings\b/i, "halving first second third fourth"],
   [/\b(very )?first (ever )?block\b|\bblock (0|zero)\b/i, "genesis"],
   [
     /\btypos?\b|\bmistyp\w*|\bmisspel\w*|\bwrong (character|letter|digit)s?\b/i,
