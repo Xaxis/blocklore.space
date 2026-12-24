@@ -65,6 +65,9 @@ owner can still overrule any of it from the admin.
   tags are asked, so a changed download layout still fails.
 - **Breadcrumbs for search results**: `PageHeader` turns its crumbs into a schema.org
   `BreadcrumbList` on every page that has them.
+- **Search answers newcomers' plain questions**: the store's words for the supply cap, a majority
+  attack and confirmation time; a topic's own definition first for "what is" that topic; lone
+  letters from apostrophes dropped. Bench: hit@1 44.4% to 46.9%, MRR 0.593 to 0.617.
 - **Link preview cards are drawn once**: the claim and topic cards were STALE on every fetch, so
   each scraper drew the card again in a function; `dynamic = "force-static"` keeps them until the
   next deploy.
