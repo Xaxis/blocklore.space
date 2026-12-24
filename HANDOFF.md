@@ -67,7 +67,10 @@ owner can still overrule any of it from the admin.
   `BreadcrumbList` on every page that has them.
 - **Search answers newcomers' plain questions**: the store's words for the supply cap, a majority
   attack and confirmation time; a topic's own definition first for "what is" that topic; lone
-  letters from apostrophes dropped. Bench: hit@1 44.4% to 46.9%, MRR 0.593 to 0.617.
+  letters from apostrophes dropped; then a newcomer's words for change, fresh addresses, the UTXO
+  set, coin control, the mining hash, timestamps, high fees, lock-in and Taproot's hidden scripts.
+  Bench: hit@1 44.4% to 51.2%, hit@12 88.8% to 95.6%, MRR 0.593 to 0.666. Stemming measured
+  neutral or worse and stays out (the note heads `core/src/search.ts`).
 - **Link preview cards are drawn once**: the claim and topic cards were STALE on every fetch, so
   each scraper drew the card again in a function. `ImageResponse` sets `max-age=0,
   must-revalidate`, which Vercel reads as the lifetime of a card drawn on request; `ogCard` drops

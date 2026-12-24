@@ -188,6 +188,56 @@ test("readers' words for the supply cap, a majority attack and confirmation time
   assert.equal(first("how long does a transaction take to confirm"), "pow.ten-minutes");
 });
 
+test("a newcomer's words for change, fresh addresses, coin control and activation reach the claims", () => {
+  const c = (id: string, statement: string) =>
+    bc({ id, topics: [id.slice(0, id.indexOf("."))], statement });
+  const local = Object.fromEntries(
+    [
+      c(
+        "utxo.change",
+        "A payment usually creates two outputs; one, called change, returns the remainder.",
+      ),
+      c("utxo.new-key", "The white paper recommends a new key pair for each transaction."),
+      c("utxo.set", "The UTXO set held 184 million unspent outputs at block 880,000."),
+      c(
+        "utxo.coin-control",
+        "Bitcoin Core's wallet supports coin control over the outputs it spends.",
+      ),
+      c("pow.sha", "A block's hash is the double SHA-256 of its serialized header."),
+      c("pow.mtp", "A block's timestamp must be later than the median time past."),
+      c("fees.space", "Blocks have limited space, so fees compete for inclusion."),
+      c("taproot.lock-in", "Taproot locked in during June 2021, months before it activated."),
+      c(
+        "taproot.hides",
+        "A key path spend does not reveal whether alternative script conditions existed.",
+      ),
+      // Decoys share the reader's own words, not the store's.
+      c("wallet.payment", "A wallet shows every payment it sent and every address it received to."),
+      c(
+        "core.versions",
+        "An older version of Bitcoin Core can read a wallet made by a newer one only sometimes.",
+      ),
+      c(
+        "mining.miners",
+        "Miners use specialised hardware, and a block's miner picks its timestamp.",
+      ),
+    ].map((x) => [x.id, x]),
+  );
+  const ix = buildIndex(Object.values(local));
+  const first = (q: string) => searchClaims(ix, local, q)[0]?.id;
+  assert.equal(first("I paid 0.1 BTC and part of it is coming back to me, why?"), "utxo.change");
+  assert.equal(first("Why is my receiving address different every time?"), "utxo.new-key");
+  assert.equal(first("how big is the set of unspent transaction outputs"), "utxo.set");
+  assert.equal(first("can I choose which coins my wallet spends"), "utxo.coin-control");
+  assert.equal(first("what hashing algorithm do miners use"), "pow.sha");
+  assert.equal(first("can a miner backdate a block"), "pow.mtp");
+  assert.equal(first("why are fees so high"), "fees.space");
+  assert.equal(first("when did taproot lock in"), "taproot.lock-in");
+  assert.equal(first("can anyone see my taproot recovery script"), "taproot.hides");
+  // Going back to an older release is not change coming back to the payer.
+  assert.equal(first("can I go back to an older version of Bitcoin Core"), "core.versions");
+});
+
 test("byNearness puts the claims nearest a scope first and keeps every claim", () => {
   const list = [
     {

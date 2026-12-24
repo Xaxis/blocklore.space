@@ -1,5 +1,8 @@
 // Retrieval over claims: BM25 with prefix and light fuzzy matching (MiniSearch). Ask the Brain's
 // grounding and the site's search both use it, so an answer can only cite what search can find.
+// No stemming: Porter, plural folding and indexing each word with its stem all measured neutral or
+// worse on the bench (2026-12-24). Plurals carry meaning here ("BIPs" lists them), and the rank 1
+// and 2 swaps cost what the rescued misses gained.
 import MiniSearch from "minisearch";
 import type { BundleClaim } from "./bundle.ts";
 import { DEPTH_RANK, type Depth } from "./schema.ts";
@@ -84,7 +87,7 @@ const SYNONYMS: [RegExp, string][] = [
   ],
   [/\bforce[- ]clos\w*|\bunilateral(ly)? clos\w*/i, "to_self_delay commitment broadcast delay"],
   [
-    /\bchange (address|output)\b|\b(went|goes|came|sent) back to\b|\bleft ?over\b/i,
+    /\bchange (address|output)\b|\b(went|goes|came|sent) back to\b|\b(go(ing)?|com(e|es|ing)) back to (me|my|myself|a new|the sender)\b|\bleft ?over\b/i,
     "change remainder outputs",
   ],
   [/\b(speed(s|ing)? up|stuck|unstick|confirm\w* faster|bump\w*)\b/i, "cpfp rbf replace fee bump"],
@@ -103,6 +106,26 @@ const SYNONYMS: [RegExp, string][] = [
   [
     /\bhow (long|fast|quickly)\b.*\b(confirm\w*|transaction|payment|transfer|block)\b|\bconfirmation times?\b|\bblock times?\b/i,
     "every 10 minutes block confirmations",
+  ],
+  [
+    /\b(new|fresh|different|another) (receiv\w* )?address(es)? (every|each)\b|\baddress(es)? (is |are |keeps? |always )?(chang\w*|different|new) (every|each)\b/i,
+    "new key pair each transaction address reuse",
+  ],
+  [/\bunspent (transaction )?outputs\b|\bhow many utxos\b/i, "utxo set unspent outputs"],
+  [/\bhash(ing)? (function|algorithm)s?\b/i, "double sha 256"],
+  [/\bbackdat\w*|\b(fake|false|wrong) timestamps?\b|\btimestamps? rules?\b/i, "median time past"],
+  [
+    /\bfees? (go(es)? up|went up|ris\w*|spik\w*|jump\w*|increas\w*|so high)\b|\b(high|rising|expensive) fees?\b/i,
+    "limited block space compete inclusion",
+  ],
+  [/\block(s|ed|ing)? in\b/i, "locked in lock-in activated"],
+  [
+    /\b(pick|choos|select)\w* (exactly )?(which|what|specific|particular|individual) (coins|utxos|outputs|inputs)\b|\bmanual(ly)? (coin|utxo|input) selection\b/i,
+    "coin control",
+  ],
+  [
+    /\b(backup|recovery|fallback|alternative|hidden) (script|path|spending condition|condition)s?\b/i,
+    "script path alternative conditions reveal",
   ],
   // Asked of Bitcoin itself, the white paper's own opening says what it is.
   [
