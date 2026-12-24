@@ -58,11 +58,19 @@ const open = async (p: Page, path: string) => {
   await p.goto(`${base}${path}`, { timeout: 180_000 });
   await ready(p);
 };
-/** Polls the engine until `ok` holds or `ms` pass; returns the last probe. */
-const until = async (p: Page, ok: (x: Probe) => boolean, ms: number) => {
-  const end = Date.now() + ms;
+/**
+ * Polls the engine until `ok` holds, or until `ms` have passed and it has drawn at least `frames`
+ * frames since the call, three minutes at most; returns the last probe. An animation advances by
+ * frames, and on the shared machine the scene can draw two a second: a check timed by the clock
+ * alone failed there whatever the code (2026-12-24, main and the change alike).
+ */
+const until = async (p: Page, ok: (x: Probe) => boolean, ms: number, frames = 0) => {
+  const start = Date.now();
   let x = await probe(p);
-  while (!ok(x) && Date.now() < end) {
+  const f0 = x.frames;
+  while (!ok(x)) {
+    const waited = Date.now() - start;
+    if (waited >= 180_000 || (waited >= ms && x.frames - f0 >= frames)) break;
     await p.waitForTimeout(250);
     x = await probe(p);
   }
@@ -176,7 +184,7 @@ try {
   );
   check(p.url().endsWith("/topics"), "a drag that ends over a node does not navigate");
   await p.mouse.move(200, 400);
-  const back = await until(p, (x) => Math.abs(x.offset.theta) < 0.03, 30_000);
+  const back = await until(p, (x) => Math.abs(x.offset.theta) < 0.03, 30_000, 120);
   check(
     Math.abs(back.offset.theta) < 0.03 && Math.abs(wrap(back.theta - home.theta)) < 0.25,
     `with the pointer gone it returns to the framing: offset ${back.offset.theta.toFixed(3)} rad`,
@@ -241,7 +249,7 @@ try {
     const s = (window as unknown as { __scene: { signal(e: unknown): void } }).__scene;
     for (const e of events) s.signal(e);
   }, kinds);
-  const playing = await until(p, (x) => x.signals >= s0.signals + kinds.length, 30_000);
+  const playing = await until(p, (x) => x.signals >= s0.signals + kinds.length, 30_000, 240);
   const ft = await frameTimes(p, 3000);
   await shot(p, "scene-signals");
   check(

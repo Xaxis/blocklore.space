@@ -37,6 +37,7 @@ Proves it when every line prints `ok` and it exits 0: start and aria-hidden; bra
 
 ## Gotchas
 
+- `scenecheck.ts` waits for the camera's return and the feed events by frames as well as time (`until(p, ok, ms, frames)`): on the shared machine the scene can draw two frames a second, and a 30 second clock alone failed on main and on a change alike. A FAIL there now means the animation did not finish in that many frames, or in three minutes.
 - The engine asks for its WebGL2 context itself and hands it to three (`new WebGLRenderer({ canvas, context })`), so a page opens one context, and a device without WebGL2 gets the still drawing without three logging an error. A separate probe context before three's own doubled the cost of context creation on every page load (until 2026-12-24). To count them, wrap `HTMLCanvasElement.prototype.getContext` in an init script and count distinct contexts returned for `webgl*`: one per page.
 
 - In `next dev`, React's double effect runs the start twice; a generation counter drops the stale import, so there is one engine. Two canvases mean that guard broke.
