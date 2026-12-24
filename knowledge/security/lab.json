@@ -1,6 +1,41 @@
 {
  "runs": [
   {
+   "at": "2026-12-24T05:01:09Z",
+   "project": "ldk",
+   "version": "0.2.9",
+   "platform": "x86_64-linux-gnu",
+   "verified": {
+    "sha256": true,
+    "signatures": 1,
+    "signers": 6
+   },
+   "jobs": 3,
+   "seconds": 33.9,
+   "tests": [
+    {
+     "name": "ldk/chain/package",
+     "ok": true,
+     "seconds": 0.4
+    },
+    {
+     "name": "ldk/ln/functional_tests",
+     "ok": true,
+     "seconds": 27.8
+    },
+    {
+     "name": "ldk/ln/monitor_tests",
+     "ok": true,
+     "seconds": 4.2
+    },
+    {
+     "name": "ldk/ln/onion_route_tests",
+     "ok": true,
+     "seconds": 1.5
+    }
+   ]
+  },
+  {
    "at": "2026-12-24T04:15:25Z",
    "project": "lnd",
    "version": "0.22.0-beta",
