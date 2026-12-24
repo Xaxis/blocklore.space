@@ -6,13 +6,16 @@
  *
  *   node tools/links.ts [BASE_URL]
  *
+ * The time machine is read in full at the newest sealed edition only: every other edition's pages
+ * are fetched where something links them, and their own links are not followed. Each edition holds
+ * a page per claim and per topic, so following them all would be thirty copies of the site.
+ *
  * Exits 1 on any broken link. Never point it at blocklore.space: use a local build or
  * https://blocklore.vercel.app, and it sends X-Blocklore-Check so the reach counts skip it.
  */
 const base = (process.argv[2] ?? "http://localhost:3721").replace(/\/$/, "");
 const origin = new URL(base).origin;
 const headers = { "X-Blocklore-Check": "1" };
-const MAX = 5000;
 const WORKERS = 6;
 
 const status = new Map<string, number | string | null>();
@@ -34,6 +37,19 @@ function add(path: string, ref: string): void {
 const sitemap = await (await fetch(`${base}/sitemap.xml`, { headers })).text();
 for (const m of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g))
   add(new URL(m[1] as string).pathname, "sitemap");
+// A page reached by links counts against the sitemap: with the newest edition read in full the
+// site is about twice its sitemap, so three times that means something is generating links.
+const MAX = 3 * status.size + 1000;
+
+const editions = (await (await fetch(`${base}/api/v1/snapshots`, { headers })).json()) as {
+  snapshots: { at: { height: number } }[];
+};
+const newest = String(Math.max(...editions.snapshots.map((s) => s.at.height)));
+/** A time-machine page at any edition but the newest: checked, but its links are not followed. */
+const olderEdition = (path: string) => {
+  const moment = /\/at\/([^/]+)/.exec(path)?.[1];
+  return moment !== undefined && moment !== newest;
+};
 
 let busy = 0;
 const idle = () => new Promise((resolve) => setTimeout(resolve, 25));
@@ -71,7 +87,11 @@ async function visit(path: string): Promise<void> {
     if (to.origin === origin) add(to.pathname, path);
     return;
   }
-  if (res.status !== 200 || !(res.headers.get("content-type") ?? "").includes("text/html")) {
+  if (
+    res.status !== 200 ||
+    !(res.headers.get("content-type") ?? "").includes("text/html") ||
+    olderEdition(path)
+  ) {
     await res.arrayBuffer().catch(() => undefined);
     return;
   }
