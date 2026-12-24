@@ -132,6 +132,80 @@ const SYNONYMS: [RegExp, string][] = [
     /\b(energy|power|electricity) (use|usage|consumption|cost|waste)\b|\b(uses?|wastes?|consumes?|burns?) (so much |too much |a lot of )?(energy|power|electricity)\b/i,
     "electricity computer time resources mining costs",
   ],
+  [
+    /\b(right now|these days|nowadays|at the moment|currently|today|at present|presently)\b/i,
+    "current",
+  ],
+  [
+    /\b(go(es)?|went|gone|going) live\b|\b(turn|switch)(s|ed)? on\b|\bkick(s|ed)? in\b|\b(took|take|takes) effect\b/i,
+    "activated activation enforced height",
+  ],
+  [
+    /\bwhen (did|was|were|is|will) .*\b(activat\w*|go(es)? live|went live|enforced)\b/i,
+    "activated mainnet at block mined on",
+  ],
+  [/\b(very )?first (ever )?block\b|\bblock (0|zero)\b/i, "genesis"],
+  [
+    /\btypos?\b|\bmistyp\w*|\bmisspel\w*|\bwrong (character|letter|digit)s?\b/i,
+    "error detection checksum characters",
+  ],
+  [/\bpay[- ]to[- ]taproot\b/i, "p2tr bc1p"],
+  [
+    /\bminer(s|['’]s|s['’])? (income|earnings?|revenue|profits?)\b|\bminers? (earn|make|get paid)\b/i,
+    "miner revenue",
+  ],
+  [
+    /^(?=.*\b(bips?|proposals?|drafts?)\b).*\b(abandon\w*|gave up|give(s|n)? up|stall\w*|dead|inactive)\b/i,
+    "stalled closed status",
+  ],
+  [
+    /^(?=.*\b(rout\w*|forward\w*)\b).*\b(charge\w*|earn\w*|fees?|costs?)\b/i,
+    "routing fee base fee proportional",
+  ],
+  [
+    /\b(can'?t|cannot|unable to|not able to) receive\b|\b(nobody|no one|no-one) can (pay|send)\b/i,
+    "inbound liquidity receive",
+  ],
+  [
+    /\b(chang|alter|modif|tweak|edit|mutat)\w* (\w+ ){0,2}(transaction'?s? (id|hash)|txid)s?\b|\b(transaction (id|hash)|txid)s? (\w+ ){0,2}(chang|alter|modif)\w*/i,
+    "malleability txid",
+  ],
+  [
+    /\b(tiny|unknown|unexpected|random|mystery|unsolicited|unrequested) (amounts?|payments?|deposits?|coins?|transactions?|sats|satoshis)\b|\bdidn'?t (ask|expect)\b|\bnever asked\b/i,
+    "dust attack address reuse",
+  ],
+  [
+    /\b(lowest|minimum|smallest|cheapest|least) (possible |allowed )?(fee|fee ?rate)s?\b/i,
+    "minimum relay fee rate minrelaytxfee",
+  ],
+  [
+    /^(?=.*\b(transactions?|payments?|txs?)\b).*\b(disappear\w*|vanish\w*|dropped|purged|forgotten|evicted|expired)\b/i,
+    "mempool evicts expiry removes unconfirmed",
+  ],
+  [
+    /\b(longest|heaviest|real|true|correct|valid) chain\b|\bwhich chain\b|\b(two|competing|rival) (versions of the )?chains\b|\bchains? compet\w*/i,
+    "most accumulated proof of work chain",
+  ],
+  [
+    /\bhow many confirmations\b|\b(enough|wait for|need) (\d+ )?confirmations\b/i,
+    "confirmation redoing proof of work",
+  ],
+  [
+    /\b(point|refer|referenc|link|identif)\w* (at |to )?(the |an |a )?(coin|output|utxo|previous output|earlier output)s?\b/i,
+    "outpoint",
+  ],
+  [
+    /\b(award|pay|give|grant)s? (itself|themselves|himself|herself)\b|\b(print|mint)\w* (more|extra|additional|its own) (coins|bitcoins?|btc|money)\b|\bclaim (more|extra)\b/i,
+    "coinbase claim at most subsidy plus fees",
+  ],
+  [
+    /^(?=.*\bminers?\b).*\b(switch(ed|es)? off|turn(ed|s)? off|shut(s|ting)? (down|off)|go(es|ing)? offline|went offline|quit|stop(ped|s)? mining)\b/i,
+    "difficulty fixed blocks arrive slower next adjustment",
+  ],
+  [
+    /\bwhat (do|does|are) (bitcoin )?min(ers?|ing) (actually |really )?(do|doing)\b/i,
+    "mining guessing search hash target",
+  ],
   // Asked of Bitcoin itself, the white paper's own opening says what it is.
   [
     /^\s*(what('s| is)|define|explain) (bitcoin|btc)\s*\??\s*$/i,
@@ -143,6 +217,13 @@ export function expandQuery(query: string): string {
   const extra = SYNONYMS.filter(([re]) => re.test(query)).map(([, terms]) => terms);
   return extra.length ? `${query} ${extra.join(" ")}` : query;
 }
+
+/**
+ * Phrases that ask how to say it, not what: "in plain English" would otherwise find the BIP 39
+ * English word list.
+ */
+const FILLER =
+  /\b(in (plain|simple|everyday|layman'?s'?|laymen'?s'?) (english|terms|words|language)|like i'?m (five|5|a child)|eli5|for (a |an )?(beginner|newbie|newcomer|dummy|dummies|noob)s?|simply put|in a nutshell)\b/gi;
 
 /** "What is X" questions want the definition first; other kinds still compete on their words. */
 const DEFINITIONAL = /^\s*(what('s| is| are)|define|definition of|meaning of|what does .+ mean)\b/i;
@@ -177,10 +258,12 @@ export function searchClaims(
   opts: { limit?: number; maxDepth?: Depth } = {},
 ): Hit[] {
   const limit = opts.limit ?? 10;
-  const definitional = DEFINITIONAL.test(query);
-  const subject = definitional ? definitionSubject(query) : [];
+  // What is left may open with the filler's comma: "in plain English, what is a BIP".
+  const asked = query.replace(FILLER, " ").replace(/^[\s\p{P}]+/u, "");
+  const definitional = DEFINITIONAL.test(asked);
+  const subject = definitional ? definitionSubject(asked) : [];
   return index
-    .search(expandQuery(query), {
+    .search(expandQuery(asked), {
       boostDocument: (id, _term, stored) => {
         if (!definitional) return 1;
         const c = claims[id as string];

@@ -69,8 +69,13 @@ owner can still overrule any of it from the admin.
   attack and confirmation time; a topic's own definition first for "what is" that topic; lone
   letters from apostrophes dropped; then a newcomer's words for change, fresh addresses, the UTXO
   set, coin control, the mining hash, timestamps, high fees, lock-in, Taproot's hidden scripts and
-  energy use. Bench: hit@1 44.4% to 52.5%, hit@12 88.8% to 96.3%, MRR 0.593 to 0.677. Stemming measured
-  neutral or worse and stays out (the note heads `core/src/search.ts`).
+  energy use; then going live, the first block, typos, miners' income, routing fees, not being
+  able to receive, changing a txid, unasked-for deposits, the lowest fee, vanished payments, the
+  longest chain, confirmations, pointing at a coin, a miner paying itself and miners switching
+  off, with "in plain English" and the like dropped from the query. Bench: hit@1 44.4% to 64.4%,
+  hit@5 95.0%, hit@12 88.8% to 96.3%, MRR 0.593 to 0.778; 25 paraphrases written apart from the
+  golden set went from 4 to 20 first. Stemming measured neutral or worse and stays out (the note
+  heads `core/src/search.ts`).
 - **Every search offers to suggest the question for research**: search matches any of a
   question's words, so nearly every question finds some claim and the suggestion (shown only on
   no results) was out of reach; the queue had held two questions ever. The last row of any

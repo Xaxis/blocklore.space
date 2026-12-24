@@ -241,6 +241,73 @@ test("a newcomer's words for change, fresh addresses, coin control, activation a
   assert.equal(first("can I go back to an older version of Bitcoin Core"), "core.versions");
 });
 
+test("a reader's plain words bring the store's terms, and their other senses do not", () => {
+  const added = (q: string) => expandQuery(q).slice(q.length);
+  const cases: [string, string][] = [
+    ["is the halving reward 3.125 at the moment?", "current"],
+    ["has segwit gone live yet", "activated activation enforced"],
+    ["when was segwit enforced", "activated mainnet at block mined on"],
+    ["can the block zero coins be moved", "genesis"],
+    ["I misspelled one letter of a bech32 address", "error detection checksum"],
+    ["is a pay to taproot output private", "p2tr bc1p"],
+    ["what share of a miner\u2019s income is fees", "miner revenue"],
+    ["is a proposal that went inactive ever revived", "stalled closed status"],
+    ["do routing nodes earn anything", "routing fee base fee"],
+    ["my wallet says I cannot receive over lightning", "inbound liquidity"],
+    ["could an attacker mutate the transaction id", "malleability txid"],
+    ["an unknown deposit showed up in my wallet", "dust attack"],
+    ["what is the cheapest fee rate I can use", "minimum relay fee"],
+    ["my payment was dropped by my node", "mempool evicts expiry"],
+    ["how do nodes know the valid chain", "most accumulated proof of work"],
+    ["how many confirmations does an exchange want", "confirmation redoing proof of work"],
+    ["how does a spend identify the previous output", "outpoint"],
+    ["could miners print extra coins", "coinbase claim at most subsidy"],
+    ["what if miners went offline for a week", "difficulty fixed blocks arrive slower"],
+    ["what does mining really do", "mining guessing search hash target"],
+  ];
+  for (const [q, terms] of cases) assert.ok(added(q).includes(terms), `${q} adds ${terms}`);
+  // The same words in their other senses bring nothing of the kind.
+  const not: [string, string][] = [
+    ["how does lightning find a route", "routing fee"],
+    ["what changed in the first block after genesis was mined", "error detection"],
+    ["is coinjoin a dead idea", "stalled closed"],
+    ["can I print my seed words on paper", "coinbase claim"],
+    ["what do miners do with transaction fees", "difficulty fixed"],
+    ["which addresses does my wallet reuse", "dust attack"],
+  ];
+  for (const [q, terms] of not) assert.ok(!added(q).includes(terms), `${q} adds no ${terms}`);
+});
+
+test("a question's filler and the first block's other name reach the claims a reader means", () => {
+  const local = Object.fromEntries(
+    [
+      bc({
+        id: "bips.what",
+        topics: ["bips"],
+        kind: "definition",
+        statement: "A Bitcoin Improvement Proposal (BIP) is a design document for one new feature.",
+      }),
+      bc({
+        id: "supply.genesis",
+        topics: ["supply"],
+        statement: "The genesis block's 50 BTC coinbase output can never be spent.",
+      }),
+      // Decoys share the reader's own words, not the store's.
+      bc({ id: "words.english", topics: ["words"], statement: "BIP 39 has an English word list." }),
+      bc({
+        id: "wallet.test",
+        topics: ["wallet"],
+        statement: "Sending a small first amount tests a new address before the coins are moved.",
+      }),
+    ].map((x) => [x.id, x]),
+  );
+  const ix = buildIndex(Object.values(local));
+  const first = (q: string) => searchClaims(ix, local, q)[0]?.id;
+  assert.equal(first("in plain english, what is a BIP?"), "bips.what");
+  assert.equal(first("are the coins in the very first block spendable?"), "supply.genesis");
+  assert.equal(first("which bip has the english word list"), "words.english");
+});
+
 test("byNearness puts the claims nearest a scope first and keeps every claim", () => {
   const list = [
     {
