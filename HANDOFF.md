@@ -72,6 +72,17 @@ owner can still overrule any of it from the admin.
   SHA256SUMS, which Overlook showed as down. A tag is now out once its signed list answers
   (`RELEASE_LIST`, `filesPublished`), for LND, Eclair and Core Lightning too; only the newest three
   tags are asked, so a changed download layout still fails.
+- **No page scrolls sideways on a phone, down to 320 pixels**: `/about/security` did on every
+  phone and `/verify/keys` on a 360 pixel one, because a one-column grid's implicit track grows to
+  its widest word (a file path, `stamp:sign(mime=application/json)`). One zero-specificity rule at
+  the top of the layout section gives all 37 one-column grids a track that may shrink; the
+  two that flow into columns on a phone (`.feed-when`, `.row-side`) stay out. `tools/axe.ts`
+  checks reflow at WCAG's 320 pixels as well as 390, and 46 pages pass it. Its first full run also
+  caught the T4 source badge at about 3 to 1 contrast; it now uses T3's ink and keeps its dashed
+  outline.
+- **Guessed addresses land**: `/privacy` goes to SECURITY.md's section on readers
+  (`/about/security#t5-readers`) and `/about/impact` to `/progress`, both asked for this week. The
+  about pages now give every heading to the fourth level GitHub's anchor, as they said they did.
 - **The scene's band shows the chain while three loads**: on a phone the band sat empty for two
   to four seconds above the first words, the first thing a new reader saw. The still drawing that
   served only devices without WebGL now comes in the server's HTML and fades out as the scene
