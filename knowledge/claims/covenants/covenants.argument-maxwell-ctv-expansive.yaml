@@ -1,0 +1,75 @@
+id: covenants.argument-maxwell-ctv-expansive
+statement: Greg Maxwell, posting on Delving Bitcoin on 21 December 2025, called the approach of
+  OP_CHECKTEMPLATEVERIFY a bad design, arguing that the covenants people want are almost always far
+  more specific and limited, and that the opcode forces risky usage because it does not allow a less
+  expansive covenant.
+kind: argument
+topics:
+  - covenants
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - Greg Maxwell
+attributed_to:
+  - name: Greg Maxwell
+    url: https://delvingbitcoin.org/t/understanding-and-mitigating-a-op-ctv-footgun-the-unsatisfiable-utxo/1809/16
+sources:
+  - tier: T1
+    kind: delving
+    title: "Delving Bitcoin, Understanding and Mitigating a OP_CTV Footgun: The Unsatisfiable UTXO"
+    url: https://delvingbitcoin.org/t/understanding-and-mitigating-a-op-ctv-footgun-the-unsatisfiable-utxo/1809/16
+    locator: Post 16 (gmaxwell), on usage
+    quote: CTV forces any usage to be footgunny, because it doesn't allow for a less expansive covenant.
+    published: 2025-12-21
+    accessed: 2026-12-24
+    supports: direct
+  - tier: T1
+    kind: delving
+    title: "Delving Bitcoin, Understanding and Mitigating a OP_CTV Footgun: The Unsatisfiable UTXO"
+    url: https://delvingbitcoin.org/t/understanding-and-mitigating-a-op-ctv-footgun-the-unsatisfiable-utxo/1809/16
+    locator: Post 16 (gmaxwell), on what people want
+    quote: But the actual covenants people want are almost always far more specific and limited
+    published: 2025-12-21
+    accessed: 2026-12-24
+    supports: direct
+first_seen:
+  time: 2026-12-24T00:54:07Z
+  height: 981369
+last_verified:
+  time: 2026-12-24T00:54:07Z
+  height: 981369
+  run: 2026-12-24-daily-covenants
+  method: quotes 2/2
+run: 2026-12-24-daily-covenants
+related:
+  - covenants.argument-black-ctv-placement
+  - covenants.argument-stewart-two-inputs
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: covenant"
+    - "contested subject: covenants"
+    - "contested topic: covenants"
+    - contested status
+    - an argument
+    - names Greg Maxwell
+  at: 2026-12-24T00:49:17Z
+  batch: 2026-12-24-evaluate-b405078f21
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-24T00:54:07Z
+      height: 981369
+    run: 2026-12-24-daily-covenants
+    change: created

@@ -1,0 +1,75 @@
+id: covenants.argument-lopp-presigned-upkeep
+statement: Jameson Lopp, posting to bitcoindev on 14 June 2025, granted that presigned transactions
+  and ephemeral keys can technically provide covenant functionality today, but argued that they mean
+  updating a vault scheme whenever its UTXOs change, and rely on the user being able to securely
+  delete key material.
+kind: argument
+topics:
+  - covenants
+depth: holder
+status: contested
+confidence: medium
+people:
+  - Jameson Lopp
+attributed_to:
+  - name: Jameson Lopp
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CADL_X_dTK0AtaWQGLzcNBug1=4x7CYn8ypvWAtHVzyGht47wuw@mail.gmail.com/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: "bitcoindev, Jameson Lopp, Re: CTV + CSFS: a letter"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CADL_X_dTK0AtaWQGLzcNBug1=4x7CYn8ypvWAtHVzyGht47wuw@mail.gmail.com/
+    locator: Message body, on presigned transactions
+    quote: Using presigned transactions means you have to regularly update your vault scheme whenever
+      your UTXOs change.
+    published: 2025-06-14
+    accessed: 2026-12-24
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: "bitcoindev, Jameson Lopp, Re: CTV + CSFS: a letter"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CADL_X_dTK0AtaWQGLzcNBug1=4x7CYn8ypvWAtHVzyGht47wuw@mail.gmail.com/
+    locator: Message body, on ephemeral keys
+    quote: And ephemeral keys relies upon user being able to securely delete key material
+    published: 2025-06-14
+    accessed: 2026-12-24
+    supports: direct
+first_seen:
+  time: 2026-12-24T00:54:07Z
+  height: 981369
+last_verified:
+  time: 2026-12-24T00:54:07Z
+  height: 981369
+  run: 2026-12-24-daily-covenants
+  method: quotes 2/2
+run: 2026-12-24-daily-covenants
+related:
+  - covenants.argument-maxwell-presigned-vaults
+  - covenants.vault-key-deletion-difference
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: covenant"
+    - "contested topic: covenants"
+    - contested status
+    - an argument
+    - names Jameson Lopp
+  at: 2026-12-24T00:49:17Z
+  batch: 2026-12-24-evaluate-b405078f21
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-24T00:54:07Z
+      height: 981369
+    run: 2026-12-24-daily-covenants
+    change: created

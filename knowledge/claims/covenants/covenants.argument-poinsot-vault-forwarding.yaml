@@ -1,0 +1,77 @@
+id: covenants.argument-poinsot-vault-forwarding
+statement: Antoine Poinsot argued on bitcoindev on 13 June 2025 that consensus-enforced vaults need
+  a way to forward any amount received on one script to a pre-committed script, that CTV plus CSFS
+  does not provide it, and that a primitive which does, such as OP_CHECKCONTRACTVERIFY, is more
+  controversial because of its potency.
+kind: argument
+topics:
+  - covenants
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - Antoine Poinsot
+attributed_to:
+  - name: Antoine Poinsot
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/psUO5AHTglJ3KiGM5tTd0sqrFDUexydKzfkOpjOHcWM97OdluX_hIplsXxl_9vzS1pPOqMek3rVBhlzWiPyuvFvz7VmG9FNXapkMG97a7xc=@protonmail.com/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: "bitcoindev, Antoine Poinsot, Re: CTV + CSFS: a letter"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/psUO5AHTglJ3KiGM5tTd0sqrFDUexydKzfkOpjOHcWM97OdluX_hIplsXxl_9vzS1pPOqMek3rVBhlzWiPyuvFvz7VmG9FNXapkMG97a7xc=@protonmail.com/
+    locator: Message body, on what vaults require
+    quote: consensus-enforced vaults require a mechanism to forward any amount received on a script A to
+      a pre-committed script B.
+    published: 2025-06-13
+    accessed: 2026-12-24
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: "bitcoindev, Antoine Poinsot, Re: CTV + CSFS: a letter"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/psUO5AHTglJ3KiGM5tTd0sqrFDUexydKzfkOpjOHcWM97OdluX_hIplsXxl_9vzS1pPOqMek3rVBhlzWiPyuvFvz7VmG9FNXapkMG97a7xc=@protonmail.com/
+    locator: Message body, on CTV plus CSFS
+    quote: CTV+CSFS does not enable this, and a primitive that actually does (like CCV) is more
+      controversial because of its potency.
+    published: 2025-06-13
+    accessed: 2026-12-24
+    supports: direct
+first_seen:
+  time: 2026-12-24T00:54:07Z
+  height: 981369
+last_verified:
+  time: 2026-12-24T00:54:07Z
+  height: 981369
+  run: 2026-12-24-daily-covenants
+  method: quotes 2/2
+run: 2026-12-24-daily-covenants
+related:
+  - covenants.argument-provoost-vault-deposits
+  - covenants.ccv-what-it-does
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: CTV"
+    - "contested subject: CSFS"
+    - "contested topic: covenants"
+    - contested status
+    - an argument
+    - names Antoine Poinsot
+  at: 2026-12-24T00:49:17Z
+  batch: 2026-12-24-evaluate-b405078f21
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-24T00:54:07Z
+      height: 981369
+    run: 2026-12-24-daily-covenants
+    change: created

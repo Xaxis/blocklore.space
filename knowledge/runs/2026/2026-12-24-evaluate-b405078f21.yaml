@@ -1,0 +1,27 @@
+id: 2026-12-24-evaluate-b405078f21
+kind: review
+started:
+  time: 2026-12-24T00:49:17Z
+  height: 981368
+finished:
+  time: 2026-12-24T00:54:07Z
+  height: 981369
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 6 published, 2 rejected, 0 held."
+read: []
+published:
+  - covenants.argument-poinsot-vault-forwarding
+  - covenants.argument-community-readiness
+  - covenants.argument-apoas-vault-reuse
+  - covenants.argument-maxwell-ctv-expansive
+  - covenants.argument-lopp-presigned-upkeep
+  - covenants.argument-black-ctv-placement
+revised: []
+rejected:
+  - statement: "(covenants: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(covenants: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

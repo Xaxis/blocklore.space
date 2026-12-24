@@ -1,0 +1,74 @@
+id: covenants.argument-black-ctv-placement
+statement: Brandon Black, posting on Delving Bitcoin on 30 December 2025, agreed that covenants in
+  the style of OP_CHECKTEMPLATEVERIFY or OP_TEMPLATEHASH are not well suited to publishing directly
+  as addresses, but argued that they fit within more complex scripts such as those used in Ark or in
+  OP_CHECKCONTRACTVERIFY vaults.
+kind: argument
+topics:
+  - covenants
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - Brandon Black
+attributed_to:
+  - name: Brandon Black
+    url: https://delvingbitcoin.org/t/understanding-and-mitigating-a-op-ctv-footgun-the-unsatisfiable-utxo/1809/19
+sources:
+  - tier: T1
+    kind: delving
+    title: "Delving Bitcoin, Understanding and Mitigating a OP_CTV Footgun: The Unsatisfiable UTXO"
+    url: https://delvingbitcoin.org/t/understanding-and-mitigating-a-op-ctv-footgun-the-unsatisfiable-utxo/1809/19
+    locator: Post 19 (reardencode), first sentence
+    quote: style of covenant is indeed not well suited for direct address publication
+    published: 2025-12-30
+    accessed: 2026-12-24
+    supports: direct
+  - tier: T1
+    kind: delving
+    title: "Delving Bitcoin, Understanding and Mitigating a OP_CTV Footgun: The Unsatisfiable UTXO"
+    url: https://delvingbitcoin.org/t/understanding-and-mitigating-a-op-ctv-footgun-the-unsatisfiable-utxo/1809/19
+    locator: Post 19 (reardencode), first sentence, second half
+    quote: but rather within more complex script constructions like those used in Arks or
+    published: 2025-12-30
+    accessed: 2026-12-24
+    supports: direct
+first_seen:
+  time: 2026-12-24T00:54:07Z
+  height: 981369
+last_verified:
+  time: 2026-12-24T00:54:07Z
+  height: 981369
+  run: 2026-12-24-daily-covenants
+  method: quotes 2/2
+run: 2026-12-24-daily-covenants
+related:
+  - covenants.argument-maxwell-ctv-expansive
+  - covenants.ctv-underfunded-address
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: covenants"
+    - "contested topic: covenants"
+    - contested status
+    - an argument
+    - names Brandon Black
+  at: 2026-12-24T00:49:17Z
+  batch: 2026-12-24-evaluate-b405078f21
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-24T00:54:07Z
+      height: 981369
+    run: 2026-12-24-daily-covenants
+    change: created

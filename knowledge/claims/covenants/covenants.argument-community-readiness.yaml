@@ -1,0 +1,75 @@
+id: covenants.argument-community-readiness
+statement: Replying on 27 October 2026 in the Delving Bitcoin thread on the CTV activation client, a
+  poster named pojeyuhu argued that an absence of objections to activation parameters in one
+  mailing-list thread does not establish community readiness, and asked for cost comparisons against
+  the best construction without CTV.
+kind: argument
+topics:
+  - covenants
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - pojeyuhu
+attributed_to:
+  - name: pojeyuhu
+    url: https://delvingbitcoin.org/t/bip-119-ctv-activation-client/2242/3
+sources:
+  - tier: T1
+    kind: delving
+    title: Delving Bitcoin, BIP 119 CTV activation client
+    url: https://delvingbitcoin.org/t/bip-119-ctv-activation-client/2242/3
+    locator: Post 3, on readiness
+    quote: no objections to parameters on one mailing-list thread doesn't establish community readiness
+    published: 2026-10-27
+    accessed: 2026-12-24
+    supports: direct
+  - tier: T1
+    kind: delving
+    title: Delving Bitcoin, BIP 119 CTV activation client
+    url: https://delvingbitcoin.org/t/bip-119-ctv-activation-client/2242/3
+    locator: Post 3, on comparison
+    quote: compare the on-chain weight and fee against the best non-CTV construction for the same outcome
+    published: 2026-10-27
+    accessed: 2026-12-24
+    supports: direct
+first_seen:
+  time: 2026-12-24T00:54:07Z
+  height: 981369
+last_verified:
+  time: 2026-12-24T00:54:07Z
+  height: 981369
+  run: 2026-12-24-daily-covenants
+  method: quotes 2/2
+run: 2026-12-24-daily-covenants
+related:
+  - covenants.ctv-activation-client
+  - covenants.ctv-activation-meeting
+  - covenants.stance-letter-activate
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: CTV"
+    - "contested topic: covenants"
+    - contested status
+    - an argument
+    - names pojeyuhu
+  at: 2026-12-24T00:49:17Z
+  batch: 2026-12-24-evaluate-b405078f21
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-24T00:54:07Z
+      height: 981369
+    run: 2026-12-24-daily-covenants
+    change: created

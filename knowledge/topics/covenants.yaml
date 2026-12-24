@@ -33,6 +33,7 @@ sections:
     depth: holder
     claims:
       - covenants.vault-monitoring
+      - covenants.argument-lopp-presigned-upkeep
       - covenants.vault-what-it-does
       - covenants.cosigner-emulation
   - id: ctv
@@ -115,8 +116,17 @@ sections:
       - covenants.argument-premature-poinsot
       - covenants.argument-harding-open-letter
       - covenants.argument-folkson-ccv
+      - covenants.argument-poinsot-vault-forwarding
       - covenants.argument-prefer-txhash
       - covenants.argument-too-narrow
+      - covenants.argument-community-readiness
+  - id: template-risks
+    title: Underfunded outputs and address reuse
+    depth: researcher
+    claims:
+      - covenants.argument-maxwell-ctv-expansive
+      - covenants.argument-black-ctv-placement
+      - covenants.argument-apoas-vault-reuse
   - id: templatehash-design
     title: OP_TEMPLATEHASH design debate
     depth: researcher
