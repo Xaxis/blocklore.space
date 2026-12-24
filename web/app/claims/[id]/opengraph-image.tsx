@@ -10,6 +10,9 @@ import { count, fit, OG_SIZE, ogCard, type Tone } from "@/lib/ogcard";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 export const alt = "A claim on Blocklore, with its status and its sources.";
+// Drawn on the first share and then kept until the next deploy, like the pages; without this every
+// scraper's fetch drew the card again in a function.
+export const dynamic = "force-static";
 export const dynamicParams = true;
 export const generateStaticParams = () => [];
 
