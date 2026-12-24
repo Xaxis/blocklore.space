@@ -1,0 +1,28 @@
+id: 2026-12-24-evaluate-225f3c213b
+kind: review
+started:
+  time: 2026-12-24T02:50:51Z
+  height: 981382
+finished:
+  time: 2026-12-24T02:54:50Z
+  height: 981382
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 5 published, 3 rejected, 0 held."
+read: []
+published:
+  - quantum-migration.imported-key-lockout
+  - quantum-migration.waystone
+  - quantum-migration.waystone-against-standalone-key
+  - quantum-migration.wuille-tripwire
+  - quantum-migration.essential-accidental-secrets
+revised: []
+rejected:
+  - statement: "(quantum-migration: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(quantum-migration: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(quantum-migration: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

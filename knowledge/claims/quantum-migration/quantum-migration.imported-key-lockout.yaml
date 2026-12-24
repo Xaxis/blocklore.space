@@ -1,0 +1,77 @@
+id: quantum-migration.imported-key-lockout
+statement: In a Delving Bitcoin thread on recovering coins after a quantum break, a participant
+  posting as Vincent reported on 6 December 2026 that a colleague restored a test wallet from its 12
+  words and spent from it on a modified Bitcoin Core node that required a recovery proof. Vincent
+  cautioned that this rule, Vincent's own, would lock out someone who had backed up only an imported
+  private key.
+kind: argument
+topics:
+  - quantum-migration
+depth: holder
+status: speculative
+confidence: medium
+people:
+  - Vincent
+attributed_to:
+  - name: Vincent
+    url: https://delvingbitcoin.org/t/post-quantum-recovery-framework/3099/3
+sources:
+  - tier: T1
+    kind: delving
+    title: Vincent, reply in Post-quantum recovery framework, Delving Bitcoin, 6 December 2026
+    url: https://delvingbitcoin.org/t/post-quantum-recovery-framework/3099/3
+    locator: Post 3
+    quote: Someone who backed up only an imported private key could have the same kind of output and my
+      rule would lock them out.
+    published: 2026-12-06
+    accessed: 2026-12-24
+    supports: direct
+  - tier: T1
+    kind: delving
+    title: Vincent, reply in Post-quantum recovery framework, Delving Bitcoin, 6 December 2026
+    url: https://delvingbitcoin.org/t/post-quantum-recovery-framework/3099/3
+    locator: Post 3
+    quote: A colleague restored a fresh test wallet from its 12 words and spent from its second Taproot
+      receiving address on a modified Bitcoin Core node.
+    published: 2026-12-06
+    accessed: 2026-12-24
+    supports: direct
+first_seen:
+  time: 2026-12-24T02:54:50Z
+  height: 981382
+last_verified:
+  time: 2026-12-24T02:54:50Z
+  height: 981382
+  run: 2026-12-24-daily-quantum-migration
+  method: quotes 2/2
+run: 2026-12-24-daily-quantum-migration
+related:
+  - quantum-migration.essential-accidental-secrets
+  - cryptography.bip361-hardened-rescue
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: quantum"
+    - "contested topic: quantum-migration"
+    - an argument
+    - names Vincent
+  at: 2026-12-24T02:50:51Z
+  batch: 2026-12-24-evaluate-225f3c213b
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, attributed
+      with a link, in their own words, dated, not settled, named as listed, person attributed, their
+      words or a p"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-24-evaluate-8e2da66f4e, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-24T02:54:50Z
+      height: 981382
+    run: 2026-12-24-daily-quantum-migration
+    change: created

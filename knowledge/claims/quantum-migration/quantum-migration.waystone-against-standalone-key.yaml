@@ -1,0 +1,74 @@
+id: quantum-migration.waystone-against-standalone-key
+statement: In the Waystone thread on Delving Bitcoin on 18 December 2026, the participant
+  friendsofbitcoin argued against allowing secp256k1 alone in the proposal's bc1z addresses, because
+  the point of the address type is "to signify protection against secp256k1 being weakened", adding
+  that a separate proposal using a different address type would be fine.
+kind: argument
+topics:
+  - quantum-migration
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - friendsofbitcoin
+attributed_to:
+  - name: friendsofbitcoin
+    url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/20
+sources:
+  - tier: T1
+    kind: delving
+    title: friendsofbitcoin, reply in the Waystone thread, Delving Bitcoin, 18 December 2026
+    url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/20
+    locator: Post 20
+    quote: The whole point of the address type is to signify protection against secp256k1 being weakened.
+    published: 2026-12-18
+    accessed: 2026-12-24
+    supports: direct
+  - tier: T1
+    kind: delving
+    title: friendsofbitcoin, reply in the Waystone thread, Delving Bitcoin, 18 December 2026
+    url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/20
+    locator: Post 20
+    quote: If others want a separate proposal that adds secp256k1 alone with P2MR under a different
+      address type that is fine as well
+    published: 2026-12-18
+    accessed: 2026-12-24
+    supports: direct
+first_seen:
+  time: 2026-12-24T02:54:50Z
+  height: 981382
+last_verified:
+  time: 2026-12-24T02:54:50Z
+  height: 981382
+  run: 2026-12-24-daily-quantum-migration
+  method: quotes 2/2
+run: 2026-12-24-daily-quantum-migration
+related:
+  - quantum-migration.waystone-for-standalone-key
+  - quantum-migration.waystone
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: quantum-migration"
+    - contested status
+    - an argument
+    - names friendsofbitcoin
+  at: 2026-12-24T02:50:51Z
+  batch: 2026-12-24-evaluate-225f3c213b
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-24T02:54:50Z
+      height: 981382
+    run: 2026-12-24-daily-quantum-migration
+    change: created

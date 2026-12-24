@@ -1,0 +1,89 @@
+id: quantum-migration.wuille-tripwire
+statement: 'In a bitcoindev post of 25 June 2026, Pieter Wuille proposed a "Tripwire" for a new
+  output type: once a mined transaction spends with a key whose private key nobody should know,
+  elliptic curve spending in that output type is disabled from the next block. Wuille argued that,
+  since users would have to be prepared for this at all times, a later soft fork disabling such
+  spending could not be considered confiscatory.'
+kind: argument
+topics:
+  - quantum-migration
+depth: researcher
+status: contested
+confidence: high
+people:
+  - Pieter Wuille
+attributed_to:
+  - name: Pieter Wuille
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/yHRpA2LEJ2AugT4W2KiWO3ggSims4GuHBkr6rWtE-e1uVC2wh3ZqD4bUDyxXq1iEuPrezhZZeqDoG7uBLNvjbW0sk_UTorI1Pkz6LcKhXRA=@wuille.net/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: "Pieter Wuille, Giving teeth to expected EC disabling: P2XX(-T)(-ML) (bitcoindev, 25 June
+      2026)"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/yHRpA2LEJ2AugT4W2KiWO3ggSims4GuHBkr6rWtE-e1uVC2wh3ZqD4bUDyxXq1iEuPrezhZZeqDoG7uBLNvjbW0sk_UTorI1Pkz6LcKhXRA=@wuille.net/
+    locator: Opening post, Tripwire
+    quote: EC opcodes/paths are disabled within the new output type, as of the next block
+    published: 2026-06-25
+    accessed: 2026-12-24
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: "Pieter Wuille, Giving teeth to expected EC disabling: P2XX(-T)(-ML) (bitcoindev, 25 June
+      2026)"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/yHRpA2LEJ2AugT4W2KiWO3ggSims4GuHBkr6rWtE-e1uVC2wh3ZqD4bUDyxXq1iEuPrezhZZeqDoG7uBLNvjbW0sk_UTorI1Pkz6LcKhXRA=@wuille.net/
+    locator: Opening post
+    quote: disabling is something all users of the new output type need to be prepared for at all times,
+      and thus the later EC-disabling softfork cannot be considered confiscatory
+    published: 2026-06-25
+    accessed: 2026-12-24
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter of 3 July 2026, Triggering EC disabling with a NUMS point spend or
+      hashrate majority
+    url: https://bitcoinops.org/en/newsletters/2026/07/03/#triggering-ec-disabling-with-a-nums-point-spend-or-hashrate-majority
+    locator: Triggering EC disabling with a NUMS point spend or hashrate majority
+    quote: putting a non-confiscatory upper bound on EC availability
+    published: 2026-07-03
+    accessed: 2026-12-24
+    supports: direct
+first_seen:
+  time: 2026-12-24T02:54:50Z
+  height: 981382
+last_verified:
+  time: 2026-12-24T02:54:50Z
+  height: 981382
+  run: 2026-12-24-daily-quantum-migration
+  method: quotes 3/3
+run: 2026-12-24-daily-quantum-migration
+related:
+  - quantum-migration.calle-against-disabling
+  - quantum-migration.nagaev-miner-lockdown
+  - quantum-migration.waystone
+  - taproot.nums-internal-key
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: quantum-migration"
+    - contested status
+    - an argument
+    - names Pieter Wuille
+  at: 2026-12-24T02:50:51Z
+  batch: 2026-12-24-evaluate-225f3c213b
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-24T02:54:50Z
+      height: 981382
+    run: 2026-12-24-daily-quantum-migration
+    change: created

@@ -32,6 +32,8 @@ sections:
     claims:
       - quantum-migration.hashed-outputs-reveal-keys
       - utxo-model.address-reuse
+      - quantum-migration.essential-accidental-secrets
+      - quantum-migration.imported-key-lockout
       - quantum-migration.bip360-no-timeline
   - id: exposure-mechanics
     title: Which outputs show a key
@@ -77,6 +79,7 @@ sections:
       - cryptography.qsave-alternative
       - quantum-migration.joint-statement-priority
       - quantum-migration.poinsot-design
+      - quantum-migration.waystone
   - id: how-much-is-exposed
     title: How much is exposed
     depth: researcher
@@ -96,8 +99,10 @@ sections:
     title: Arguments on new output types
     depth: researcher
     claims:
+      - quantum-migration.wuille-tripwire
       - quantum-migration.nagaev-miner-lockdown
       - quantum-migration.calle-against-disabling
+      - quantum-migration.waystone-against-standalone-key
   - id: freeze-or-not
     title: Arguments on vulnerable coins
     depth: researcher
