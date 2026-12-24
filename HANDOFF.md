@@ -63,6 +63,15 @@ owner can still overrule any of it from the admin.
   SHA256SUMS, which Overlook showed as down. A tag is now out once its signed list answers
   (`RELEASE_LIST`, `filesPublished`), for LND, Eclair and Core Lightning too; only the newest three
   tags are asked, so a changed download layout still fails.
+- **A wrong address leads where the reader meant**: production's 404s for 2026-12-23 had claim
+  links that took a comma along (`/claims/history.argument-bip103-gradual,` twice), a typo
+  (`/claims/lightning.chanel`), a bare `/claims` and `/badge/claims`. The proxy now sends a path
+  ending in such punctuation to the path without it (308), `/claims` goes to `/topics`, a badge
+  without `.svg` to its file, and the 404 page offers the nearest claims or topics ("Did you
+  mean"). `vercel logs requests -p blocklore -e production --since 24h -q 'httpStatus >= 400'`
+  (with the token as `tools/lib/vercel.sh` sets it up) lists what readers asked for that had
+  nothing. The four `POST /mcp` 404s there are stateless clients calling a method the server does
+  not offer, as the newer revision says to answer.
 - **A what-is question lifts the definition of what it asks about**: every definition claim
   sharing a word used to get the same lift, so "what is a channel" opened the definition of
   channel jamming and "what are Schnorr signatures" a definition of quantum migration. The lift

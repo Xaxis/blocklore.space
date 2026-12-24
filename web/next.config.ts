@@ -41,6 +41,18 @@ const nextConfig: NextConfig = {
       "../brain/agenda/seed.yaml",
     ],
   },
+  // Addresses readers asked for that had nothing (production's 404s, 2026-12-23): the claims
+  // live under their topics, and a badge without its extension.
+  async redirects() {
+    return [
+      { source: "/claims", destination: "/topics", permanent: false },
+      {
+        source: "/badge/:name(claims|lab|evaluator|sealed)",
+        destination: "/badge/:name.svg",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

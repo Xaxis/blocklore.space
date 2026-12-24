@@ -348,6 +348,7 @@
       "reach": "GET http://localhost:3721/changes.xml",
       "area": "changes",
       "tests": [
+        "core/test/address.test.ts",
         "core/test/reach.test.ts"
       ]
     },
@@ -402,6 +403,7 @@
       "reach": "GET http://localhost:3721/llms.txt",
       "area": "llms",
       "tests": [
+        "core/test/address.test.ts",
         "core/test/mirror.test.ts"
       ]
     },
@@ -1624,6 +1626,32 @@
       "tests": []
     },
     {
+      "id": "page:/claims",
+      "kind": "page",
+      "entry": "web/app/topics/page.tsx",
+      "reach": "http://localhost:3721/claims",
+      "area": "topics",
+      "tests": [
+        "brain/test/debates.test.ts",
+        "brain/test/disclosurereview.test.ts",
+        "brain/test/evaluator.test.ts",
+        "brain/test/modelyaml.test.ts",
+        "brain/test/nostr.test.ts",
+        "brain/test/notescheck.test.ts",
+        "brain/test/plan.test.ts",
+        "brain/test/security.test.ts",
+        "brain/test/threatlinks.test.ts",
+        "core/test/address.test.ts",
+        "core/test/mirror.test.ts",
+        "core/test/nostr.test.ts",
+        "core/test/reach.test.ts",
+        "core/test/rechecks.test.ts",
+        "core/test/security.test.ts",
+        "core/test/threatadmin.test.ts",
+        "core/test/threatmap.test.ts"
+      ]
+    },
+    {
       "id": "page:/claims/[id]",
       "kind": "page",
       "entry": "web/app/claims/[id]/page.tsx",
@@ -1639,6 +1667,7 @@
         "brain/test/plan.test.ts",
         "brain/test/security.test.ts",
         "brain/test/threatlinks.test.ts",
+        "core/test/address.test.ts",
         "core/test/mirror.test.ts",
         "core/test/nostr.test.ts",
         "core/test/reach.test.ts",
@@ -1780,7 +1809,9 @@
       "entry": "web/app/proposals/page.tsx",
       "reach": "http://localhost:3721/proposals",
       "area": "proposals",
-      "tests": []
+      "tests": [
+        "core/test/address.test.ts"
+      ]
     },
     {
       "id": "page:/proposals/[n]",
@@ -1788,7 +1819,9 @@
       "entry": "web/app/proposals/[n]/page.tsx",
       "reach": "http://localhost:3721/proposals/[n]",
       "area": "proposals",
-      "tests": []
+      "tests": [
+        "core/test/address.test.ts"
+      ]
     },
     {
       "id": "page:/pulse",
@@ -1871,6 +1904,7 @@
         "brain/test/debates.test.ts",
         "brain/test/evaluator.test.ts",
         "brain/test/policy.test.ts",
+        "core/test/address.test.ts",
         "core/test/athead.test.ts",
         "core/test/disclosure.test.ts",
         "core/test/evaluate.test.ts",
@@ -1889,6 +1923,7 @@
         "brain/test/debates.test.ts",
         "brain/test/evaluator.test.ts",
         "brain/test/policy.test.ts",
+        "core/test/address.test.ts",
         "core/test/athead.test.ts",
         "core/test/disclosure.test.ts",
         "core/test/evaluate.test.ts",

@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { NearMiss } from "@/components/NearMiss";
 import { Page, PageHeader } from "@/components/ui";
+import { bundle } from "@/lib/data";
 
 export default function NotFound() {
   return (
@@ -28,6 +30,7 @@ export default function NotFound() {
           </>
         }
       />
+      <NearMiss topics={bundle.topics.map((t) => ({ slug: t.slug, title: t.title }))} />
     </Page>
   );
 }
