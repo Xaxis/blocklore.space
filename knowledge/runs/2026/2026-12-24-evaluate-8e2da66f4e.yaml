@@ -1,0 +1,29 @@
+id: 2026-12-24-evaluate-8e2da66f4e
+kind: review
+started:
+  time: 2026-12-24T02:46:59Z
+  height: 981382
+finished:
+  time: 2026-12-24T02:50:46Z
+  height: 981382
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 4 published, 4 rejected, 0 held."
+read: []
+published:
+  - quantum-migration.google-resources-2026
+  - quantum-migration.nagaev-miner-lockdown
+  - quantum-migration.ruffing-two-softforks
+  - quantum-migration.google-address-reuse
+revised: []
+rejected:
+  - statement: "(quantum-migration: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(quantum-migration: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(quantum-migration: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(quantum-migration: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

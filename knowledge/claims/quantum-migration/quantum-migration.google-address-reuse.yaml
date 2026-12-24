@@ -1,0 +1,67 @@
+id: quantum-migration.google-address-reuse
+statement: In a Google Research blog post of 31 March 2026 about quantum threats to cryptocurrency,
+  Ryan Babbush and Hartmut Neven included among their recommendations to the cryptocurrency
+  community that it refrain from exposing or reusing vulnerable wallet addresses.
+kind: stance
+topics:
+  - quantum-migration
+depth: user
+status: speculative
+confidence: medium
+people:
+  - Ryan Babbush
+  - Hartmut Neven
+attributed_to:
+  - name: Ryan Babbush
+    url: https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/
+  - name: Hartmut Neven
+    url: https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/
+sources:
+  - tier: T2
+    kind: docs
+    title: Safeguarding cryptocurrency by disclosing quantum vulnerabilities responsibly, Google
+      Research blog
+    url: https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/
+    locator: Recommendations for the cryptocurrency community
+    quote: refraining from exposing or reusing vulnerable wallet addresses
+    published: 2026-03-31
+    accessed: 2026-12-24
+    supports: direct
+first_seen:
+  time: 2026-12-24T02:50:46Z
+  height: 981382
+last_verified:
+  time: 2026-12-24T02:50:46Z
+  height: 981382
+  run: 2026-12-24-daily-quantum-migration
+  method: quotes 1/1
+run: 2026-12-24-daily-quantum-migration
+related:
+  - utxo-model.address-reuse
+  - quantum-migration.google-resources-2026
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: quantum"
+    - "contested topic: quantum-migration"
+    - a stance
+    - names Ryan Babbush, Hartmut Neven
+  at: 2026-12-24T02:46:59Z
+  batch: 2026-12-24-evaluate-8e2da66f4e
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, attributed
+      with a link, in their own words, dated, not settled, named as listed, person attributed, their
+      words or a p"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-24T02:50:46Z
+      height: 981382
+    run: 2026-12-24-daily-quantum-migration
+    change: created

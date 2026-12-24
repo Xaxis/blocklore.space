@@ -24,6 +24,7 @@ sections:
       - script.address-bc1p
       - cryptography.bip360-vulnerable-output-types
       - cryptography.bip360-bc1z-addresses
+      - quantum-migration.google-address-reuse
       - quantum-migration.bip361-old-wallets
   - id: holders
     title: What holders face
@@ -42,6 +43,7 @@ sections:
       - taproot.key-path-witness
       - quantum-migration.bip341-key-in-output
       - cryptography.long-and-short-exposure
+      - quantum-migration.ruffing-two-softforks
   - id: bip-360
     title: BIP 360 (P2MR)
     depth: builder
@@ -87,12 +89,14 @@ sections:
     depth: researcher
     claims:
       - quantum-migration.roetteler-resources
+      - quantum-migration.google-resources-2026
       - quantum-migration.chaincode-timeline
       - quantum-migration.bip361-timeline-citation
   - id: new-output-arguments
     title: Arguments on new output types
     depth: researcher
     claims:
+      - quantum-migration.nagaev-miner-lockdown
       - quantum-migration.calle-against-disabling
   - id: freeze-or-not
     title: Arguments on vulnerable coins

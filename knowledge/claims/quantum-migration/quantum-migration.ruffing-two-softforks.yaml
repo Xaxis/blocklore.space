@@ -1,0 +1,87 @@
+id: quantum-migration.ruffing-two-softforks
+statement: "In a bitcoindev post of 23 July 2025 presenting a paper on Taproot's post-quantum
+  security, Tim Ruffing wrote that a two-step upgrade is safe: a first soft fork adds post-quantum
+  signatures to the scripting language, and a second, made before a large-scale quantum computer is
+  available, disables spending with Schnorr and ECDSA signatures."
+kind: argument
+topics:
+  - quantum-migration
+  - taproot
+depth: builder
+status: speculative
+confidence: medium
+people:
+  - Tim Ruffing
+attributed_to:
+  - name: Tim Ruffing
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/bee6b897379b9ae0c3d48f53d40a6d70fe7915f0.camel@real-or-random.org/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: Tim Ruffing on the post-quantum security of Taproot as a commitment scheme (bitcoindev, 23
+      July 2025)
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/bee6b897379b9ae0c3d48f53d40a6d70fe7915f0.camel@real-or-random.org/
+    locator: Opening post
+    quote: signatures to the scripting language in a first softfork, and later, before a large-scale
+      quantum
+    published: 2025-07-23
+    accessed: 2026-12-24
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: Tim Ruffing on the post-quantum security of Taproot as a commitment scheme (bitcoindev, 23
+      July 2025)
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/bee6b897379b9ae0c3d48f53d40a6d70fe7915f0.camel@real-or-random.org/
+    locator: Opening post
+    quote: disables spending via Schnorr and ECDSA signatures in a second softfork, is safe.
+    published: 2025-07-23
+    accessed: 2026-12-24
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter of 1 August 2025, Security against quantum computers with taproot
+      as a commitment scheme
+    url: https://bitcoinops.org/en/newsletters/2025/08/01/#security-against-quantum-computers-with-taproot-as-a-commitment-scheme
+    locator: Security against quantum computers with taproot as a commitment scheme
+    quote: quantum resistance can be added to Bitcoin by disabling keypath spends
+    published: 2025-08-01
+    accessed: 2026-12-24
+    supports: partial
+first_seen:
+  time: 2026-12-24T02:50:46Z
+  height: 981382
+last_verified:
+  time: 2026-12-24T02:50:46Z
+  height: 981382
+  run: 2026-12-24-daily-quantum-migration
+  method: quotes 3/3
+run: 2026-12-24-daily-quantum-migration
+related:
+  - quantum-migration.taproot-pq-leaf-not-enough
+  - quantum-migration.taproot-commitment-bound
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: quantum"
+    - "contested topic: quantum-migration"
+    - an argument
+    - names Tim Ruffing
+  at: 2026-12-24T02:46:59Z
+  batch: 2026-12-24-evaluate-8e2da66f4e
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, attributed
+      with a link, in their own words, dated, not settled, named as listed, person attributed, their
+      words or a p"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-24T02:50:46Z
+      height: 981382
+    run: 2026-12-24-daily-quantum-migration
+    change: created
