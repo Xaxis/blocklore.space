@@ -388,8 +388,11 @@ The rule is absolute: nothing undisclosed ever publishes.
   counts as failed: when every failure scalatest printed is a test timing out, or a test right
   after a timed out one in the same suite, the group runs once more, alone, and that attempt
   decides, passing only if every test passes; the run's record keeps both attempts and the
-  published test says why it ran twice. A failure of any other kind, or any failure on the second
-  attempt, is held. The owner may release one (a research
+  published test says why it ran twice. Likewise a Bitcoin Core test whose node could not bind a
+  port the test framework gave it, in bitcoind's own words in the logs the runner keeps, runs once
+  more on ports nothing holds: another program on this shared machine held the port, which says
+  nothing about the release. A failure of any other kind, or any failure on the second attempt,
+  is held. The owner may release one (a research
   candidate then joins the ordinary review queue; a lab run publishes as it stands) or dismiss it,
   with a signed `embargo.decide` command; release asks the owner to confirm the project has
   published first. Each decision is kept in `var/embargo/closed.jsonl`.

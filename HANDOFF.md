@@ -63,6 +63,15 @@ owner can still overrule any of it from the admin.
   SHA256SUMS, which Overlook showed as down. A tag is now out once its signed list answers
   (`RELEASE_LIST`, `filesPublished`), for LND, Eclair and Core Lightning too; only the newest three
   tags are asked, so a changed download layout still fails.
+- **A lab test that loses its port runs again**: on 2026-12-24 Bitcoin Core 31.3 was held with 2
+  of 50 failed, and neither was Core's: another project's test servers took ports the run had been
+  given (127.0.0.1:16601, where feature_chain_tiebreaks.py then waited 40 minutes on the stranger,
+  and 127.0.0.1:11013) after `portBase` had chosen them free. A test whose node could not bind its
+  own port, in bitcoind's words in the logs the runner keeps (both wordings, 31.x and 32.x), now
+  runs once more on fresh ports, and the public test says why. A run's own network would end the
+  race, but AppArmor here denies unprivileged namespaces their loopback. The held 31.3 run closes
+  when next week's passes. `brain lab 31.3` (no `--version`) used to test every release; it now
+  refuses.
 - **Changes come 100 to a page**: `/changes` had grown to 2.5 MB of HTML (357 KB on the wire)
   at 1,373 changes and grows with every claim. It now shows the newest 100, and
   `/changes/page/<n>` the older ones, drawn at build.

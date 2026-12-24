@@ -370,8 +370,14 @@ and never publishes something that could be an undisclosed vulnerability.
   under `heavy` with a time limit. A program that fails or does not build fails like a test. Each
   release is its own run through the disclosure gate, recording version, test, result and
   duration, mapped to threats; `lab.json` keeps up to 12 runs of each major. A release that cannot run (a failed download) does not stop the others. The test
-  framework's ports start where nothing on the shared machine listens (`portBase`), so another
-  project's server can not fail a test and hold a false finding. Readers see the run on the newest
+  framework's ports start where nothing on the shared machine listens when the run begins
+  (`portBase`). Another project's server can still take one in the hour a run lasts (on
+  2026-12-24 two of 31.3's tests lost theirs), so a test whose node could not bind a port the
+  framework gave it, in bitcoind's own words in the logs the runner keeps (`failedTestDirs`,
+  `portsTaken`), runs once more on ports chosen again, and that attempt counts: the record keeps
+  the first, and the public test says why it ran twice (`rerun`). Any other failure stands. A
+  network of the run's own would end the race, but this machine's AppArmor policy keeps
+  unprivileged programs from making one. Readers see the run on the newest
   release of each of the three newest majors it has (`labReleases`). The weekly tick starts the
   lab in its own unit (`tools/systemd/blocklore-lab.service`, `weeklyLab` in `brain/src/tick.ts`)
   rather than running it: the lab takes hours, and inside the tick it held the tick lock all that

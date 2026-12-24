@@ -12,7 +12,7 @@ import {
 import os from "node:os";
 import path from "node:path";
 import { after, test } from "node:test";
-import { Lab, type LabRun } from "@blocklore/core";
+import { Lab, type LabRun, LabTest } from "@blocklore/core";
 
 // Every path the lab writes points into a temporary folder, set before the modules load.
 const tmp = mkdtempSync(path.join(os.tmpdir(), "blocklore-lab-"));
@@ -382,6 +382,109 @@ test("the test ports start where nothing on the machine listens", () => {
   // Nothing free below the ephemeral ports: the framework's own default.
   const everywhere = new Set(Array.from({ length: 22 }, (_, i) => 11000 + i * 1000 + 5));
   assert.equal(lab.portBase(everywhere, 47), 11000);
+});
+
+test("a test whose port another program took mid-run is found from its kept logs and run again", () => {
+  // The runner's output on 2026-12-24, trimmed: two tests failed, one passed, a variant failed.
+  const T = "/lab/31.3/tmp/test_runner_x";
+  const ESC = String.fromCharCode(27);
+  const output = [
+    "Remaining jobs: [feature_chain_tiebreaks.py, wallet_avoidreuse.py, wallet_groups.py]",
+    "53/55 - wallet_avoidreuse.py failed, Duration: 2 s",
+    "",
+    "stdout:",
+    "2026-12-24T02:04:54.020983Z TestFramework (INFO): PRNG seed is: 8309971629451682990",
+    `2026-12-24T02:04:54.073567Z TestFramework (INFO): Initializing test directory ${T}/wallet_avoidreuse_1`,
+    "test_framework.test_node.FailedToStartError: [node 1] bitcoind exited with status 1 during initialization. Error: Unable to bind to 127.0.0.1:11013 on this computer. Bitcoin Core is probably already running.",
+    "Remaining jobs: [feature_chain_tiebreaks.py, wallet_groups.py]",
+    "54/55 - wallet_groups.py passed, Duration: 20 s",
+    `2026-12-24T02:04:58.000000Z TestFramework (INFO): Initializing test directory ${T}/wallet_groups_0`,
+    `55/55 - ${ESC}[1mfeature_chain_tiebreaks.py${ESC}[0m failed, Duration: 3087 s`,
+    `2026-12-24T01:54:11.012062Z TestFramework (INFO): Initializing test directory ${T}/feature_chain_tiebreaks_50`,
+    `2026-12-24T01:54:12.000000Z TestFramework (INFO): Initializing test directory ${T}/elsewhere`,
+    "56/57 - p2p_ibd_stalling.py --v2transport failed, Duration: 33 s",
+    `2026-12-24T01:55:00.000000Z TestFramework (INFO): Initializing test directory ${T}/p2p_ibd_stalling_7`,
+  ].join("\n");
+  assert.deepEqual(
+    [...lab.failedTestDirs(output)],
+    [
+      ["wallet_avoidreuse.py", `${T}/wallet_avoidreuse_1`],
+      ["feature_chain_tiebreaks.py", `${T}/feature_chain_tiebreaks_50`],
+      ["p2p_ibd_stalling.py --v2transport", `${T}/p2p_ibd_stalling_7`],
+    ],
+  );
+
+  // Node 1's debug.log and bitcoin.conf in each kept directory, in bitcoind's words.
+  const conf = (p2p: number, rpc: number) =>
+    `regtest=1\n[regtest]\nport=${p2p}\nrpcport=${rpc}\nrpcservertimeout=99000\n`;
+  const rpcLost = [
+    "2026-12-24T01:54:11.125613Z [init] [httpserver.cpp:342] [HTTPBindAddresses] Binding RPC on address ::1 port 16601",
+    "2026-12-24T01:54:11.125757Z [init] [httpserver.cpp:342] [HTTPBindAddresses] Binding RPC on address 127.0.0.1 port 16601",
+    "2026-12-24T01:54:11.125807Z [init] [httpserver.cpp:357] [HTTPBindAddresses] [warning] Binding RPC on address 127.0.0.1 port 16601 failed.",
+    "2026-12-24T01:54:11.339478Z [init] [net.cpp:3377] [BindListenPort] Bound to 127.0.0.1:11601",
+  ].join("\n");
+  assert.deepEqual(lab.portsTaken(rpcLost, conf(11601, 16601)), ["RPC 127.0.0.1:16601"]);
+  const p2pLost =
+    "2026-12-24T02:04:54.740691Z [init] [net.cpp:3374] [BindListenPort] [error] Unable to bind to 127.0.0.1:11013 on this computer. Bitcoin Core is probably already running.";
+  assert.deepEqual(lab.portsTaken(p2pLost, conf(11013, 16013)), ["p2p 127.0.0.1:11013"]);
+  assert.deepEqual(
+    lab.portsTaken("Binding RPC on address ::1 port 16601 failed.", conf(11601, 16601)),
+    ["RPC [::1]:16601"],
+  );
+  // 32.0's HTTP server words an RPC port it could not bind as net.cpp does; the port says which.
+  const rpcLost32 = [
+    "2026-12-24T03:35:28.240912Z [init] [httpserver.cpp:1375] [InitHTTPServer] [warning] Binding RPC on address [::1]:16013 failed: Unable to bind to [::1]:16013 on this computer. Bitcoin Core is probably already running.",
+    "2026-12-24T03:35:28.240950Z [init] [httpserver.cpp:1375] [InitHTTPServer] [warning] Binding RPC on address 127.0.0.1:16013 failed: Unable to bind to 127.0.0.1:16013 on this computer. Bitcoin Core is probably already running.",
+    "2026-12-24T03:35:28.240956Z [init] [httpserver.cpp:1385] [InitHTTPServer] [error] Unable to bind any endpoint for RPC server",
+  ].join("\n");
+  assert.deepEqual(lab.portsTaken(rpcLost32, conf(11013, 16013)), [
+    "RPC 127.0.0.1:16013",
+    "RPC [::1]:16013",
+  ]);
+  // A port the framework did not give the node (a test that binds one on purpose) is not lost.
+  assert.deepEqual(lab.portsTaken(p2pLost, conf(11014, 16014)), []);
+  // Binding that went through is not lost, nor is a port only named in passing.
+  assert.deepEqual(
+    lab.portsTaken(rpcLost.split("\n").slice(0, 2).join("\n"), conf(11601, 16601)),
+    [],
+  );
+
+  // The second attempt counts for the tests that lost a port, and says so; a test that failed on
+  // its own merits is left as it failed, and one the second attempt did not report failed.
+  const first = [
+    { name: "feature_chain_tiebreaks.py", ok: false, seconds: 3087 },
+    { name: "feature_taproot.py", ok: true, seconds: 237 },
+    { name: "p2p_segwit.py", ok: false, seconds: 93 },
+    { name: "wallet_avoidreuse.py", ok: false, seconds: 2 },
+  ];
+  const taken = new Map([
+    ["feature_chain_tiebreaks.py", ["RPC 127.0.0.1:16601"]],
+    ["wallet_avoidreuse.py", ["p2p 127.0.0.1:11013"]],
+  ]);
+  const merged = lab.withRerun(
+    first,
+    [{ name: "feature_chain_tiebreaks.py", ok: true, seconds: 4 }],
+    taken,
+  );
+  assert.deepEqual(
+    merged.map((t) => [t.name, t.ok, t.seconds, Boolean(t.rerun)]),
+    [
+      ["feature_chain_tiebreaks.py", true, 4, true],
+      ["feature_taproot.py", true, 237, false],
+      ["p2p_segwit.py", false, 93, false],
+      ["wallet_avoidreuse.py", false, 0, true],
+    ],
+  );
+  assert.match(
+    merged[0]?.rerun ?? "",
+    /another program on this shared machine held a port .*\(RPC 127\.0\.0\.1:16601\)/,
+  );
+  // The reason fits the public record and its style however many ports were lost.
+  const many = Array.from({ length: 30 }, (_, i) => `RPC [::1]:${16600 + i}`);
+  const reason = lab.portRerunReason(many);
+  assert.match(reason, /and 26 more/);
+  assert.doesNotMatch(reason, DASH);
+  LabTest.parse({ name: "feature_chain_tiebreaks.py", ok: true, seconds: 4, rerun: reason });
 });
 
 test("gpg's status output counts only good signatures", () => {
@@ -839,4 +942,22 @@ test("the lab's one line counts what published, what was held and what passed un
   );
   assert.equal(lab.labSummary([{ result: "passed" }]), "1 release: 1 passed, not published");
   assert.equal(lab.labSummary([]), "0 releases: none ran");
+});
+
+test("brain lab refuses an argument it does not know instead of testing every release", async () => {
+  const { unknownArgs } = await import("../src/security/cli.ts");
+  const values = ["--version", "--project", "--jobs", "--tests"];
+  const flags = ["--no-publish", "--commit", "--push", "--lock"];
+  assert.deepEqual(unknownArgs(["31.3", "--tests", "a.py", "--no-publish"], values, flags), [
+    "31.3",
+  ]);
+  assert.deepEqual(
+    unknownArgs(
+      ["--version", "31.3", "--tests", "a.py,b.py", "--jobs", "2", "--no-publish", "--lock"],
+      values,
+      flags,
+    ),
+    [],
+  );
+  assert.deepEqual(unknownArgs(["--verison", "31.3"], values, flags), ["--verison", "31.3"]);
 });

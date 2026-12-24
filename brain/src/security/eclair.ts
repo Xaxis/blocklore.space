@@ -516,7 +516,8 @@ export function rerunnable(p: ScalatestResult): boolean {
   return timeouts > 0 && timeouts + afterTimeouts(p).length === p.failed;
 }
 
-const ANSI = new RegExp(`${String.fromCharCode(27)}\\[[0-9;]*m`, "g");
+/** A terminal colour code, as runners print them around names and results. */
+export const ANSI = new RegExp(`${String.fromCharCode(27)}\\[[0-9;]*m`, "g");
 
 /** "1 hour, 2 minutes, 3 seconds, 450 milliseconds" in seconds. */
 function runTime(text: string): number {

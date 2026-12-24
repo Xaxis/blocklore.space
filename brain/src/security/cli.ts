@@ -57,6 +57,23 @@ export async function settle(
   return { note, committed };
 }
 
+const LAB_VALUES = ["--version", "--project", "--jobs", "--tests"];
+const LAB_FLAGS = ["--no-publish", "--commit", "--push", "--lock"];
+
+/**
+ * The arguments a command does not know: neither one of its flags nor a flag that takes a value
+ * nor that value. `brain lab 31.3` once tested every release, since the bare version was ignored.
+ */
+export function unknownArgs(
+  args: readonly string[],
+  values: readonly string[],
+  flags: readonly string[],
+): string[] {
+  return args.filter(
+    (a, i) => !flags.includes(a) && !values.includes(a) && !values.includes(args[i - 1] ?? ""),
+  );
+}
+
 export function securityCommands(
   args: string[],
   has: (f: string) => boolean,
@@ -78,6 +95,11 @@ export function securityCommands(
         console.log(`${GATED}${JSON.stringify(g)}`);
         return 0;
       }
+      const stray = unknownArgs(args, LAB_VALUES, LAB_FLAGS);
+      if (stray.length)
+        throw new Error(
+          `unknown ${stray.join(" ")}; name a release with --version (as --version ${stray[0]})`,
+        );
       const opts = {
         versions: opt("--version")?.split(","),
         projects: labProjects(opt("--project")),

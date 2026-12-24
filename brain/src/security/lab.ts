@@ -112,6 +112,7 @@ import {
   tidyCln,
 } from "./cln.ts";
 import {
+  ANSI,
   ECLAIR_REPO,
   type EclairRecord,
   eclairReleases,
@@ -365,7 +366,8 @@ export function listeningPorts(...tables: string[]): Set<number> {
  * for the proxy. On a shared machine another project can hold one of them: on 2026-11-23 a web
  * server held 11600, so 31.3's 51st test could not start its node, failed, and was held as a
  * finding. The first base from 11000 up, in steps of 1000 and below the kernel's ephemeral ports,
- * whose three windows nothing listens on; the default when every base is taken.
+ * whose three windows nothing listens on; the default when every base is taken. That holds only
+ * when the run begins: a test that loses a port later runs again (`portsTaken`).
  */
 export function portBase(listening: ReadonlySet<number>, tests: number): number {
   // A script the runner splits into variants takes a seed each; two per test leaves room.
@@ -374,6 +376,91 @@ export function portBase(listening: ReadonlySet<number>, tests: number): number 
   for (let base = 11000; base + 10000 + span <= 32768; base += 1000)
     if (![0, 5000, 10000].some((off) => taken(base + off))) return base;
   return 11000;
+}
+
+/**
+ * Each failed test's own directory, by the name the runner gave it ("p2p_ibd_stalling.py
+ * --v2transport"), from the runner's output: it prints a failed test's output under "N/M - name
+ * failed, Duration: S s", where the framework's first lines name the directory it initialized. The
+ * runner keeps a failed test's directory, with its nodes' logs and configuration.
+ */
+export function failedTestDirs(output: string): Map<string, string> {
+  const dirs = new Map<string, string>();
+  let failing: string | null = null;
+  for (const raw of output.split("\n")) {
+    const line = raw.replace(ANSI, "");
+    const done = /^\d+\/\d+ - (.+?) (passed|skipped|failed)\b/.exec(line);
+    if (done) {
+      failing = done[2] === "failed" ? (done[1] as string) : null;
+      continue;
+    }
+    const init = failing
+      ? /TestFramework \(INFO\): Initializing test directory (\S.*)$/.exec(line)
+      : null;
+    if (failing && init && !dirs.has(failing)) dirs.set(failing, (init[1] as string).trim());
+  }
+  return dirs;
+}
+
+/**
+ * The ports a node could not bind, in bitcoind's own words in its debug.log, counting only a port
+ * its bitcoin.conf gave it (`port=` for p2p, `rpcport=` for RPC): net.cpp's "Unable to bind to
+ * 127.0.0.1:11013 on this computer", which 32.0's HTTP server also says for RPC ("Binding RPC on
+ * address [::1]:16013 failed: Unable to bind to [::1]:16013 on this computer"), and the older
+ * httpserver.cpp's "Binding RPC on address 127.0.0.1 port 16601 failed." The framework gives each
+ * test of a run ports no other test of the run uses, so one of them already taken was held by
+ * something else on the machine: on 2026-12-24 31.3's feature_chain_tiebreaks.py waited 40
+ * minutes on RPC connections that another program at 127.0.0.1:16601 reset, and
+ * wallet_avoidreuse.py's node stopped at 127.0.0.1:11013, ports nothing held when the run began.
+ */
+export function portsTaken(debugLog: string, conf: string): string[] {
+  const given = (key: string) =>
+    new Set([...conf.matchAll(new RegExp(`^${key}=(\\d+)\\s*$`, "gm"))].map((m) => m[1]));
+  const p2p = given("port");
+  const rpc = given("rpcport");
+  const taken = new Set<string>();
+  const add = (addr: string, port: string) => {
+    const kind = rpc.has(port) ? "RPC" : p2p.has(port) ? "p2p" : null;
+    const host = addr.replace(/^\[|\]$/g, "");
+    if (kind) taken.add(`${kind} ${host.includes(":") ? `[${host}]` : host}:${port}`);
+  };
+  for (const m of debugLog.matchAll(
+    /Unable to bind to (\[[^\]\s]+\]|[^\s:]+):(\d+) on this computer/g,
+  ))
+    add(m[1] as string, m[2] as string);
+  for (const m of debugLog.matchAll(/Binding RPC on address (\S+) port (\d+) failed/g))
+    add(m[1] as string, m[2] as string);
+  return [...taken].sort();
+}
+
+/** Why a test ran twice, for its public `rerun`: the ports another program held. */
+export function portRerunReason(ports: readonly string[]): string {
+  const list =
+    ports.slice(0, 4).join(", ") + (ports.length > 4 ? ` and ${ports.length - 4} more` : "");
+  return `The first attempt failed because another program on this shared machine held ${ports.length === 1 ? "a port" : "ports"} the test framework gave its nodes (${list}), so it ran once more on ports nothing held, and that attempt counts.`;
+}
+
+/**
+ * The first attempt's results with each test that lost its ports run again in its place: the
+ * second attempt counts, a test it did not report failed, and the public test says why it ran twice.
+ */
+export function withRerun(
+  first: readonly LabTest[],
+  second: readonly LabTest[],
+  taken: ReadonlyMap<string, readonly string[]>,
+): LabTest[] {
+  const again = new Map(second.map((t) => [t.name, t]));
+  return first.map((t) => {
+    const ports = taken.get(t.name);
+    if (t.ok || !ports?.length) return t;
+    const t2 = again.get(t.name);
+    return {
+      name: t.name,
+      ok: t2?.ok ?? false,
+      seconds: t2?.seconds ?? 0,
+      rerun: portRerunReason(ports),
+    };
+  });
 }
 
 /** Good builder signatures in gpg's status output. */
@@ -474,6 +561,11 @@ export interface LabRecord {
    * kept private.
    */
   tail: string;
+  /**
+   * The Bitcoin Core tests that failed because another program held their ports, run once more:
+   * the ports each lost, and their first attempt's results.
+   */
+  rerun?: { taken: Record<string, string[]>; first: LabTest[]; exit: number | null };
   /** How libsecp256k1 was built and what each program printed last, when the run had them. */
   secp256k1?: SecpRecord;
   /** An LND run: its signatures one by one, the Go it was built with, each package's output. */
@@ -799,6 +891,31 @@ function buildDir(version: string, release: string, src: string): string {
 function portsInUse(): Set<number> {
   const read = (f: string) => (existsSync(f) ? readFileSync(f, "utf8") : "");
   return listeningPorts(read("/proc/net/tcp"), read("/proc/net/tcp6"));
+}
+
+/**
+ * Each failed script's ports another program held (`portsTaken`), from the directories the runner
+ * kept under `tmp` for its failed tests (`failedTestDirs`); a script none of whose nodes lost a
+ * port is left out.
+ */
+function takenByTest(output: string, tmp: string): Map<string, string[]> {
+  const read = (f: string) => (existsSync(f) ? readFileSync(f, "utf8") : "");
+  const out = new Map<string, string[]>();
+  for (const [name, dir] of failedTestDirs(output)) {
+    if (!path.resolve(dir).startsWith(path.resolve(tmp) + path.sep) || !existsSync(dir)) continue;
+    const ports = readdirSync(dir)
+      .filter((d) => /^node\d+$/.test(d))
+      .flatMap((node) =>
+        portsTaken(
+          read(path.join(dir, node, "regtest", "debug.log")),
+          read(path.join(dir, node, "bitcoin.conf")),
+        ),
+      );
+    if (!ports.length) continue;
+    const script = name.split(/\s+/)[0] as string;
+    out.set(script, [...new Set([...(out.get(script) ?? []), ...ports])].sort());
+  }
+  return out;
 }
 
 function runnerEnv(home: string, portMin?: number): NodeJS.ProcessEnv {
@@ -1473,6 +1590,8 @@ async function labCoreRelease(
   let parsed: ReturnType<typeof parseResults> = { tests: [], skipped: [], total: null };
   let functional: LabTest[] = [];
   let seconds = 0;
+  let rerunLog = "";
+  let rerun: LabRecord["rerun"];
   if (tests.length) {
     console.log(`lab: running ${tests.length} functional tests in regtest`);
     const tmp = path.join(dir, "tmp");
@@ -1493,8 +1612,52 @@ async function labCoreRelease(
     functional = [...parsed.tests, ...lost];
     // The tests' own time; the wall clock would count the wait for a slot on the shared machine.
     seconds = parsed.total ?? since(started);
+    // A test that failed because another program held one of its ports (portsTaken; portBase
+    // chooses ports nothing holds when the run starts, and the machine is shared for the hour it
+    // runs) runs once more on ports chosen again, and that attempt counts.
+    const taken = takenByTest(existsSync(log) ? readFileSync(log, "utf8") : "", tmp);
+    const again = functional.filter((t) => !t.ok && taken.has(t.name));
+    if (again.length) {
+      for (const t of again)
+        console.log(
+          `lab: ${t.name} failed because another program held ${taken.get(t.name)?.join(", ")}`,
+        );
+      const tmp2 = path.join(dir, "tmp-rerun");
+      rmSync(tmp2, { recursive: true, force: true });
+      mkdirSync(tmp2, { recursive: true });
+      const results2 = path.join(runsDir, `${runId}.rerun.csv`);
+      rerunLog = path.join(runsDir, `${runId}.rerun.log`);
+      const portMin2 = portBase(portsInUse(), again.length);
+      console.log(
+        `lab: running ${again.map((t) => t.name).join(", ")} once more, test ports from ${portMin2}`,
+      );
+      const names = again.map((t) => t.name);
+      const exit = await runTests({
+        src,
+        tests: names,
+        jobs: Math.min(jobs, names.length),
+        results: results2,
+        tmp: tmp2,
+        log: rerunLog,
+        cwd: work,
+        portMin: portMin2,
+      });
+      const p2 = existsSync(results2) ? parseResults(readFileSync(results2, "utf8")) : null;
+      rerun = {
+        taken: Object.fromEntries(names.map((n) => [n, taken.get(n) ?? []])),
+        first: again,
+        exit,
+      };
+      functional = withRerun(functional, p2?.tests ?? [], taken);
+      seconds += p2?.total ?? 0;
+      const second = functional.filter((t) => names.includes(t.name));
+      console.log(
+        `lab: once more, ${second.filter((t) => t.ok).length} of ${second.length} passed (runner exit ${exit})`,
+      );
+    }
   }
   const output = existsSync(log) ? readFileSync(log, "utf8") : "";
+  const rerunOutput = rerunLog && existsSync(rerunLog) ? readFileSync(rerunLog, "utf8") : "";
 
   // libsecp256k1's own test programs, built from the copy this release ships.
   const secp = programs.length
@@ -1531,13 +1694,20 @@ async function labCoreRelease(
     run,
     missing: [...chosen.missing, ...(secp?.missing ?? [])],
     skipped: parsed.skipped,
-    tail: [tail(output, 400), ...libraryTail].filter(Boolean).join("\n"),
+    tail: [
+      tail(output, 400),
+      ...(rerunOutput ? [`Once more, on fresh ports:\n${tail(rerunOutput, 200)}`] : []),
+      ...libraryTail,
+    ]
+      .filter(Boolean)
+      .join("\n"),
+    ...(rerun ? { rerun } : {}),
     ...(secp ? { secp256k1: secp.record } : {}),
   };
   writeFileSync(path.join(runsDir, `${runId}.json`), `${JSON.stringify(rec, null, 2)}\n`);
   const passed = run.tests.filter((t) => t.ok).length;
   console.log(
-    `lab: ${passed} of ${run.tests.length} passed in ${run.seconds} s${code === null ? "" : ` (runner exit ${code})`}${parsed.skipped.length ? `; skipped: ${parsed.skipped.join(", ")}` : ""}`,
+    `lab: ${passed} of ${run.tests.length} passed in ${run.seconds} s${code === null ? "" : ` (runner exit ${code}${rerun ? `, ${rerun.exit} once more` : ""})`}${parsed.skipped.length ? `; skipped: ${parsed.skipped.join(", ")}` : ""}`,
   );
 
   const g = gateFinished(rec, path.join(runsDir, `${runId}.json`), opts);

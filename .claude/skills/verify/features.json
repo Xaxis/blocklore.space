@@ -872,7 +872,9 @@
       "entry": "brain/src/security/cli.ts",
       "reach": "pnpm brain embargo [list | show <id> | release <id> | dismiss <id>]",
       "area": "security",
-      "tests": []
+      "tests": [
+        "brain/test/lab.test.ts"
+      ]
     },
     {
       "id": "cli:brain evaluate",

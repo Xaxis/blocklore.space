@@ -457,9 +457,10 @@ export const LabTest = z.strictObject({
   ok: z.boolean(),
   seconds: z.number().min(0),
   /**
-   * Why the lab ran this test a second time, alone, and counted that attempt: only an Eclair group
-   * whose failures were its own tests timing out and the tests right after them in their suites.
-   * Absent when it ran once.
+   * Why the lab ran this test a second time and counted that attempt: an Eclair group whose
+   * failures were its own tests timing out and the tests right after them in their suites, or a
+   * Bitcoin Core test whose node could not bind a port another program held. Absent when it ran
+   * once.
    */
   rerun: z.string().min(1).max(400).optional(),
 });
