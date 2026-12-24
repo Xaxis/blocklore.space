@@ -81,7 +81,7 @@ owner can still overrule any of it from the admin.
   caught the T4 source badge at about 3 to 1 contrast; it now uses T3's ink and keeps its dashed
   outline.
 - **Guessed addresses land**: `/privacy` goes to SECURITY.md's section on readers
-  (`/about/security#t5-readers`) and `/about/impact` to `/progress`, both asked for this week. The
+  (`/about/security#t5-readers`) and `/about/impact` to `/progress`, both asked for this week; a feed finder's `/feed`, `/rss` and `/atom.xml` and a crawler's `/security.txt` now reach the feeds and RFC 9116's file. The MCP 404s in the same log are by design: only the 2026-07-28 revision answers an unknown method with 404, and a server without auth has no OAuth discovery files. The
   about pages now give every heading to the fourth level GitHub's anchor, as they said they did.
 - **The scene's band shows the chain while three loads**: on a phone the band sat empty for two
   to four seconds above the first words, the first thing a new reader saw. The still drawing that

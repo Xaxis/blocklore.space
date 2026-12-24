@@ -50,6 +50,11 @@ const nextConfig: NextConfig = {
       // section on readers, and the monthly record of its work is the progress report.
       { source: "/privacy", destination: "/about/security#t5-readers", permanent: false },
       { source: "/about/impact", destination: "/progress", permanent: false },
+      // Feed finders try the usual names (/feed, /rss, /atom.xml) before reading the page's
+      // alternate links, and RFC 9116 lets the legacy /security.txt redirect to the real one.
+      { source: "/:name(feed|feed.xml|rss)", destination: "/rss.xml", permanent: true },
+      { source: "/atom.xml", destination: "/changes.xml", permanent: true },
+      { source: "/security.txt", destination: "/.well-known/security.txt", permanent: true },
       {
         source: "/badge/:name(claims|lab|evaluator|sealed)",
         destination: "/badge/:name.svg",
