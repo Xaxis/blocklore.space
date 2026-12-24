@@ -127,6 +127,10 @@ const SYNONYMS: [RegExp, string][] = [
     /\b(backup|recovery|fallback|alternative|hidden) (script|path|spending condition|condition)s?\b/i,
     "script path alternative conditions reveal",
   ],
+  [
+    /\b(energy|power|electricity) (use|usage|consumption|cost|waste)\b|\b(uses?|wastes?|consumes?|burns?) (so much |too much |a lot of )?(energy|power|electricity)\b/i,
+    "electricity computer time resources mining costs",
+  ],
   // Asked of Bitcoin itself, the white paper's own opening says what it is.
   [
     /^\s*(what('s| is)|define|explain) (bitcoin|btc)\s*\??\s*$/i,

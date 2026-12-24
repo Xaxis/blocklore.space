@@ -188,7 +188,7 @@ test("readers' words for the supply cap, a majority attack and confirmation time
   assert.equal(first("how long does a transaction take to confirm"), "pow.ten-minutes");
 });
 
-test("a newcomer's words for change, fresh addresses, coin control and activation reach the claims", () => {
+test("a newcomer's words for change, fresh addresses, coin control, activation and energy reach the claims", () => {
   const c = (id: string, statement: string) =>
     bc({ id, topics: [id.slice(0, id.indexOf("."))], statement });
   const local = Object.fromEntries(
@@ -211,6 +211,7 @@ test("a newcomer's words for change, fresh addresses, coin control and activatio
         "taproot.hides",
         "A key path spend does not reveal whether alternative script conditions existed.",
       ),
+      c("pow.energy", "Mining costs real resources: miners spend computer time and electricity."),
       // Decoys share the reader's own words, not the store's.
       c("wallet.payment", "A wallet shows every payment it sent and every address it received to."),
       c(
@@ -221,6 +222,7 @@ test("a newcomer's words for change, fresh addresses, coin control and activatio
         "mining.miners",
         "Miners use specialised hardware, and a block's miner picks its timestamp.",
       ),
+      c("wallet.waste", "The wallet compares coin selections with a waste metric."),
     ].map((x) => [x.id, x]),
   );
   const ix = buildIndex(Object.values(local));
@@ -234,6 +236,7 @@ test("a newcomer's words for change, fresh addresses, coin control and activatio
   assert.equal(first("why are fees so high"), "fees.space");
   assert.equal(first("when did taproot lock in"), "taproot.lock-in");
   assert.equal(first("can anyone see my taproot recovery script"), "taproot.hides");
+  assert.equal(first("isn't bitcoin's energy consumption a waste"), "pow.energy");
   // Going back to an older release is not change coming back to the payer.
   assert.equal(first("can I go back to an older version of Bitcoin Core"), "core.versions");
 });
