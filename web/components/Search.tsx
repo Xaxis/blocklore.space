@@ -14,7 +14,9 @@ interface Hit {
 
 /**
  * Search from anywhere: the header button, "/" or Ctrl/Cmd+K. Claims come from POST
- * /api/v1/search (the query stays out of URLs and logs); Enter on a question goes to Ask.
+ * /api/v1/search (the query stays out of URLs and logs). Search matches any of a question's words,
+ * so even a question the store cannot answer finds something; the last row always offers to
+ * suggest it for research.
  */
 export function Search({ claims }: { claims: number }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -110,7 +112,8 @@ export function Search({ claims }: { claims: number }) {
         onKeyDown={(e) => {
           if (e.key === "ArrowDown") {
             e.preventDefault();
-            setSel((s) => Math.min(s + 1, hits.length - 1));
+            // Past the last claim is the row that suggests the question.
+            setSel((s) => Math.min(s + 1, hits.length));
           } else if (e.key === "ArrowUp") {
             e.preventDefault();
             setSel((s) => Math.max(s - 1, -1));
@@ -120,7 +123,7 @@ export function Search({ claims }: { claims: number }) {
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            const hit = hits[Math.max(sel, 0)];
+            const hit = sel < hits.length ? hits[Math.max(sel, 0)] : undefined;
             if (hit) go(`/claims/${hit.id}`);
             else if (q.trim().length >= 2) suggest();
           }}
@@ -164,7 +167,7 @@ export function Search({ claims }: { claims: number }) {
               <li key={h.id}>
                 <Link
                   href={`/claims/${h.id}`}
-                  aria-selected={i === sel}
+                  data-selected={i === sel}
                   onClick={(e) => {
                     e.preventDefault();
                     go(`/claims/${h.id}`);
@@ -177,10 +180,26 @@ export function Search({ claims }: { claims: number }) {
                 </Link>
               </li>
             ))}
+            <li>
+              <a
+                href="/gaps"
+                className="hit-suggest"
+                data-selected={sel === hits.length}
+                onClick={(e) => {
+                  e.preventDefault();
+                  suggest();
+                }}
+              >
+                <span className="hit-title">Not what you asked? Suggest it for research</span>
+                <span className="hit-meta">
+                  &ldquo;{q.trim()}&rdquo; goes to the research queue
+                </span>
+              </a>
+            </li>
           </ul>
         )}
         <div className="search-foot">
-          <span>Enter opens the claim; with no match, suggests the question</span>
+          <span>Enter opens the claim; the last row suggests the question</span>
           <span>Up and down to move</span>
         </div>
       </dialog>

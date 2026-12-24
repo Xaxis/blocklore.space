@@ -1967,7 +1967,7 @@ details[open] > summary .cite {
 }
 
 .search-results a:hover,
-.search-results a[aria-selected="true"] {
+.search-results a[data-selected="true"] {
   background: var(--bg-muted);
 }
 
@@ -1983,6 +1983,17 @@ details[open] > summary .cite {
 .search-results .hit-meta {
   font-size: var(--text-xs);
   color: var(--ink-3);
+}
+
+.search-results .hit-suggest {
+  margin-top: var(--s1);
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 var(--r2) var(--r2);
+}
+
+.search-results .hit-suggest .hit-title {
+  font-size: var(--text-sm);
+  color: var(--ink-2);
 }
 
 .search-foot {
