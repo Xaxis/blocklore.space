@@ -15,7 +15,9 @@ sections:
     claims:
       - quantum-migration.what-it-is
       - cryptography.whitepaper-chain-of-signatures
+      - quantum-migration.theft-needs-public-key
       - cryptography.shor-breaks-signatures
+      - quantum-migration.nist-signature-standards
   - id: what-you-see
     title: Addresses and exposed keys
     depth: user
@@ -45,6 +47,7 @@ sections:
       - taproot.key-path-witness
       - quantum-migration.bip341-key-in-output
       - cryptography.long-and-short-exposure
+      - quantum-migration.taproot-pq-leaf-not-enough
       - quantum-migration.ruffing-two-softforks
   - id: bip-360
     title: BIP 360 (P2MR)
@@ -77,6 +80,7 @@ sections:
       - quantum-migration.dryja-commit-reveal
       - quantum-migration.qramp
       - cryptography.qsave-alternative
+      - quantum-migration.taproot-commitment-bound
       - quantum-migration.joint-statement-priority
       - quantum-migration.poinsot-design
       - quantum-migration.waystone
@@ -102,6 +106,7 @@ sections:
       - quantum-migration.wuille-tripwire
       - quantum-migration.nagaev-miner-lockdown
       - quantum-migration.calle-against-disabling
+      - quantum-migration.waystone-for-standalone-key
       - quantum-migration.waystone-against-standalone-key
   - id: freeze-or-not
     title: Arguments on vulnerable coins

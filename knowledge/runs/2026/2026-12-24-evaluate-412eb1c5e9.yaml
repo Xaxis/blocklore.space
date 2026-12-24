@@ -1,0 +1,22 @@
+id: 2026-12-24-evaluate-412eb1c5e9
+kind: review
+started:
+  time: 2026-12-24T02:54:55Z
+  height: 981382
+finished:
+  time: 2026-12-24T02:58:07Z
+  height: 981382
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 5 waiting claim(s): 5 published, 0 rejected, 0 held."
+read: []
+published:
+  - quantum-migration.nist-signature-standards
+  - quantum-migration.waystone-for-standalone-key
+  - quantum-migration.taproot-commitment-bound
+  - quantum-migration.theft-needs-public-key
+  - quantum-migration.taproot-pq-leaf-not-enough
+revised: []
+rejected: []
+gated: []
+open: []
+injections: []
