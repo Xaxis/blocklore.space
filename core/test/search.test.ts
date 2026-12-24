@@ -115,6 +115,79 @@ test("a what-is question puts the definition ahead of claims that only mention t
   assert.equal(searchClaims(ix, local, "What is a UTXO?")[0]?.id, def.id);
 });
 
+test("asked what a topic is, its own definition beats the definitions of its parts", () => {
+  const topic = (id: string, statement: string) =>
+    bc({
+      id,
+      topics: ["lightning"],
+      kind: "definition",
+      statement,
+      shownIn: [{ kind: "topic", slug: "lightning", title: "Lightning Network" }],
+    });
+  const local = Object.fromEntries(
+    [
+      topic(
+        "lightning.what-it-is",
+        "The Lightning Network is a network of payment channels built on Bitcoin.",
+      ),
+      topic(
+        "lightning.custodial-wallets",
+        "A custodial Lightning wallet holds Lightning funds for its user; Lightning payments go through its Lightning node.",
+      ),
+      topic(
+        "lightning.watchtowers",
+        "A Lightning watchtower watches the chain for a Lightning channel's revoked states.",
+      ),
+    ].map((c) => [c.id, c]),
+  );
+  const ix = buildIndex(Object.values(local));
+  for (const q of ["What is Lightning?", "what is the lightning network", "What's lightning"])
+    assert.equal(searchClaims(ix, local, q)[0]?.id, "lightning.what-it-is", q);
+  // A question about a part of the topic is not a question about the topic.
+  assert.notEqual(
+    searchClaims(ix, local, "what is a lightning watchtower")[0]?.id,
+    "lightning.what-it-is",
+  );
+});
+
+test("readers' words for the supply cap, a majority attack and confirmation time reach the claims", () => {
+  const local = Object.fromEntries(
+    [
+      bc({
+        id: "supply.total",
+        topics: ["halvings"],
+        statement: "The schedule would issue 20,999,999.9769 BTC in total, just under 21 million.",
+      }),
+      bc({
+        id: "pow.majority-limits",
+        topics: ["proof-of-work"],
+        statement:
+          "An attacker who outpaces the honest chain can only try to reverse their own recent payment.",
+      }),
+      bc({
+        id: "pow.ten-minutes",
+        topics: ["proof-of-work"],
+        statement: "Bitcoin aims for one block about every 10 minutes on average.",
+      }),
+      bc({
+        id: "pools.many",
+        topics: ["mining"],
+        statement: "Many pools exist, and many miners will ever switch between them.",
+      }),
+    ].map((c) => [c.id, c]),
+  );
+  const ix = buildIndex(Object.values(local));
+  const first = (q: string) => searchClaims(ix, local, q)[0]?.id;
+  assert.equal(first("How many bitcoin will ever exist?"), "supply.total");
+  assert.equal(first("what is the max supply"), "supply.total");
+  assert.equal(first("51% attack"), "pow.majority-limits");
+  assert.equal(
+    first("what if miners with the majority of hashrate collude"),
+    "pow.majority-limits",
+  );
+  assert.equal(first("how long does a transaction take to confirm"), "pow.ten-minutes");
+});
+
 test("byNearness puts the claims nearest a scope first and keeps every claim", () => {
   const list = [
     {

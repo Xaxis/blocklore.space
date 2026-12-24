@@ -30,9 +30,11 @@ export function buildIndex(claims: BundleClaim[]): MiniSearch<Doc> {
     storeFields: ["kind"],
     // Words, numbers and underscores, so an opcode such as OP_RETURN stays one term.
     tokenize: (text) => text.split(/[^\p{L}\p{N}_]+/u).filter(Boolean),
+    // A lone letter is what an apostrophe leaves ("what's", "channel's", "don't"), never a word a
+    // reader searches by; a lone digit can be (BOLT 7).
     processTerm: (t) => {
       const term = t.toLowerCase();
-      return STOP.has(term) ? null : term;
+      return STOP.has(term) || /^\p{L}$/u.test(term) ? null : term;
     },
     searchOptions: {
       boost: { statement: 3, name: 1.5, topics: 1.5, where: 1, locators: 0.5 },
@@ -90,6 +92,23 @@ const SYNONYMS: [RegExp, string][] = [
     /\blast bitcoin\b|\bfinal (bitcoin|coin)\b|\bstops? (completely|for good)\b|\brun(s)? out\b/i,
     "subsidy zero",
   ],
+  [
+    /\bhow many (bitcoins?|btc|coins)\b|\b(total|max(imum)?|fixed|final|hard) (supply|cap|amount)\b|\bsupply (cap|limit)\b|\bcapped\b|\b21 ?(million|m)\b/i,
+    "21 million total issue max_money",
+  ],
+  [
+    /\b51 ?(%|percent)|\bmajority (of (the )?)?(hash ?(rate|power)|mining( power)?|miners)\b|\bmajority attack\b/i,
+    "majority attacker outpaces honest chain reverse",
+  ],
+  [
+    /\bhow (long|fast|quickly)\b.*\b(confirm\w*|transaction|payment|transfer|block)\b|\bconfirmation times?\b|\bblock times?\b/i,
+    "every 10 minutes block confirmations",
+  ],
+  // Asked of Bitcoin itself, the white paper's own opening says what it is.
+  [
+    /^\s*(what('s| is)|define|explain) (bitcoin|btc)\s*\??\s*$/i,
+    "peer-to-peer electronic cash white paper",
+  ],
 ];
 
 export function expandQuery(query: string): string {
@@ -100,6 +119,28 @@ export function expandQuery(query: string): string {
 /** "What is X" questions want the definition first; other kinds still compete on their words. */
 const DEFINITIONAL = /^\s*(what('s| is| are)|define|definition of|meaning of|what does .+ mean)\b/i;
 
+/** A "what is" question's subject: "what is a utxo" asks about ["utxo"]. */
+function definitionSubject(query: string): string[] {
+  return specificWords(query.replace(DEFINITIONAL, "")).toLowerCase().split(" ").filter(Boolean);
+}
+
+/**
+ * Whether a topic's own definition (`<topic>.what-it-is`) is what a "what is" question asks for:
+ * every word of its subject begins a word of the topic's slug or title ("utxo" in "UTXO model",
+ * "lightning" in "Lightning Network"). Other definitions on the topic name its parts, so the kind
+ * alone cannot tell them apart.
+ */
+function definesTopic(c: BundleClaim, subject: readonly string[]): boolean {
+  if (!subject.length || !c.id.endsWith(".what-it-is")) return false;
+  const topic = c.id.slice(0, c.id.indexOf("."));
+  const title = c.shownIn.find((s) => s.kind === "topic" && s.slug === topic)?.title ?? "";
+  const words = `${topic} ${title}`
+    .toLowerCase()
+    .split(/[^\p{L}\p{N}_]+/u)
+    .filter(Boolean);
+  return subject.every((w) => words.some((t) => t.startsWith(w)));
+}
+
 /** The best claims for a query, current ones only, optionally capped at a reader's depth. */
 export function searchClaims(
   index: MiniSearch<Doc>,
@@ -109,10 +150,14 @@ export function searchClaims(
 ): Hit[] {
   const limit = opts.limit ?? 10;
   const definitional = DEFINITIONAL.test(query);
+  const subject = definitional ? definitionSubject(query) : [];
   return index
     .search(expandQuery(query), {
-      boostDocument: (_id, _term, stored) =>
-        definitional && stored?.kind === "definition" ? 1.6 : 1,
+      boostDocument: (id, _term, stored) => {
+        if (!definitional) return 1;
+        const c = claims[id as string];
+        return (stored?.kind === "definition" ? 2.5 : 1) * (c && definesTopic(c, subject) ? 3 : 1);
+      },
     })
     .filter((r) => {
       const c = claims[r.id as string];

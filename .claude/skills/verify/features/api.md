@@ -11,7 +11,7 @@ A program reads every published claim, topic, change and BIP without a key: JSON
 - topics: list with lede and pending counts; one topic with sections (claims in brief) and ladder; an unpublished or unknown slug is a JSON 404. `?at=<moment>` gives it as it stood then.
 - changes: events newest first, `since` (a block height, digits only) and `limit` (1 to 500); bad params are 400.
 - bips: the index at its commit with a link per BIP at that commit, `cited_by` claim ids, and the change history. One BIP (`/api/v1/bips/<n>`) and the version bits (`/api/v1/signaling`) are in [proposals](proposals.md).
-- search: POST `{"q", "limit"}` only (2000 characters at most, strict fields); BM25 from `core/src/search.ts`; secrets refused with 400 and not echoed; GET is 405 with the reason; OPTIONS is the CORS preflight.
+- search: POST `{"q", "limit"}` only (2000 characters at most, strict fields); BM25 from `core/src/search.ts`, with a reader's words for things the claims name otherwise (`SYNONYMS`: block reward, supply cap, 51%, confirmation time, ...), a "what is" question's definitions first and a topic's own `<topic>.what-it-is` first when the question names the topic, and lone letters dropped so "what's" matches nothing extra; the weekly bench (`pnpm brain bench`) measures it; secrets refused with 400 and not echoed; GET is 405 with the reason; OPTIONS is the CORS preflight.
 - export: `/exports/claims.jsonl`, one whole claim per line, id order, `application/jsonl`.
 - llms: `/llms.txt` (llmstxt.org index of topics and machine access) and `/llms-full.txt` (every claim with sources and quotes, by topic and section).
 - docs: `API.md` at `/about/api`, footer "API and data".
@@ -36,6 +36,7 @@ curl -s $B/api/v1/claims | python3 -I -c "import json,sys; print(len(json.load(s
 curl -s $B/exports/claims.jsonl | wc -l
 node -e 'console.log(Object.keys(require("./web/.generated/bundle.json").claims).length)'
 curl -s -X POST -H "$H" --data-binary '{"q":"taproot key path","limit":3}' $B/api/v1/search | python3 -I -c "import json,sys; print([r['id'] for r in json.load(sys.stdin)['results']])"
+for q in "What's lightning?" "How many bitcoin will ever exist?" "51% attack"; do curl -s -X POST -H "$H" --data-binary "{\"q\":\"$q\",\"limit\":1}" $B/api/v1/search | python3 -I -c "import json,sys; print([r['id'] for r in json.load(sys.stdin)['results']])"; done
 curl -s -o /dev/null -w '%{http_code}\n' "$B/api/v1/search?q=taproot"
 curl -s -X POST -H "$H" --data-binary '{"q":"abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about"}' -w ' %{http_code}\n' $B/api/v1/search | tail -c 120
 curl -sI $B/api/v1/claims | grep -i access-control-allow-origin
@@ -43,7 +44,7 @@ curl -s $B/api/v1/openapi.json | python3 -I -c "import json,sys; j=json.load(sys
 node tools/openapi-check.ts
 ```
 
-Proves it when: the first loop is all 200 with JSON, `application/jsonl` and `text/plain` types; the second loop is 404, 404 (covenants has no published claims while it waits for review) and 400, all JSON; the claims list, the export line count and the bundle's claim count are equal; search returns Taproot key path claims first; GET search is 405; the seed phrase is refused with 400 and the words do not appear in the answer; CORS is `*`. The spec prints `3.1.0 19 <B>` (19 paths, servers set to the site) and `openapi ok: 19 paths match the routes, 4 internal`. A full check against the official OpenAPI 3.1 JSON Schema (`spec.openapis.org/oas/3.1/schema/2022-10-07` and `schema-base`) passed on 11-23 with Python `jsonschema`; ajv reports false errors there, as its `$dynamicRef` support is partial.
+Proves it when: the first loop is all 200 with JSON, `application/jsonl` and `text/plain` types; the second loop is 404, 404 (covenants has no published claims while it waits for review) and 400, all JSON; the claims list, the export line count and the bundle's claim count are equal; search returns lightning.what-it-is, halvings-and-supply.total-under-21-million and proof-of-work.majority-attack-limits first for the three reader questions, and search returns Taproot key path claims first; GET search is 405; the seed phrase is refused with 400 and the words do not appear in the answer; CORS is `*`. The spec prints `3.1.0 19 <B>` (19 paths, servers set to the site) and `openapi ok: 19 paths match the routes, 4 internal`. A full check against the official OpenAPI 3.1 JSON Schema (`spec.openapis.org/oas/3.1/schema/2022-10-07` and `schema-base`) passed on 11-23 with Python `jsonschema`; ajv reports false errors there, as its `$dynamicRef` support is partial.
 
 ## Gotchas
 
