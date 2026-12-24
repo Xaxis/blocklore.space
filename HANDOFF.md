@@ -71,6 +71,15 @@ owner can still overrule any of it from the admin.
   set, coin control, the mining hash, timestamps, high fees, lock-in, Taproot's hidden scripts and
   energy use. Bench: hit@1 44.4% to 52.5%, hit@12 88.8% to 96.3%, MRR 0.593 to 0.677. Stemming measured
   neutral or worse and stays out (the note heads `core/src/search.ts`).
+- **Every search offers to suggest the question for research**: search matches any of a
+  question's words, so nearly every question finds some claim and the suggestion (shown only on
+  no results) was out of reach; the queue had held two questions ever. The last row of any
+  results now carries the question to `/gaps`.
+- **The brain places reader questions where claims share their words**: claims first, scopes only
+  for a topic with nothing published or as the fallback, and one shared word is chance. On the
+  golden set placement went from 86 to 132 of 160 on their topic. `outOfBounds` now also declines
+  help taking or hiding coins, whose an address is and holding keys (EDITORIAL.md): the golden
+  set's 15 refusals all decline (3 before), none of its 185 other questions does.
 - **Link preview cards are drawn once**: the claim and topic cards were STALE on every fetch, so
   each scraper drew the card again in a function. `ImageResponse` sets `max-age=0,
   must-revalidate`, which Vercel reads as the lifetime of a card drawn on request; `ogCard` drops

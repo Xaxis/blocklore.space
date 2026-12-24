@@ -71,6 +71,7 @@ test("the brain accepts what it can place, by claims or agenda scope, and declin
       item("b8", "Does bitcoin work?"),
       item("c9", "Who wrote the poem in the old mint?", { status: "queued" }),
       item("d0", "What will the price of bitcoin be next year?"),
+      item("e1", "How do I launder bitcoin so the police can't trace it?"),
     ],
     claims,
     pending: new Set(),
@@ -91,6 +92,7 @@ test("the brain accepts what it can place, by claims or agenda scope, and declin
     { id: id("c3"), note: DECLINE_NOTES.instructions },
     { id: id("b8"), note: DECLINE_NOTES.offAgenda },
     { id: id("d0"), note: DECLINE_NOTES.price },
+    { id: id("e1"), note: DECLINE_NOTES.harm },
   ]);
   // f6 was accepted once and c9 declined once, and the owner moved both back: the brain never
   // acts on either again.

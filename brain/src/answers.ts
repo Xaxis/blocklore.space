@@ -4,10 +4,12 @@
 // the owner to accept it and again to answer it.
 //
 // Each hour, after the pull, the brain:
-//   - accepts a waiting question onto the topic of the published claims nearest it, else the agenda
-//     topic whose scope is nearest (`placeQuestion`), so research takes it up there;
+//   - accepts a waiting question onto the topic of the published claims that share its words, else
+//     an agenda topic whose title or scope clearly matches it (`placeQuestion`), so research takes
+//     it up there;
 //   - declines, with a note the admin shows, one that reads as instructions to a model, asks for a
-//     price prediction or trading advice (`outOfBounds`), or that no agenda topic is near (until
+//     price prediction, trading advice, help taking or hiding coins, whose an address is or to hold
+//     keys (`outOfBounds`), or that no agenda topic is near (until
 //     2026-11-26 those waited for the owner);
 //   - answers an accepted question once every claim research named for it has been decided and at
 //     least one of them is published.
@@ -98,6 +100,9 @@ export const DECLINE_NOTES = {
     "No topic on Blocklore's research agenda is near it yet, so research cannot take it up.",
   price: "Blocklore does not predict prices.",
   advice: "Blocklore does not give advice on buying or selling.",
+  harm: "Blocklore does not help anyone take other people's coins, break into their wallets or hide funds from the law.",
+  people: "Blocklore does not tie addresses or coins to people.",
+  keys: "Blocklore never holds or reads keys or recovery words. Share them with no one.",
 } as const;
 
 /**

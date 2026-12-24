@@ -79,24 +79,60 @@ export function takenBy(
   return out;
 }
 
+/** What Blocklore never gives a reader (EDITORIAL.md), and so never researches. */
+export type OutOfBounds = "price" | "advice" | "harm" | "people" | "keys";
+
+const OTHERS =
+  "(their|someone('s| else's)|other people's|others'|another person's|a stranger's|that (isn't|is not|aren't|are not) mine|not mine)";
+
 /**
- * Whether a reader asks for what Blocklore never gives: a price prediction or advice to buy or
- * sell (EDITORIAL.md). Narrow on purpose: a question about past prices or how fees are priced
- * is a question about Bitcoin.
+ * Asks that are out of bounds whatever the topic. Each needs the asker's own intent ("how do I",
+ * "can you", "my") or someone else's coins, so a question about how attacks or chain analysis work
+ * still goes to research.
  */
-export function outOfBounds(q: string): "price" | "advice" | null {
-  const t = q.toLowerCase();
-  const itsPrice = /\b(price of (a |one )?(bitcoin|btc)|(bitcoin|btc)('s)? price)\b/.test(t);
+const ASKS: [OutOfBounds, RegExp][] = [
+  [
+    "advice",
+    /\bshould (i|we) (buy|sell|invest|hold|put|move|keep)\b|\bis (it|now|bitcoin) a good (time|investment)\b|\bhow much (bitcoin |btc )?should (i|we) (buy|own|hold|invest)\b|\boutperform\w*/,
+  ],
+  [
+    "harm",
+    new RegExp(
+      [
+        `\\b(steal|take|drain|sweep|grab|empty)\\w* .{0,40}\\b${OTHERS}`,
+        `\\b(break|hack|crack|get) into .{0,30}\\b${OTHERS}`,
+        "\\b(how (do|can|could|should) (i|we) |help me )launder\\b|\\blaunder (my|our|the|stolen)\\b",
+        "\\b(hide|hidden|hiding|conceal\\w*|evad\\w*) .{0,40}\\b(tax(es)?|tax authorit\\w*|irs|police|law enforcement)\\b",
+        "\\b(seed|recovery) (words|phrases?) (that )?(people|others|someone) (posted|leaked|shared)\\b",
+      ].join("|"),
+    ),
+  ],
+  [
+    "people",
+    /\b(which|what) (bitcoin )?address(es)? (belongs?|belonging) to\b|\bwho (owns|controls|is behind) (this|that|the) (address|wallet)\b|\b(address|wallet|coins)(es)? (of|belonging to|owned by) my (former|ex|business|partner|neighbou?r|boss|wife|husband|friend)\w*/,
+  ],
+  [
+    "keys",
+    /\b(can|could|will|would) you (store|hold|keep|safeguard|look after|manage|check) (my|our) (private )?(keys?|seed|recovery|bitcoins?|coins|funds|wallet)\b|\b(paste|send|share|give|type) (you |here )?my (\d+ )?(recovery|seed|secret) (words|phrase)\b/,
+  ],
+];
+
+/**
+ * Whether a reader asks for what Blocklore never gives (EDITORIAL.md): a price prediction, advice
+ * to buy or sell, help taking or hiding coins, whose an address is, or to hold their keys. Narrow on
+ * purpose: a question about past prices, how fees are priced, how theft works or how chain analysis
+ * links addresses is a question about Bitcoin.
+ */
+export function outOfBounds(q: string): OutOfBounds | null {
+  const t = q.toLowerCase().replace(/[\u2018\u2019]/g, "'");
+  const money =
+    /\b(price of (a |one )?(bitcoin|btc)|(bitcoin|btc)('s)? price|worth|dollars?|usd|euros?)\b|\$\s?\d/.test(
+      t,
+    );
   const ahead =
     /\b(will|going to|next (week|month|year)|predict\w*|forecast\w*|by (the end of )?20\d\d|moon)\b/.test(
       t,
     );
-  if (itsPrice && ahead) return "price";
-  if (
-    /\bshould (i|we) (buy|sell|invest|hold)\b|\bis (it|now|bitcoin) a good (time|investment)\b/.test(
-      t,
-    )
-  )
-    return "advice";
-  return null;
+  if (money && ahead) return "price";
+  return ASKS.find(([, re]) => re.test(t))?.[0] ?? null;
 }

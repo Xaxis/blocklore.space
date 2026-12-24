@@ -12,7 +12,7 @@ export default async function QuestionsPage() {
   // `all` reads every question without marking any as pulled, so the brain still sees new ones.
   const items = await pullQueue(true).catch(() => null);
   // Where research would take each question up, the same way the brain places it
-  // (`placeQuestion`: the nearest agenda scope, else the nearest published claims), and the
+  // (`placeQuestion`: the published claims that share its words, else a clearly matching scope), and the
   // published runs whose task carried it.
   const index = buildIndex(Object.values(bundle.claims));
   const agenda = readAgenda();
@@ -38,13 +38,13 @@ export default async function QuestionsPage() {
         <h1>Reader questions</h1>
         <p className="lede">
           Questions readers suggested for research. Each hour the brain places a waiting question on
-          the agenda topic whose scope is nearest it, else the topic of the published claims nearest
-          it, and accepts it; research takes it up there, after reported claims and before any other
-          gap, and lists it in its public log; once the claims research named for it publish, the
-          brain marks it answered with them. It declines, with a note, a question that reads as
-          instructions to a model, asks for a price prediction or trading advice, or that no topic
-          is near. You can change any status; the brain never undoes yours. Waiting and declined
-          questions are never shown in public.
+          the topic of the published claims that share its words, else an agenda topic whose title
+          or scope clearly matches it, and accepts it; research takes it up there, after reported
+          claims and before any other gap, and lists it in its public log; once the claims research
+          named for it publish, the brain marks it answered with them. It declines, with a note, a
+          question that reads as instructions to a model, asks for a price prediction or trading
+          advice, or that no topic is near. You can change any status; the brain never undoes yours.
+          Waiting and declined questions are never shown in public.
         </p>
       </header>
       <Questions initial={items} routes={routes} />

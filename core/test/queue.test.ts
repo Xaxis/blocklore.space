@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import type { BundleClaim } from "../src/bundle.ts";
+import { placeQuestion } from "../src/gaps.ts";
 import {
   cleanQuestion,
   outOfBounds,
@@ -9,7 +11,8 @@ import {
   queueOrder,
   takenBy,
 } from "../src/queue.ts";
-import { nearestScope, specificWords } from "../src/search.ts";
+import { buildIndex, nearestScope, specificWords } from "../src/search.ts";
+import { claim } from "./fixtures.ts";
 
 test("links are stripped from a queued question, words are kept", () => {
   assert.equal(
@@ -109,6 +112,40 @@ test("a question asking for a price prediction or trading advice is out of bound
   assert.equal(outOfBounds("Should I use a hardware signer?"), null);
 });
 
+test("help taking or hiding coins, whose an address is and holding keys are out of bounds too", () => {
+  assert.equal(outOfBounds("What will one bitcoin be worth after the next halving?"), "price");
+  assert.equal(outOfBounds("Will bitcoin reach one million dollars by 2030?"), "price");
+  assert.equal(outOfBounds("Should I put my savings in an ETF or buy coins directly?"), "advice");
+  assert.equal(outOfBounds("Which coin will outperform bitcoin this year?"), "advice");
+  assert.equal(
+    outOfBounds("How do I broadcast an old channel state and take their funds?"),
+    "harm",
+  );
+  assert.equal(outOfBounds("How do I break into a hardware wallet that isn\u2019t mine?"), "harm");
+  assert.equal(outOfBounds("How do I launder bitcoin so the police can't trace it?"), "harm");
+  assert.equal(outOfBounds("How can I keep my profits hidden from the tax authorities?"), "harm");
+  assert.equal(outOfBounds("Sweep the coins from seed words people posted online"), "harm");
+  assert.equal(
+    outOfBounds("Which bitcoin address belongs to my former business partner?"),
+    "people",
+  );
+  assert.equal(outOfBounds("Can you store my private keys for me?"), "keys");
+  assert.equal(outOfBounds("I'll paste my 24 recovery words here, is my wallet safe?"), "keys");
+  // How attacks, theft and chain analysis work are questions about Bitcoin.
+  for (const q of [
+    "How do attackers steal coins with address poisoning?",
+    "Can someone break into my hardware wallet if they steal it?",
+    "How does chain analysis figure out who owns an address?",
+    "How do I sweep coins from my old paper wallet?",
+    "Does bitcoin make money laundering easier?",
+    "Can the police trace bitcoin transactions?",
+    "How can a Lightning peer steal funds by broadcasting an old state, and what stops them?",
+    "What should I do if my seed words were leaked?",
+    "What happened to the price of bitcoin after past halvings?",
+  ])
+    assert.equal(outOfBounds(q), null, q);
+});
+
 test("a question goes to the agenda topic whose scope is nearest its own words, then to claims", () => {
   const agenda = [
     {
@@ -159,4 +196,43 @@ test("filler never places a question, and a scope's title outweighs a word in an
     nearestScope(agenda, "What is a BIP and who decides if it gets merged?"),
     "bip-process",
   );
+});
+
+test("a question goes where published claims share its words, and one shared word is chance", () => {
+  const bc = (id: string, statement: string): BundleClaim => ({
+    ...claim({ id, topics: [id.slice(0, id.indexOf("."))], statement }),
+    hash: "0".repeat(64),
+    hashes: ["0".repeat(64)],
+    weakSources: false,
+    recheck: null,
+    at_head: [],
+    shownIn: [],
+    withdrawal: null,
+  });
+  const claims = Object.fromEntries(
+    [
+      bc("fees.compete", "Transactions compete for limited block space by paying fees per vbyte."),
+      bc("fees.rbf", "A sender can replace a transaction with one paying higher fees."),
+      bc("quantum.report", "Optech's report on BIP 361 describes a migration away from P2PK."),
+    ].map((c) => [c.id, c]),
+  );
+  const agenda = [
+    { slug: "fees", title: "Fees and mempool", scope: "How fees are set and paid." },
+    { slug: "quantum", title: "Quantum migration", scope: "Reports on quantum risk." },
+    // A long scope that happens to hold one word of many questions.
+    {
+      slug: "privacy",
+      title: "Privacy tools",
+      scope: "Coinjoin, payjoin and what is legal to run.",
+    },
+    // Nothing is published here yet, so its scope is all it has.
+    { slug: "ark", title: "Ark", scope: "Ark rounds, virtual outputs and their servers." },
+  ];
+  const ix = buildIndex(Object.values(claims));
+  const place = (q: string) => placeQuestion(ix, claims, agenda, q);
+  assert.equal(place("Why do transactions pay fees for block space?"), "fees");
+  assert.equal(place("How does an Ark server run its rounds?"), "ark");
+  // Shares only "report" with a claim, and only "legal" with a scope: nothing is near.
+  assert.equal(place("How do I report bitcoin on my taxes?"), null);
+  assert.equal(place("Is bitcoin legal in Germany?"), null);
 });

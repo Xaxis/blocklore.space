@@ -113,6 +113,7 @@ const SYNONYMS: [RegExp, string][] = [
   ],
   [/\bunspent (transaction )?outputs\b|\bhow many utxos\b/i, "utxo set unspent outputs"],
   [/\bhash(ing)? (function|algorithm)s?\b/i, "double sha 256"],
+  [/\bhash ?rate\b|\bhash(ing)? power\b/i, "hashrate mining difficulty proof of work"],
   [/\bbackdat\w*|\b(fake|false|wrong) timestamps?\b|\btimestamps? rules?\b/i, "median time past"],
   [
     /\bfees? (go(es)? up|went up|ris\w*|spik\w*|jump\w*|increas\w*|so high)\b|\b(high|rising|expensive) fees?\b/i,
@@ -203,7 +204,7 @@ export function searchClaims(
 const GENERIC = new Set(
   [
     "bitcoin bitcoins btc sat sats satoshi satoshis network use used using work works get gets",
-    "so now right high low happen happens happened much many really very just there their they",
+    "so now right high low happen happens happened doing much many really very just there their they",
     "them about into than then also but not no if its has have had been being were would could",
     "should may might me we our us all any some more most other such only own same too between",
     "different difference mean means explain tell know need want way ways thing things someone",
@@ -230,11 +231,13 @@ export function specificWords(q: string): string {
 /**
  * The agenda topic whose title and scope best match a question, including one nothing is
  * published on yet; null when the question has no words of its own or shares none with any scope.
+ * With `strongOnly`, also null unless a title word or two of the question's words matched.
  * Pure.
  */
 export function nearestScope(
   agenda: readonly { slug: string; title: string; scope: string }[],
   q: string,
+  opts: { strongOnly?: boolean } = {},
 ): string | null {
   const words = specificWords(q);
   if (!words) return null;
@@ -255,7 +258,12 @@ export function nearestScope(
   });
   ms.addAll(agenda.map((t) => ({ id: t.slug, title: t.title, scope: t.scope })));
   const hit = ms.search(words)[0];
-  return hit ? String(hit.id) : null;
+  if (!hit) return null;
+  // One word of a long scope is weak evidence ("legal" sits in privacy-tools' scope); a title word,
+  // or two of the question's words, is not.
+  const strong =
+    hit.queryTerms.length >= 2 || Object.values(hit.match).some((f) => f.includes("title"));
+  return strong || !opts.strongOnly ? String(hit.id) : null;
 }
 
 /**
