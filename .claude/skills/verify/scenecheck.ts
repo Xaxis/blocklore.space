@@ -1,5 +1,6 @@
 /**
  * Drives the 3D scene (web/components/scene/) and exits 1 on any failed check:
+ *   - the server's page already draws the still chain, and the started scene fades it out
  *   - it starts (data-mode="ready") and is hidden from assistive technology
  *   - the same canvas survives a client navigation (the scene never remounts)
  *   - hovering a cluster shows a tooltip and clicking it opens that view
@@ -11,7 +12,7 @@
  *   - under reduced motion a signal draws a still frame, not an animation
  *   - the admin hides it
  *   - on a phone it stops drawing when scrolled out of view, and starts again on return
- *   - without WebGL it shows the still drawing, with no page error
+ *   - without WebGL it keeps the still drawing in view, with no page error
  * With OUT_DIR it also shoots every view in light and dark at desk and phone sizes.
  *
  *   node .claude/skills/verify/scenecheck.ts [OUT_DIR] [BASE_URL]
@@ -129,6 +130,10 @@ try {
   const p = await ctx.newPage();
   const errors: string[] = [];
   p.on("pageerror", (e) => errors.push(e.message));
+  // Before any script runs, the band holds the still chain, not an empty box.
+  const html = await (await fetch(`${base}/`)).text();
+  const drawn = /<svg[^>]*class="[^"]*still[^"]*"(?![^>]*data-gone)[^>]*>/.test(html);
+  check(drawn, "the server's page draws the still chain in the scene's band while three loads");
   await p.goto(`${base}/`, { timeout: 180_000 });
   await ready(p);
   check(
@@ -136,6 +141,20 @@ try {
       () => document.querySelector("[data-mode]")?.getAttribute("aria-hidden") === "true",
     ),
     "the scene starts and is aria-hidden",
+  );
+  // The fade's own end, not a clock: on a busy machine the page draws a frame a second.
+  const fade = await p.evaluate(async () => {
+    const s = document.querySelector('[data-mode] svg[class*="still"]');
+    if (!s) return null;
+    await Promise.race([
+      Promise.all(s.getAnimations().map((a) => a.finished)),
+      new Promise((r) => setTimeout(r, 30_000)),
+    ]);
+    return { gone: s.hasAttribute("data-gone"), opacity: getComputedStyle(s).opacity };
+  });
+  check(
+    fade?.gone === true && fade.opacity === "0",
+    `once the scene draws, the still chain has faded out (opacity ${fade?.opacity ?? "none"})`,
   );
   check((await probe(p)).view === "brain", "the landing page shows the brain view");
   await p.waitForTimeout(2500);
@@ -384,13 +403,22 @@ try {
   p.on("pageerror", (e) => errors.push(e.message));
   await p.goto(`${base}/`, { timeout: 180_000 });
   await p.waitForSelector("[data-mode='fallback']", { timeout: 60_000 }).catch(() => {});
-  const r = await p.evaluate(() => ({
-    canvas: document.querySelectorAll("canvas").length,
-    still: !!document.querySelector('[class*="still"]'),
-  }));
+  const r = await p.evaluate(async () => {
+    const s = document.querySelector('[data-mode] svg[class*="still"]');
+    if (s)
+      await Promise.race([
+        Promise.all(s.getAnimations().map((a) => a.finished)),
+        new Promise((r) => setTimeout(r, 30_000)),
+      ]);
+    return {
+      canvas: document.querySelectorAll("canvas").length,
+      mode: document.querySelector("[data-mode]")?.getAttribute("data-mode"),
+      still: !!s && !s.hasAttribute("data-gone") && getComputedStyle(s).opacity === "1",
+    };
+  });
   check(
-    r.canvas === 0 && r.still && errors.length === 0,
-    `without WebGL: the still drawing, no canvas, ${errors.length} page errors`,
+    r.mode === "fallback" && r.canvas === 0 && r.still && errors.length === 0,
+    `without WebGL: the still drawing in view, no canvas, ${errors.length} page errors`,
   );
   await shot(p, "scene-nowebgl");
 } finally {

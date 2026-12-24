@@ -253,7 +253,7 @@ export function Scene({ shell }: { shell: SceneShell }) {
       <div ref={probe} className={styles.probe} />
       <div ref={stage} className={styles.stage} />
       <div ref={overlay} className={styles.overlay} />
-      {mode === "fallback" && <Still />}
+      <Still gone={mode === "ready"} />
       {mode === "ready" && (
         <div className={styles.corner}>
           {doing && (
@@ -359,12 +359,17 @@ function Legend({ kind, data }: { kind: View["kind"]; data: SceneShell }) {
   return null;
 }
 
-/** Without WebGL: the chain as a quiet drawing, no motion and no error. */
-function Still() {
+/**
+ * The chain as a quiet drawing: from the first paint while three loads (two to four seconds on a
+ * phone, where the band would otherwise sit empty), fading out once the scene draws, and for good
+ * without WebGL, with no motion and no error.
+ */
+function Still({ gone }: { gone: boolean }) {
   const blocks = Array.from({ length: 14 }, (_, i) => i);
   return (
     <svg
       className={styles.still}
+      data-gone={gone || undefined}
       viewBox="0 0 600 220"
       preserveAspectRatio="xMidYMid meet"
       role="img"

@@ -55,6 +55,15 @@ owner can still overrule any of it from the admin.
 3. **The lab's next weekly run** (2026-12-28) tests Core 32.1, 31.3 and 30.5 while 32.2, 31.4
    and 30.6 wait for their binaries (the journal says `tagged, files not published yet`), and moves
    to them on its own once bitcoincore.org has their SHA256SUMS.
+4. **A scraper walks the time machine.** On 2026-12-24 the request log showed at least 10,000
+   time-machine requests in 20 hours (8,539 addresses, 92% cache misses), every one a claim or
+   topic at one of the 30 snapshot heights, from browser user agents on residential addresses in
+   SG, US, BR, AR and MX. robots.txt and `noindex` already exclude these pages; this client ignores
+   both. A claim renders in about 0.25 s and a topic in about 0.6 s, so it costs under an hour of
+   function time a day, and each deploy empties the cache. The addresses grow by one per claim and
+   topic with each snapshot. Count with `vercel logs requests ... -q 'requestPath:*/at/*'`; if it
+   grows by an order of magnitude, a firewall challenge on `/claims/*/at/*` and `/topics/*/at/*`
+   is the narrow answer (programs have the API's time machine).
 
 ## Done since 2026-12-09
 
@@ -63,6 +72,11 @@ owner can still overrule any of it from the admin.
   SHA256SUMS, which Overlook showed as down. A tag is now out once its signed list answers
   (`RELEASE_LIST`, `filesPublished`), for LND, Eclair and Core Lightning too; only the newest three
   tags are asked, so a changed download layout still fails.
+- **The scene's band shows the chain while three loads**: on a phone the band sat empty for two
+  to four seconds above the first words, the first thing a new reader saw. The still drawing that
+  served only devices without WebGL now comes in the server's HTML and fades out as the scene
+  draws (no fade under reduced motion). The scene check reads it in the HTML, faded once ready, and
+  in view without WebGL.
 - **A 404 hydrates instead of being thrown away**: every missing address under a view
   (`/claims/<typo>`, `/topics/<typo>`, `/security/<x>`) logged React error 418 and re-rendered
   the whole page on the client, since the shell drew the browser's path (Knowledge marked, its
