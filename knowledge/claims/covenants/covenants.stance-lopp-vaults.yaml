@@ -1,0 +1,67 @@
+id: covenants.stance-lopp-vaults
+statement: "Jameson Lopp, posting in the CTV and CSFS letter thread on 13 June 2025, quoted an essay
+  Lopp had written two years earlier: after eight years working on high security multisignature
+  wallets, Lopp was most interested in vaults, and believed their value applies to every
+  self-custody bitcoin user."
+kind: stance
+topics:
+  - covenants
+depth: holder
+status: contested
+confidence: medium
+people:
+  - Jameson Lopp
+attributed_to:
+  - name: Jameson Lopp
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CADL_X_fxwKLdst9tYQqabUsJgu47xhCbwpmyq97ZB-SLWQC9Xw@mail.gmail.com/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: "bitcoindev, Jameson Lopp, Re: CTV + CSFS: a letter"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CADL_X_fxwKLdst9tYQqabUsJgu47xhCbwpmyq97ZB-SLWQC9Xw@mail.gmail.com/
+    locator: Message body, quoted essay
+    quote: I believe the value they offer is quite straightforward and is applicable to every single
+      self-custody bitcoin user
+    published: 2025-06-13
+    accessed: 2026-12-24
+    supports: direct
+first_seen:
+  time: 2026-12-24T01:05:21Z
+  height: 981369
+last_verified:
+  time: 2026-12-24T01:05:21Z
+  height: 981369
+  run: 2026-12-24-daily-covenants
+  method: quotes 1/1
+run: 2026-12-24-daily-covenants
+related:
+  - covenants.argument-lopp-presigned-upkeep
+  - covenants.argument-maxwell-presigned-vaults
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: CTV"
+    - "contested subject: CSFS"
+    - "contested topic: covenants"
+    - contested status
+    - a stance
+    - names Jameson Lopp
+  at: 2026-12-24T00:57:59Z
+  batch: 2026-12-24-evaluate-53dc2278ba
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-24T01:05:21Z
+      height: 981369
+    run: 2026-12-24-daily-covenants
+    change: created

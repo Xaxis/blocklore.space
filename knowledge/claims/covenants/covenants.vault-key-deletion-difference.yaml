@@ -1,0 +1,57 @@
+id: covenants.vault-key-deletion-difference
+statement: "Bitcoin Optech's 4 July 2025 newsletter named one advantage of vaults built with
+  OP_CHECKTEMPLATEVERIFY over vaults built from presigned transactions: they do not require deleting
+  private keys."
+kind: fact
+topics:
+  - covenants
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 4 July 2025
+    url: https://bitcoinops.org/en/newsletters/2025/07/04/#open-letter-about-ctv-and-csfs
+    locator: Limits of CTV-only vault support, key deletion
+    quote: an advantage of CTV-based vaults over presigned vaults is that they don't require deleting
+      private keys
+    published: 2025-07-04
+    accessed: 2026-12-24
+    supports: direct
+first_seen:
+  time: 2026-12-24T01:05:21Z
+  height: 981369
+last_verified:
+  time: 2026-12-24T01:05:21Z
+  height: 981369
+  run: 2026-12-24-daily-covenants
+  method: quotes 1/1
+run: 2026-12-24-daily-covenants
+related:
+  - covenants.vault-shared-limits
+  - covenants.argument-maxwell-presigned-vaults
+  - covenants.argument-lopp-presigned-upkeep
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: covenants"
+  at: 2026-12-24T00:57:59Z
+  batch: 2026-12-24-evaluate-53dc2278ba
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-24T01:05:21Z
+      height: 981369
+    run: 2026-12-24-daily-covenants
+    change: created

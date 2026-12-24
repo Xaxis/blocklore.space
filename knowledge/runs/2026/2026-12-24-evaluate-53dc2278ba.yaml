@@ -1,0 +1,26 @@
+id: 2026-12-24-evaluate-53dc2278ba
+kind: review
+started:
+  time: 2026-12-24T00:57:59Z
+  height: 981369
+finished:
+  time: 2026-12-24T01:05:21Z
+  height: 981369
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 7 published, 1 rejected, 0 held."
+read: []
+published:
+  - covenants.stance-lopp-vaults
+  - covenants.ctv-underfunded-address
+  - covenants.ctv-activation-meeting
+  - covenants.vault-key-deletion-difference
+  - covenants.paper-2016
+  - covenants.mccv-vault
+  - covenants.templatehash-ark-demo
+revised: []
+rejected:
+  - statement: "(covenants: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

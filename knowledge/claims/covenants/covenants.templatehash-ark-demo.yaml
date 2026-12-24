@@ -1,0 +1,62 @@
+id: covenants.templatehash-ark-demo
+statement: Bitcoin Optech reported on 21 August 2026 that Steven Roose had launched a demonstration,
+  on the signet test network, of Bark, an implementation of the Ark payment protocol by the company
+  Second, running against the proposed opcode OP_TEMPLATEHASH.
+kind: event
+topics:
+  - covenants
+  - ark
+depth: user
+status: established
+confidence: medium
+people:
+  - Steven Roose
+attributed_to:
+  - name: Steven Roose
+    url: https://bitcoinops.org/en/newsletters/2026/08/21/#op-templatehash-ark-demonstration
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 21 August 2026
+    url: https://bitcoinops.org/en/newsletters/2026/08/21/#op-templatehash-ark-demonstration
+    locator: OP_TEMPLATEHASH Ark demonstration
+    quote: a signet demonstration of Bark, Second's Ark implementation, running against
+    published: 2026-08-21
+    accessed: 2026-12-24
+    supports: direct
+first_seen:
+  time: 2026-12-24T01:05:21Z
+  height: 981369
+last_verified:
+  time: 2026-12-24T01:05:21Z
+  height: 981369
+  run: 2026-12-24-daily-covenants
+  method: quotes 1/1
+run: 2026-12-24-daily-covenants
+related:
+  - covenants.templatehash-what-it-does
+  - covenants.signet-templatehash
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: covenants"
+    - "contested topic: ark"
+    - names Steven Roose
+  at: 2026-12-24T00:57:59Z
+  batch: 2026-12-24-evaluate-53dc2278ba
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-24T01:05:21Z
+      height: 981369
+    run: 2026-12-24-daily-covenants
+    change: created

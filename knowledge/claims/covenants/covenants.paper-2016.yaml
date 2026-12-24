@@ -1,0 +1,67 @@
+id: covenants.paper-2016
+statement: The 2016 paper "Bitcoin Covenants" by Malte Möser, Ittay Eyal and Emin Gün Sirer
+  presented an extension to Bitcoin's script language that would let a transaction restrict how the
+  value it transfers can be used later, and called this ability a covenant.
+kind: event
+topics:
+  - covenants
+depth: curious
+status: established
+confidence: medium
+people:
+  - Malte Möser
+  - Ittay Eyal
+  - Emin Gün Sirer
+attributed_to:
+  - name: Malte Möser
+    url: https://cdecker.github.io/btcresearch/2016/moser2016covenants.html
+  - name: Ittay Eyal
+    url: https://cdecker.github.io/btcresearch/2016/moser2016covenants.html
+  - name: Emin Gün Sirer
+    url: https://cdecker.github.io/btcresearch/2016/moser2016covenants.html
+sources:
+  - tier: T2
+    kind: paper
+    title: Bitcoin Covenants (Möser, Eyal, Sirer, 2016), abstract
+    url: https://cdecker.github.io/btcresearch/2016/moser2016covenants.html
+    locator: Abstract, first sentence
+    quote: This paper presents an extension to Bitcoin's script language enabling covenants, a primitive
+      that allows transactions to
+    accessed: 2026-12-24
+    supports: direct
+first_seen:
+  time: 2026-12-24T01:05:21Z
+  height: 981369
+last_verified:
+  time: 2026-12-24T01:05:21Z
+  height: 981369
+  run: 2026-12-24-daily-covenants
+  method: quotes 1/1
+run: 2026-12-24-daily-covenants
+related:
+  - covenants.what-a-covenant-is
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: covenant"
+    - "contested subject: covenants"
+    - "contested topic: covenants"
+    - names Malte Möser, Ittay Eyal, Emin Gün Sirer
+  at: 2026-12-24T00:57:59Z
+  batch: 2026-12-24-evaluate-53dc2278ba
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-24T01:05:21Z
+      height: 981369
+    run: 2026-12-24-daily-covenants
+    change: created

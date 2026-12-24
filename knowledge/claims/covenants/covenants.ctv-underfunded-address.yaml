@@ -1,0 +1,63 @@
+id: covenants.ctv-underfunded-address
+statement: "BIP 119's Forwarding Addresses section warns about reusing an OP_CHECKTEMPLATEVERIFY
+  address: in its example of a template expecting 1 BTC, an output created with less than 1 BTC is
+  frozen permanently, and any excess over 1 BTC is paid as a large miner fee."
+kind: mechanism
+topics:
+  - covenants
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 119
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0119.mediawiki
+    locator: Design Tradeoffs and Risks, Forwarding Addresses, underpayment
+    quote: Creating an output to this address with less than 1 BTC will be frozen permanently.
+    accessed: 2026-12-24
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 119
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0119.mediawiki
+    locator: Design Tradeoffs and Risks, Forwarding Addresses, overpayment
+    quote: Paying more than 1 BTC will lead to the funds in excess of 1BTC to be paid as a large miner
+      fee.
+    accessed: 2026-12-24
+    supports: direct
+first_seen:
+  time: 2026-12-24T01:05:21Z
+  height: 981369
+last_verified:
+  time: 2026-12-24T01:05:21Z
+  height: 981369
+  run: 2026-12-24-daily-covenants
+  method: quotes 2/2
+run: 2026-12-24-daily-covenants
+related:
+  - covenants.ctv-what-it-does
+  - covenants.argument-stewart-two-inputs
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: covenants"
+  at: 2026-12-24T00:57:59Z
+  batch: 2026-12-24-evaluate-53dc2278ba
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-24T01:05:21Z
+      height: 981369
+    run: 2026-12-24-daily-covenants
+    change: created

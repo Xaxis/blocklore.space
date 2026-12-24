@@ -1,0 +1,81 @@
+id: covenants.mccv-vault
+statement: Ademan announced version 0.1.0 of MCCV, a vault built only with OP_CHECKTEMPLATEVERIFY,
+  on Delving Bitcoin on 28 May 2026. The post says it offers deposits, delayed withdrawals, recovery
+  and velocity control, supports a bounded number of deposits and withdrawals, and is experimental
+  software for signet or regtest only.
+kind: event
+topics:
+  - covenants
+depth: builder
+status: established
+confidence: medium
+people:
+  - Ademan
+attributed_to:
+  - name: Ademan
+    url: https://delvingbitcoin.org/t/ctv-only-vault-concept-v0-1-0-release/2539/1
+sources:
+  - tier: T1
+    kind: delving
+    title: Delving Bitcoin, CTV-only vault concept v0.1.0 release
+    url: https://delvingbitcoin.org/t/ctv-only-vault-concept-v0-1-0-release/2539/1
+    locator: Post 1, features
+    quote: it manages to provide deposits, delayed withdrawals, recovery, velocity control, and repeated
+      vault operations.
+    published: 2026-05-28
+    accessed: 2026-12-24
+    supports: direct
+  - tier: T1
+    kind: delving
+    title: Delving Bitcoin, CTV-only vault concept v0.1.0 release
+    url: https://delvingbitcoin.org/t/ctv-only-vault-concept-v0-1-0-release/2539/1
+    locator: Post 1, limits
+    quote: This protocol supports a substantial but bounded number of deposits and withdrawals on the
+      same vault.
+    published: 2026-05-28
+    accessed: 2026-12-24
+    supports: direct
+  - tier: T1
+    kind: delving
+    title: Delving Bitcoin, CTV-only vault concept v0.1.0 release
+    url: https://delvingbitcoin.org/t/ctv-only-vault-concept-v0-1-0-release/2539/1
+    locator: Post 1, warning
+    quote: This is experimental proof-of-concept software and should be used only on signet (or regtest).
+    published: 2026-05-28
+    accessed: 2026-12-24
+    supports: direct
+first_seen:
+  time: 2026-12-24T01:05:21Z
+  height: 981369
+last_verified:
+  time: 2026-12-24T01:05:21Z
+  height: 981369
+  run: 2026-12-24-daily-covenants
+  method: quotes 3/3
+run: 2026-12-24-daily-covenants
+related:
+  - covenants.argument-provoost-vault-deposits
+  - covenants.ctv-what-it-does
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: covenants"
+    - names Ademan
+  at: 2026-12-24T00:57:59Z
+  batch: 2026-12-24-evaluate-53dc2278ba
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-24T01:05:21Z
+      height: 981369
+    run: 2026-12-24-daily-covenants
+    change: created

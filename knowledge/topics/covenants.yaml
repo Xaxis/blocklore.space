@@ -15,11 +15,13 @@ sections:
       - covenants.what-a-covenant-is
       - covenants.vault-purpose
       - covenants.covenant-example
+      - covenants.paper-2016
   - id: trying-them
     title: Where you can try them
     depth: user
     claims:
       - covenants.signet-testing
+      - covenants.templatehash-ark-demo
       - bip-process.core-no-pending-deployment
   - id: what-they-would-change
     title: What they would change for users
@@ -33,6 +35,8 @@ sections:
     depth: holder
     claims:
       - covenants.vault-monitoring
+      - covenants.vault-key-deletion-difference
+      - covenants.stance-lopp-vaults
       - covenants.argument-lopp-presigned-upkeep
       - covenants.vault-what-it-does
       - covenants.cosigner-emulation
@@ -42,6 +46,7 @@ sections:
     claims:
       - covenants.ctv-what-it-does
       - covenants.ctv-proponents
+      - covenants.ctv-underfunded-address
       - covenants.signet-apo-ctv
       - covenants.ctv-activation-client
   - id: csfs-internalkey-lnhance
@@ -98,12 +103,14 @@ sections:
     depth: builder
     claims:
       - covenants.argument-provoost-vault-deposits
+      - covenants.mccv-vault
   - id: code
     title: Code and review history
     depth: researcher
     claims:
       - covenants.inquisition-code
       - covenants.ctv-core-pr
+      - covenants.ctv-activation-meeting
   - id: for-activation
     title: Arguments for activating
     depth: researcher
