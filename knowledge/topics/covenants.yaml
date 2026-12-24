@@ -27,6 +27,7 @@ sections:
     title: What they would change for users
     depth: user
     claims:
+      - covenants.congestion-control-explained
       - covenants.ln-symmetry-explained
       - lightning.old-state-danger
       - ark.keceli-recipients-online
@@ -34,7 +35,9 @@ sections:
     title: Vaults for self-custody
     depth: holder
     claims:
+      - covenants.vault-two-families
       - covenants.vault-monitoring
+      - covenants.vault-shared-limits
       - covenants.vault-key-deletion-difference
       - covenants.stance-lopp-vaults
       - covenants.argument-lopp-presigned-upkeep
@@ -102,6 +105,7 @@ sections:
     title: Building vaults with each proposal
     depth: builder
     claims:
+      - covenants.argument-wang-vault-comparison
       - covenants.argument-provoost-vault-deposits
       - covenants.mccv-vault
   - id: code
@@ -111,6 +115,7 @@ sections:
       - covenants.inquisition-code
       - covenants.ctv-core-pr
       - covenants.ctv-activation-meeting
+      - covenants.grinding-covenants
   - id: for-activation
     title: Arguments for activating
     depth: researcher

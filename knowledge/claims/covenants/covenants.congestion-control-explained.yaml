@@ -1,0 +1,66 @@
+id: covenants.congestion-control-explained
+statement: "Congestion control is a proposed use of OP_CHECKTEMPLATEVERIFY (BIP 119): a spender pays
+  a single output that commits to a follow-up transaction paying several recipients. Bitcoin Optech
+  says that once the first transaction is confirmed to a suitable depth, this can assure recipients
+  they will eventually be paid, for example when feerates are lower."
+kind: definition
+topics:
+  - covenants
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, OP_CHECKTEMPLATEVERIFY
+    url: https://bitcoinops.org/en/topics/op_checktemplateverify/
+    locator: Description, congestion control
+    quote: a spender pays a single output that uses CTV to commit to a follow-up transaction that pays
+      multiple outputs
+    accessed: 2026-12-24
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, OP_CHECKTEMPLATEVERIFY
+    url: https://bitcoinops.org/en/topics/op_checktemplateverify/
+    locator: Description, congestion control
+    quote: When the initial transaction is confirmed to a suitable depth, this can assure the parties
+      with outputs in the follow-up transaction that they will eventually be paid
+    accessed: 2026-12-24
+    supports: direct
+first_seen:
+  time: 2026-12-24T01:09:29Z
+  height: 981369
+last_verified:
+  time: 2026-12-24T01:09:29Z
+  height: 981369
+  run: 2026-12-24-daily-covenants
+  method: quotes 2/2
+run: 2026-12-24-daily-covenants
+related:
+  - covenants.ctv-what-it-does
+  - covenants.ctv-proponents
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: covenants"
+  at: 2026-12-24T01:05:25Z
+  batch: 2026-12-24-evaluate-eefbc93125
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-24-evaluate-94ee1a6cc1, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-24T01:09:29Z
+      height: 981369
+    run: 2026-12-24-daily-covenants
+    change: created

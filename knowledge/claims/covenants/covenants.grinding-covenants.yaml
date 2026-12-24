@@ -1,0 +1,94 @@
+id: covenants.grinding-covenants
+statement: Ethan Heilman announced on bitcoindev on 7 November 2024 a draft on building covenants in
+  tapscript that, the post said, should work without a soft fork. The post said spending such a
+  covenant takes about 2^86 hash calls to SHA-1 and RIPEMD-160, involves very large transactions and
+  likely requires dedicated ASICs.
+kind: event
+topics:
+  - covenants
+depth: researcher
+status: established
+confidence: medium
+people:
+  - Ethan Heilman
+attributed_to:
+  - name: Ethan Heilman
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAEM=y+W2jyFoJAq9XrE9whQ7EZG4HRST01TucWHJtBhQiRTSNQ@mail.gmail.com/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: bitcoindev, Ethan Heilman, on covenants without changes to Bitcoin
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAEM=y+W2jyFoJAq9XrE9whQ7EZG4HRST01TucWHJtBhQiRTSNQ@mail.gmail.com/
+    locator: Message body, no soft fork
+    quote: Our approach does not require soft forks and should work on Bitcoin as it is currently
+      deployed.
+    published: 2024-11-07
+    accessed: 2026-12-24
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: bitcoindev, Ethan Heilman, on covenants without changes to Bitcoin
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAEM=y+W2jyFoJAq9XrE9whQ7EZG4HRST01TucWHJtBhQiRTSNQ@mail.gmail.com/
+    locator: Message body, cost
+    quote: spending these covenants requires substantial computation and involves creating very large
+      bitcoin transactions
+    published: 2024-11-07
+    accessed: 2026-12-24
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: bitcoindev, Ethan Heilman, on covenants without changes to Bitcoin
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAEM=y+W2jyFoJAq9XrE9whQ7EZG4HRST01TucWHJtBhQiRTSNQ@mail.gmail.com/
+    locator: Message body, hash calls
+    quote: Spending such a covenant requires ~2^86 hash calls to SHA-1 and RIPEMD-160.
+    published: 2024-11-07
+    accessed: 2026-12-24
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: bitcoindev, Ethan Heilman, on covenants without changes to Bitcoin
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAEM=y+W2jyFoJAq9XrE9whQ7EZG4HRST01TucWHJtBhQiRTSNQ@mail.gmail.com/
+    locator: Message body, hardware
+    quote: Such covenants could be created today, but spending them likely requires the creation of
+      dedicated ASICs.
+    published: 2024-11-07
+    accessed: 2026-12-24
+    supports: direct
+first_seen:
+  time: 2026-12-24T01:09:29Z
+  height: 981369
+last_verified:
+  time: 2026-12-24T01:09:29Z
+  height: 981369
+  run: 2026-12-24-daily-covenants
+  method: quotes 4/4
+run: 2026-12-24-daily-covenants
+related:
+  - covenants.what-a-covenant-is
+  - covenants.cosigner-emulation
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: covenant"
+    - "contested subject: covenants"
+    - "contested topic: covenants"
+    - names Ethan Heilman
+  at: 2026-12-24T01:05:25Z
+  batch: 2026-12-24-evaluate-eefbc93125
+  checks:
+    - every quote and check confirmed again (quotes 4/4)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-24-evaluate-53dc2278ba, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-24T01:09:29Z
+      height: 981369
+    run: 2026-12-24-daily-covenants
+    change: created
