@@ -63,6 +63,12 @@ owner can still overrule any of it from the admin.
   SHA256SUMS, which Overlook showed as down. A tag is now out once its signed list answers
   (`RELEASE_LIST`, `filesPublished`), for LND, Eclair and Core Lightning too; only the newest three
   tags are asked, so a changed download layout still fails.
+- **A 404 hydrates instead of being thrown away**: every missing address under a view
+  (`/claims/<typo>`, `/topics/<typo>`, `/security/<x>`) logged React error 418 and re-rendered
+  the whole page on the client, since the shell drew the browser's path (Knowledge marked, its
+  tabs) over a 404 rendered at build time for no path. The shell now draws for `useShellPath()`,
+  which reads the 404 from the route tree the page hydrates from. Found by `nearcheck.ts` on
+  production; a local production build had no page errors on any 404 after it.
 - **The scene opens one WebGL context, not two**: it probed for WebGL2 with a throwaway context,
   then three made its own, on every page load. A CPU profile of the home page on a phone
   profile (4x slower CPU, SwiftShader) had the engine's setup as its longest task (1.8 s), most of

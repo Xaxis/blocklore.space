@@ -9,7 +9,7 @@
  *   - no page errors
  * With OUT_DIR it keeps a full-page shot of the first 404 at each size and scheme.
  *
- *   node .claude/skills/verify/nearcheck.ts BASE_URL OUT_DIR
+ *   node .claude/skills/verify/nearcheck.ts BASE_URL [OUT_DIR]
  */
 import { chromium } from "playwright-core";
 const base = process.argv[2] as string;
@@ -29,7 +29,7 @@ for (const size of [{ name: "phone", width: 390, height: 844 }, { name: "desk", 
       const ok = res?.status() === 404 && links[0] === want;
       if (!ok) bad++;
       console.log(`${ok ? "ok  " : "FAIL"} ${size.name} ${scheme} ${p} -> ${res?.status()} first ${links[0]} (${links.length})`);
-      if (p === "/claims/lightning.chanel") await page.screenshot({ path: `${out}/near-${size.name}-${scheme}.png`, fullPage: true });
+      if (out && p === "/claims/lightning.chanel") await page.screenshot({ path: `${out}/near-${size.name}-${scheme}.png`, fullPage: true });
     }
     // A reader who follows a link that took a comma along lands on the claim.
     const r = await page.goto(`${base}/claims/history.argument-bip103-gradual,`, { waitUntil: "load", timeout: 300_000 });

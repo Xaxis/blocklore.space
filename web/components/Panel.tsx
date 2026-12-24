@@ -1,15 +1,14 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { type ReactNode, useEffect, useRef } from "react";
-import { ViewTabs } from "./SiteNav";
+import { useShellPath, ViewTabs } from "./SiteNav";
 
 /**
  * The panel every view renders into, beside the scene. It scrolls on its own on a desk, so it
  * starts each view at the top; the admin gets the whole width instead.
  */
 export function Panel({ children, foot }: { children: ReactNode; foot: ReactNode }) {
-  const path = usePathname();
+  const path = useShellPath();
   const ref = useRef<HTMLElement>(null);
   // biome-ignore lint/correctness/useExhaustiveDependencies: a new path is the trigger
   useEffect(() => {

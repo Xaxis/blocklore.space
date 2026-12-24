@@ -1,9 +1,10 @@
 "use client";
 
 import type { BrainFeed } from "@blocklore/core/feed";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ACTIVITY_WORD, useBrainFeed } from "@/components/brain/feed";
+import { useShellPath } from "@/components/SiteNav";
 import type { SceneData } from "@/lib/graph";
 import type { Engine, Hover, View } from "./engine";
 import styles from "./scene.module.css";
@@ -55,7 +56,7 @@ export function viewFor(path: string): View | null {
 const keyOf = (e: { at: string; kind: string; text: string }) => `${e.at}|${e.kind}|${e.text}`;
 
 export function Scene({ shell }: { shell: SceneShell }) {
-  const path = usePathname();
+  const path = useShellPath();
   const router = useRouter();
   const view = viewFor(path);
   const hidden = view === null;
