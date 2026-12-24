@@ -1,7 +1,7 @@
 # Handoff
 
 Where Blocklore stands, for whoever picks it up next. BACKLOG.md is the plan and its history; this
-file is the state. Updated 2026-12-19.
+file is the state. Updated 2026-12-24.
 
 ## What runs on its own
 
@@ -52,14 +52,22 @@ owner can still overrule any of it from the admin.
    gave 17 clears, 14 holds and 4 refusals (`var/evaluator/disclosure.jsonl`), and the third hold
    of a candidate refuses it. 7 holds from 2026-12-18 are in their first or second round
    (`pnpm brain embargo list`).
-3. **Breadcrumbs for search results, on branch `crumbs` (8942a10, pushed, not merged).**
-   `PageHeader` in `web/components/ui.tsx` turns its crumbs into a schema.org `BreadcrumbList`.
-   It was proven on dev only (the recipe is in `.claude/skills/verify/features/meta.md`). Still to
-   do: `pnpm lint`, `heavy pnpm build`, axe on a claim page and a topic page. Then fast-forward it
-   into main between :15 and :50 UTC, with `var/control/jobs.json` empty and the tick lock free,
-   and run `tools/deploy.sh`.
+3. **The lab's next weekly run** (2026-12-28) tests Core 32.1, 31.3 and 30.5 while 32.2, 31.4
+   and 30.6 wait for their binaries (the journal says `tagged, files not published yet`), and moves
+   to them on its own once bitcoincore.org has their SHA256SUMS.
 
 ## Done since 2026-12-09
+
+- **The lab no longer fails on a release tagged before its files** (1e023e0): Core tagged 32.2,
+  31.4 and 30.6 days before their binaries, and the 2026-12-21 lab failed on the missing
+  SHA256SUMS, which Overlook showed as down. A tag is now out once its signed list answers
+  (`RELEASE_LIST`, `filesPublished`), for LND, Eclair and Core Lightning too; only the newest three
+  tags are asked, so a changed download layout still fails.
+- **Breadcrumbs for search results**: `PageHeader` turns its crumbs into a schema.org
+  `BreadcrumbList` on every page that has them.
+- **Link preview cards are drawn once**: the claim and topic cards were STALE on every fetch, so
+  each scraper drew the card again in a function; `dynamic = "force-static"` keeps them until the
+  next deploy.
 
 - **Crawlers stay out of the time machine** (2d9503d): every claim and topic at every past height
   was a page that crawlers rendered and nothing indexed. `robots.txt` disallows them, anchored so a
