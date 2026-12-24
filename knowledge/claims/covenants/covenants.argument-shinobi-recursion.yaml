@@ -1,0 +1,77 @@
+id: covenants.argument-shinobi-recursion
+statement: Shinobi argued on the bitcoin-dev mailing list on 11 February 2022 that covenants
+  combining unbounded recursion with too much flexibility could endanger the fungibility of UTXOs,
+  since coins locked to an authority's key could not escape without a hard fork, and added that CTV
+  did not raise the same concern.
+kind: argument
+topics:
+  - covenants
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - Shinobi
+attributed_to:
+  - name: Shinobi
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAFSEESFg0Ep-eL50B-JXh1omTa4kXiwn98rwJD3X5iyQrfA_6g@mail.gmail.com/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: bitcoin-dev, digital vagabond (signed Shinobi), Recursive covenant opposition, or the absence
+      thereof
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAFSEESFg0Ep-eL50B-JXh1omTa4kXiwn98rwJD3X5iyQrfA_6g@mail.gmail.com/
+    locator: Message body, on fungibility
+    quote: Such a construct would present dangerous implications to the fungibility of individual UTXOs
+    published: 2022-02-11
+    accessed: 2026-12-24
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: bitcoin-dev, digital vagabond (signed Shinobi), Recursive covenant opposition, or the absence
+      thereof
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAFSEESFg0Ep-eL50B-JXh1omTa4kXiwn98rwJD3X5iyQrfA_6g@mail.gmail.com/
+    locator: Message body, on CTV
+    quote: one of the reasons CTV does not bother me in terms of such concerns is the inability
+    published: 2022-02-11
+    accessed: 2026-12-24
+    supports: direct
+first_seen:
+  time: 2026-12-24T00:57:54Z
+  height: 981369
+last_verified:
+  time: 2026-12-24T00:57:54Z
+  height: 981369
+  run: 2026-12-24-daily-covenants
+  method: quotes 2/2
+run: 2026-12-24-daily-covenants
+related:
+  - covenants.argument-darosior-recursion
+  - covenants.argument-ctv-csfs-recursion
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: CTV"
+    - "contested subject: covenants"
+    - "contested topic: covenants"
+    - contested status
+    - an argument
+    - names Shinobi
+  at: 2026-12-24T00:54:12Z
+  batch: 2026-12-24-evaluate-94ee1a6cc1
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-24T00:57:54Z
+      height: 981369
+    run: 2026-12-24-daily-covenants
+    change: created

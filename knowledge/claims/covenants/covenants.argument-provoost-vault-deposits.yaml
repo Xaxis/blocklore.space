@@ -1,0 +1,64 @@
+id: covenants.argument-provoost-vault-deposits
+statement: "Sjors Provoost wrote on bitcoindev on 14 June 2025 that OP_CHECKTEMPLATEVERIFY does
+  enable vaults, but that users have to carefully move coins into the vault themselves: because the
+  opcode commits to the amount, a vault address cannot be published to receive arbitrary amounts."
+kind: argument
+topics:
+  - covenants
+depth: builder
+status: contested
+confidence: medium
+people:
+  - Sjors Provoost
+attributed_to:
+  - name: Sjors Provoost
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/3781512A-0912-4493-AED5-9520A0488949@sprovoost.nl/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: "bitcoindev, Sjors Provoost, Re: CTV + CSFS: a letter"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/3781512A-0912-4493-AED5-9520A0488949@sprovoost.nl/
+    locator: Message body, on vaults
+    quote: CTV does enable vaults, but the user has to (carefully) move coins into the vault themselves.
+    published: 2025-06-14
+    accessed: 2026-12-24
+    supports: direct
+first_seen:
+  time: 2026-12-24T00:57:54Z
+  height: 981369
+last_verified:
+  time: 2026-12-24T00:57:54Z
+  height: 981369
+  run: 2026-12-24-daily-covenants
+  method: quotes 1/1
+run: 2026-12-24-daily-covenants
+related:
+  - covenants.argument-poinsot-vault-forwarding
+  - covenants.ctv-underfunded-address
+  - covenants.argument-maxwell-presigned-vaults
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: covenants"
+    - contested status
+    - an argument
+    - names Sjors Provoost
+  at: 2026-12-24T00:54:12Z
+  batch: 2026-12-24-evaluate-94ee1a6cc1
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-24T00:57:54Z
+      height: 981369
+    run: 2026-12-24-daily-covenants
+    change: created

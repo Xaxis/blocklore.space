@@ -1,0 +1,73 @@
+id: covenants.argument-stewart-two-inputs
+statement: Chris Stewart argued on Delving Bitcoin on 3 July 2025 that it seems prudent for every
+  OP_CHECKTEMPLATEVERIFY template to commit to at least two inputs, so that if the output receives
+  less than the template pays out, a second input can be crafted to supply the missing amount.
+kind: argument
+topics:
+  - covenants
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - Chris Stewart
+attributed_to:
+  - name: Chris Stewart
+    url: https://delvingbitcoin.org/t/understanding-and-mitigating-a-op-ctv-footgun-the-unsatisfiable-utxo/1809/1
+sources:
+  - tier: T1
+    kind: delving
+    title: "Delving Bitcoin, Understanding and Mitigating a OP_CTV Footgun: The Unsatisfiable UTXO"
+    url: https://delvingbitcoin.org/t/understanding-and-mitigating-a-op-ctv-footgun-the-unsatisfiable-utxo/1809/1
+    locator: Post 1
+    quote: it seems fundamentally prudent to commit to at least two inputs when constructing an
+    published: 2025-07-03
+    accessed: 2026-12-24
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 2 January 2026
+    url: https://bitcoinops.org/en/newsletters/2026/01/02/#understanding-and-mitigating-a-ctv-footgun
+    locator: Understanding and mitigating a CTV footgun
+    quote: if an amount less than the total of the output amounts specified in a 1-input CTV hash is sent
+    published: 2026-01-02
+    accessed: 2026-12-24
+    supports: partial
+first_seen:
+  time: 2026-12-24T00:57:54Z
+  height: 981369
+last_verified:
+  time: 2026-12-24T00:57:54Z
+  height: 981369
+  run: 2026-12-24-daily-covenants
+  method: quotes 2/2
+run: 2026-12-24-daily-covenants
+related:
+  - covenants.argument-sanders-txid-stability
+  - covenants.ctv-underfunded-address
+  - covenants.argument-maxwell-ctv-expansive
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: covenants"
+    - contested status
+    - an argument
+    - names Chris Stewart
+  at: 2026-12-24T00:54:12Z
+  batch: 2026-12-24-evaluate-94ee1a6cc1
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-24T00:57:54Z
+      height: 981369
+    run: 2026-12-24-daily-covenants
+    change: created

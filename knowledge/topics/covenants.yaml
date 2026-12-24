@@ -43,6 +43,7 @@ sections:
       - covenants.ctv-what-it-does
       - covenants.ctv-proponents
       - covenants.signet-apo-ctv
+      - covenants.ctv-activation-client
   - id: csfs-internalkey-lnhance
     title: OP_CHECKSIGFROMSTACK, OP_INTERNALKEY and LNHANCE
     depth: builder
@@ -92,6 +93,11 @@ sections:
       - covenants.txhash-what-it-does
       - covenants.txhash-proponents
       - covenants.signet-not-included
+  - id: vaults-compared
+    title: Building vaults with each proposal
+    depth: builder
+    claims:
+      - covenants.argument-provoost-vault-deposits
   - id: code
     title: Code and review history
     depth: researcher
@@ -109,6 +115,7 @@ sections:
       - covenants.argument-stopping-point
       - covenants.argument-ctv-over-txhash
       - covenants.argument-templatehash-replacement
+      - covenants.argument-roose-coinbase-ark
   - id: against-or-caution
     title: Arguments against or for caution
     depth: researcher
@@ -124,6 +131,8 @@ sections:
     title: Underfunded outputs and address reuse
     depth: researcher
     claims:
+      - covenants.argument-stewart-two-inputs
+      - covenants.argument-sanders-txid-stability
       - covenants.argument-maxwell-ctv-expansive
       - covenants.argument-black-ctv-placement
       - covenants.argument-apoas-vault-reuse
@@ -138,6 +147,7 @@ sections:
     title: Recursive covenants
     depth: researcher
     claims:
+      - covenants.argument-shinobi-recursion
       - covenants.argument-ctv-csfs-recursion
   - id: open-questions
     title: Open questions

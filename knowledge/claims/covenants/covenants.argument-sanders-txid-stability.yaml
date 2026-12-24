@@ -1,0 +1,63 @@
+id: covenants.argument-sanders-txid-stability
+statement: "Greg Sanders, answering on 4 July 2025 the suggestion that OP_CHECKTEMPLATEVERIFY
+  templates commit to at least two inputs, pointed out a cost on Delving Bitcoin: with two inputs
+  committed, the spending transaction no longer has a stable transaction identifier."
+kind: argument
+topics:
+  - covenants
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - Greg Sanders
+attributed_to:
+  - name: Greg Sanders
+    url: https://delvingbitcoin.org/t/understanding-and-mitigating-a-op-ctv-footgun-the-unsatisfiable-utxo/1809/2
+sources:
+  - tier: T1
+    kind: delving
+    title: "Delving Bitcoin, Understanding and Mitigating a OP_CTV Footgun: The Unsatisfiable UTXO"
+    url: https://delvingbitcoin.org/t/understanding-and-mitigating-a-op-ctv-footgun-the-unsatisfiable-utxo/1809/2
+    locator: Post 2 (instagibbs)
+    quote: committing to two inputs also means that you don't get transaction id stability
+    published: 2025-07-04
+    accessed: 2026-12-24
+    supports: direct
+first_seen:
+  time: 2026-12-24T00:57:54Z
+  height: 981369
+last_verified:
+  time: 2026-12-24T00:57:54Z
+  height: 981369
+  run: 2026-12-24-daily-covenants
+  method: quotes 1/1
+run: 2026-12-24-daily-covenants
+related:
+  - covenants.argument-stewart-two-inputs
+  - covenants.ctv-underfunded-address
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: covenants"
+    - contested status
+    - an argument
+    - names Greg Sanders
+  at: 2026-12-24T00:54:12Z
+  batch: 2026-12-24-evaluate-94ee1a6cc1
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-24T00:57:54Z
+      height: 981369
+    run: 2026-12-24-daily-covenants
+    change: created
