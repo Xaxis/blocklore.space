@@ -63,6 +63,13 @@ owner can still overrule any of it from the admin.
   SHA256SUMS, which Overlook showed as down. A tag is now out once its signed list answers
   (`RELEASE_LIST`, `filesPublished`), for LND, Eclair and Core Lightning too; only the newest three
   tags are asked, so a changed download layout still fails.
+- **A what-is question lifts the definition of what it asks about**: every definition claim
+  sharing a word used to get the same lift, so "what is a channel" opened the definition of
+  channel jamming and "what are Schnorr signatures" a definition of quantum migration. The lift
+  now grows with how much of the definition's name (its id, past "what it is" and spec numbers)
+  the question names. Bench hit@1 64.4% to 65.6%, MRR 0.779 to 0.786, none worse; the paraphrase
+  probe 20 to 21 of 25 first, decoys unchanged. No claim defines a soft fork yet; "what is a soft
+  fork" still opens the definition of soft fork activation.
 - **A lab test that loses its port runs again**: on 2026-12-24 Bitcoin Core 31.3 was held with 2
   of 50 failed, and neither was Core's: another project's test servers took ports the run had been
   given (127.0.0.1:16601, where feature_chain_tiebreaks.py then waited 40 minutes on the stranger,

@@ -310,6 +310,61 @@ test("a question's filler and the first block's other name reach the claims a re
   assert.equal(first("which bip has the english word list"), "words.english");
 });
 
+test("a definition gets the what-is lift only as far as the question names what it defines", () => {
+  const local = Object.fromEntries(
+    [
+      bc({
+        id: "lightning.channel",
+        topics: ["lightning"],
+        kind: "definition",
+        statement: "A payment channel is shared between two peers, who move funds off-chain.",
+      }),
+      // Defines channel jamming, saying "channel" more often than the channel's own definition.
+      bc({
+        id: "lightning.channel-jamming",
+        topics: ["lightning"],
+        kind: "definition",
+        statement:
+          "Channel jamming fills a channel's payment slots, so the jammed channel cannot forward payments for another channel.",
+      }),
+      // Defines something else and only mentions Schnorr signatures.
+      bc({
+        id: "quantum.what-it-is",
+        topics: ["quantum"],
+        kind: "definition",
+        statement:
+          "Quantum migration moves coins out of outputs secured by ECDSA and Schnorr signatures, which a quantum computer could break.",
+      }),
+      bc({
+        id: "taproot.bip340-schnorr",
+        topics: ["taproot"],
+        kind: "fact",
+        statement: "BIP 340 specifies the Schnorr signatures Taproot uses: 64-byte signatures.",
+      }),
+      // Named in part by the question ("limited", "block"): today's limit.
+      bc({
+        id: "fees.limited-block-space",
+        topics: ["fees"],
+        kind: "definition",
+        statement:
+          "Bitcoin blocks have limited space: a consensus rule caps each block at 4,000,000 weight units.",
+      }),
+      bc({
+        id: "history.max-block-size-2010",
+        topics: ["history"],
+        kind: "trace",
+        statement:
+          "From 2010 Bitcoin's CheckBlock rejected any block whose serialized size exceeded MAX_BLOCK_SIZE, 1,000,000 bytes.",
+      }),
+    ].map((x) => [x.id, x]),
+  );
+  const ix = buildIndex(Object.values(local));
+  const first = (q: string) => searchClaims(ix, local, q)[0]?.id;
+  assert.equal(first("What is a channel?"), "lightning.channel");
+  assert.equal(first("What are Schnorr signatures?"), "taproot.bip340-schnorr");
+  assert.equal(first("What is the block size limit?"), "fees.limited-block-space");
+});
+
 test("byNearness puts the claims nearest a scope first and keeps every claim", () => {
   const list = [
     {

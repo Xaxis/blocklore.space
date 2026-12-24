@@ -252,6 +252,35 @@ function definesTopic(c: BundleClaim, subject: readonly string[]): boolean {
   return subject.every((w) => words.some((t) => t.startsWith(w)));
 }
 
+/**
+ * How much of a definition's name the question's subject covers, 0 to 1: the share of the words
+ * naming it in its id, past those that only mark a definition (`MARKS`), that begin with a subject
+ * word or begin one (plurals, "limit" for "limited"). A topic's own definition (`what-it-is`) is
+ * named by its topic. "What is a channel" covers all of lightning.channel and half of
+ * lightning.channel-jamming; "what are Schnorr signatures" none of quantum-migration.what-it-is,
+ * which only mentions them.
+ */
+function named(c: BundleClaim, subject: readonly string[]): number {
+  const split = (s: string) =>
+    s
+      .toLowerCase()
+      .split(/[^\p{L}\p{N}_]+/u)
+      .filter((w) => w && !MARKS.has(w) && !/^(bip|bolt)\d+$/.test(w));
+  const dot = c.id.indexOf(".");
+  const own = split(c.id.slice(dot + 1));
+  const naming = own.length ? own : split(c.id.slice(0, dot));
+  const hit = naming.filter((n) => subject.some((w) => n.startsWith(w) || w.startsWith(n))).length;
+  return naming.length ? hit / naming.length : 0;
+}
+
+/**
+ * Words in a definition's id that mark it as one, join its subject's words or number its spec
+ * (bip340, bolt12), rather than name its subject.
+ */
+const MARKS = new Set(
+  "what it is a an the definition defined meaning and or of vs versus in on for to".split(" "),
+);
+
 /** The best claims for a query, current ones only, optionally capped at a reader's depth. */
 export function searchClaims(
   index: MiniSearch<Doc>,
@@ -269,7 +298,10 @@ export function searchClaims(
       boostDocument: (id, _term, stored) => {
         if (!definitional) return 1;
         const c = claims[id as string];
-        return (stored?.kind === "definition" ? 2.5 : 1) * (c && definesTopic(c, subject) ? 3 : 1);
+        return (
+          (stored?.kind === "definition" && c ? 1 + 1.5 * named(c, subject) : 1) *
+          (c && definesTopic(c, subject) ? 3 : 1)
+        );
       },
     })
     .filter((r) => {
