@@ -184,18 +184,24 @@ export function createEngine(
   data: SceneData,
   opts: EngineOptions,
 ): Engine | null {
-  // Ask quietly first: three logs an error when it cannot get a context, and the still drawing
-  // is the expected path, not a failure.
-  const probeGl = document.createElement("canvas").getContext("webgl2");
-  if (!probeGl) return null;
-  probeGl.getExtension("WEBGL_lose_context")?.loseContext();
+  // Ask for the context here, quietly: three logs an error when it cannot get one, and the still
+  // drawing is the expected path, not a failure. Three then draws with this context, so a page
+  // opens one WebGL context, not a probe and then three's own. Opaque, as the scene clears to its
+  // background at full alpha; the rest are the attributes three would ask for.
+  const canvas = document.createElement("canvas");
+  const gl = canvas.getContext("webgl2", {
+    alpha: false,
+    depth: true,
+    stencil: false,
+    antialias: true,
+    premultipliedAlpha: true,
+    preserveDrawingBuffer: false,
+    powerPreference: "low-power",
+  });
+  if (!gl) return null;
   let renderer: THREE.WebGLRenderer;
   try {
-    renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      alpha: false,
-      powerPreference: "low-power",
-    });
+    renderer = new THREE.WebGLRenderer({ canvas, context: gl });
   } catch {
     return null;
   }

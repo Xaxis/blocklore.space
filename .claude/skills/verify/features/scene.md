@@ -37,6 +37,8 @@ Proves it when every line prints `ok` and it exits 0: start and aria-hidden; bra
 
 ## Gotchas
 
+- The engine asks for its WebGL2 context itself and hands it to three (`new WebGLRenderer({ canvas, context })`), so a page opens one context, and a device without WebGL2 gets the still drawing without three logging an error. A separate probe context before three's own doubled the cost of context creation on every page load (until 2026-12-24). To count them, wrap `HTMLCanvasElement.prototype.getContext` in an init script and count distinct contexts returned for `webgl*`: one per page.
+
 - In `next dev`, React's double effect runs the start twice; a generation counter drops the stale import, so there is one engine. Two canvases mean that guard broke.
 - Playwright going straight from one route to one the dev server has not compiled can fail with "navigation interrupted"; go through `about:blank`.
 - Frame times under SwiftShader on a loaded box are a worst case, not a GPU number. The frame step is capped at 0.1 s, so on a slow box animations (and the return home) run slower in wall time.

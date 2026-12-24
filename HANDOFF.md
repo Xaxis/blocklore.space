@@ -63,6 +63,12 @@ owner can still overrule any of it from the admin.
   SHA256SUMS, which Overlook showed as down. A tag is now out once its signed list answers
   (`RELEASE_LIST`, `filesPublished`), for LND, Eclair and Core Lightning too; only the newest three
   tags are asked, so a changed download layout still fails.
+- **The scene opens one WebGL context, not two**: it probed for WebGL2 with a throwaway context,
+  then three made its own, on every page load. A CPU profile of the home page on a phone
+  profile (4x slower CPU, SwiftShader) had the engine's setup as its longest task (1.8 s), most of
+  it context creation and GPU work SwiftShader does on the CPU. The engine now makes the one
+  context and hands it to three. Under SwiftShader the scene costs far more than on a real phone's
+  GPU, so its numbers here are an upper bound, not a reader's.
 - **A wrong address leads where the reader meant**: production's 404s for 2026-12-23 had claim
   links that took a comma along (`/claims/history.argument-bip103-gradual,` twice), a typo
   (`/claims/lightning.chanel`), a bare `/claims` and `/badge/claims`. The proxy now sends a path
