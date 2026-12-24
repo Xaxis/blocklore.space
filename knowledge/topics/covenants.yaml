@@ -27,6 +27,7 @@ sections:
     claims:
       - covenants.ln-symmetry-explained
       - lightning.old-state-danger
+      - ark.keceli-recipients-online
   - id: vaults
     title: Vaults for self-custody
     depth: holder
@@ -123,9 +124,13 @@ sections:
       - covenants.argument-annex-concern
       - covenants.argument-v0-value-transfer
       - covenants.argument-maxwell-tapscript
-  - id: facts-and-values
-    title: Empirical and value questions
+  - id: recursion
+    title: Recursive covenants
     depth: researcher
     claims:
       - covenants.argument-ctv-csfs-recursion
+  - id: open-questions
+    title: Open questions
+    depth: researcher
+    claims:
       - covenants.open-introspection-needed

@@ -1,0 +1,51 @@
+id: 2026-12-24-daily-covenants
+kind: daily
+started:
+  time: 2026-12-24T00:00:08Z
+  height: 981362
+finished:
+  time: 2026-12-24T00:11:24Z
+  height: 981363
+agent: Claude Code headless, research role and verifier role (opus)
+summary: The notes of this run are withheld, since part of it was held as a possible security finding.
+read: []
+published: []
+revised: []
+rejected:
+  - statement: Share of blocks signaling for CTV on bit 5
+    reason: "research: only secondary sites with conflicting dates reported it, and no header count was
+      available"
+  - statement: How many developers support each covenant proposal on the Bitcoin Wiki support page
+    reason: "research: a self-selected, editable poll, evidence of nothing but the poll"
+  - statement: Recursive covenants through quine opcodes, and the BIP448 demo collection
+    reason: "research: read only in Optech's summary, left for a later run with the primary posts"
+gated:
+  - topic: covenants
+    count: 26
+    reasons:
+      - contested topic
+      - contested status
+      - an argument
+      - names askii21m
+      - contested subject
+      - names Brandon Black
+      - names pojeyuhu
+      - names darosior
+      - names Jameson Lopp
+      - names Greg Maxwell
+      - names Greg Maxwell, Jameson Lopp
+      - names Antoine Poinsot
+      - names Sjors Provoost
+      - names Steven Roose
+      - names Greg Sanders
+      - names Shinobi
+      - names Chris Stewart
+      - names Lillian Wang
+      - names /dev /fd0
+      - names Ethan Heilman
+      - names Ademan
+      - names Malte Möser, Ittay Eyal, Emin Gün Sirer
+      - a stance
+open:
+  - debate ctv-for-vaults waits for 5 of its claims to pass the evaluator
+injections: []
