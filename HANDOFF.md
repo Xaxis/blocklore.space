@@ -79,7 +79,9 @@ owner can still overrule any of it from the admin.
 - **Every search offers to suggest the question for research**: search matches any of a
   question's words, so nearly every question finds some claim and the suggestion (shown only on
   no results) was out of reach; the queue had held two questions ever. The last row of any
-  results now carries the question to `/gaps`.
+  results now carries the question to `/gaps`. Enter pressed while the previous query's list is
+  still on screen waits for the new results instead of opening one of the old ones, and each
+  result names its topic by title rather than slug.
 - **The brain places reader questions where claims share their words**: claims first, scopes only
   for a topic with nothing published or as the fallback, and one shared word is chance. On the
   golden set placement went from 86 to 132 of 160 on their topic. `outOfBounds` now also declines

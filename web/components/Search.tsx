@@ -18,14 +18,25 @@ interface Hit {
  * so even a question the store cannot answer finds something; the last row always offers to
  * suggest it for research.
  */
-export function Search({ claims }: { claims: number }) {
+export function Search({
+  claims,
+  topics,
+}: {
+  claims: number;
+  /** Topic titles by slug, so a result names its topic as the topic's page does. */
+  topics: Record<string, string>;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const router = useRouter();
   const [q, setQ] = useState("");
   const [hits, setHits] = useState<Hit[]>([]);
+  /** The query the hits on screen answer; behind `q` while its search is on the way. */
+  const [hitsFor, setHitsFor] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [sel, setSel] = useState(-1);
+  /** Enter came before the typed query's results; it is answered when they arrive. */
+  const waiting = useRef(false);
 
   const open = useCallback(() => {
     dialog.current?.showModal();
@@ -49,6 +60,7 @@ export function Search({ claims }: { claims: number }) {
     const query = q.trim();
     if (query.length < 2) {
       setHits([]);
+      setHitsFor(query);
       setError(null);
       return;
     }
@@ -63,10 +75,14 @@ export function Search({ claims }: { claims: number }) {
         });
         const body = (await res.json()) as { results?: Hit[]; error?: string };
         setHits(body.results ?? []);
+        setHitsFor(query);
         setError(res.ok ? null : (body.error ?? "Search failed."));
         setSel(-1);
       } catch (e) {
-        if ((e as Error).name !== "AbortError") setError("Search is not reachable right now.");
+        if ((e as Error).name === "AbortError") return;
+        setHits([]);
+        setHitsFor(query);
+        setError("Search is not reachable right now.");
       }
     }, 140);
     return () => {
@@ -86,6 +102,24 @@ export function Search({ claims }: { claims: number }) {
     if (window.location.pathname === "/gaps") window.location.hash = frag;
     else router.push(`/gaps#${frag}`);
   };
+  // Enter takes the selected row of this query's results. The list on screen can still answer an
+  // earlier query for a moment after typing; Enter then waits for this one's rather than open a
+  // claim the reader no longer sees as theirs.
+  const submit = () => {
+    const query = q.trim();
+    if (query.length < 2) return;
+    if (hitsFor !== query) {
+      waiting.current = true;
+      return;
+    }
+    waiting.current = false;
+    const hit = sel < hits.length ? hits[Math.max(sel, 0)] : undefined;
+    if (hit) go(`/claims/${hit.id}`);
+    else suggest();
+  };
+  useEffect(() => {
+    if (waiting.current && hitsFor === q.trim()) submit();
+  });
 
   return (
     <>
@@ -123,9 +157,7 @@ export function Search({ claims }: { claims: number }) {
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            const hit = sel < hits.length ? hits[Math.max(sel, 0)] : undefined;
-            if (hit) go(`/claims/${hit.id}`);
-            else if (q.trim().length >= 2) suggest();
+            submit();
           }}
         >
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
@@ -140,7 +172,11 @@ export function Search({ claims }: { claims: number }) {
           <input
             ref={input}
             value={q}
-            onChange={(e) => setQ(e.target.value)}
+            onChange={(e) => {
+              setQ(e.target.value);
+              setSel(-1);
+              waiting.current = false;
+            }}
             placeholder="Search every published fact"
             aria-label="Search every published claim"
             maxLength={200}
@@ -153,7 +189,7 @@ export function Search({ claims }: { claims: number }) {
           <p className="search-empty" role="alert">
             {error}
           </p>
-        ) : q.trim().length >= 2 && hits.length === 0 ? (
+        ) : q.trim().length >= 2 && hitsFor === q.trim() && hits.length === 0 ? (
           <p className="search-empty">
             No published claim matches yet. Press Enter to suggest it for research.
           </p>
@@ -175,7 +211,8 @@ export function Search({ claims }: { claims: number }) {
                 >
                   <span className="hit-title">{h.statement}</span>
                   <span className="hit-meta">
-                    {h.topics[0]} · {h.sources} {h.sources === 1 ? "source" : "sources"}
+                    {topics[h.topics[0] ?? ""] ?? h.topics[0]} · {h.sources}{" "}
+                    {h.sources === 1 ? "source" : "sources"}
                   </span>
                 </Link>
               </li>

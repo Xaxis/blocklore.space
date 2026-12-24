@@ -69,7 +69,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </Link>
           <ViewNav />
           <div className="bar-tools">
-            <Search claims={bundle.stats.claims} />
+            <Search claims={bundle.stats.claims} topics={topicTitles} />
             <ConnectButton />
             <Link
               href="/pulse"
