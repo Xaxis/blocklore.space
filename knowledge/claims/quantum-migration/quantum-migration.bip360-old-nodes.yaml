@@ -1,0 +1,61 @@
+id: quantum-migration.bip360-old-nodes
+statement: BIP 360, a Draft as of block 981,375, says nodes that do not recognize SegWit version 2
+  would treat its Pay-to-Merkle-Root (P2MR) outputs as spendable by anyone, but generally would not
+  relay or mine transactions that spend them.
+kind: mechanism
+topics:
+  - quantum-migration
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 360, Pay-to-Merkle-Root (P2MR)
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0360.mediawiki
+    locator: Compatibility with BIP 141
+    quote: will treat these outputs as anyone-can-spend but generally will not relay or mine such
+      transactions.
+    accessed: 2026-12-24
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 360
+    field: Status
+    expect: Draft
+first_seen:
+  time: 2026-12-24T02:46:54Z
+  height: 981382
+last_verified:
+  time: 2026-12-24T02:46:54Z
+  height: 981382
+  run: 2026-12-24-daily-quantum-migration
+  method: quotes 1/1, code 1/1
+run: 2026-12-24-daily-quantum-migration
+related:
+  - cryptography.bip360-p2mr
+  - cryptography.bip360-bc1z-addresses
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: BIP 360"
+    - "contested topic: quantum-migration"
+  at: 2026-12-24T02:43:34Z
+  batch: 2026-12-24-evaluate-5993b4de87
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-24T02:46:54Z
+      height: 981382
+    run: 2026-12-24-daily-quantum-migration
+    change: created

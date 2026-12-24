@@ -20,9 +20,11 @@ sections:
     title: Addresses and exposed keys
     depth: user
     claims:
+      - quantum-migration.bip360-address-prefixes
       - script.address-bc1p
       - cryptography.bip360-vulnerable-output-types
       - cryptography.bip360-bc1z-addresses
+      - quantum-migration.bip361-old-wallets
   - id: holders
     title: What holders face
     depth: holder
@@ -38,6 +40,7 @@ sections:
       - script.p2pk
       - quantum-migration.p2wpkh-key-revealed-on-spend
       - taproot.key-path-witness
+      - quantum-migration.bip341-key-in-output
       - cryptography.long-and-short-exposure
   - id: bip-360
     title: BIP 360 (P2MR)
@@ -46,6 +49,10 @@ sections:
       - cryptography.bip360-p2mr
       - cryptography.bip360-short-exposure-limit
       - cryptography.bip360-hash-security
+      - quantum-migration.bip360-taproot-wallets
+      - quantum-migration.bip360-witness-cost
+      - quantum-migration.bip360-script-tree-visible
+      - quantum-migration.bip360-old-nodes
       - quantum-migration.bip360-name-history
       - quantum-migration.bip360-depth-zero-reverted
       - quantum-migration.bip360-government-deadlines
@@ -82,6 +89,11 @@ sections:
       - quantum-migration.roetteler-resources
       - quantum-migration.chaincode-timeline
       - quantum-migration.bip361-timeline-citation
+  - id: new-output-arguments
+    title: Arguments on new output types
+    depth: researcher
+    claims:
+      - quantum-migration.calle-against-disabling
   - id: freeze-or-not
     title: Arguments on vulnerable coins
     depth: researcher

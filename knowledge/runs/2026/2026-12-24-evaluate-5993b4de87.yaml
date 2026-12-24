@@ -1,0 +1,25 @@
+id: 2026-12-24-evaluate-5993b4de87
+kind: review
+started:
+  time: 2026-12-24T02:43:34Z
+  height: 981381
+finished:
+  time: 2026-12-24T02:46:54Z
+  height: 981382
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 8 published, 0 rejected, 0 held."
+read: []
+published:
+  - quantum-migration.bip360-old-nodes
+  - quantum-migration.bip360-taproot-wallets
+  - quantum-migration.bip361-old-wallets
+  - quantum-migration.bip360-witness-cost
+  - quantum-migration.bip341-key-in-output
+  - quantum-migration.calle-against-disabling
+  - quantum-migration.bip360-script-tree-visible
+  - quantum-migration.bip360-address-prefixes
+revised: []
+rejected: []
+gated: []
+open: []
+injections: []

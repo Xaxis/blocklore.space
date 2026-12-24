@@ -1,0 +1,87 @@
+id: quantum-migration.calle-against-disabling
+statement: Replying on Delving Bitcoin on 8 December 2026 to the cryptography upgrade design posted
+  by Antoine Poinsot, the participant calle objected to disabling secp256k1 as "too close to
+  confiscation". Presuming that the aim was to keep new outputs from using secp256k1, calle wrote
+  that this is the user's decision and not the protocol's.
+kind: argument
+topics:
+  - quantum-migration
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - calle
+  - Antoine Poinsot
+attributed_to:
+  - name: calle
+    url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/20
+  - name: Antoine Poinsot
+    url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/1
+sources:
+  - tier: T1
+    kind: delving
+    title: calle, reply to Design for a Bitcoin cryptography upgrade, Delving Bitcoin, 8 December 2026
+    url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/20
+    locator: Post 20
+    quote: NACK. this is too close to confiscation.
+    published: 2026-12-08
+    accessed: 2026-12-24
+    supports: direct
+  - tier: T1
+    kind: delving
+    title: calle, reply to Design for a Bitcoin cryptography upgrade, Delving Bitcoin, 8 December 2026
+    url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/20
+    locator: Post 20
+    quote: I presume the idea here is to prevent from new outputs to use secp256k1 which I think is not
+      the protocol's decision to make but the user's.
+    published: 2026-12-08
+    accessed: 2026-12-24
+    supports: direct
+  - tier: T1
+    kind: delving
+    title: Antoine Poinsot, Design for a Bitcoin cryptography upgrade, Delving Bitcoin, 7 December 2026
+    url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/1
+    locator: Opening post
+    quote: with SHRINCS as a cornerstone, and a P-521 (secp521r1) option to ease adoption.
+    published: 2026-12-07
+    accessed: 2026-12-24
+    supports: background
+first_seen:
+  time: 2026-12-24T02:46:54Z
+  height: 981382
+last_verified:
+  time: 2026-12-24T02:46:54Z
+  height: 981382
+  run: 2026-12-24-daily-quantum-migration
+  method: quotes 3/3
+run: 2026-12-24-daily-quantum-migration
+related:
+  - quantum-migration.wuille-tripwire
+  - quantum-migration.poinsot-design
+  - quantum-migration.waystone
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: quantum-migration"
+    - contested status
+    - an argument
+    - names calle, Antoine Poinsot
+  at: 2026-12-24T02:43:34Z
+  batch: 2026-12-24-evaluate-5993b4de87
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-24T02:46:54Z
+      height: 981382
+    run: 2026-12-24-daily-quantum-migration
+    change: created

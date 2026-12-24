@@ -1,0 +1,60 @@
+id: quantum-migration.bip360-script-tree-visible
+statement: "BIP 360, a Draft as of block 981,375, names a privacy trade-off of its
+  Pay-to-Merkle-Root (P2MR) outputs: users always reveal that they are using a script tree, which a
+  Taproot key path spend does not show."
+kind: fact
+topics:
+  - quantum-migration
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 360, Pay-to-Merkle-Root (P2MR)
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0360.mediawiki
+    locator: P2MR Trade-Offs
+    quote: users reveal they are spending to a script tree whenever they are using P2MR outputs
+    accessed: 2026-12-24
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 360
+    field: Status
+    expect: Draft
+first_seen:
+  time: 2026-12-24T02:46:54Z
+  height: 981382
+last_verified:
+  time: 2026-12-24T02:46:54Z
+  height: 981382
+  run: 2026-12-24-daily-quantum-migration
+  method: quotes 1/1, code 1/1
+run: 2026-12-24-daily-quantum-migration
+related:
+  - taproot.key-path-hides-scripts
+  - quantum-migration.bip360-witness-cost
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: BIP 360"
+    - "contested topic: quantum-migration"
+  at: 2026-12-24T02:43:34Z
+  batch: 2026-12-24-evaluate-5993b4de87
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-24T02:46:54Z
+      height: 981382
+    run: 2026-12-24-daily-quantum-migration
+    change: created

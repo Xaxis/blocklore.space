@@ -1,0 +1,70 @@
+id: quantum-migration.bip361-old-wallets
+statement: "BIP 361, a Draft as of block 981,375, describes what its two phases would mean for a
+  wallet that is never upgraded: after Phase A it could no longer receive bitcoin and could send
+  only to upgraded wallets, and after Phase B both sender and receiver would need upgraded wallets."
+kind: fact
+topics:
+  - quantum-migration
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 361, Post Quantum Migration and Legacy Signature Sunset
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0361.mediawiki
+    locator: Backward Compatibility
+    quote: After Phase A, they can no longer receive from any other wallets and can only send to
+      upgraded wallets.
+    accessed: 2026-12-24
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 361, Post Quantum Migration and Legacy Signature Sunset
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0361.mediawiki
+    locator: Backward Compatibility
+    quote: After Phase B, both senders and receivers will require upgraded wallets.
+    accessed: 2026-12-24
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 361
+    field: Status
+    expect: Draft
+first_seen:
+  time: 2026-12-24T02:46:54Z
+  height: 981382
+last_verified:
+  time: 2026-12-24T02:46:54Z
+  height: 981382
+  run: 2026-12-24-daily-quantum-migration
+  method: quotes 2/2, code 1/1
+run: 2026-12-24-daily-quantum-migration
+related:
+  - cryptography.bip361-phases
+  - cryptography.bip361-phase-a-timing
+  - quantum-migration.bip361-phase-b-timing
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: BIP 361"
+    - "contested topic: quantum-migration"
+  at: 2026-12-24T02:43:34Z
+  batch: 2026-12-24-evaluate-5993b4de87
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-24T02:46:54Z
+      height: 981382
+    run: 2026-12-24-daily-quantum-migration
+    change: created
