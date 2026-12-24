@@ -225,6 +225,53 @@ abbr[title] {
   }
 }
 
+/* Every one-column grid gets a track that may shrink. An implicit track is as wide as its widest
+   unbreakable word, so a constant, a file path or a scope like stamp:sign(mime=application/json)
+   pushed the page past a phone's edge (/about/security, /verify/keys). Zero specificity: any rule
+   that gives one of these real columns still wins. Grids that flow into columns on a phone
+   (.feed-when, .row-side) are not one-column and stay out. */
+:where(
+  .dock-foot,
+  .page-header,
+  .rail,
+  .rail-block,
+  .rail-block ul,
+  .field,
+  .callout,
+  .panel-body,
+  .stat,
+  .feed-body,
+  .evidence,
+  .source,
+  .check,
+  .dial,
+  .bip-table details ul,
+  .debate-side > h3,
+  .debate-ground > section > h3,
+  .toc,
+  .source-list,
+  .search-results a,
+  .flow > li > div,
+  .brain-hero,
+  .brain-now,
+  .brain-steps li,
+  .brain-connect,
+  .client,
+  .admin-nav,
+  .review-item,
+  .login,
+  .lines > li,
+  .pager a,
+  .sub-steps,
+  .stack,
+  .stack-sm,
+  .stack-lg,
+  .prose ul,
+  .prose ol
+) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 /* 3. layout ------------------------------------------------------------------------------------ */
 
 /* One app: the bar on top, the scene (components/scene) filling the stage, and the panel every view
@@ -2965,25 +3012,11 @@ fieldset.toolbar {
 }
 
 /* evidence holds long links and locators: they break anywhere rather than widen a phone page */
-.evidence {
-  grid-template-columns: minmax(0, 1fr);
-}
-
 .evidence .source-head a,
 .evidence .quote,
 .evidence .source-found,
 .evidence .check {
   overflow-wrap: anywhere;
-}
-
-/* one-column grids must not grow to their longest word (a constant such as
-   SCRIPT_VERIFY_DISCOURAGE_UPGRADABLE_WITNESS_PROGRAM would push a phone page sideways) */
-.stack,
-.stack-sm,
-.stack-lg,
-.lines > li,
-.feed-body {
-  grid-template-columns: minmax(0, 1fr);
 }
 
 .stack {

@@ -1,7 +1,8 @@
 /**
  * Accessibility check of the running site with axe-core (WCAG 2.0, 2.1 and 2.2 A and AA rules plus
  * axe's best practices) and a reflow check (no sideways scrolling), at desktop and phone widths, in
- * light and dark. Chromium on SwiftShader,
+ * light and dark, plus the reflow check alone at 320 CSS pixels, the width WCAG 1.4.10 names (a
+ * phone at 390 hid a scope that pushed /verify/keys past a 360 one). Chromium on SwiftShader,
  * never the box's GPU. Run under ~/.claude/claude-core/bin/heavy.
  *
  *   node tools/axe.ts [BASE_URL] [PATH...]
@@ -66,8 +67,9 @@ const browser = await chromium.launch({
   args: ["--use-angle=swiftshader", "--disable-gpu-watchdog"],
 });
 let failed = 0;
+let narrowFailed = 0;
 try {
-  for (const p of paths)
+  for (const p of paths) {
     for (const size of [
       { name: "desk", width: 1280, height: 900 },
       { name: "phone", width: 390, height: 844 },
@@ -118,12 +120,27 @@ try {
               )}${v.nodes.length > 4 ? `\n        (${v.nodes.length - 4} more)` : ""}`,
           );
       }
+    // WCAG 1.4.10 reflow, at the width it names: no sideways scrolling at 320 CSS pixels.
+    const narrow = await browser.newPage({ viewport: { width: 320, height: 640 } });
+    await narrow.emulateMedia({ reducedMotion: "reduce" });
+    await narrow.goto(base + p, { waitUntil: "networkidle" });
+    const over = await narrow.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    await narrow.close();
+    if (over > 0) {
+      narrowFailed++;
+      console.log(
+        `FAIL  ${p} 320px\n      serious page-overflow: the page is ${over}px wider than a 320px viewport and scrolls sideways`,
+      );
+    } else console.log(`  ok  ${p} 320px reflow`);
+  }
 } finally {
   await browser.close();
 }
 console.log(
-  failed
-    ? `axe: ${failed} of ${paths.length * 4} views have violations`
-    : `axe ok: ${paths.length} pages, 4 views each, no violations`,
+  failed || narrowFailed
+    ? `axe: ${failed} of ${paths.length * 4} views have violations, ${narrowFailed} of ${paths.length} pages scroll sideways at 320px`
+    : `axe ok: ${paths.length} pages, 4 views each and 320px reflow, no violations`,
 );
-process.exitCode = failed ? 1 : 0;
+process.exitCode = failed || narrowFailed ? 1 : 0;
