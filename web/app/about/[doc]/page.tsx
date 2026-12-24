@@ -56,20 +56,23 @@ function textOf(node: ReactNode): string {
   return "";
 }
 
-/** The document's second-level headings, outside code fences, as plain text. */
-function headings(md: string): string[] {
+/** The document's headings from the second to the fourth level, outside code fences, as plain text. */
+function headings(md: string): { level: number; text: string }[] {
   let fenced = false;
-  const out: string[] = [];
+  const out: { level: number; text: string }[] = [];
   for (const line of md.split("\n")) {
     if (/^\s*```/.test(line)) fenced = !fenced;
-    else if (!fenced && line.startsWith("## "))
-      out.push(
-        line
-          .slice(3)
-          .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
-          .replace(/[`*_]/g, "")
-          .trim(),
-      );
+    else if (!fenced) {
+      const m = /^(#{2,4}) (.*)$/.exec(line);
+      if (m?.[1] && m[2] !== undefined)
+        out.push({
+          level: m[1].length,
+          text: m[2]
+            .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+            .replace(/[`*_]/g, "")
+            .trim(),
+        });
+    }
   }
   return out;
 }
@@ -90,9 +93,12 @@ export default async function DocPage({ params }: { params: Promise<{ doc: strin
   const d = DOCS[slug];
   if (!d) notFound();
   const md = readDoc(slug);
+  // One counter over every heading, as GitHub numbers repeats, so the toc and the page agree.
   const tocId = uniquer();
-  const toc = headings(md).map((t) => ({ text: t, id: tocId(t) }));
-  const h2Id = uniquer();
+  const toc = headings(md)
+    .map((h) => ({ ...h, id: tocId(h.text) }))
+    .filter((h) => h.level === 2);
+  const headingId = uniquer();
   let tables = 0;
   return (
     <Page>
@@ -117,7 +123,10 @@ export default async function DocPage({ params }: { params: Promise<{ doc: strin
             components={{
               // The page header already carries the document's title.
               h1: () => null,
-              h2: ({ children }) => <h2 id={h2Id(textOf(children))}>{children}</h2>,
+              // Every level is linkable, as on GitHub: /about/security#t5-readers.
+              h2: ({ children }) => <h2 id={headingId(textOf(children))}>{children}</h2>,
+              h3: ({ children }) => <h3 id={headingId(textOf(children))}>{children}</h3>,
+              h4: ({ children }) => <h4 id={headingId(textOf(children))}>{children}</h4>,
               a: ({ href: h, children }) => <a href={href(h)}>{children}</a>,
               pre: ({ children }) => (
                 // biome-ignore lint/a11y/noNoninteractiveTabindex: a wide code block scrolls sideways, and WCAG 2.1.1 needs a keyboard stop to scroll it (axe scrollable-region-focusable)

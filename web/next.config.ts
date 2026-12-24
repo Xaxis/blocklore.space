@@ -46,6 +46,10 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/claims", destination: "/topics", permanent: false },
+      // Addresses readers guess (the 404 log): what the site keeps about them is SECURITY.md's
+      // section on readers, and the monthly record of its work is the progress report.
+      { source: "/privacy", destination: "/about/security#t5-readers", permanent: false },
+      { source: "/about/impact", destination: "/progress", permanent: false },
       {
         source: "/badge/:name(claims|lab|evaluator|sealed)",
         destination: "/badge/:name.svg",
