@@ -1,0 +1,26 @@
+id: 2026-12-25-evaluate-85062fb113
+kind: review
+started:
+  time: 2026-12-25T02:48:52Z
+  height: 981500
+finished:
+  time: 2026-12-25T02:52:15Z
+  height: 981503
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 7 published, 1 rejected, 0 held."
+read: []
+published:
+  - ecash.same-token-twice
+  - ecash.cashu-quote-signature
+  - ecash.fedimint-gateway-trust
+  - ecash.tokens-mint-specific
+  - ecash.seed-restore-limits
+  - ecash.cashu-mint-enforces
+  - ecash.older-than-bitcoin
+revised: []
+rejected:
+  - statement: "(ecash: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise
+gated: []
+open: []
+injections: []

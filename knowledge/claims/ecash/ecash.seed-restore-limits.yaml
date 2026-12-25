@@ -1,0 +1,62 @@
+id: ecash.seed-restore-limits
+statement: A Cashu wallet seed has limits as a backup. Cashu's FAQ, as read on 25 December 2026,
+  says a seed restores only ecash minted or received after the seed was generated, and that a wallet
+  has no discovery mechanism to learn which mints should be restored.
+kind: fact
+topics:
+  - ecash
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Cashu documentation, FAQ
+    url: https://docs.cashu.space/faq
+    locator: Wallet Seeds
+    quote: Your seed can only restore ecash minted or received after the seed is generated.
+    accessed: 2026-12-25
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Cashu documentation, FAQ
+    url: https://docs.cashu.space/faq
+    locator: Wallet Seeds
+    quote: mechanism to let a wallet know which mints are supposed to be restored
+    accessed: 2026-12-25
+    supports: direct
+first_seen:
+  time: 2026-12-25T02:52:15Z
+  height: 981503
+last_verified:
+  time: 2026-12-25T02:52:15Z
+  height: 981503
+  run: 2026-12-25-daily-ecash
+  method: quotes 2/2
+run: 2026-12-25-daily-ecash
+related:
+  - ecash.bearer-data
+  - ecash.cashu-restore
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+  at: 2026-12-25T02:48:52Z
+  batch: 2026-12-25-evaluate-85062fb113
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-25T02:52:15Z
+      height: 981503
+    run: 2026-12-25-daily-ecash
+    change: created

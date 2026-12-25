@@ -13,6 +13,8 @@ sections:
     claims:
       - ecash.what-it-is
       - ecash.deposit-for-tokens
+      - ecash.same-token-twice
+      - ecash.older-than-bitcoin
   - id: custody-and-privacy
     title: Custody and what the mint sees
     depth: user
@@ -20,6 +22,7 @@ sections:
       - ecash.trust-the-mint
       - ecash.cashu-wallet-not-lightning
       - lightning.custodial-wallets
+      - ecash.tokens-mint-specific
       - ecash.cashu-demo-field
       - ecash.mint-cannot-link
       - ecash.cashu-lone-denomination
@@ -33,12 +36,14 @@ sections:
     depth: holder
     claims:
       - ecash.cashu-loss-risk
+      - ecash.seed-restore-limits
       - ecash.cashu-keyset-expiry
       - ecash.fedimint-collusion-risk
       - ecash.fedimint-debasement-risk
       - ecash.fedimint-offline-halt
       - ecash.fedimint-lost-keys
       - ecash.fedimint-backup-reveals-balance
+      - ecash.fedimint-gateway-trust
   - id: blind-signatures
     title: Blind signatures
     depth: builder
@@ -55,6 +60,7 @@ sections:
       - ecash.cashu-swap
       - ecash.cashu-output-order
       - ecash.cashu-mint-melt
+      - ecash.cashu-quote-signature
       - ecash.cashu-onchain
       - ecash.cashu-multi-mint-payment
       - ecash.cashu-input-fees
@@ -62,6 +68,7 @@ sections:
       - ecash.cashu-restore
       - ecash.cashu-nutroot
       - ecash.cashu-nutroot-leaves
+      - ecash.cashu-mint-enforces
   - id: fedimint
     title: Fedimint federations
     depth: builder

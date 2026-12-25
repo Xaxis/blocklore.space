@@ -1,0 +1,65 @@
+id: ecash.cashu-quote-signature
+statement: "Cashu's NUT-20 ties a mint quote to a key: the wallet supplies a public key when it
+  requests the quote, and the mint issues ecash only against a signature from the matching private
+  key. To keep the mint from linking quotes through a shared key, NUT-20 says wallets should use a
+  new key for each (NUTs commit fcf80f9)."
+kind: mechanism
+topics:
+  - ecash
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Cashu NUT-20, Signature on mint quote (cashubtc/nuts at fcf80f9)
+    url: https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/20.md
+    locator: Introduction
+    quote: The mint will then require a valid signature from the corresponding secret key to process the
+      mint operation.
+    accessed: 2026-12-25
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Cashu NUT-20, Signature on mint quote (cashubtc/nuts at fcf80f9)
+    url: https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/20.md
+    locator: Paragraph on unique public keys
+    quote: To prevent the mint from being able to link multiple mint quotes
+    accessed: 2026-12-25
+    supports: direct
+first_seen:
+  time: 2026-12-25T02:52:15Z
+  height: 981503
+last_verified:
+  time: 2026-12-25T02:52:15Z
+  height: 981503
+  run: 2026-12-25-daily-ecash
+  method: quotes 2/2
+run: 2026-12-25-daily-ecash
+related:
+  - ecash.cashu-mint-melt
+  - ecash.cashu-quote-xpub
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+  at: 2026-12-25T02:48:52Z
+  batch: 2026-12-25-evaluate-85062fb113
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-25-evaluate-3641ae6e3b, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-25T02:52:15Z
+      height: 981503
+    run: 2026-12-25-daily-ecash
+    change: created
