@@ -1,0 +1,27 @@
+id: 2026-12-25-evaluate-52ba640537
+kind: review
+started:
+  time: 2026-12-25T00:50:35Z
+  height: 981492
+finished:
+  time: 2026-12-25T00:55:07Z
+  height: 981492
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 6 published, 2 rejected, 0 held."
+read: []
+published:
+  - ark.arkd-boarding-exit-delay
+  - ark.argument-narula-lightning
+  - ark.bark-exit-depth
+  - ark.argument-pickhardt-channel-factory
+  - ark.bark-forfeit-code
+  - ark.bark-default-timelocks
+revised: []
+rejected:
+  - statement: "(ark: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(ark: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

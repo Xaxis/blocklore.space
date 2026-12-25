@@ -1,0 +1,73 @@
+id: ark.bark-forfeit-code
+statement: "Bark at commit 525112ee implements two kinds of forfeit in lib/src/forfeit.rs:
+  create_hark_forfeit_tx, which forfeits a VTXO to the server conditional on an unlock preimage, and
+  create_connector_forfeit_tx, whose transaction spends the VTXO together with a connector output."
+kind: trace
+topics:
+  - ark
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bark lib/src/forfeit.rs, hash-locked forfeit
+    url: https://github.com/ark-bitcoin/bark/blob/525112eeb4eb58ac95b1e91e11f4ec1298dc0e2b/lib/src/forfeit.rs
+    locator: Doc comment on the hash-locked forfeit
+    quote: This is used to forfeit the VTXO to the server conditional on receiving
+    accessed: 2026-12-25
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bark lib/src/forfeit.rs, connector forfeit
+    url: https://github.com/ark-bitcoin/bark/blob/525112eeb4eb58ac95b1e91e11f4ec1298dc0e2b/lib/src/forfeit.rs
+    locator: Doc comment of connector_forfeit_sighash_connector
+    quote: The sighash of the connector input of a forfeit tx.
+    accessed: 2026-12-25
+    supports: direct
+checks:
+  - type: code.contains
+    repo: ark-bitcoin/bark
+    ref: 525112eeb4eb58ac95b1e91e11f4ec1298dc0e2b
+    path: lib/src/forfeit.rs
+    text: pub fn create_hark_forfeit_tx
+  - type: code.contains
+    repo: ark-bitcoin/bark
+    ref: 525112eeb4eb58ac95b1e91e11f4ec1298dc0e2b
+    path: lib/src/forfeit.rs
+    text: pub fn create_connector_forfeit_tx
+first_seen:
+  time: 2026-12-25T00:55:07Z
+  height: 981492
+last_verified:
+  time: 2026-12-25T00:55:07Z
+  height: 981492
+  run: 2026-12-25-daily-ark
+  method: quotes 2/2, code 2/2
+run: 2026-12-25-daily-ark
+related:
+  - ark.forfeit-and-connector
+  - ark.hark-release
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ark"
+  at: 2026-12-25T00:50:35Z
+  batch: 2026-12-25-evaluate-52ba640537
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-25T00:55:07Z
+      height: 981492
+    run: 2026-12-25-daily-ark
+    change: created

@@ -53,9 +53,13 @@ sections:
       - ark.arkd-trees
       - ark.arkd-default-vtxo-script
       - ark.arkd-default-timelocks
+      - ark.arkd-boarding-exit-delay
       - ark.arkd-unroll
       - ark.bark-mainnet
       - ark.hark-release
+      - ark.bark-default-timelocks
+      - ark.bark-exit-depth
+      - ark.bark-forfeit-code
   - id: history
     title: The original proposal
     depth: researcher
@@ -68,6 +72,7 @@ sections:
     title: Trust and liveness
     depth: researcher
     claims:
+      - ark.argument-narula-lightning
       - ark.roose-out-of-round-trust
   - id: research
     title: Analysis and open directions
@@ -79,3 +84,4 @@ sections:
       - ark.hark-proposal
       - ark.hark-server-refuses
       - covenants.argument-roose-coinbase-ark
+      - ark.argument-pickhardt-channel-factory
