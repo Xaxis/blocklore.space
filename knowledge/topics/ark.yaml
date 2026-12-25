@@ -21,6 +21,10 @@ sections:
     depth: user
     claims:
       - ark.vtxo
+      - ark.boarding
+      - ark.lightning-htlc-vtxo
+      - ark.cooperative-exit
+      - ark.exits
   - id: expiry-and-trust
     title: Expiry and trust
     depth: holder
@@ -28,6 +32,7 @@ sections:
       - ark.vtxo-expiry
       - ark.refresh-before-expiry
       - ark.out-of-round-payments
+      - ark.narula-exit-data
   - id: how-it-works
     title: How it works
     depth: builder

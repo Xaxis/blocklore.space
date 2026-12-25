@@ -1,0 +1,73 @@
+id: ark.exits
+statement: "Leaving Ark without the operator's help takes several steps: the user broadcasts the
+  pre-signed transactions behind their VTXO (virtual UTXO) in sequence. In Bark, whose glossary
+  calls this an emergency exit, the user can claim the bitcoin only after a set number of blocks has
+  confirmed on top of the last of them."
+kind: mechanism
+topics:
+  - ark
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech, Ark protocol topic
+    url: https://bitcoinops.org/en/topics/ark/
+    locator: Topic description, unilateral withdrawal
+    quote: To unilaterally withdraw bitcoin from Ark, a user broadcasts their branch and leaf
+      transactions in sequence,
+    accessed: 2026-12-25
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bark GLOSSARY.md, emergency exit
+    url: https://github.com/ark-bitcoin/bark/blob/525112eeb4eb58ac95b1e91e11f4ec1298dc0e2b/GLOSSARY.md
+    locator: Entry "emergency exit"
+    quote: The user broadcasts the pre-signed transactions of a VTXO and claims it on-chain.
+    accessed: 2026-12-25
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bark GLOSSARY.md, exit delta
+    url: https://github.com/ark-bitcoin/bark/blob/525112eeb4eb58ac95b1e91e11f4ec1298dc0e2b/GLOSSARY.md
+    locator: Entry "exit delta"
+    quote: The user can only claim the bitcoin after this many blocks have confirmed on top of it.
+    accessed: 2026-12-25
+    supports: direct
+first_seen:
+  time: 2026-12-25T00:59:23Z
+  height: 981492
+last_verified:
+  time: 2026-12-25T00:59:23Z
+  height: 981492
+  run: 2026-12-25-daily-ark
+  method: quotes 3/3
+run: 2026-12-25-daily-ark
+related:
+  - ark.vtxo
+  - ark.cooperative-exit
+  - ark.arkd-unroll
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ark"
+  at: 2026-12-25T00:55:13Z
+  batch: 2026-12-25-evaluate-11f78bf39c
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-25T00:59:23Z
+      height: 981492
+    run: 2026-12-25-daily-ark
+    change: created

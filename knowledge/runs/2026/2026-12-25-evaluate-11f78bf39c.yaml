@@ -1,0 +1,28 @@
+id: 2026-12-25-evaluate-11f78bf39c
+kind: review
+started:
+  time: 2026-12-25T00:55:13Z
+  height: 981492
+finished:
+  time: 2026-12-25T00:59:23Z
+  height: 981492
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 5 published, 3 rejected, 0 held."
+read: []
+published:
+  - ark.cooperative-exit
+  - ark.boarding
+  - ark.narula-exit-data
+  - ark.lightning-htlc-vtxo
+  - ark.exits
+revised: []
+rejected:
+  - statement: "(ark: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(ark: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(ark: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

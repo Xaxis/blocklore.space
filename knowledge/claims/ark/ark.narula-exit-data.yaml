@@ -1,0 +1,61 @@
+id: ark.narula-exit-data
+statement: Neha Narula wrote on 20 May 2025 that Ark relies on users to hold their exit paths, the
+  data needed to leave onchain, and that a user who loses this data cannot exit the Ark without the
+  operator's cooperation.
+kind: mechanism
+topics:
+  - ark
+depth: holder
+status: established
+confidence: medium
+people:
+  - Neha Narula
+attributed_to:
+  - name: Neha Narula
+    url: https://nehanarula.org/2025/05/20/ark
+sources:
+  - tier: T2
+    kind: paper
+    title: Neha Narula, post on Ark (nehanarula.org, 20 May 2025)
+    url: https://nehanarula.org/2025/05/20/ark
+    locator: Comparison with rollups
+    quote: Ark relies on users to hold their exit paths (if they lose this data, then they can’t exit
+      the Ark non-cooperatively).
+    published: 2025-05-20
+    accessed: 2026-12-25
+    supports: direct
+first_seen:
+  time: 2026-12-25T00:59:23Z
+  height: 981492
+last_verified:
+  time: 2026-12-25T00:59:23Z
+  height: 981492
+  run: 2026-12-25-daily-ark
+  method: quotes 1/1
+run: 2026-12-25-daily-ark
+related:
+  - ark.exits
+  - ark.bark-balance-restore
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ark"
+    - names Neha Narula
+  at: 2026-12-25T00:55:13Z
+  batch: 2026-12-25-evaluate-11f78bf39c
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-25T00:59:23Z
+      height: 981492
+    run: 2026-12-25-daily-ark
+    change: created
