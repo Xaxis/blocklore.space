@@ -17,7 +17,7 @@ sections:
       - ark.keceli-introduction
       - ark.bark-description
   - id: using-ark
-    title: Holding and leaving
+    title: Joining, paying and leaving
     depth: user
     claims:
       - ark.vtxo
@@ -43,16 +43,17 @@ sections:
       - covenants.what-a-covenant-is
       - covenants.ctv-what-it-does
       - covenants.templatehash-proponents
+      - covenants.templatehash-ark-demo
       - covenants.ccv-proponents
   - id: implementations
     title: Implementations
     depth: builder
     claims:
+      - ark.arkade-launch
       - ark.arkd-trees
       - ark.arkd-default-vtxo-script
       - ark.arkd-default-timelocks
       - ark.arkd-unroll
-      - ark.arkade-launch
       - ark.bark-mainnet
       - ark.hark-release
   - id: history
@@ -68,8 +69,13 @@ sections:
     depth: researcher
     claims:
       - ark.roose-out-of-round-trust
+  - id: research
+    title: Analysis and open directions
+    depth: researcher
+    claims:
+      - ark.paper-footprint
       - ark.argument-roose-ctv
       - ark.argument-harding-ctv-lightning
       - ark.hark-proposal
       - ark.hark-server-refuses
-      - ark.paper-footprint
+      - covenants.argument-roose-coinbase-ark

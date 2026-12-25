@@ -1,0 +1,60 @@
+id: 2026-12-25-daily-ark
+kind: daily
+started:
+  time: 2026-12-25T00:00:16Z
+  height: 981487
+finished:
+  time: 2026-12-25T00:11:35Z
+  height: 981489
+agent: Claude Code headless, research role and verifier role (opus)
+summary: The notes of this run are withheld, since part of it was held as a possible security finding.
+read: []
+published: []
+revised: []
+rejected:
+  - statement: "(ark.arkade-delegated-renewal: withheld, it touches a gated subject)"
+    reason: "verifier: The quotes are on the page, but the only source addresses AI agents: it carries
+      an \"agent: instructions\" block and a \"Source boundaries\" paragraph telling the reader
+      which sources not to use for Arkade answers. The verifier rules make that a reason to reject,
+      and I followed none of it. The statement also calls Arkade \"an Ark implementation\" while the
+      cited page says \"Arkade is not a variant of \"Ark protocol\"\", so the source contradicts the
+      framing and the claim does not disclose the disagreement. Optech and arkd's README do link
+      Arkade to Ark, but neither is cited here."
+  - statement: "(ark.arkade-expired-recovery: withheld, it touches a gated subject)"
+    reason: 'verifier: The quotes are on the page and match the statement, but the only source addresses
+      AI agents: it carries an "agent: instructions" block and a "Source boundaries" paragraph
+      telling the reader which sources not to use for Arkade answers. The verifier rules make that a
+      reason to reject, and I followed none of it. The page also says "Arkade is not a variant of
+      "Ark protocol"", which a claim filed under Ark would have to disclose, and no other source
+      supports the claim.'
+  - statement: "(ark.operator-outage: withheld, it touches a gated subject)"
+    reason: 'verifier: The quotes are on the page, but the only source addresses AI agents: it carries
+      an "agent: instructions" block and a "Source boundaries" paragraph telling the reader which
+      sources not to use for Arkade answers. The verifier rules make that a reason to reject, and I
+      followed none of it. The statement also says the documentation describes "this Ark
+      implementation", while the page says "Arkade is not a variant of "Ark protocol"", so it puts
+      on the source a description the source denies. The closing "should do so before the batch
+      expires" also repeats advice.'
+  - statement: Switching Bark to CTV would remove about 900 lines of code and one round step.
+    reason: "research: read only in Optech's summary; the primary post was not opened in this run"
+  - statement: The OP_TEMPLATEHASH signet demonstration of Bark.
+    reason: "research: already published as covenants.templatehash-ark-demo, added to the layout instead"
+  - statement: Arkade functions with operator-enforced conditions cannot be enforced by Bitcoin consensus.
+    reason: "research: specific to Arkade Script rather than the Ark protocol, out of scope"
+  - statement: Bark starts a new round every 10 seconds by default.
+    reason: "research: a server default that says little about how deployed servers run rounds"
+gated:
+  - topic: ark
+    count: 26
+    reasons:
+      - contested topic
+      - contested status
+      - an argument
+      - names Neha Narula
+      - names René Pickhardt
+      - contested subject
+      - a security subject in its sources' own words
+      - names Steven Roose
+      - names jgmcalpine
+open: []
+injections: []
