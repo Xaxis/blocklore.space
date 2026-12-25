@@ -1,0 +1,88 @@
+id: 2026-12-25-daily-ecash
+kind: daily
+started:
+  time: 2026-12-25T01:52:55Z
+  height: 981496
+finished:
+  time: 2026-12-25T02:02:35Z
+  height: 981496
+agent: Claude Code headless, research role and verifier role (opus)
+summary: Read the Cashu specifications at commit fcf80f9, Fedimint's code at commit 46f40f4, both
+  projects' user documentation, Optech's ecash coverage and a Delving Bitcoin thread. Wrote 28 new
+  candidate claims, among them three for Curious readers, the documented limits of wallet seeds and
+  keyset expiry, Cashu's v3 spending conditions, Fedimint's Lightning contracts and a proposal for
+  auditing mints. Six ids in the earlier layout had no published claim in the run folder, so the new
+  layout leaves them out.
+read:
+  - url: https://docs.cashu.space/faq
+    why: bearer tokens, mint-specific tokens, custody, seed limits and denomination privacy
+  - url: https://bitcoinops.org/en/topics/ecash/
+    why: double-spend rejection and Lucre
+  - url: https://bitcoinops.org/en/newsletters/2025/03/21/
+    why: Hashpool v0.1
+  - url: https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/02.md
+    why: keyset final expiry
+  - url: https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/03.md
+    why: output ordering and privacy
+  - url: https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/06.md
+    why: the demo field
+  - url: https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/07.md
+    why: token states and the correlation warning
+  - url: https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/09.md
+    why: signature restore
+  - url: https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/10.md
+    why: v3 spending conditions
+  - url: https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/legacy/11.md
+    why: enforcement of legacy Pay-to-Pubkey conditions
+  - url: https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/13.md
+    why: deterministic secrets
+  - url: https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/15.md
+    why: payments split across mints
+  - url: https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/20.md
+    why: signatures on mint quotes and the extended public key caution
+  - url: https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/30.md
+    why: the onchain payment method
+  - url: https://github.com/fedimint/fedimint.org/blob/1d8aa77b5b54dad2ad35d8561f6caa93c945d4de/users/how-it-works.md
+    why: ecash notes as bearer certificates
+  - url: https://github.com/fedimint/fedimint.org/blob/1d8aa77b5b54dad2ad35d8561f6caa93c945d4de/users/privacy-and-trust.md
+    why: gateway trust and what guardians see
+  - url: https://github.com/fedimint/fedimint.org/blob/1d8aa77b5b54dad2ad35d8561f6caa93c945d4de/guardians/how-federations-work.md
+    why: gateways and their contracts
+  - url: https://github.com/fedimint/fedimint/blob/46f40f4fb5f33825b021f7ae2b4d04c1c0051fef/modules/fedimint-lnv2-server/src/lib.rs
+    why: spending rules of incoming and outgoing Lightning contracts
+  - url: https://github.com/fedimint/fedimint/blob/46f40f4fb5f33825b021f7ae2b4d04c1c0051fef/docs/crypto/tpe.html
+    why: threshold encryption of the payment preimage
+  - url: https://gist.github.com/callebtc/ed5228d1d8cbaade0104db5d1cf63939
+    why: the proof of liabilities proposal and its stated limits
+  - url: https://delvingbitcoin.org/t/building-intuition-for-the-cashu-blind-signature-scheme/506/3
+    why: the argument that mints can issue unbacked tokens
+  - url: https://delvingbitcoin.org/t/building-intuition-for-the-cashu-blind-signature-scheme/506/4
+    why: the reply to that argument
+published: []
+revised: []
+rejected:
+  - statement: David Chaum invented blind signatures and described them in "Blind Signatures for
+      Untraceable Payments".
+    reason: "research: The two copies of the paper reached are scanned images with no text to quote, and
+      the publisher's page returned an error (503), so only Optech's one-line summary was
+      available."
+  - statement: An arXiv paper of June 2023 proposes a proof of reserves for Chaumian mints.
+    reason: "research: arXiv lists the paper (2306.12783) as withdrawn."
+gated:
+  - topic: ecash
+    count: 28
+    reasons:
+      - contested topic
+      - contested status
+      - a stance
+      - names moonsettler, ZmnSCPxj
+      - an argument
+      - names ZmnSCPxj
+      - a security subject in its sources' own words
+      - names callebtc
+open:
+  - Is any mint running the proof of liabilities scheme? A mint's published reports, or code in a
+    mint implementation at a commit, would settle it.
+  - What did the 1982 paper itself claim for blind signatures? A copy with a text layer, or the
+    publisher's page, would allow a quoted claim.
+injections: []

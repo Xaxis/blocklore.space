@@ -17,8 +17,8 @@ sections:
     title: Custody and what the mint sees
     depth: user
     claims:
-      - lightning.custodial-wallets
       - ecash.trust-the-mint
+      - lightning.custodial-wallets
       - ecash.mint-cannot-link
       - ecash.mint-sees-lightning-receiver
       - ecash.mint-sees-ip
