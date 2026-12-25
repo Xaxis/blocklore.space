@@ -33,6 +33,7 @@ sections:
       - ark.vtxo-expiry
       - ark.refresh-before-expiry
       - ark.out-of-round-payments
+      - ark.small-vtxo-exit-cost
       - ark.narula-exit-data
   - id: how-it-works
     title: How it works
@@ -40,6 +41,8 @@ sections:
     claims:
       - ark.rounds
       - ark.server-role
+      - ark.forfeit-and-connector
+      - ark.no-consensus-change
       - ark.clark-presigned
   - id: covenants
     title: What covenants would change
@@ -66,6 +69,8 @@ sections:
       - ark.bark-default-timelocks
       - ark.bark-exit-depth
       - ark.bark-forfeit-code
+      - ark.bark-exit-module
+      - ark.wavelength-mainnet
   - id: history
     title: The original proposal
     depth: researcher
@@ -80,7 +85,9 @@ sections:
     claims:
       - ark.argument-narula-lightning
       - ark.roose-out-of-round-trust
+      - ark.operator-capital
       - ark.paper-bank-run
+      - ark.vpack-path-exclusivity
   - id: research
     title: Analysis and open directions
     depth: researcher

@@ -1,0 +1,26 @@
+id: 2026-12-25-evaluate-519d8fa124
+kind: review
+started:
+  time: 2026-12-25T01:07:02Z
+  height: 981494
+finished:
+  time: 2026-12-25T01:10:51Z
+  height: 981494
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 7 published, 1 rejected, 0 held."
+read: []
+published:
+  - ark.small-vtxo-exit-cost
+  - ark.operator-capital
+  - ark.bark-exit-module
+  - ark.no-consensus-change
+  - ark.wavelength-mainnet
+  - ark.forfeit-and-connector
+  - ark.vpack-path-exclusivity
+revised: []
+rejected:
+  - statement: "(ark: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise
+gated: []
+open: []
+injections: []

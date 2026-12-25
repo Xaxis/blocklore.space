@@ -1,0 +1,56 @@
+id: ark.wavelength-mainnet
+statement: Bitcoin Optech's newsletter of 20 November 2026 reported that Lightning Labs' Wavelength,
+  which Optech describes as an Ark-like payments toolkit, was available on mainnet as an alpha with
+  accounts limited to 300,000 sats.
+kind: event
+topics:
+  - ark
+  - lightning
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter of 20 November 2026, Wavelength released on mainnet
+    url: https://bitcoinops.org/en/newsletters/2026/11/20/#wavelength-released-on-mainnet
+    locator: Wavelength released on mainnet
+    quote: available on mainnet as an alpha with accounts limited to 300,000 sats.
+    published: 2026-11-20
+    accessed: 2026-12-25
+    supports: direct
+first_seen:
+  time: 2026-12-25T01:10:51Z
+  height: 981494
+last_verified:
+  time: 2026-12-25T01:10:51Z
+  height: 981494
+  run: 2026-12-25-daily-ark
+  method: quotes 1/1
+run: 2026-12-25-daily-ark
+related:
+  - ark.bark-mainnet
+  - ark.arkade-launch
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ark"
+  at: 2026-12-25T01:07:02Z
+  batch: 2026-12-25-evaluate-519d8fa124
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-25T01:10:51Z
+      height: 981494
+    run: 2026-12-25-daily-ark
+    change: created
