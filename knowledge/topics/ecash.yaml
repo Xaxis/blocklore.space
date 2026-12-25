@@ -19,7 +19,9 @@ sections:
     claims:
       - ecash.trust-the-mint
       - lightning.custodial-wallets
+      - ecash.cashu-demo-field
       - ecash.mint-cannot-link
+      - ecash.cashu-lone-denomination
       - ecash.mint-sees-lightning-receiver
       - ecash.mint-sees-ip
       - ecash.fedimint-guardians-multisig
@@ -29,6 +31,7 @@ sections:
     depth: holder
     claims:
       - ecash.cashu-loss-risk
+      - ecash.cashu-keyset-expiry
       - ecash.fedimint-collusion-risk
       - ecash.fedimint-debasement-risk
       - ecash.fedimint-offline-halt
@@ -49,6 +52,7 @@ sections:
       - ecash.cashu-v3-bls
       - ecash.cashu-swap
       - ecash.cashu-mint-melt
+      - ecash.cashu-multi-mint-payment
       - ecash.cashu-input-fees
   - id: fedimint
     title: Fedimint federations
@@ -64,4 +68,6 @@ sections:
     claims:
       - ecash.cashu-v3-public-verification
       - ecash.fedimint-hash-to-group-caveat
+      - ecash.argument-zmnscpxj-overissue
+      - ecash.argument-moonsettler-credit
       - ecash.zkcp-lightning-proposal

@@ -1,0 +1,74 @@
+id: ecash.argument-moonsettler-credit
+statement: Replying on Delving Bitcoin on 2 March 2024 to ZmnSCPxj's statement that all ecash mints
+  have "rugpull capability", moonsettler wrote that this is "a complete non-issue for credit ecash".
+  The one-line reply gives no reason and does not define credit ecash.
+kind: stance
+topics:
+  - ecash
+depth: researcher
+status: contested
+confidence: medium
+people:
+  - moonsettler
+  - ZmnSCPxj
+attributed_to:
+  - name: moonsettler
+    url: https://delvingbitcoin.org/t/building-intuition-for-the-cashu-blind-signature-scheme/506/4
+  - name: ZmnSCPxj
+    url: https://delvingbitcoin.org/t/building-intuition-for-the-cashu-blind-signature-scheme/506/3
+sources:
+  - tier: T1
+    kind: delving
+    title: Delving Bitcoin, Building intuition for the Cashu blind signature scheme, post 4
+    url: https://delvingbitcoin.org/t/building-intuition-for-the-cashu-blind-signature-scheme/506/4
+    locator: Post 4
+    quote: it's a complete non-issue for credit ecash.
+    published: 2024-03-02
+    accessed: 2026-12-25
+    supports: direct
+  - tier: T1
+    kind: delving
+    title: Delving Bitcoin, Building intuition for the Cashu blind signature scheme, post 3
+    url: https://delvingbitcoin.org/t/building-intuition-for-the-cashu-blind-signature-scheme/506/3
+    locator: Post 3, final paragraphs
+    quote: "Finally: ALL ecash mints have rugpull capability."
+    published: 2024-02-13
+    accessed: 2026-12-25
+    supports: direct
+first_seen:
+  time: 2026-12-25T02:41:56Z
+  height: 981499
+last_verified:
+  time: 2026-12-25T02:41:56Z
+  height: 981499
+  run: 2026-12-25-daily-ecash
+  method: quotes 2/2
+run: 2026-12-25-daily-ecash
+related:
+  - ecash.argument-zmnscpxj-overissue
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+    - contested status
+    - a stance
+    - names moonsettler, ZmnSCPxj
+  at: 2026-12-25T02:38:25Z
+  batch: 2026-12-25-evaluate-59855c59c6
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, links the
+      sides, attributed with a link, in their own words, dated, not settled, named as listed, person
+      attributed, t"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-25T02:41:56Z
+      height: 981499
+    run: 2026-12-25-daily-ecash
+    change: created

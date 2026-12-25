@@ -1,0 +1,27 @@
+id: 2026-12-25-evaluate-59855c59c6
+kind: review
+started:
+  time: 2026-12-25T02:38:25Z
+  height: 981498
+finished:
+  time: 2026-12-25T02:41:56Z
+  height: 981499
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 6 published, 2 rejected, 0 held."
+read: []
+published:
+  - ecash.argument-moonsettler-credit
+  - ecash.cashu-keyset-expiry
+  - ecash.cashu-multi-mint-payment
+  - ecash.cashu-lone-denomination
+  - ecash.argument-zmnscpxj-overissue
+  - ecash.cashu-demo-field
+revised: []
+rejected:
+  - statement: "(ecash: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(ecash: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

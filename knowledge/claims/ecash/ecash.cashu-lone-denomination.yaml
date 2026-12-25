@@ -1,0 +1,55 @@
+id: ecash.cashu-lone-denomination
+statement: "A Cashu token's privacy depends on other tokens of the same denomination existing:
+  Cashu's FAQ, as read on 25 December 2026, says that a token that is the only one of its
+  denomination can always be linked back to its creation."
+kind: fact
+topics:
+  - ecash
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Cashu documentation, FAQ
+    url: https://docs.cashu.space/faq
+    locator: How much privacy does Cashu provide?
+    quote: If there is only one token of a specific denomination, it can always be linked back to its
+      creation.
+    accessed: 2026-12-25
+    supports: direct
+first_seen:
+  time: 2026-12-25T02:41:56Z
+  height: 981499
+last_verified:
+  time: 2026-12-25T02:41:56Z
+  height: 981499
+  run: 2026-12-25-daily-ecash
+  method: quotes 1/1
+run: 2026-12-25-daily-ecash
+related:
+  - ecash.mint-cannot-link
+  - ecash.cashu-output-order
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+  at: 2026-12-25T02:38:25Z
+  batch: 2026-12-25-evaluate-59855c59c6
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-25T02:41:56Z
+      height: 981499
+    run: 2026-12-25-daily-ecash
+    change: created

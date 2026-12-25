@@ -1,0 +1,69 @@
+id: ecash.cashu-demo-field
+statement: Cashu's NUT-06, as of NUTs commit fcf80f9 (23 December 2026), has a demo field for mints
+  whose ecash is not backed by real funds. A mint using a test network or simulated backend for any
+  mint or melt method must set it to true, and wallets should warn users before using such a mint.
+kind: fact
+topics:
+  - ecash
+depth: user
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Cashu NUT-06, Mint information (cashubtc/nuts at fcf80f9)
+    url: https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/06.md
+    locator: Description of the demo field
+    quote: A mint that uses a test network or a simulated backend for any mint
+    accessed: 2026-12-25
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Cashu NUT-06, Mint information (cashubtc/nuts at fcf80f9)
+    url: https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/06.md
+    locator: Description of the demo field
+    quote: warn the user before using such a mint.
+    accessed: 2026-12-25
+    supports: direct
+checks:
+  - type: code.contains
+    repo: cashubtc/nuts
+    ref: fcf80f940ae3669f641bdbc6b0ab28646a66a497
+    path: 06.md
+    text: not backed by real funds
+    live: true
+first_seen:
+  time: 2026-12-25T02:41:56Z
+  height: 981499
+last_verified:
+  time: 2026-12-25T02:41:56Z
+  height: 981499
+  run: 2026-12-25-daily-ecash
+  method: quotes 2/2, code 1/1
+run: 2026-12-25-daily-ecash
+related:
+  - ecash.cashu-nuts
+  - ecash.trust-the-mint
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+  at: 2026-12-25T02:38:25Z
+  batch: 2026-12-25-evaluate-59855c59c6
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-25T02:41:56Z
+      height: 981499
+    run: 2026-12-25-daily-ecash
+    change: created

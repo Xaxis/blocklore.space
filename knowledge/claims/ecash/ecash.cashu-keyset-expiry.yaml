@@ -1,0 +1,62 @@
+id: ecash.cashu-keyset-expiry
+statement: "Cashu ecash can carry an expiry date: under NUT-02 (NUTs commit fcf80f9, 23 December
+  2026) a mint may give a keyset an optional final expiry, after which the mint is no longer obliged
+  to honor ecash signed with that keyset's keys."
+kind: fact
+topics:
+  - ecash
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Cashu NUT-02, Keysets and fees (cashubtc/nuts at fcf80f9)
+    url: https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/02.md
+    locator: Keyset final expiry
+    quote: the Mint is no longer obliged to fulfill promises
+    accessed: 2026-12-25
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Cashu NUT-02, Keysets and fees (cashubtc/nuts at fcf80f9)
+    url: https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/02.md
+    locator: Keyset final expiry
+    quote: A unix epoch number for a future point in time that represents the final expiry of the keyset.
+    accessed: 2026-12-25
+    supports: direct
+first_seen:
+  time: 2026-12-25T02:41:56Z
+  height: 981499
+last_verified:
+  time: 2026-12-25T02:41:56Z
+  height: 981499
+  run: 2026-12-25-daily-ecash
+  method: quotes 2/2
+run: 2026-12-25-daily-ecash
+related:
+  - ecash.trust-the-mint
+  - ecash.cashu-input-fees
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+  at: 2026-12-25T02:38:25Z
+  batch: 2026-12-25-evaluate-59855c59c6
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-25T02:41:56Z
+      height: 981499
+    run: 2026-12-25-daily-ecash
+    change: created
