@@ -1,7 +1,7 @@
 {
  "read": {
-  "time": "2026-12-24T04:30:06Z",
-  "height": 981390
+  "time": "2026-12-25T04:22:55Z",
+  "height": 981513
  },
  "heads": [
   {
@@ -152,6 +152,17 @@
  ],
  "sources": [
   {
+   "claim": "ark.arkd-boarding-exit-delay",
+   "source": 0,
+   "url": "https://github.com/arkade-os/arkd/blob/a91e5b4e2ce58e301a48906bcf929608dd0daf80/internal/config/config.go",
+   "head": "1a52d061f0dea3599fadacc3cf408a45ab600f01",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
    "claim": "ark.arkd-default-timelocks",
    "source": 0,
    "url": "https://github.com/arkade-os/arkd/blob/a91e5b4e2ce58e301a48906bcf929608dd0daf80/internal/config/config.go#L325-L328",
@@ -240,6 +251,39 @@
    }
   },
   {
+   "claim": "ark.bark-default-timelocks",
+   "source": 0,
+   "url": "https://github.com/ark-bitcoin/bark/blob/525112eeb4eb58ac95b1e91e11f4ec1298dc0e2b/server/captaind.default.toml",
+   "head": "4064e5a07e26141d83ba4a53a7fa8b9440e1e679",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ark.bark-default-timelocks",
+   "source": 1,
+   "url": "https://github.com/ark-bitcoin/bark/blob/525112eeb4eb58ac95b1e91e11f4ec1298dc0e2b/server/captaind.default.toml",
+   "head": "4064e5a07e26141d83ba4a53a7fa8b9440e1e679",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ark.bark-default-timelocks",
+   "source": 2,
+   "url": "https://github.com/ark-bitcoin/bark/blob/525112eeb4eb58ac95b1e91e11f4ec1298dc0e2b/GLOSSARY.md",
+   "head": "4064e5a07e26141d83ba4a53a7fa8b9440e1e679",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
    "claim": "ark.bark-description",
    "source": 0,
    "url": "https://github.com/ark-bitcoin/bark/blob/525112eeb4eb58ac95b1e91e11f4ec1298dc0e2b/README.md",
@@ -262,6 +306,94 @@
    }
   },
   {
+   "claim": "ark.bark-exit-depth",
+   "source": 0,
+   "url": "https://github.com/ark-bitcoin/bark/blob/525112eeb4eb58ac95b1e91e11f4ec1298dc0e2b/server/captaind.default.toml",
+   "head": "4064e5a07e26141d83ba4a53a7fa8b9440e1e679",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ark.bark-exit-depth",
+   "source": 1,
+   "url": "https://github.com/ark-bitcoin/bark/blob/525112eeb4eb58ac95b1e91e11f4ec1298dc0e2b/server/captaind.default.toml",
+   "head": "4064e5a07e26141d83ba4a53a7fa8b9440e1e679",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ark.bark-exit-depth",
+   "source": 2,
+   "url": "https://github.com/ark-bitcoin/bark/blob/525112eeb4eb58ac95b1e91e11f4ec1298dc0e2b/server/captaind.default.toml",
+   "head": "4064e5a07e26141d83ba4a53a7fa8b9440e1e679",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ark.bark-exit-module",
+   "source": 0,
+   "url": "https://github.com/ark-bitcoin/bark/blob/525112eeb4eb58ac95b1e91e11f4ec1298dc0e2b/bark/src/exit/mod.rs",
+   "head": "4064e5a07e26141d83ba4a53a7fa8b9440e1e679",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ark.bark-exit-module",
+   "source": 1,
+   "url": "https://github.com/ark-bitcoin/bark/blob/525112eeb4eb58ac95b1e91e11f4ec1298dc0e2b/bark/src/exit/mod.rs",
+   "head": "4064e5a07e26141d83ba4a53a7fa8b9440e1e679",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ark.bark-exit-module",
+   "source": 2,
+   "url": "https://github.com/ark-bitcoin/bark/blob/525112eeb4eb58ac95b1e91e11f4ec1298dc0e2b/bark/src/exit/mod.rs",
+   "head": "4064e5a07e26141d83ba4a53a7fa8b9440e1e679",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ark.bark-forfeit-code",
+   "source": 0,
+   "url": "https://github.com/ark-bitcoin/bark/blob/525112eeb4eb58ac95b1e91e11f4ec1298dc0e2b/lib/src/forfeit.rs",
+   "head": "4064e5a07e26141d83ba4a53a7fa8b9440e1e679",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ark.bark-forfeit-code",
+   "source": 1,
+   "url": "https://github.com/ark-bitcoin/bark/blob/525112eeb4eb58ac95b1e91e11f4ec1298dc0e2b/lib/src/forfeit.rs",
+   "head": "4064e5a07e26141d83ba4a53a7fa8b9440e1e679",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
    "claim": "ark.bark-mainnet",
    "source": 1,
    "url": "https://github.com/ark-bitcoin/bark/blob/525112eeb4eb58ac95b1e91e11f4ec1298dc0e2b/README.md",
@@ -270,6 +402,83 @@
    "since": {
     "time": "2026-12-11T04:25:52Z",
     "height": 979641
+   }
+  },
+  {
+   "claim": "ark.boarding",
+   "source": 0,
+   "url": "https://github.com/ark-bitcoin/bark/blob/525112eeb4eb58ac95b1e91e11f4ec1298dc0e2b/GLOSSARY.md",
+   "head": "4064e5a07e26141d83ba4a53a7fa8b9440e1e679",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ark.cooperative-exit",
+   "source": 0,
+   "url": "https://github.com/ark-bitcoin/bark/blob/525112eeb4eb58ac95b1e91e11f4ec1298dc0e2b/GLOSSARY.md",
+   "head": "4064e5a07e26141d83ba4a53a7fa8b9440e1e679",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ark.exits",
+   "source": 1,
+   "url": "https://github.com/ark-bitcoin/bark/blob/525112eeb4eb58ac95b1e91e11f4ec1298dc0e2b/GLOSSARY.md",
+   "head": "4064e5a07e26141d83ba4a53a7fa8b9440e1e679",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ark.exits",
+   "source": 2,
+   "url": "https://github.com/ark-bitcoin/bark/blob/525112eeb4eb58ac95b1e91e11f4ec1298dc0e2b/GLOSSARY.md",
+   "head": "4064e5a07e26141d83ba4a53a7fa8b9440e1e679",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ark.forfeit-and-connector",
+   "source": 1,
+   "url": "https://github.com/ark-bitcoin/bark/blob/525112eeb4eb58ac95b1e91e11f4ec1298dc0e2b/GLOSSARY.md",
+   "head": "4064e5a07e26141d83ba4a53a7fa8b9440e1e679",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ark.lightning-htlc-vtxo",
+   "source": 0,
+   "url": "https://github.com/ark-bitcoin/bark/blob/525112eeb4eb58ac95b1e91e11f4ec1298dc0e2b/GLOSSARY.md",
+   "head": "4064e5a07e26141d83ba4a53a7fa8b9440e1e679",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ark.lightning-htlc-vtxo",
+   "source": 1,
+   "url": "https://github.com/ark-bitcoin/bark/blob/525112eeb4eb58ac95b1e91e11f4ec1298dc0e2b/GLOSSARY.md",
+   "head": "4064e5a07e26141d83ba4a53a7fa8b9440e1e679",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
    }
   },
   {
@@ -5696,6 +5905,28 @@
    }
   },
   {
+   "claim": "ecash.cashu-demo-field",
+   "source": 0,
+   "url": "https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/06.md",
+   "head": "fcf80f940ae3669f641bdbc6b0ab28646a66a497",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ecash.cashu-demo-field",
+   "source": 1,
+   "url": "https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/06.md",
+   "head": "fcf80f940ae3669f641bdbc6b0ab28646a66a497",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
    "claim": "ecash.cashu-input-fees",
    "source": 0,
    "url": "https://github.com/cashubtc/nuts/blob/be719fba0d1d687a9dbe64e4ef8d56774b04f899/02.md",
@@ -5704,6 +5935,50 @@
    "since": {
     "time": "2026-12-11T04:25:52Z",
     "height": 979641
+   }
+  },
+  {
+   "claim": "ecash.cashu-keyset-expiry",
+   "source": 0,
+   "url": "https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/02.md",
+   "head": "fcf80f940ae3669f641bdbc6b0ab28646a66a497",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ecash.cashu-keyset-expiry",
+   "source": 1,
+   "url": "https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/02.md",
+   "head": "fcf80f940ae3669f641bdbc6b0ab28646a66a497",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ecash.cashu-mint-enforces",
+   "source": 0,
+   "url": "https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/legacy/11.md",
+   "head": "fcf80f940ae3669f641bdbc6b0ab28646a66a497",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ecash.cashu-mint-enforces",
+   "source": 1,
+   "url": "https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/legacy/11.md",
+   "head": "fcf80f940ae3669f641bdbc6b0ab28646a66a497",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
    }
   },
   {
@@ -5740,6 +6015,83 @@
    }
   },
   {
+   "claim": "ecash.cashu-multi-mint-payment",
+   "source": 0,
+   "url": "https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/15.md",
+   "head": "fcf80f940ae3669f641bdbc6b0ab28646a66a497",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ecash.cashu-multi-mint-payment",
+   "source": 1,
+   "url": "https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/15.md",
+   "head": "fcf80f940ae3669f641bdbc6b0ab28646a66a497",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ecash.cashu-nutroot",
+   "source": 0,
+   "url": "https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/10.md",
+   "head": "fcf80f940ae3669f641bdbc6b0ab28646a66a497",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ecash.cashu-nutroot",
+   "source": 1,
+   "url": "https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/10.md",
+   "head": "fcf80f940ae3669f641bdbc6b0ab28646a66a497",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ecash.cashu-nutroot-leaves",
+   "source": 0,
+   "url": "https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/10.md",
+   "head": "fcf80f940ae3669f641bdbc6b0ab28646a66a497",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ecash.cashu-nutroot-leaves",
+   "source": 1,
+   "url": "https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/10.md",
+   "head": "fcf80f940ae3669f641bdbc6b0ab28646a66a497",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ecash.cashu-nutroot-leaves",
+   "source": 2,
+   "url": "https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/10.md",
+   "head": "fcf80f940ae3669f641bdbc6b0ab28646a66a497",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
    "claim": "ecash.cashu-nuts",
    "source": 0,
    "url": "https://github.com/cashubtc/nuts/blob/be719fba0d1d687a9dbe64e4ef8d56774b04f899/README.md",
@@ -5762,6 +6114,105 @@
    }
   },
   {
+   "claim": "ecash.cashu-onchain",
+   "source": 0,
+   "url": "https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/30.md",
+   "head": "fcf80f940ae3669f641bdbc6b0ab28646a66a497",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ecash.cashu-onchain",
+   "source": 1,
+   "url": "https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/30.md",
+   "head": "fcf80f940ae3669f641bdbc6b0ab28646a66a497",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ecash.cashu-output-order",
+   "source": 0,
+   "url": "https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/03.md",
+   "head": "fcf80f940ae3669f641bdbc6b0ab28646a66a497",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ecash.cashu-output-order",
+   "source": 1,
+   "url": "https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/03.md",
+   "head": "fcf80f940ae3669f641bdbc6b0ab28646a66a497",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ecash.cashu-quote-signature",
+   "source": 0,
+   "url": "https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/20.md",
+   "head": "fcf80f940ae3669f641bdbc6b0ab28646a66a497",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ecash.cashu-quote-signature",
+   "source": 1,
+   "url": "https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/20.md",
+   "head": "fcf80f940ae3669f641bdbc6b0ab28646a66a497",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ecash.cashu-quote-xpub",
+   "source": 0,
+   "url": "https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/20.md",
+   "head": "fcf80f940ae3669f641bdbc6b0ab28646a66a497",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ecash.cashu-restore",
+   "source": 0,
+   "url": "https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/13.md",
+   "head": "fcf80f940ae3669f641bdbc6b0ab28646a66a497",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ecash.cashu-restore",
+   "source": 1,
+   "url": "https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/09.md",
+   "head": "fcf80f940ae3669f641bdbc6b0ab28646a66a497",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
    "claim": "ecash.cashu-swap",
    "source": 0,
    "url": "https://github.com/cashubtc/nuts/blob/be719fba0d1d687a9dbe64e4ef8d56774b04f899/03.md",
@@ -5781,6 +6232,28 @@
    "since": {
     "time": "2026-12-11T04:25:52Z",
     "height": 979641
+   }
+  },
+  {
+   "claim": "ecash.cashu-token-states",
+   "source": 0,
+   "url": "https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/07.md",
+   "head": "fcf80f940ae3669f641bdbc6b0ab28646a66a497",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ecash.cashu-token-states",
+   "source": 1,
+   "url": "https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/07.md",
+   "head": "fcf80f940ae3669f641bdbc6b0ab28646a66a497",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
    }
   },
   {
@@ -5869,6 +6342,17 @@
    "since": {
     "time": "2026-12-11T04:25:52Z",
     "height": 979641
+   }
+  },
+  {
+   "claim": "ecash.fedimint-amounts-visible",
+   "source": 0,
+   "url": "https://github.com/fedimint/fedimint.org/blob/1d8aa77b5b54dad2ad35d8561f6caa93c945d4de/users/privacy-and-trust.md",
+   "head": "1d8aa77b5b54dad2ad35d8561f6caa93c945d4de",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
    }
   },
   {
@@ -5971,6 +6455,50 @@
    }
   },
   {
+   "claim": "ecash.fedimint-gateway-trust",
+   "source": 0,
+   "url": "https://github.com/fedimint/fedimint.org/blob/1d8aa77b5b54dad2ad35d8561f6caa93c945d4de/users/privacy-and-trust.md",
+   "head": "1d8aa77b5b54dad2ad35d8561f6caa93c945d4de",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ecash.fedimint-gateway-trust",
+   "source": 1,
+   "url": "https://github.com/fedimint/fedimint.org/blob/1d8aa77b5b54dad2ad35d8561f6caa93c945d4de/users/privacy-and-trust.md",
+   "head": "1d8aa77b5b54dad2ad35d8561f6caa93c945d4de",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ecash.fedimint-gateway-trust",
+   "source": 2,
+   "url": "https://github.com/fedimint/fedimint.org/blob/1d8aa77b5b54dad2ad35d8561f6caa93c945d4de/guardians/how-federations-work.md",
+   "head": "1d8aa77b5b54dad2ad35d8561f6caa93c945d4de",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ecash.fedimint-gateway-trust",
+   "source": 3,
+   "url": "https://github.com/fedimint/fedimint.org/blob/1d8aa77b5b54dad2ad35d8561f6caa93c945d4de/guardians/how-federations-work.md",
+   "head": "1d8aa77b5b54dad2ad35d8561f6caa93c945d4de",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
    "claim": "ecash.fedimint-guardians-multisig",
    "source": 0,
    "url": "https://github.com/fedimint/fedimint.org/blob/1d8aa77b5b54dad2ad35d8561f6caa93c945d4de/guardians/how-federations-work.md",
@@ -6034,6 +6562,50 @@
    "since": {
     "time": "2026-12-11T04:25:52Z",
     "height": 979641
+   }
+  },
+  {
+   "claim": "ecash.fedimint-lnv2-outgoing",
+   "source": 0,
+   "url": "https://github.com/fedimint/fedimint/blob/46f40f4fb5f33825b021f7ae2b4d04c1c0051fef/modules/fedimint-lnv2-server/src/lib.rs",
+   "head": "46f40f4fb5f33825b021f7ae2b4d04c1c0051fef",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ecash.fedimint-lnv2-outgoing",
+   "source": 1,
+   "url": "https://github.com/fedimint/fedimint/blob/46f40f4fb5f33825b021f7ae2b4d04c1c0051fef/modules/fedimint-lnv2-server/src/lib.rs",
+   "head": "46f40f4fb5f33825b021f7ae2b4d04c1c0051fef",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ecash.fedimint-lnv2-preimage",
+   "source": 0,
+   "url": "https://github.com/fedimint/fedimint/blob/46f40f4fb5f33825b021f7ae2b4d04c1c0051fef/modules/fedimint-lnv2-server/src/lib.rs",
+   "head": "46f40f4fb5f33825b021f7ae2b4d04c1c0051fef",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
+   }
+  },
+  {
+   "claim": "ecash.fedimint-lnv2-preimage",
+   "source": 1,
+   "url": "https://github.com/fedimint/fedimint/blob/46f40f4fb5f33825b021f7ae2b4d04c1c0051fef/docs/crypto/tpe.html",
+   "head": "46f40f4fb5f33825b021f7ae2b4d04c1c0051fef",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
    }
   },
   {
@@ -6166,6 +6738,17 @@
    "since": {
     "time": "2026-12-11T04:25:52Z",
     "height": 979641
+   }
+  },
+  {
+   "claim": "ecash.same-token-twice",
+   "source": 1,
+   "url": "https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/07.md",
+   "head": "fcf80f940ae3669f641bdbc6b0ab28646a66a497",
+   "state": "current",
+   "since": {
+    "time": "2026-12-25T04:22:55Z",
+    "height": 981513
    }
   },
   {
