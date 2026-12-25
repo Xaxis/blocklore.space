@@ -1,0 +1,54 @@
+id: ecash.cashu-quote-xpub
+statement: Cashu's NUT-20 (NUTs commit fcf80f9, 23 December 2026) gives a derivation wallets can use
+  for quote locking keys, with a non-hardened index. It cautions that the extended public key
+  together with any one quote locking private key reveals every quote locking private key, so a
+  wallet that shares that extended public key must share none of those private keys.
+kind: mechanism
+topics:
+  - ecash
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Cashu NUT-20, Signature on mint quote (cashubtc/nuts at fcf80f9)
+    url: https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/20.md
+    locator: Deterministic derivation of quote locking keys
+    quote: reveal every quote locking private key
+    accessed: 2026-12-25
+    supports: direct
+first_seen:
+  time: 2026-12-25T02:44:54Z
+  height: 981500
+last_verified:
+  time: 2026-12-25T02:44:54Z
+  height: 981500
+  run: 2026-12-25-daily-ecash
+  method: quotes 1/1
+run: 2026-12-25-daily-ecash
+related:
+  - ecash.cashu-quote-signature
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+  at: 2026-12-25T02:41:59Z
+  batch: 2026-12-25-evaluate-3641ae6e3b
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-25T02:44:54Z
+      height: 981500
+    run: 2026-12-25-daily-ecash
+    change: created

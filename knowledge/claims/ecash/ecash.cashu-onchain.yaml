@@ -1,0 +1,61 @@
+id: ecash.cashu-onchain
+statement: Cashu's optional NUT-30 defines minting and melting ecash with onchain Bitcoin payments,
+  as of NUTs commit fcf80f9 (23 December 2026). It cautions that UTXOs sent to a quote that do not
+  increase its amount_paid value are not recoverable through the mint quote protocol.
+kind: fact
+topics:
+  - ecash
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Cashu NUT-30, Onchain payment method (cashubtc/nuts at fcf80f9)
+    url: https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/30.md
+    locator: Introduction
+    quote: payment method, which uses Bitcoin onchain payments
+    accessed: 2026-12-25
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Cashu NUT-30, Onchain payment method (cashubtc/nuts at fcf80f9)
+    url: https://github.com/cashubtc/nuts/blob/fcf80f940ae3669f641bdbc6b0ab28646a66a497/30.md
+    locator: Mint quote, on UTXOs that are not counted
+    quote: are not recoverable through the mint quote protocol
+    accessed: 2026-12-25
+    supports: direct
+first_seen:
+  time: 2026-12-25T02:44:54Z
+  height: 981500
+last_verified:
+  time: 2026-12-25T02:44:54Z
+  height: 981500
+  run: 2026-12-25-daily-ecash
+  method: quotes 2/2
+run: 2026-12-25-daily-ecash
+related:
+  - ecash.cashu-mint-melt
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+  at: 2026-12-25T02:41:59Z
+  batch: 2026-12-25-evaluate-3641ae6e3b
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-25T02:44:54Z
+      height: 981500
+    run: 2026-12-25-daily-ecash
+    change: created

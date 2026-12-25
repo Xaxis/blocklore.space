@@ -51,9 +51,15 @@ sections:
       - ecash.cashu-bdhke-origin
       - ecash.cashu-v3-bls
       - ecash.cashu-swap
+      - ecash.cashu-output-order
       - ecash.cashu-mint-melt
+      - ecash.cashu-onchain
       - ecash.cashu-multi-mint-payment
       - ecash.cashu-input-fees
+      - ecash.cashu-token-states
+      - ecash.cashu-restore
+      - ecash.cashu-nutroot
+      - ecash.cashu-nutroot-leaves
   - id: fedimint
     title: Fedimint federations
     depth: builder
@@ -67,6 +73,7 @@ sections:
     depth: researcher
     claims:
       - ecash.cashu-v3-public-verification
+      - ecash.cashu-quote-xpub
       - ecash.fedimint-hash-to-group-caveat
       - ecash.argument-zmnscpxj-overissue
       - ecash.argument-moonsettler-credit

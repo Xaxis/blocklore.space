@@ -1,0 +1,26 @@
+id: 2026-12-25-evaluate-3641ae6e3b
+kind: review
+started:
+  time: 2026-12-25T02:41:59Z
+  height: 981499
+finished:
+  time: 2026-12-25T02:44:54Z
+  height: 981500
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 7 published, 1 rejected, 0 held."
+read: []
+published:
+  - ecash.cashu-output-order
+  - ecash.cashu-restore
+  - ecash.cashu-token-states
+  - ecash.cashu-quote-xpub
+  - ecash.cashu-nutroot-leaves
+  - ecash.cashu-onchain
+  - ecash.cashu-nutroot
+revised: []
+rejected:
+  - statement: "(ecash: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []
