@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-25T16:03:06Z",
+ "updated": "2026-12-25T17:05:05Z",
  "watches": [
   {
    "id": "hashrate",
-   "at": "2026-12-25T16:03:06Z",
+   "at": "2026-12-25T17:05:05Z",
    "height": null,
    "status": "ok",
    "value": 25.1,
@@ -250,7 +250,7 @@
     }
    ],
    "data": {
-    "blocks": 885,
+    "blocks": 884,
     "pools": [
      {
       "name": "Foundry USA",
@@ -270,11 +270,11 @@
      },
      {
       "name": "ViaBTC",
-      "blocks": 77
+      "blocks": 75
      },
      {
       "name": "MARA Pool",
-      "blocks": 47
+      "blocks": 48
      },
      {
       "name": "Luxor",
@@ -289,8 +289,8 @@
   },
   {
    "id": "block-gaps",
-   "at": "2026-12-25T16:03:06Z",
-   "height": 981571,
+   "at": "2026-12-25T17:05:05Z",
+   "height": 981576,
    "status": "ok",
    "value": 64.8,
    "history": [
@@ -536,8 +536,8 @@
     }
    ],
    "data": {
-    "from": 981427,
-    "to": 981571,
+    "from": 981432,
+    "to": 981576,
     "longest": {
      "height": 981498,
      "minutes": 64.8
@@ -547,8 +547,8 @@
   },
   {
    "id": "timestamps",
-   "at": "2026-12-25T16:03:06Z",
-   "height": 981571,
+   "at": "2026-12-25T17:05:05Z",
+   "height": 981576,
    "status": "ok",
    "value": 4.2,
    "history": [
@@ -794,8 +794,8 @@
     }
    ],
    "data": {
-    "from": 981427,
-    "to": 981571,
+    "from": 981432,
+    "to": 981576,
     "backward": [
      {
       "height": 981526,
@@ -831,8 +831,8 @@
   },
   {
    "id": "difficulty",
-   "at": "2026-12-25T16:03:06Z",
-   "height": 981571,
+   "at": "2026-12-25T17:05:05Z",
+   "height": 981576,
    "status": "ok",
    "value": -7.18,
    "history": [
@@ -1015,8 +1015,8 @@
    "data": {
     "period": 979776,
     "last": -7.18,
-    "projected": -6.63,
-    "minutes": 10.71,
+    "projected": -6.8,
+    "minutes": 10.73,
     "adjustments": [
      {
       "height": 957600,
@@ -1071,8 +1071,8 @@
   },
   {
    "id": "reorgs",
-   "at": "2026-12-25T16:03:06Z",
-   "height": 981571,
+   "at": "2026-12-25T17:05:05Z",
+   "height": 981576,
    "status": "ok",
    "value": 0,
    "history": [
@@ -1238,6 +1238,11 @@
     },
     {
      "at": "2026-12-24T16:04:13Z",
+     "value": 0,
+     "status": "ok"
+    },
+    {
+     "at": "2026-12-25T17:05:05Z",
      "value": 0,
      "status": "ok"
     }
