@@ -1,0 +1,61 @@
+id: ecash.cashu-wallet-not-lightning
+statement: A Cashu wallet is not a Lightning wallet and runs no Lightning node, according to Cashu's
+  FAQ as read on 25 December 2026. The same FAQ says that ecash wallets are always custodial.
+kind: fact
+topics:
+  - ecash
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Cashu documentation, FAQ
+    url: https://docs.cashu.space/faq
+    locator: General safety and privacy, on Lightning wallets
+    quote: They are not Lightning wallets, and they do not run a Lightning node.
+    accessed: 2026-12-25
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Cashu documentation, FAQ
+    url: https://docs.cashu.space/faq
+    locator: Wallets
+    quote: Ecash wallets are always custodial, since the ecash itself has no value.
+    accessed: 2026-12-25
+    supports: direct
+first_seen:
+  time: 2026-12-25T02:48:49Z
+  height: 981500
+last_verified:
+  time: 2026-12-25T02:48:49Z
+  height: 981500
+  run: 2026-12-25-daily-ecash
+  method: quotes 2/2
+run: 2026-12-25-daily-ecash
+related:
+  - ecash.trust-the-mint
+  - lightning.custodial-wallets
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+  at: 2026-12-25T02:44:59Z
+  batch: 2026-12-25-evaluate-08963c25d2
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-25T02:48:49Z
+      height: 981500
+    run: 2026-12-25-daily-ecash
+    change: created

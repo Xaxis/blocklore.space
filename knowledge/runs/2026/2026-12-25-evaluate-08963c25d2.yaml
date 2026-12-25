@@ -1,0 +1,26 @@
+id: 2026-12-25-evaluate-08963c25d2
+kind: review
+started:
+  time: 2026-12-25T02:44:59Z
+  height: 981500
+finished:
+  time: 2026-12-25T02:48:49Z
+  height: 981500
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 7 published, 1 rejected, 0 held."
+read: []
+published:
+  - ecash.fedimint-amounts-visible
+  - ecash.fedimint-lnv2-outgoing
+  - ecash.fedimint-lnv2-preimage
+  - ecash.liabilities-scheme-limits
+  - ecash.hashpool-shares
+  - ecash.liabilities-scheme
+  - ecash.cashu-wallet-not-lightning
+revised: []
+rejected:
+  - statement: "(ecash: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

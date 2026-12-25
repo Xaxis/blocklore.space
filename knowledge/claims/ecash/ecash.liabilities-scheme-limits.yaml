@@ -1,0 +1,67 @@
+id: ecash.liabilities-scheme-limits
+statement: "callebtc's proof of liabilities proposal for ecash mints states its own limits, as read
+  on 25 December 2026: a mint operator can still run away with the entire Lightning balance, and
+  users cannot publicly prove that a mint refused to honor its promise."
+kind: fact
+topics:
+  - ecash
+depth: researcher
+status: established
+confidence: medium
+people:
+  - callebtc
+attributed_to:
+  - name: callebtc
+    url: https://gist.github.com/callebtc/ed5228d1d8cbaade0104db5d1cf63939
+sources:
+  - tier: T2
+    kind: docs
+    title: callebtc, A Proof of Liabilities Scheme for Ecash Mints, GitHub gist
+    url: https://gist.github.com/callebtc/ed5228d1d8cbaade0104db5d1cf63939
+    locator: Unaccountability of Lightning funds
+    quote: Importantly, a mint operator can always run away with the entire balance on Lightning.
+    accessed: 2026-12-25
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: callebtc, A Proof of Liabilities Scheme for Ecash Mints, GitHub gist
+    url: https://gist.github.com/callebtc/ed5228d1d8cbaade0104db5d1cf63939
+    locator: Unprovable theft or censorship
+    quote: Users have no way to publicly prove that the mint refused to honor its promise
+    accessed: 2026-12-25
+    supports: direct
+first_seen:
+  time: 2026-12-25T02:48:49Z
+  height: 981500
+last_verified:
+  time: 2026-12-25T02:48:49Z
+  height: 981500
+  run: 2026-12-25-daily-ecash
+  method: quotes 2/2
+run: 2026-12-25-daily-ecash
+related:
+  - ecash.liabilities-scheme
+  - ecash.trust-the-mint
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+    - names callebtc
+  at: 2026-12-25T02:44:59Z
+  batch: 2026-12-25-evaluate-08963c25d2
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-25T02:48:49Z
+      height: 981500
+    run: 2026-12-25-daily-ecash
+    change: created

@@ -1,0 +1,55 @@
+id: ecash.fedimint-amounts-visible
+statement: Fedimint guardians see every transaction sent to their federation, including the
+  denominations of the notes going in and out and the time it happens, according to Fedimint's
+  documentation at fedimint.org commit 1d8aa77 (7 December 2026).
+kind: fact
+topics:
+  - ecash
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Fedimint documentation, Privacy and Trust (fedimint.org at 1d8aa77)
+    url: https://github.com/fedimint/fedimint.org/blob/1d8aa77b5b54dad2ad35d8561f6caa93c945d4de/users/privacy-and-trust.md
+    locator: Privacy, what guardians see
+    quote: "Guardians do see every transaction sent to the federation: the note amounts (denominations)
+      going in and out"
+    accessed: 2026-12-25
+    supports: direct
+first_seen:
+  time: 2026-12-25T02:48:49Z
+  height: 981500
+last_verified:
+  time: 2026-12-25T02:48:49Z
+  height: 981500
+  run: 2026-12-25-daily-ecash
+  method: quotes 1/1
+run: 2026-12-25-daily-ecash
+related:
+  - ecash.fedimint-guardians-see
+  - ecash.mint-cannot-link
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+  at: 2026-12-25T02:44:59Z
+  batch: 2026-12-25-evaluate-08963c25d2
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-25T02:48:49Z
+      height: 981500
+    run: 2026-12-25-daily-ecash
+    change: created

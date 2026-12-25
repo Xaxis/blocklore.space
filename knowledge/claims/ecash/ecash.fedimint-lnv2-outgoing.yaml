@@ -1,0 +1,70 @@
+id: ecash.fedimint-lnv2-outgoing
+statement: In Fedimint's LNv2 module, an outgoing Lightning payment locks funds in a contract with
+  the federation. In process_input (fedimint-lnv2-server/src/lib.rs, commit 46f40f4), the claim key
+  can spend it with the payment preimage before expiration, and the refund key can spend it after
+  expiration or with a forfeit signature.
+kind: trace
+topics:
+  - ecash
+  - lightning
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Fedimint, fedimint-lnv2-server/src/lib.rs (fedimint/fedimint at 46f40f4)
+    url: https://github.com/fedimint/fedimint/blob/46f40f4fb5f33825b021f7ae2b4d04c1c0051fef/modules/fedimint-lnv2-server/src/lib.rs
+    locator: process_input, OutgoingWitness::Claim
+    quote: if contract.expiration <= self.consensus_block_count(dbtx).await {
+    accessed: 2026-12-25
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Fedimint, fedimint-lnv2-server/src/lib.rs (fedimint/fedimint at 46f40f4)
+    url: https://github.com/fedimint/fedimint/blob/46f40f4fb5f33825b021f7ae2b4d04c1c0051fef/modules/fedimint-lnv2-server/src/lib.rs
+    locator: process_input, OutgoingWitness::Cancel
+    quote: if !contract.verify_forfeit_signature(forfeit_signature) {
+    accessed: 2026-12-25
+    supports: direct
+checks:
+  - type: code.contains
+    repo: fedimint/fedimint
+    ref: 46f40f4fb5f33825b021f7ae2b4d04c1c0051fef
+    path: modules/fedimint-lnv2-server/src/lib.rs
+    text: if contract.expiration > self.consensus_block_count(dbtx).await {
+first_seen:
+  time: 2026-12-25T02:48:49Z
+  height: 981500
+last_verified:
+  time: 2026-12-25T02:48:49Z
+  height: 981500
+  run: 2026-12-25-daily-ecash
+  method: quotes 2/2, code 1/1
+run: 2026-12-25-daily-ecash
+related:
+  - ecash.fedimint-gateway-trust
+  - ecash.fedimint-lnv2-preimage
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+  at: 2026-12-25T02:44:59Z
+  batch: 2026-12-25-evaluate-08963c25d2
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-25T02:48:49Z
+      height: 981500
+    run: 2026-12-25-daily-ecash
+    change: created

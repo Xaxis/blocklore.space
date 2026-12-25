@@ -18,6 +18,7 @@ sections:
     depth: user
     claims:
       - ecash.trust-the-mint
+      - ecash.cashu-wallet-not-lightning
       - lightning.custodial-wallets
       - ecash.cashu-demo-field
       - ecash.mint-cannot-link
@@ -26,6 +27,7 @@ sections:
       - ecash.mint-sees-ip
       - ecash.fedimint-guardians-multisig
       - ecash.fedimint-guardians-see
+      - ecash.fedimint-amounts-visible
   - id: risks
     title: Risks the projects document
     depth: holder
@@ -68,6 +70,7 @@ sections:
       - ecash.fedimint-alephbft
       - ecash.fedimint-dkg
       - ecash.fedimint-threshold-blind-signatures
+      - ecash.fedimint-lnv2-outgoing
   - id: open-problems
     title: Open problems and review
     depth: researcher
@@ -75,6 +78,10 @@ sections:
       - ecash.cashu-v3-public-verification
       - ecash.cashu-quote-xpub
       - ecash.fedimint-hash-to-group-caveat
+      - ecash.fedimint-lnv2-preimage
+      - ecash.liabilities-scheme
+      - ecash.liabilities-scheme-limits
       - ecash.argument-zmnscpxj-overissue
       - ecash.argument-moonsettler-credit
       - ecash.zkcp-lightning-proposal
+      - ecash.hashpool-shares

@@ -1,0 +1,70 @@
+id: ecash.fedimint-lnv2-preimage
+statement: For incoming Lightning payments, Fedimint's LNv2 module encrypts the payment preimage to
+  the federation with threshold point encryption. In process_input (commit 46f40f4), a contract
+  whose ciphertext decrypts to the preimage is spendable by the claim key, and otherwise by the
+  refund key.
+kind: mechanism
+topics:
+  - ecash
+  - lightning
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Fedimint, fedimint-lnv2-server/src/lib.rs (fedimint/fedimint at 46f40f4)
+    url: https://github.com/fedimint/fedimint/blob/46f40f4fb5f33825b021f7ae2b4d04c1c0051fef/modules/fedimint-lnv2-server/src/lib.rs
+    locator: process_input, LightningInputV0::Incoming
+    quote: let pub_key = match contract.decrypt_preimage(agg_decryption_key) {
+    accessed: 2026-12-25
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Fedimint, docs/crypto/tpe.html (fedimint/fedimint at 46f40f4)
+    url: https://github.com/fedimint/fedimint/blob/46f40f4fb5f33825b021f7ae2b4d04c1c0051fef/docs/crypto/tpe.html
+    locator: Use in the Lightning v2 module
+    quote: so that the secret can be recovered once the contract's conditions are met
+    accessed: 2026-12-25
+    supports: direct
+checks:
+  - type: code.contains
+    repo: fedimint/fedimint
+    ref: 46f40f4fb5f33825b021f7ae2b4d04c1c0051fef
+    path: modules/fedimint-lnv2-server/src/lib.rs
+    text: None => contract.commitment.refund_pk,
+first_seen:
+  time: 2026-12-25T02:48:49Z
+  height: 981500
+last_verified:
+  time: 2026-12-25T02:48:49Z
+  height: 981500
+  run: 2026-12-25-daily-ecash
+  method: quotes 2/2, code 1/1
+run: 2026-12-25-daily-ecash
+related:
+  - ecash.fedimint-lnv2-outgoing
+  - ecash.fedimint-threshold-blind-signatures
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+  at: 2026-12-25T02:44:59Z
+  batch: 2026-12-25-evaluate-08963c25d2
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-25T02:48:49Z
+      height: 981500
+    run: 2026-12-25-daily-ecash
+    change: created

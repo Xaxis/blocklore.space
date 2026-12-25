@@ -1,0 +1,54 @@
+id: ecash.hashpool-shares
+statement: "Ecash has been applied to mining: Bitcoin Optech's newsletter of 21 March 2025 reported
+  the tagging of Hashpool v0.1, a mining pool based on the Stratum v2 reference implementation in
+  which mining shares are represented as ecash tokens."
+kind: event
+topics:
+  - ecash
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech newsletter of 21 March 2025
+    url: https://bitcoinops.org/en/newsletters/2025/03/21/#hashpool-v0-1-tagged
+    locator: Hashpool v0.1 tagged
+    quote: where mining shares are represented as ecash tokens
+    published: 2025-03-21
+    accessed: 2026-12-25
+    supports: direct
+first_seen:
+  time: 2026-12-25T02:48:49Z
+  height: 981500
+last_verified:
+  time: 2026-12-25T02:48:49Z
+  height: 981500
+  run: 2026-12-25-daily-ecash
+  method: quotes 1/1
+run: 2026-12-25-daily-ecash
+related:
+  - ecash.what-it-is
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ecash"
+  at: 2026-12-25T02:44:59Z
+  batch: 2026-12-25-evaluate-08963c25d2
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-25T02:48:49Z
+      height: 981500
+    run: 2026-12-25-daily-ecash
+    change: created
