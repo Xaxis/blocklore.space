@@ -1,0 +1,111 @@
+id: 2026-12-25-reverify
+kind: reverify
+started:
+  time: 2026-12-25T04:22:11Z
+  height: 981513
+finished:
+  time: 2026-12-25T04:22:34Z
+  height: 981513
+agent: "Deterministic recheck (no model): the same checks a claim passed to publish"
+summary: Checked the 30 least recently verified claims again against their sources and the chain.
+  All still hold as cited.
+read:
+  - url: https://github.com/lightning/bolts/blob/191462825ae341f0a27098765c075f01ca9bc6c2/09-features.md
+    why: recheck of lightning.multipart-payments
+  - url: https://github.com/lnbook/lnbook/blob/54453c7b1cf82186614ab929b80876ba18bdc65d/12_path_finding.asciidoc
+    why: recheck of lightning.multipart-payments
+  - url: https://github.com/lightning/bolts/blob/191462825ae341f0a27098765c075f01ca9bc6c2/12-offer-encoding.md
+    why: recheck of lightning.offers
+  - url: https://bitcoinops.org/en/topics/offers/
+    why: recheck of lightning.offers
+  - url: https://github.com/lightningnetwork/lnd/blob/8cdbf85c0860caf252d1e3e4db508c87dec8c1f0/docs/recovery.md
+    why: recheck of lightning.old-state-danger
+  - url: https://github.com/lightning/bolts/blob/191462825ae341f0a27098765c075f01ca9bc6c2/03-transactions.md
+    why: recheck of lightning.old-state-danger
+  - url: https://github.com/lnbook/lnbook/blob/54453c7b1cf82186614ab929b80876ba18bdc65d/05_node_operations.asciidoc
+    why: recheck of lightning.old-state-danger
+  - url: https://github.com/lightning/bolts/blob/191462825ae341f0a27098765c075f01ca9bc6c2/04-onion-routing.md
+    why: recheck of lightning.onion-routing
+  - url: https://github.com/lightning/bolts/blob/191462825ae341f0a27098765c075f01ca9bc6c2/07-routing-gossip.md
+    why: recheck of lightning.routing-fees
+  - url: https://github.com/bitcoin/bitcoin/blob/5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f/src/script/script.h
+    why: recheck of script.multi-a-max-keys
+  - url: https://github.com/bitcoin/bitcoin/blob/5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f/src/script/descriptor.cpp
+    why: recheck of script.multi-a-max-keys
+  - url: https://github.com/bitcoin/bitcoin/blob/5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f/src/script/interpreter.cpp
+    why: recheck of script.multisig-max-keys
+  - url: https://developer.bitcoin.org/devguide/transactions.html
+    why: recheck of script.op-return-unspendable
+  - url: https://github.com/bitcoin/bitcoin/blob/5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f/src/script/solver.h
+    why: recheck of script.standard-output-types
+  - url: https://github.com/bitcoin/bips/blob/8455d73ddfd763c1057e176d4919b0b061c786f6/bip-0342.mediawiki
+    why: recheck of script.tapscript-minimalif
+  - url: https://github.com/bitcoin/bitcoin/blob/5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f/src/policy/policy.h
+    why: recheck of script.tapscript-minimalif
+  - url: https://github.com/bitcoin/bitcoin/blob/5c4e8374074f1c247e88c4fc12fc5b8858e6ff6f/src/script/script.cpp
+    why: recheck of script.p2a-anchor
+  - url: https://github.com/bitcoin/bips/blob/1c7f8c0385d6984efd52e6e05f9cc087f9608b54/bip-0054.md
+    why: recheck of proof-of-work.bip54-forward-blocks
+  - url: https://delvingbitcoin.org/t/great-consensus-cleanup-revival/710/66
+    why: recheck of proof-of-work.bip54-grace-period-widened
+  - url: https://bitcoinops.org/en/newsletters/2025/02/07/#increase-timewarp-grace-period-to-2-hours
+    why: recheck of proof-of-work.bip54-grace-period-widened
+  - url: https://mempool.space/block/0000000000000000000123e2681e2f82acdcb9430a15eec24cc85b400691d479
+    why: recheck of proof-of-work.faster-blocks-before-977760
+  - url: https://mempool.space/block/000000000000000000014c898e899640328b6cfc5df246cda690e84cedb3ddbf
+    why: recheck of proof-of-work.faster-blocks-before-977760
+  - url: https://mempool.space/block/0000000000000000000141189eb49e8b217f8e8dc9871358c4661d9f13f345cc
+    why: recheck of proof-of-work.faster-blocks-before-977760
+  - url: https://bitcoin.org/bitcoin.pdf
+    why: recheck of proof-of-work.faster-blocks-before-977760
+  - url: https://github.com/bitcoin/bitcoin/blob/2f3f6397bb92beccaccce16742f0574d1617fb3e/src/rpc/blockchain.cpp
+    why: recheck of proof-of-work.get-difficulty
+  - url: https://github.com/bitcoin/bitcoin/blob/2f3f6397bb92beccaccce16742f0574d1617fb3e/src/chain.h
+    why: recheck of proof-of-work.max-future-block-time
+  - url: https://github.com/bitcoin/bitcoin/blob/2f3f6397bb92beccaccce16742f0574d1617fb3e/src/validation.cpp
+    why: recheck of proof-of-work.max-future-block-time
+  - url: https://github.com/bitcoin/bitcoin/blob/2f3f6397bb92beccaccce16742f0574d1617fb3e/src/pow.cpp
+    why: recheck of proof-of-work.retarget-977760
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CALZpt+EL_JwYP7iFFWCeVihVV5in7aBOVSc9WcEP6A+DYUALzQ@mail.gmail.com/
+    why: recheck of proof-of-work.riard-forward-blocks-argument
+  - url: https://bitcoinops.org/en/newsletters/2026/11/06/#continued-discussion-of-bip54
+    why: recheck of proof-of-work.riard-forward-blocks-argument
+  - url: https://github.com/lightning/bolts/pull/1044
+    why: recheck of lightning.attribution-data-merged
+  - url: https://bitcoinops.org/en/newsletters/2025/11/21/#bolts-1044
+    why: recheck of lightning.attribution-data-merged
+  - url: https://bitcoinops.org/en/topics/attributable-failures/
+    why: recheck of lightning.attribution-data-merged
+  - url: https://github.com/lightning/bolts/blob/191462825ae341f0a27098765c075f01ca9bc6c2/02-peer-protocol.md
+    why: recheck of lightning.dual-funding
+  - url: https://bitcoinops.org/en/topics/dual-funding/
+    why: recheck of lightning.dual-funding
+  - url: https://github.com/lightning/bolts/pull/851
+    why: recheck of lightning.dual-funding-merged
+  - url: https://bitcoinops.org/en/newsletters/2024/02/21/#bolts-851
+    why: recheck of lightning.dual-funding-merged
+  - url: https://bitcoinops.org/en/newsletters/2024/09/27/#hybrid-jamming-mitigation-testing-and-changes
+    why: recheck of lightning.jamming-hybrid-bidirectional
+  - url: https://delvingbitcoin.org/t/outgoing-reputation-simulation-results-and-updates/2069/1
+    why: recheck of lightning.jamming-hybrid-good-enough
+  - url: https://bitcoinops.org/en/newsletters/2025/10/24/#channel-jamming-mitigation-simulation-results-and-updates
+    why: recheck of lightning.jamming-hybrid-good-enough
+  - url: https://eprint.iacr.org/2022/1454
+    why: recheck of lightning.jamming-unconditional-fees-reputation
+  - url: https://bitcoinops.org/en/newsletters/2022/11/16/#paper-about-channel-jamming-attacks
+    why: recheck of lightning.jamming-unconditional-fees-reputation
+  - url: https://github.com/lightning/bolts/pull/1153
+    why: recheck of lightning.liquidity-ads
+  - url: https://bitcoinops.org/en/newsletters/2024/10/04/#eclair-2848
+    why: recheck of lightning.liquidity-ads
+  - url: https://bitcoinops.org/en/topics/liquidity-advertisements/
+    why: recheck of lightning.liquidity-ads
+published: []
+revised: []
+rejected: []
+gated: []
+open:
+  - "cryptography.bip461-deterministic-ecdsa: check 1 (bip.field): BIP 461 Status: Complete"
+  - "self-custody.clipboard-malware: source 1: quote not found at the locator; source 2: quote not
+    found at the locator"
+injections: []
