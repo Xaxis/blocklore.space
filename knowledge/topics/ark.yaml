@@ -16,6 +16,7 @@ sections:
       - ark.what-it-is
       - ark.keceli-introduction
       - ark.bark-description
+      - ark.shared-fees
   - id: using-ark
     title: Joining, paying and leaving
     depth: user
@@ -79,11 +80,14 @@ sections:
     claims:
       - ark.argument-narula-lightning
       - ark.roose-out-of-round-trust
+      - ark.paper-bank-run
   - id: research
     title: Analysis and open directions
     depth: researcher
     claims:
+      - ark.paper-security-proof
       - ark.paper-footprint
+      - ark.paper-attacks-fixed
       - ark.argument-roose-ctv
       - ark.argument-harding-ctv-lightning
       - ark.hark-proposal

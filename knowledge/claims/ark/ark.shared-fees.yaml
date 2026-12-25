@@ -1,0 +1,55 @@
+id: ark.shared-fees
+statement: Bitcoin Optech's description of Ark (read 25 December 2026) says that by sharing onchain
+  outputs and making payments offchain, Ark users can spread the cost of Bitcoin's onchain
+  transaction fees across many participants.
+kind: fact
+topics:
+  - ark
+depth: curious
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech, Ark protocol topic
+    url: https://bitcoinops.org/en/topics/ark/
+    locator: Topic description, fees
+    quote: By sharing UTXOs and transacting offchain, Ark users can spread the cost of onchain fees
+      across multiple participants,
+    accessed: 2026-12-25
+    supports: direct
+first_seen:
+  time: 2026-12-25T01:06:56Z
+  height: 981494
+last_verified:
+  time: 2026-12-25T01:06:56Z
+  height: 981494
+  run: 2026-12-25-daily-ark
+  method: quotes 1/1
+run: 2026-12-25-daily-ark
+related:
+  - ark.what-it-is
+  - ark.paper-footprint
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: ark"
+  at: 2026-12-25T00:59:28Z
+  batch: 2026-12-25-evaluate-ed93ee83ec
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-25T01:06:56Z
+      height: 981494
+    run: 2026-12-25-daily-ark
+    change: created

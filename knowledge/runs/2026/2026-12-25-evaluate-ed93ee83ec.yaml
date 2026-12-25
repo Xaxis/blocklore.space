@@ -1,0 +1,29 @@
+id: 2026-12-25-evaluate-ed93ee83ec
+kind: review
+started:
+  time: 2026-12-25T00:59:28Z
+  height: 981492
+finished:
+  time: 2026-12-25T01:06:56Z
+  height: 981494
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 4 published, 4 rejected, 0 held."
+read: []
+published:
+  - ark.paper-security-proof
+  - ark.paper-attacks-fixed
+  - ark.shared-fees
+  - ark.paper-bank-run
+revised: []
+rejected:
+  - statement: "(ark: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(ark: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(ark: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(ark: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []
