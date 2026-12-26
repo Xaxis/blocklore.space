@@ -1,0 +1,20 @@
+id: 2026-12-26-evaluate-9ee4c1336e
+kind: review
+started:
+  time: 2026-12-26T02:56:21Z
+  height: 981631
+finished:
+  time: 2026-12-26T02:58:15Z
+  height: 981631
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 2 waiting claim(s): 1 published, 1 rejected, 0 held."
+read: []
+published:
+  - privacy-tools.coinjoin-address-traceability
+revised: []
+rejected:
+  - statement: "(privacy-tools: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise
+gated: []
+open: []
+injections: []

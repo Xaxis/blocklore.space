@@ -1,0 +1,56 @@
+id: privacy-tools.coinjoin-address-traceability
+statement: A measurement study of Wasabi and Samourai coinjoins, in its arXiv version of 14
+  September 2022, found that tracing addresses through the steps before and after mixing narrows the
+  anonymity set, and that the choice of addresses for the coinjoin can harm anonymity.
+kind: fact
+topics:
+  - privacy-tools
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: paper
+    title: Adoption and Actual Privacy of Decentralized CoinJoin Implementations in Bitcoin
+    url: https://arxiv.org/abs/2109.10229
+    locator: Abstract
+    quote: narrows down the anonymity set provided by these coin mixing services
+    published: 2022-09-14
+    accessed: 2026-12-26
+    supports: direct
+first_seen:
+  time: 2026-12-26T02:58:15Z
+  height: 981631
+last_verified:
+  time: 2026-12-26T02:58:15Z
+  height: 981631
+  run: 2026-12-26-daily-privacy-tools
+  method: quotes 1/1
+run: 2026-12-26-daily-privacy-tools
+related:
+  - utxo-model.coinjoin
+  - privacy-tools.coinjoin-post-mix-decrease
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: privacy-tools"
+  at: 2026-12-26T02:56:21Z
+  batch: 2026-12-26-evaluate-9ee4c1336e
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-26-evaluate-a4a9f82f85, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-26T02:58:15Z
+      height: 981631
+    run: 2026-12-26-daily-privacy-tools
+    change: created
