@@ -1,0 +1,63 @@
+id: mining-and-pools.extra-nonce-merkle-root
+statement: When mining hardware has tried every nonce in a Bitcoin block header without success,
+  mining software can make a fresh header by changing the extra nonce, additional data in the
+  coinbase transaction. That changes the coinbase transaction's hash and so the Merkle root in the
+  header.
+kind: mechanism
+topics:
+  - mining-and-pools
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Bitcoin developer guide, Mining
+    url: https://developer.bitcoin.org/devguide/mining.html
+    locator: Extra nonce data in the coinbase field
+    quote: this new block header is created by adding extra nonce data to the coinbase field
+    accessed: 2026-12-26
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin developer guide, Mining
+    url: https://developer.bitcoin.org/devguide/mining.html
+    locator: Stratum, changing the extra nonce
+    quote: the mining software updates and re-hashes the coinbase transaction, rebuilds the merkle root
+    accessed: 2026-12-26
+    supports: direct
+first_seen:
+  time: 2026-12-26T01:09:13Z
+  height: 981624
+last_verified:
+  time: 2026-12-26T01:09:13Z
+  height: 981624
+  run: 2026-12-26-daily-mining-and-pools
+  method: quotes 2/2
+run: 2026-12-26-daily-mining-and-pools
+related:
+  - mining-and-pools.bip320-nonce-motivation
+  - mining-and-pools.stratum-v1-minimal-data
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: mining-and-pools"
+  at: 2026-12-26T01:05:14Z
+  batch: 2026-12-26-evaluate-d1be863b1f
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-26T01:09:13Z
+      height: 981624
+    run: 2026-12-26-daily-mining-and-pools
+    change: created

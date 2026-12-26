@@ -1,0 +1,70 @@
+id: mining-and-pools.first-public-pool-2010
+statement: Braiins, the company that runs Braiins Pool, says on its history page that the pool was
+  launched in November 2010 as the first publicly available Bitcoin mining pool. It was later called
+  Slush Pool and took its present name in 2022.
+kind: event
+topics:
+  - mining-and-pools
+depth: curious
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Braiins, company history
+    url: https://braiins.com/story
+    locator: November 2010
+    quote: first publicly available bitcoin mining pool
+    accessed: 2026-12-26
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Braiins, company history
+    url: https://braiins.com/story
+    locator: "2022"
+    quote: In 2022 Braiins officially said goodbye to Slush Pool, renaming it Braiins Pool
+    accessed: 2026-12-26
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Braiins Academy, About Braiins Pool
+    url: https://academy.braiins.com/braiins-pool/about
+    locator: Introduction
+    quote: the oldest active bitcoin mining pool in the world, having mined its first block in 2010
+    accessed: 2026-12-26
+    supports: partial
+first_seen:
+  time: 2026-12-26T01:09:13Z
+  height: 981624
+last_verified:
+  time: 2026-12-26T01:09:13Z
+  height: 981624
+  run: 2026-12-26-daily-mining-and-pools
+  method: quotes 3/3
+run: 2026-12-26-daily-mining-and-pools
+related:
+  - proof-of-work.mining-pools
+  - mining-and-pools.braiins-fpps
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: mining-and-pools"
+  at: 2026-12-26T01:05:14Z
+  batch: 2026-12-26-evaluate-d1be863b1f
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-26T01:09:13Z
+      height: 981624
+    run: 2026-12-26-daily-mining-and-pools
+    change: created

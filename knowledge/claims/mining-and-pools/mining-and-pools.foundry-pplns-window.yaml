@@ -1,0 +1,63 @@
+id: mining-and-pools.foundry-pplns-window
+statement: Foundry USA Pool's documentation, read on 26 December 2026, says its pay per last n
+  shares (PPLNS) option shares each block's reward among the most recent accepted shares, counting
+  back from the share that found the block until their combined difficulty equals 8 times that
+  block's network difficulty.
+kind: fact
+topics:
+  - mining-and-pools
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Foundry USA Pool knowledge base, payout methodology
+    url: https://pool-faq.foundrydigital.com/what-is-foundry-usa-pools-payout-methodology
+    locator: PPLNS, step 1
+    quote: 8 times the network difficulty of the block that was found
+    accessed: 2026-12-26
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Foundry USA Pool knowledge base, payout methodology
+    url: https://pool-faq.foundrydigital.com/what-is-foundry-usa-pools-payout-methodology
+    locator: PPLNS, introduction
+    quote: reward is shared among the most recent work submitted to the pool
+    accessed: 2026-12-26
+    supports: direct
+first_seen:
+  time: 2026-12-26T01:09:13Z
+  height: 981624
+last_verified:
+  time: 2026-12-26T01:09:13Z
+  height: 981624
+  run: 2026-12-26-daily-mining-and-pools
+  method: quotes 2/2
+run: 2026-12-26-daily-mining-and-pools
+related:
+  - mining-and-pools.pplns-definition
+  - mining-and-pools.ocean-tides-window
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: mining-and-pools"
+  at: 2026-12-26T01:05:14Z
+  batch: 2026-12-26-evaluate-d1be863b1f
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-26T01:09:13Z
+      height: 981624
+    run: 2026-12-26-daily-mining-and-pools
+    change: created

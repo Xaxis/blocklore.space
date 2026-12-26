@@ -1,0 +1,28 @@
+id: 2026-12-26-evaluate-d1be863b1f
+kind: review
+started:
+  time: 2026-12-26T01:05:14Z
+  height: 981622
+finished:
+  time: 2026-12-26T01:09:13Z
+  height: 981624
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 5 published, 3 rejected, 0 held."
+read: []
+published:
+  - mining-and-pools.core-prioritisetransaction
+  - mining-and-pools.foundry-pplns-window
+  - mining-and-pools.extra-nonce-merkle-root
+  - mining-and-pools.first-public-pool-2010
+  - mining-and-pools.core-template-self-check
+revised: []
+rejected:
+  - statement: "(mining-and-pools: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(mining-and-pools: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(mining-and-pools: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

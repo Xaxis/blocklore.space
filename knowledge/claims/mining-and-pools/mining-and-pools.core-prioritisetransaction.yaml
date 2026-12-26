@@ -1,0 +1,70 @@
+id: mining-and-pools.core-prioritisetransaction
+statement: "Bitcoin Core lets a node operator change which transactions its block templates favor:
+  the prioritisetransaction RPC (src/rpc/mining.cpp, as of commit f53ba7e) adds or subtracts an
+  amount in satoshis from the fee that block selection counts for one transaction, without that fee
+  being paid."
+kind: mechanism
+topics:
+  - mining-and-pools
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/rpc/mining.cpp, prioritisetransaction
+    url: https://github.com/bitcoin/bitcoin/blob/f53ba7ee780a5d49b8bdaf0339c8a8c40fd2f55b/src/rpc/mining.cpp
+    locator: prioritisetransaction, help text for fee_delta
+    quote: The fee is not actually paid, only the algorithm for selecting transactions into a block
+    accessed: 2026-12-26
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/rpc/mining.cpp, prioritisetransaction
+    url: https://github.com/bitcoin/bitcoin/blob/f53ba7ee780a5d49b8bdaf0339c8a8c40fd2f55b/src/rpc/mining.cpp
+    locator: prioritisetransaction, help text for fee_delta
+    quote: The fee value (in satoshis) to add (or subtract, if negative).
+    accessed: 2026-12-26
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f53ba7ee780a5d49b8bdaf0339c8a8c40fd2f55b
+    path: src/rpc/mining.cpp
+    text: Accepts the transaction into mined blocks at a higher (or lower) priority
+    live: true
+first_seen:
+  time: 2026-12-26T01:09:13Z
+  height: 981624
+last_verified:
+  time: 2026-12-26T01:09:13Z
+  height: 981624
+  run: 2026-12-26-daily-mining-and-pools
+  method: quotes 2/2, code 1/1
+run: 2026-12-26-daily-mining-and-pools
+related:
+  - mining-and-pools.core-addchunks-selection
+  - fees-and-mempool.blockmintxfee-core30
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: mining-and-pools"
+  at: 2026-12-26T01:05:14Z
+  batch: 2026-12-26-evaluate-d1be863b1f
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-26T01:09:13Z
+      height: 981624
+    run: 2026-12-26-daily-mining-and-pools
+    change: created

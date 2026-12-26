@@ -1,0 +1,76 @@
+id: mining-and-pools.core-template-self-check
+statement: "As of commit f53ba7e, Bitcoin Core by default validates its own block template before
+  returning it: BlockAssembler::CreateNewBlock (src/node/miner.cpp) runs TestBlockValidity on the
+  finished block, without the proof-of-work and Merkle root checks, and throws an error if the block
+  is invalid. A code comment says the option should only be disabled for tests or benchmarks."
+kind: trace
+topics:
+  - mining-and-pools
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/node/miner.cpp, BlockAssembler::CreateNewBlock
+    url: https://github.com/bitcoin/bitcoin/blob/f53ba7ee780a5d49b8bdaf0339c8a8c40fd2f55b/src/node/miner.cpp
+    locator: CreateNewBlock, validity test
+    quote: TestBlockValidity(m_chainstate, *pblock, /*check_pow=*/false, /*check_merkle_root=*/false)
+    accessed: 2026-12-26
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/node/mining_types.h
+    url: https://github.com/bitcoin/bitcoin/blob/f53ba7ee780a5d49b8bdaf0339c8a8c40fd2f55b/src/node/mining_types.h
+    locator: test_block_validity option
+    quote: Should only be disabled for tests / benchmarks.
+    accessed: 2026-12-26
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f53ba7ee780a5d49b8bdaf0339c8a8c40fd2f55b
+    path: src/node/miner.cpp
+    text: "TestBlockValidity failed: %s"
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f53ba7ee780a5d49b8bdaf0339c8a8c40fd2f55b
+    path: src/node/mining_types.h
+    text: bool test_block_validity{true};
+    live: true
+first_seen:
+  time: 2026-12-26T01:09:13Z
+  height: 981624
+last_verified:
+  time: 2026-12-26T01:09:13Z
+  height: 981624
+  run: 2026-12-26-daily-mining-and-pools
+  method: quotes 2/2, code 2/2
+run: 2026-12-26-daily-mining-and-pools
+related:
+  - mining-and-pools.core-addchunks-selection
+  - mining-and-pools.antpool-invalid-jobs-2025
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: mining-and-pools"
+  at: 2026-12-26T01:05:14Z
+  batch: 2026-12-26-evaluate-d1be863b1f
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-26T01:09:13Z
+      height: 981624
+    run: 2026-12-26-daily-mining-and-pools
+    change: created
