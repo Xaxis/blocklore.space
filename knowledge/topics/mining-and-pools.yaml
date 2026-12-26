@@ -15,6 +15,7 @@ sections:
     depth: curious
     claims:
       - proof-of-work.mining-pools
+      - mining-and-pools.pooling-same-average
       - mining-and-pools.first-public-pool-2010
   - id: payouts
     title: How pools pay miners
@@ -37,6 +38,7 @@ sections:
       - mining-and-pools.pools-choose-transactions
       - mining-and-pools.six-pools-95-percent
       - proof-of-work.ghash-2014
+      - mining-and-pools.miningpool-observer
       - mining-and-pools.f2pool-filtering-2023
       - proof-of-work.selfish-mining-no-practical-fix
   - id: templates
@@ -77,11 +79,14 @@ sections:
     title: Measurements and research
     depth: researcher
     claims:
+      - mining-and-pools.self-reported-identity
       - mining-and-pools.concentration-2016-2017
+      - mining-and-pools.payouts-inside-pools-2019
       - mining-and-pools.proxy-pooling
       - mining-and-pools.template-similarity-2024
       - mining-and-pools.f2pool-filtering-2025
       - mining-and-pools.block-955318-version
       - mining-and-pools.bip323-reserved-bits
       - mining-and-pools.block-withholding-loss
+      - mining-and-pools.rich-list-problem
       - proof-of-work.selfish-mining-eyal-sirer

@@ -1,0 +1,28 @@
+id: 2026-12-26-evaluate-04c201d885
+kind: review
+started:
+  time: 2026-12-26T01:09:18Z
+  height: 981624
+finished:
+  time: 2026-12-26T01:13:20Z
+  height: 981624
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 5 published, 3 rejected, 0 held."
+read: []
+published:
+  - mining-and-pools.payouts-inside-pools-2019
+  - mining-and-pools.rich-list-problem
+  - mining-and-pools.pooling-same-average
+  - mining-and-pools.miningpool-observer
+  - mining-and-pools.self-reported-identity
+revised: []
+rejected:
+  - statement: "(mining-and-pools: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(mining-and-pools: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(mining-and-pools: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []
