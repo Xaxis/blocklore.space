@@ -1,6 +1,6 @@
 slug: privacy-tools
 title: Privacy techniques for payments
-lede: privacy-tools.addresses-not-anonymous
+lede: privacy-tools.transactions-public-permanent
 group: custody
 contested: false
 safety: false
@@ -12,6 +12,8 @@ sections:
     title: Why payments can be linked
     depth: curious
     claims:
+      - privacy-tools.transactions-public-permanent
+      - privacy-tools.whitepaper-privacy-model
       - privacy-tools.addresses-not-anonymous
       - privacy-tools.identity-spreads
       - utxo-model.input-linking
@@ -21,12 +23,15 @@ sections:
     claims:
       - utxo-model.address-reuse
       - utxo-model.new-key-per-transaction
+      - privacy-tools.fresh-address-interaction
+      - privacy-tools.publishing-an-address
       - utxo-model.dust-attack
   - id: lookups
     title: What lookups and servers reveal
     depth: user
     claims:
       - privacy-tools.explorer-lookups
+      - privacy-tools.wallet-server-queries
       - privacy-tools.ip-logging
   - id: coin-control-and-labels
     title: Coin control and labels
@@ -49,6 +54,7 @@ sections:
       - privacy-tools.payjoin-receiver-exposure
       - wallet-standards.silent-payments
       - wallet-standards.silent-payments-labels
+      - privacy-tools.sp-scan-spend-keys
   - id: heuristics
     title: The heuristics chain analysis uses
     depth: builder
@@ -58,6 +64,7 @@ sections:
       - utxo-model.change
       - privacy-tools.change-script-type-heuristic
       - privacy-tools.bip78-round-amount
+      - privacy-tools.optimal-change-heuristic
   - id: wallet-code
     title: Address and change handling in Bitcoin Core
     depth: builder
@@ -100,6 +107,7 @@ sections:
       - privacy-tools.cookie-meets-blockchain
       - privacy-tools.coinjoin-post-mix-decrease
       - privacy-tools.coinjoin-malicious-coordinator
+      - privacy-tools.payjoin-wallet-fingerprints
       - p2p-network.deanonymisation-2014
       - privacy-tools.lightning-privacy-analysis
       - privacy-tools.sp-collaborative-inputs

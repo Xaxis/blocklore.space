@@ -1,0 +1,62 @@
+id: privacy-tools.transactions-public-permanent
+statement: Bitcoin transactions are public and stored permanently on the Bitcoin network, so anyone
+  can see the balance and all the transactions of any Bitcoin address, as Bitcoin.org's guides
+  explain (read on 26 December 2026).
+kind: fact
+topics:
+  - privacy-tools
+depth: curious
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Bitcoin.org, Protect your privacy
+    url: https://bitcoin.org/en/protect-your-privacy
+    locator: Understanding Bitcoin traceability
+    quote: All Bitcoin transactions are public, traceable, and permanently stored in the Bitcoin network.
+    accessed: 2026-12-26
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin.org, Some things you need to know
+    url: https://bitcoin.org/en/you-need-to-know
+    locator: Bitcoin is not anonymous
+    quote: All Bitcoin transactions are stored publicly and permanently on the network
+    accessed: 2026-12-26
+    supports: direct
+first_seen:
+  time: 2026-12-26T02:56:15Z
+  height: 981631
+last_verified:
+  time: 2026-12-26T02:56:15Z
+  height: 981631
+  run: 2026-12-26-daily-privacy-tools
+  method: quotes 2/2
+run: 2026-12-26-daily-privacy-tools
+related:
+  - privacy-tools.addresses-not-anonymous
+  - privacy-tools.identity-spreads
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: privacy-tools"
+  at: 2026-12-26T02:52:57Z
+  batch: 2026-12-26-evaluate-e06dbe4a3b
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-26T02:56:15Z
+      height: 981631
+    run: 2026-12-26-daily-privacy-tools
+    change: created

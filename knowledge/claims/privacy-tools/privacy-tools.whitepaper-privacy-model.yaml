@@ -1,0 +1,56 @@
+id: privacy-tools.whitepaper-privacy-model
+statement: "The Bitcoin white paper contrasts Bitcoin's privacy with a bank's. It says banks limit
+  access to information about payments, while Bitcoin announces all transactions publicly and relies
+  on keeping public keys anonymous: the public can see that someone is sending an amount to someone
+  else, but without information linking the transaction to anyone."
+kind: fact
+topics:
+  - privacy-tools
+depth: curious
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: paper
+    title: "Bitcoin: A Peer-to-Peer Electronic Cash System (Satoshi Nakamoto Institute copy)"
+    url: https://nakamotoinstitute.org/library/bitcoin/
+    locator: Section 10, Privacy
+    quote: The public can see that someone is sending an amount to someone else, but without information
+      linking the transaction to anyone.
+    accessed: 2026-12-26
+    supports: direct
+first_seen:
+  time: 2026-12-26T02:56:15Z
+  height: 981631
+last_verified:
+  time: 2026-12-26T02:56:15Z
+  height: 981631
+  run: 2026-12-26-daily-privacy-tools
+  method: quotes 1/1
+run: 2026-12-26-daily-privacy-tools
+related:
+  - privacy-tools.transactions-public-permanent
+  - privacy-tools.identity-spreads
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: privacy-tools"
+  at: 2026-12-26T02:52:57Z
+  batch: 2026-12-26-evaluate-e06dbe4a3b
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-26T02:56:15Z
+      height: 981631
+    run: 2026-12-26-daily-privacy-tools
+    change: created

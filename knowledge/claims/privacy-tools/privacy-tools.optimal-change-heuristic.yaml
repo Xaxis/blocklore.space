@@ -1,0 +1,56 @@
+id: privacy-tools.optimal-change-heuristic
+statement: "The optimal change heuristic assumes a Bitcoin wallet adds no unnecessary inputs: in a
+  transaction with two or more inputs, an output smaller than any of the inputs is likely the
+  change, as a 2021 paper on address clustering lists it."
+kind: definition
+topics:
+  - privacy-tools
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: paper
+    title: Resurrecting Address Clustering in Bitcoin (full text)
+    url: https://ar5iv.labs.arxiv.org/html/2107.05749
+    locator: Table 1, optimal change
+    quote: There should be no unnecessary inputs
+    published: 2021-07-12
+    accessed: 2026-12-26
+    supports: direct
+first_seen:
+  time: 2026-12-26T02:56:15Z
+  height: 981631
+last_verified:
+  time: 2026-12-26T02:56:15Z
+  height: 981631
+  run: 2026-12-26-daily-privacy-tools
+  method: quotes 1/1
+run: 2026-12-26-daily-privacy-tools
+related:
+  - transactions.change-output
+  - privacy-tools.change-script-type-heuristic
+  - privacy-tools.multi-input-heuristic-paper
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: privacy-tools"
+  at: 2026-12-26T02:52:57Z
+  batch: 2026-12-26-evaluate-e06dbe4a3b
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-26T02:56:15Z
+      height: 981631
+    run: 2026-12-26-daily-privacy-tools
+    change: created

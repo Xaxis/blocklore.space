@@ -1,0 +1,56 @@
+id: privacy-tools.fresh-address-interaction
+statement: Using a new address for each payment can have a practical cost. BIP 352 calls it a
+  crucial aspect of maintaining privacy, but says it often requires a secure interaction between
+  sender and receiver, so that the receiver can hand out a fresh address, a batch of them, or a way
+  for the sender to generate them.
+kind: fact
+topics:
+  - privacy-tools
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 352, Silent Payments
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0352.mediawiki
+    locator: Motivation
+    quote: This often requires a secure interaction between sender and receiver, so that the receiver
+      can hand out a fresh address
+    accessed: 2026-12-26
+    supports: direct
+first_seen:
+  time: 2026-12-26T02:56:15Z
+  height: 981631
+last_verified:
+  time: 2026-12-26T02:56:15Z
+  height: 981631
+  run: 2026-12-26-daily-privacy-tools
+  method: quotes 1/1
+run: 2026-12-26-daily-privacy-tools
+related:
+  - utxo-model.address-reuse
+  - wallet-standards.silent-payments
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: privacy-tools"
+  at: 2026-12-26T02:52:57Z
+  batch: 2026-12-26-evaluate-e06dbe4a3b
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-26T02:56:15Z
+      height: 981631
+    run: 2026-12-26-daily-privacy-tools
+    change: created

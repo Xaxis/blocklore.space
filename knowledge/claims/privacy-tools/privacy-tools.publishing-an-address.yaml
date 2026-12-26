@@ -1,0 +1,54 @@
+id: privacy-tools.publishing-an-address
+statement: "Posting a Bitcoin address on a website or social network has a privacy cost, according
+  to Bitcoin.org's privacy page, read on 26 December 2026: if funds are later moved from that
+  address to the owner's other addresses, the public address's history is publicly tied to them."
+kind: fact
+topics:
+  - privacy-tools
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Bitcoin.org, Protect your privacy
+    url: https://bitcoin.org/en/protect-your-privacy
+    locator: Be careful with public spaces
+    quote: they will be publicly tainted by the history of your public address
+    accessed: 2026-12-26
+    supports: direct
+first_seen:
+  time: 2026-12-26T02:56:15Z
+  height: 981631
+last_verified:
+  time: 2026-12-26T02:56:15Z
+  height: 981631
+  run: 2026-12-26-daily-privacy-tools
+  method: quotes 1/1
+run: 2026-12-26-daily-privacy-tools
+related:
+  - privacy-tools.transactions-public-permanent
+  - utxo-model.address-reuse
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: privacy-tools"
+  at: 2026-12-26T02:52:57Z
+  batch: 2026-12-26-evaluate-e06dbe4a3b
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-26T02:56:15Z
+      height: 981631
+    run: 2026-12-26-daily-privacy-tools
+    change: created

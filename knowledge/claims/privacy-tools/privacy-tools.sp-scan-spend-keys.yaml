@@ -1,0 +1,57 @@
+id: privacy-tools.sp-scan-spend-keys
+statement: BIP 352 silent payment addresses contain two public keys, one for scanning and one for
+  spending, so a receiver can detect incoming payments on an online device with the scan private key
+  while the spend private key stays in offline cold storage.
+kind: mechanism
+topics:
+  - privacy-tools
+  - wallet-standards
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 352, Silent Payments
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0352.mediawiki
+    locator: Overview, Spend and Scan Key
+    quote: in offline cold storage and perform the scanning with the public key
+    accessed: 2026-12-26
+    supports: direct
+first_seen:
+  time: 2026-12-26T02:56:15Z
+  height: 981631
+last_verified:
+  time: 2026-12-26T02:56:15Z
+  height: 981631
+  run: 2026-12-26-daily-privacy-tools
+  method: quotes 1/1
+run: 2026-12-26-daily-privacy-tools
+related:
+  - wallet-standards.silent-payments
+  - wallet-standards.silent-payments-scanning
+  - wallet-standards.sp-descriptor
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: privacy-tools"
+    - "contested topic: wallet-standards"
+  at: 2026-12-26T02:52:57Z
+  batch: 2026-12-26-evaluate-e06dbe4a3b
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-26T02:56:15Z
+      height: 981631
+    run: 2026-12-26-daily-privacy-tools
+    change: created

@@ -1,0 +1,71 @@
+id: privacy-tools.payjoin-wallet-fingerprints
+statement: Armin Sabouri wrote on Delving Bitcoin on 26 March 2026 that differences between the
+  sender's and receiver's wallet software (wallet fingerprints) can be used to sort a payjoin's
+  inputs and outputs by owner, potentially recovering the payment amount and undermining the privacy
+  benefits.
+kind: fact
+topics:
+  - privacy-tools
+depth: researcher
+status: established
+confidence: medium
+people:
+  - Armin Sabouri
+attributed_to:
+  - name: Armin Sabouri
+    url: https://delvingbitcoin.org/t/how-wallet-fingerprints-damage-payjoin-privacy/2354/1
+sources:
+  - tier: T1
+    kind: delving
+    title: How wallet fingerprints damage Payjoin privacy
+    url: https://delvingbitcoin.org/t/how-wallet-fingerprints-damage-payjoin-privacy/2354/1
+    locator: Post 1
+    quote: Payjoin privacy depends on fingerprint uniformity between sender and receiver.
+    published: 2026-03-26
+    accessed: 2026-12-26
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 3 April 2026
+    url: https://bitcoinops.org/en/newsletters/2026/04/03/#wallet-fingerprinting-risks-for-payjoin-privacy
+    locator: Wallet fingerprinting risks for payjoin privacy
+    quote: Wallet developers should be aware of these potential privacy leaks when implementing payjoin
+      into their wallets.
+    published: 2026-04-03
+    accessed: 2026-12-26
+    supports: direct
+first_seen:
+  time: 2026-12-26T02:56:15Z
+  height: 981631
+last_verified:
+  time: 2026-12-26T02:56:15Z
+  height: 981631
+  run: 2026-12-26-daily-privacy-tools
+  method: quotes 2/2
+run: 2026-12-26-daily-privacy-tools
+related:
+  - utxo-model.payjoin-breaks-heuristic
+  - privacy-tools.payjoin-receiver-exposure
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: privacy-tools"
+    - names Armin Sabouri
+  at: 2026-12-26T02:52:57Z
+  batch: 2026-12-26-evaluate-e06dbe4a3b
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-26T02:56:15Z
+      height: 981631
+    run: 2026-12-26-daily-privacy-tools
+    change: created

@@ -1,0 +1,56 @@
+id: privacy-tools.wallet-server-queries
+statement: "A wallet that gets its history from someone else's server may reveal which addresses are
+  its own. The Bitcoin Wiki's Privacy page, read on 26 December 2026, gives Electrum as an example:
+  by default it connects to servers that receive hashes of the wallet's addresses, and can know the
+  actual address once it has been used on the blockchain."
+kind: mechanism
+topics:
+  - privacy-tools
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Bitcoin Wiki, Privacy
+    url: https://en.bitcoin.it/wiki/Privacy
+    locator: Wallet history retrieval from third-party, public Electrum servers
+    quote: These servers receive hashes of the bitcoin addresses in the wallet and reply with
+      transaction information.
+    accessed: 2026-12-26
+    supports: direct
+first_seen:
+  time: 2026-12-26T02:56:15Z
+  height: 981631
+last_verified:
+  time: 2026-12-26T02:56:15Z
+  height: 981631
+  run: 2026-12-26-daily-privacy-tools
+  method: quotes 1/1
+run: 2026-12-26-daily-privacy-tools
+related:
+  - privacy-tools.explorer-lookups
+  - privacy-tools.block-filters-versus-bloom
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: privacy-tools"
+  at: 2026-12-26T02:52:57Z
+  batch: 2026-12-26-evaluate-e06dbe4a3b
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-26T02:56:15Z
+      height: 981631
+    run: 2026-12-26-daily-privacy-tools
+    change: created
