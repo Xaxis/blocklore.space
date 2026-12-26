@@ -30,9 +30,11 @@ sections:
     title: Who chooses the transactions
     depth: holder
     claims:
+      - proof-of-work.pool-concentration-what-it-is
       - proof-of-work.stratum-v2-transaction-selection
       - mining-and-pools.pools-choose-transactions
       - mining-and-pools.six-pools-95-percent
+      - proof-of-work.ghash-2014
       - mining-and-pools.f2pool-filtering-2023
       - proof-of-work.selfish-mining-no-practical-fix
   - id: templates
@@ -52,6 +54,7 @@ sections:
       - mining-and-pools.core-reserved-weight
       - fees-and-mempool.blockmintxfee-core30
       - mining-and-pools.coinbase-tags
+      - stratum-v2.what-it-is
       - mining-and-pools.sv2-job-declaration
       - proof-of-work.core-ipc-mining-interface
   - id: rolling

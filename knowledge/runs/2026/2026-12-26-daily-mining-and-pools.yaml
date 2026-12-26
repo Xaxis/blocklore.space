@@ -1,0 +1,42 @@
+id: 2026-12-26-daily-mining-and-pools
+kind: daily
+started:
+  time: 2026-12-26T00:00:20Z
+  height: 981612
+finished:
+  time: 2026-12-26T00:21:23Z
+  height: 981615
+agent: Claude Code headless, research role and verifier role (opus)
+summary: The notes of this run are withheld, since part of it was held as a possible security finding.
+read: []
+published: []
+revised: []
+rejected:
+  - statement: "(mining-and-pools.members-cannot-easily-see: not a valid candidate)"
+    reason: "(file): Invalid input: expected object, received null"
+  - statement: Miners can leave a pool whose operator misbehaves, but only if they detect the
+      misbehavior, which the 2018 paper "Decentralization in Bitcoin and Ethereum Networks" says is
+      not always possible (mining-and-pools.members-cannot-easily-see)
+    reason: "research: The quote could not be verified. The checker could not read the PDF of the
+      accepted manuscript or of the arXiv version, and the arXiv and ar5iv HTML pages returned no
+      article text. No other source read in this run supports the point directly. The claim file was
+      emptied because the run had no tool to delete it."
+  - statement: Pool shares of blocks in the week to 26 December 2026, from mempool.space
+    reason: "research: The one-week endpoint is a rolling window with no timestamp in what was read, so
+      a quote from it would stop matching within hours and could not be re-verified."
+  - statement: F2Pool lets Bitcoin miners choose between FPPS (default) and PPLNS
+    reason: "research: F2Pool's help center returned HTTP 403, so its own wording could not be read or
+      quoted."
+  - statement: Braiins Pool charges a 2.5% fee and has a minimum on-chain payout of 0.0002 BTC
+    reason: "research: Read on Braiins' page, but it is one pool's price list and changes easily."
+  - statement: Stratum Local, a draft protocol for mining against one's own Bitcoin Core node
+    reason: "research: A draft announced on 1 December 2026, about solo mining rather than pools."
+gated:
+  - topic: mining-and-pools
+    count: 27
+    reasons:
+      - contested topic
+      - names 0xB10C
+      - a security subject in its sources' own words
+open: []
+injections: []
