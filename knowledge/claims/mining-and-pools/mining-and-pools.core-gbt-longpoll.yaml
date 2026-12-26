@@ -1,0 +1,70 @@
+id: mining-and-pools.core-gbt-longpoll
+statement: As of commit f53ba7e, Bitcoin Core's getblocktemplate RPC (src/rpc/mining.cpp) answers a
+  long-poll request when the chain tip changes or, failing that, when the mempool has been updated,
+  which it first checks after 1 minute and then every 10 seconds, an interval its code comment says
+  BIP 22 does not require.
+kind: trace
+topics:
+  - mining-and-pools
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/rpc/mining.cpp, getblocktemplate
+    url: https://github.com/bitcoin/bitcoin/blob/f53ba7ee780a5d49b8bdaf0339c8a8c40fd2f55b/src/rpc/mining.cpp
+    locator: getblocktemplate, long polling comment
+    quote: subsequently every 10 seconds. BIP22 does not require this particular interval.
+    accessed: 2026-12-26
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/rpc/mining.cpp, getblocktemplate
+    url: https://github.com/bitcoin/bitcoin/blob/f53ba7ee780a5d49b8bdaf0339c8a8c40fd2f55b/src/rpc/mining.cpp
+    locator: getblocktemplate, long polling loop
+    quote: if (mempool.GetTransactionsUpdated() != nTransactionsUpdatedLastLP) {
+    accessed: 2026-12-26
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f53ba7ee780a5d49b8bdaf0339c8a8c40fd2f55b
+    path: src/rpc/mining.cpp
+    text: checktxtime = std::chrono::seconds(10);
+    live: true
+first_seen:
+  time: 2026-12-26T01:05:08Z
+  height: 981622
+last_verified:
+  time: 2026-12-26T01:05:08Z
+  height: 981622
+  run: 2026-12-26-daily-mining-and-pools
+  method: quotes 2/2, code 1/1
+run: 2026-12-26-daily-mining-and-pools
+related:
+  - mining-and-pools.core-gbt-witness-commitment
+  - mining-and-pools.core-gbt-needs-sync
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: mining-and-pools"
+  at: 2026-12-26T01:01:06Z
+  batch: 2026-12-26-evaluate-de2186366a
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-26T01:05:08Z
+      height: 981622
+    run: 2026-12-26-daily-mining-and-pools
+    change: created

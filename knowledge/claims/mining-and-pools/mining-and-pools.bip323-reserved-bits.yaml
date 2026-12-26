@@ -1,0 +1,76 @@
+id: mining-and-pools.bip323-reserved-bits
+statement: BIP 323, a Draft as of 26 December 2026 that would replace BIP 320, reserves 24 bits of
+  the block header's nVersion field (bits 5 to 28) as extra nonce space for miners. It says BIP
+  320's 16 bits are not enough, as some devices have started using 7 bits of the timestamp field
+  (nTime) for extra nonce space.
+kind: mechanism
+topics:
+  - mining-and-pools
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 323
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0323.mediawiki
+    locator: Abstract
+    quote: 24 bits are reserved in the nVersion field as extra nonce space for miners
+    accessed: 2026-12-26
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 323
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0323.mediawiki
+    locator: Motivation
+    quote: as some devices have started using 7 bits from nTime for extra nonce space
+    accessed: 2026-12-26
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 323
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0323.mediawiki
+    locator: Specification
+    quote: starting from 5 and ending at 28 inclusive
+    accessed: 2026-12-26
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 323
+    field: Status
+    expect: Draft
+first_seen:
+  time: 2026-12-26T01:05:08Z
+  height: 981622
+last_verified:
+  time: 2026-12-26T01:05:08Z
+  height: 981622
+  run: 2026-12-26-daily-mining-and-pools
+  method: quotes 3/3, code 1/1
+run: 2026-12-26-daily-mining-and-pools
+related:
+  - mining-and-pools.bip320-version-bits
+  - mining-and-pools.bip320-nonce-motivation
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: mining-and-pools"
+  at: 2026-12-26T01:01:06Z
+  batch: 2026-12-26-evaluate-de2186366a
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-26T01:05:08Z
+      height: 981622
+    run: 2026-12-26-daily-mining-and-pools
+    change: created
