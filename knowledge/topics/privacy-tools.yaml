@@ -53,6 +53,7 @@ sections:
       - utxo-model.common-input-heuristic
       - privacy-tools.multi-input-heuristic-paper
       - utxo-model.change
+      - privacy-tools.change-script-type-heuristic
       - privacy-tools.bip78-round-amount
   - id: wallet-code
     title: Address and change handling in Bitcoin Core
@@ -67,8 +68,12 @@ sections:
     claims:
       - privacy-tools.coinjoin-maxwell-2013
       - privacy-tools.coinjoin-signatures
+      - privacy-tools.bip78-helps-non-users
       - privacy-tools.bip77-async-payjoin
+      - privacy-tools.bip77-fallback
       - privacy-tools.bip77-ohttp
+      - privacy-tools.bip77-direct-directory-leak
+      - privacy-tools.bip77-uniform-messages
       - privacy-tools.sp-no-notifications
       - wallet-standards.silent-payments-scanning
   - id: beyond-the-chain
@@ -76,6 +81,7 @@ sections:
     depth: builder
     claims:
       - lightning.onion-routing
+      - privacy-tools.block-filters-versus-bloom
       - p2p-network.bip324-what
       - p2p-network.bip324-passive-observers
       - p2p-network.transaction-origin-what
@@ -84,6 +90,7 @@ sections:
     title: Research on the limits
     depth: researcher
     claims:
+      - privacy-tools.change-prediction-accuracy
       - privacy-tools.cluster-collapse
       - privacy-tools.cookie-meets-blockchain
       - p2p-network.deanonymisation-2014

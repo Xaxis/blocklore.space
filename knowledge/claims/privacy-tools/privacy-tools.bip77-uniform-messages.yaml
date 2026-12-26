@@ -1,0 +1,69 @@
+id: privacy-tools.bip77-uniform-messages
+statement: BIP 77 payjoin gives its messages uniform sizes, 8,192 bytes for every encapsulated
+  Oblivious HTTP message and 7,168 bytes for every end-to-end encrypted message inside. The BIP says
+  they are constructed this way so that the relay and directory servers cannot tell one message of a
+  kind from another.
+kind: mechanism
+topics:
+  - privacy-tools
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 77, Async Payjoin
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0077.md
+    locator: Rationale, Uniform Payloads
+    quote: Encapsulated OHTTP messages are 8192 bytes long
+    accessed: 2026-12-26
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 77, Async Payjoin
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0077.md
+    locator: Rationale, Uniform Payloads
+    quote: so that these third-party services are unable to distinguish between them.
+    accessed: 2026-12-26
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bips
+    ref: 79c931ea252c154f3afee2e2ca2c174f329e97cc
+    path: bip-0077.md
+    text: End-to-end encrypted messages are 7168 bytes long
+first_seen:
+  time: 2026-12-26T02:49:41Z
+  height: 981631
+last_verified:
+  time: 2026-12-26T02:49:41Z
+  height: 981631
+  run: 2026-12-26-daily-privacy-tools
+  method: quotes 2/2, code 1/1
+run: 2026-12-26-daily-privacy-tools
+related:
+  - privacy-tools.bip77-ohttp
+  - privacy-tools.bip77-async-payjoin
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: privacy-tools"
+  at: 2026-12-26T02:45:56Z
+  batch: 2026-12-26-evaluate-a4a9f82f85
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-26T02:49:41Z
+      height: 981631
+    run: 2026-12-26-daily-privacy-tools
+    change: created

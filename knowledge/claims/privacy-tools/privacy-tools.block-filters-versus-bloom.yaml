@@ -1,0 +1,64 @@
+id: privacy-tools.block-filters-versus-bloom
+statement: BIP 157 reverses how a light client finds its transactions. Under BIP 37 the client sends
+  a full node a Bloom filter matching data such as its addresses, which leaks information to that
+  node; under BIP 157 the client downloads compact filters of block content and checks them itself.
+kind: mechanism
+topics:
+  - privacy-tools
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 157, Client Side Block Filtering
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0157.mediawiki
+    locator: Abstract
+    quote: allowing light clients to obtain compact probabilistic filters of block content from full
+      nodes and download full blocks if the filter matches relevant data
+    accessed: 2026-12-26
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 157, Client Side Block Filtering
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0157.mediawiki
+    locator: Motivation
+    quote: carefully tuned to balance the false positive rate with the amount of information leaked to
+      peer
+    accessed: 2026-12-26
+    supports: direct
+first_seen:
+  time: 2026-12-26T02:49:41Z
+  height: 981631
+last_verified:
+  time: 2026-12-26T02:49:41Z
+  height: 981631
+  run: 2026-12-26-daily-privacy-tools
+  method: quotes 2/2
+run: 2026-12-26-daily-privacy-tools
+related:
+  - privacy-tools.wallet-server-queries
+  - wallet-standards.silent-payments-scanning
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: privacy-tools"
+  at: 2026-12-26T02:45:56Z
+  batch: 2026-12-26-evaluate-a4a9f82f85
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-26T02:49:41Z
+      height: 981631
+    run: 2026-12-26-daily-privacy-tools
+    change: created

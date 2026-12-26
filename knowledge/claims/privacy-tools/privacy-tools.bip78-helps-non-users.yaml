@@ -1,0 +1,55 @@
+id: privacy-tools.bip78-helps-non-users
+statement: BIP 78 claims that payjoin also improves the privacy of people who do not use it, on the
+  grounds that its existence makes the three chain-analysis heuristics it lists (common input
+  ownership, change script type and round amounts) unreliable for the network as a whole.
+kind: fact
+topics:
+  - privacy-tools
+depth: builder
+status: speculative
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 78, A Simple Payjoin Proposal
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0078.mediawiki
+    locator: Motivation
+    quote: the existence of this proposal is also improving the privacy of parties who are not using it
+    accessed: 2026-12-26
+    supports: direct
+first_seen:
+  time: 2026-12-26T02:49:41Z
+  height: 981631
+last_verified:
+  time: 2026-12-26T02:49:41Z
+  height: 981631
+  run: 2026-12-26-daily-privacy-tools
+  method: quotes 1/1
+run: 2026-12-26-daily-privacy-tools
+related:
+  - utxo-model.payjoin-breaks-heuristic
+  - privacy-tools.bip78-round-amount
+  - privacy-tools.change-script-type-heuristic
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: privacy-tools"
+  at: 2026-12-26T02:45:56Z
+  batch: 2026-12-26-evaluate-a4a9f82f85
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-26T02:49:41Z
+      height: 981631
+    run: 2026-12-26-daily-privacy-tools
+    change: created

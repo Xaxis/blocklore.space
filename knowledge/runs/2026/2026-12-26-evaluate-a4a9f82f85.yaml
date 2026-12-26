@@ -1,0 +1,26 @@
+id: 2026-12-26-evaluate-a4a9f82f85
+kind: review
+started:
+  time: 2026-12-26T02:45:56Z
+  height: 981630
+finished:
+  time: 2026-12-26T02:49:41Z
+  height: 981631
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 7 published, 1 rejected, 0 held."
+read: []
+published:
+  - privacy-tools.bip77-direct-directory-leak
+  - privacy-tools.bip77-uniform-messages
+  - privacy-tools.bip77-fallback
+  - privacy-tools.block-filters-versus-bloom
+  - privacy-tools.change-script-type-heuristic
+  - privacy-tools.bip78-helps-non-users
+  - privacy-tools.change-prediction-accuracy
+revised: []
+rejected:
+  - statement: "(privacy-tools: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

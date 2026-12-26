@@ -1,0 +1,55 @@
+id: privacy-tools.bip77-direct-directory-leak
+statement: "BIP 77 payjoin's protection of IP addresses depends on using an Oblivious HTTP relay:
+  the BIP says a sender who submits requests directly to the directory server may reveal their IP
+  address to the receiver, because the receiver is the one who specifies the directory."
+kind: fact
+topics:
+  - privacy-tools
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 77, Async Payjoin
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0077.md
+    locator: Attack vectors, network privacy
+    quote: Senders that submit requests directly to the directory, without using an OHTTP Relay, may
+      reveal their IP address to the receiver
+    accessed: 2026-12-26
+    supports: direct
+first_seen:
+  time: 2026-12-26T02:49:41Z
+  height: 981631
+last_verified:
+  time: 2026-12-26T02:49:41Z
+  height: 981631
+  run: 2026-12-26-daily-privacy-tools
+  method: quotes 1/1
+run: 2026-12-26-daily-privacy-tools
+related:
+  - privacy-tools.bip77-ohttp
+  - privacy-tools.ip-logging
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: privacy-tools"
+  at: 2026-12-26T02:45:56Z
+  batch: 2026-12-26-evaluate-a4a9f82f85
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-26T02:49:41Z
+      height: 981631
+    run: 2026-12-26-daily-privacy-tools
+    change: created
