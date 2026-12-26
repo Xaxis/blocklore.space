@@ -22,6 +22,10 @@ sections:
       - utxo-model.address-reuse
       - utxo-model.new-key-per-transaction
       - utxo-model.dust-attack
+  - id: lookups
+    title: What lookups and servers reveal
+    depth: user
+    claims:
       - privacy-tools.ip-logging
   - id: coin-control-and-labels
     title: Coin control and labels
@@ -51,7 +55,7 @@ sections:
       - utxo-model.change
       - privacy-tools.bip78-round-amount
   - id: wallet-code
-    title: Change handling in Bitcoin Core
+    title: Address and change handling in Bitcoin Core
     depth: builder
     claims:
       - privacy-tools.core-new-change-key
@@ -82,5 +86,6 @@ sections:
     claims:
       - privacy-tools.cluster-collapse
       - privacy-tools.cookie-meets-blockchain
+      - p2p-network.deanonymisation-2014
       - privacy-tools.lightning-privacy-analysis
       - privacy-tools.sp-collaborative-inputs

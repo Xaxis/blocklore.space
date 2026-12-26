@@ -1,0 +1,85 @@
+id: 2026-12-26-daily-privacy-tools
+kind: daily
+started:
+  time: 2026-12-26T01:59:32Z
+  height: 981629
+finished:
+  time: 2026-12-26T02:10:06Z
+  height: 981629
+agent: Claude Code headless, research role and verifier role (opus)
+summary: Drafted 24 candidate claims to add to the 22 published ones, with new Curious and User
+  claims on the public ledger, address lookups, wallet servers and publishing an address. Added
+  Bitcoin Core's avoid_reuse flag, change heuristics, BIP 77 and BIP 78 details, BIP 157 filters,
+  and four research findings on the limits of coinjoin and payjoin. The layout drops five ids that
+  were listed in it but are not among the published claims, and uses new claims or other topics'
+  claims in their place.
+read:
+  - url: https://bitcoin.org/en/protect-your-privacy
+    why: public transactions and the cost of publishing an address
+  - url: https://bitcoin.org/en/you-need-to-know
+    why: second page stating that transactions are public and permanent
+  - url: https://nakamotoinstitute.org/library/bitcoin/
+    why: the white paper's privacy section, in readable HTML
+  - url: https://en.bitcoin.it/wiki/Privacy
+    why: block explorer lookups and Electrum servers (first 100,000 characters only)
+  - url: https://en.bitcoin.it/wiki/CoinJoin
+    why: background on uniform outputs and change
+  - url: https://bitcointalk.org/index.php?topic=279249.0
+    why: the 2013 CoinJoin proposal's uniform output size
+  - url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0077.md
+    why: message uniformity, fallback transaction and the relay's role
+  - url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0078.mediawiki
+    why: the script type heuristic and the effect on people who do not use payjoin
+  - url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0157.mediawiki
+    why: block filters compared with BIP 37 Bloom filters
+  - url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0352.mediawiki
+    why: fresh addresses needing interaction, and the scan and spend keys
+  - url: https://github.com/bitcoin/bitcoin/blob/f53ba7ee780a5d49b8bdaf0339c8a8c40fd2f55b/src/wallet/rpc/wallet.cpp
+    why: avoid_reuse help text and the rescan warning
+  - url: https://github.com/bitcoin/bitcoin/blob/f53ba7ee780a5d49b8bdaf0339c8a8c40fd2f55b/src/wallet/wallet.cpp
+    why: how the wallet marks spent addresses
+  - url: https://bitcoinops.org/en/newsletters/2019/11/27/
+    why: the avoid_reuse flag in Bitcoin Core 0.19
+  - url: https://bitcoinops.org/en/newsletters/2026/02/06/
+    why: dust attack handling in wallets
+  - url: https://bitcoinops.org/en/newsletters/2026/04/03/
+    why: Optech's coverage of payjoin wallet fingerprints
+  - url: https://bitcoinops.org/en/newsletters/2025/01/03/
+    why: Optech's coverage of coinjoin coordinator attacks
+  - url: https://delvingbitcoin.org/t/how-wallet-fingerprints-damage-payjoin-privacy/2354
+    why: the primary post on payjoin wallet fingerprints
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAAQdECCdRVV+3ZoJhOotKEvmUV4yrV7EYWE8SOWCE1CF9tZ6Yg@mail.gmail.com/
+    why: the primary message on coinjoin coordinator attacks (gnusha.org answered 403)
+  - url: https://ar5iv.labs.arxiv.org/html/2107.05749
+    why: change heuristics and the classifier's measured accuracy
+  - url: https://arxiv.org/abs/2510.17284
+    why: abstract only, coinjoin anonymity after mixing
+  - url: https://arxiv.org/abs/2109.10229
+    why: abstract only, traceability before and after coinjoins
+published: []
+revised: []
+rejected:
+  - statement: Using separate wallets for different purposes makes it impossible to associate the
+      transactions with each other.
+    reason: "research: Bitcoin.org says this without qualification, and network data or later joint
+      spending could still link them."
+  - statement: The 2013 study "A Fistful of Bitcoins" introduced a change address heuristic for clustering.
+    reason: "research: the PDF could not be read as text in this run, so no quote could be confirmed."
+  - statement: Address reuse lets observers link payments to one receiver.
+    reason: "research: already published as utxo-model.address-reuse."
+gated:
+  - topic: privacy-tools
+    count: 24
+    reasons:
+      - contested topic
+      - names Malte Möser, Arvind Narayanan
+      - names Yuval Kogman
+      - names Armin Sabouri
+open:
+  - Five ids in the earlier layout (public-ledger, new-address-per-payment, coinjoin-toxic-change,
+    change-heuristics, network-deanonymisation-2014) are not in the published claims supplied to
+    this run. The publisher's records would show whether they were withdrawn, rejected or are still
+    waiting; if waiting, two of the new claims may overlap with them.
+  - Whether current Wasabi and Ginger releases still have the coordinator weaknesses described in
+    December 2024. Their code and release notes after that date would settle it.
+injections: []
