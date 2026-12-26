@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-26T02:01:09Z",
+ "updated": "2026-12-26T03:04:12Z",
  "watches": [
   {
    "id": "hashrate",
-   "at": "2026-12-26T02:01:09Z",
+   "at": "2026-12-26T03:04:12Z",
    "height": null,
    "status": "ok",
    "value": 24.9,
@@ -250,7 +250,7 @@
     }
    ],
    "data": {
-    "blocks": 896,
+    "blocks": 894,
     "pools": [
      {
       "name": "Foundry USA",
@@ -262,7 +262,7 @@
      },
      {
       "name": "F2Pool",
-      "blocks": 137
+      "blocks": 136
      },
      {
       "name": "SpiderPool",
@@ -270,35 +270,30 @@
      },
      {
       "name": "ViaBTC",
-      "blocks": 77
+      "blocks": 76
      },
      {
       "name": "MARA Pool",
       "blocks": 50
      },
      {
-      "name": "SECPOOL",
-      "blocks": 41
+      "name": "Luxor",
+      "blocks": 40
      },
      {
-      "name": "Luxor",
-      "blocks": 39
+      "name": "SECPOOL",
+      "blocks": 40
      }
     ]
    }
   },
   {
    "id": "block-gaps",
-   "at": "2026-12-26T02:01:09Z",
-   "height": 981629,
+   "at": "2026-12-26T03:04:12Z",
+   "height": 981631,
    "status": "ok",
    "value": 64.8,
    "history": [
-    {
-     "at": "2026-12-01T01:02:10Z",
-     "value": 54.1,
-     "status": "ok"
-    },
     {
      "at": "2026-12-01T04:02:54Z",
      "value": 44.4,
@@ -533,22 +528,27 @@
      "at": "2026-12-25T03:03:54Z",
      "value": 64.8,
      "status": "ok"
+    },
+    {
+     "at": "2026-12-26T03:04:12Z",
+     "value": 64.8,
+     "status": "ok"
     }
    ],
    "data": {
-    "from": 981485,
-    "to": 981629,
+    "from": 981487,
+    "to": 981631,
     "longest": {
      "height": 981498,
      "minutes": 64.8
     },
-    "median": 7.1
+    "median": 7.4
    }
   },
   {
    "id": "timestamps",
-   "at": "2026-12-26T02:01:09Z",
-   "height": 981629,
+   "at": "2026-12-26T03:04:12Z",
+   "height": 981631,
    "status": "ok",
    "value": 4.8,
    "history": [
@@ -794,8 +794,8 @@
     }
    ],
    "data": {
-    "from": 981485,
-    "to": 981629,
+    "from": 981487,
+    "to": 981631,
     "backward": [
      {
       "height": 981605,
@@ -839,8 +839,8 @@
   },
   {
    "id": "difficulty",
-   "at": "2026-12-26T02:01:09Z",
-   "height": 981629,
+   "at": "2026-12-26T03:04:12Z",
+   "height": 981631,
    "status": "ok",
    "value": -7.18,
    "history": [
@@ -1023,8 +1023,8 @@
    "data": {
     "period": 979776,
     "last": -7.18,
-    "projected": -6.63,
-    "minutes": 10.71,
+    "projected": -6.72,
+    "minutes": 10.72,
     "adjustments": [
      {
       "height": 957600,
@@ -1079,8 +1079,8 @@
   },
   {
    "id": "reorgs",
-   "at": "2026-12-26T02:01:09Z",
-   "height": 981629,
+   "at": "2026-12-26T03:04:12Z",
+   "height": 981631,
    "status": "ok",
    "value": 0,
    "history": [
@@ -1603,10 +1603,10 @@
   },
   {
    "id": "node-versions",
-   "at": "2026-12-25T03:03:54Z",
-   "height": 981507,
+   "at": "2026-12-26T03:04:12Z",
+   "height": 981631,
    "status": "elevated",
-   "value": 32.9,
+   "value": 32.7,
    "history": [
     {
      "at": "2026-11-21T23:38:50Z",
@@ -1767,31 +1767,36 @@
      "at": "2026-12-25T03:03:54Z",
      "value": 32.9,
      "status": "elevated"
+    },
+    {
+     "at": "2026-12-26T03:04:12Z",
+     "value": 32.7,
+     "status": "elevated"
     }
    ],
    "data": {
-    "nodes": 23584,
-    "core": 23505,
-    "eol": 7726,
+    "nodes": 23706,
+    "core": 23625,
+    "eol": 7721,
     "below": 30,
     "newest": "32.2",
-    "crawled": "2026-12-25T02:32:40Z",
+    "crawled": "2026-12-26T02:40:50Z",
     "crawls": [
      {
       "source": "bitnodes",
-      "nodes": 23584,
-      "core": 23505,
-      "eol": 7726,
-      "share": 32.9,
-      "crawled": "2026-12-25T02:32:40Z"
+      "nodes": 23706,
+      "core": 23625,
+      "eol": 7721,
+      "share": 32.7,
+      "crawled": "2026-12-26T02:40:50Z"
      },
      {
       "source": "dashjr",
-      "nodes": 4659,
-      "core": 4627,
-      "eol": 2020,
+      "nodes": 4647,
+      "core": 4613,
+      "eol": 2016,
       "share": 43.7,
-      "crawled": "2026-12-25T03:00:11Z"
+      "crawled": "2026-12-26T03:00:10Z"
      }
     ]
    }
