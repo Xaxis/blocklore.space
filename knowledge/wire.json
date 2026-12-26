@@ -1,6 +1,76 @@
 {
- "updated": "2026-12-26T17:02:28Z",
+ "updated": "2026-12-26T18:01:13Z",
  "items": [
+  {
+   "source": "bitcoindev",
+   "title": "[bitcoindev] Paper: a dormant second-key rule for coins unmoved at a quantum break (BQP)",
+   "url": "https://gnusha.org/pi/bitcoindev/1798198576480648488.1798198576@bqp.network/",
+   "published": "2026-12-26T17:57:27Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bitcoindev",
+   "title": "Re: [bitcoindev] Re: Draft BIPs: P2QOP, a gated Schnorr leaf and a hash-based one-time key in one output",
+   "url": "https://gnusha.org/pi/bitcoindev/179830728477.48000.10573365780149160940@gmail.com/",
+   "published": "2026-12-26T17:57:15Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bitcoindev",
+   "title": "Re: [bitcoindev] Re: [BIP Proposal] Witness Transaction Inclusion Proofs",
+   "url": "https://gnusha.org/pi/bitcoindev/179830728949.48000.12443037902757135021@gmail.com/",
+   "published": "2026-12-26T17:56:51Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bitcoindev",
+   "title": "Re: [bitcoindev] [BIP Draft] rawnode() and rawleaf() Output Script Descriptors",
+   "url": "https://gnusha.org/pi/bitcoindev/9b24f09f-614e-49e5-a614-98dd91a5d27cn@googlegroups.com/",
+   "published": "2026-12-26T17:33:49Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bitcoindev",
+   "title": "Re: [bitcoindev] Idea vetting: MSE-1, a migration-safety envelope for post-quantum Bitcoin migration",
+   "url": "https://gnusha.org/pi/bitcoindev/f6d8fb9f-e860-437f-adba-48ff9f7f2f5bn@googlegroups.com/",
+   "published": "2026-12-26T17:33:36Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bitcoindev",
+   "title": "Re: [bitcoindev] Independent wallet implementations and responsible disclosure",
+   "url": "https://gnusha.org/pi/bitcoindev/2c6ee0e2-d65c-4fd7-b030-83c6edc4af3a@activediscovery.net/",
+   "published": "2026-12-26T17:33:22Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bitcoindev",
+   "title": "Re: [bitcoindev] Proving all post-quantum signatures in a block with one proof",
+   "url": "https://gnusha.org/pi/bitcoindev/CAEM=y+VovJ6cZrH8BRGGhQ7LWOiRzcbXQpFMbzGTd=0qWBfRhg@mail.gmail.com/",
+   "published": "2026-12-26T17:32:46Z",
+   "tier": "T1"
+  },
+  {
+   "source": "bitcoindev",
+   "title": "[bitcoindev] PSBT fields for signing without sharing public keys",
+   "url": "https://gnusha.org/pi/bitcoindev/fc2ca9f5-d28e-4ab2-b446-96e1428ba21fn@googlegroups.com/",
+   "published": "2026-12-26T17:32:12Z",
+   "tier": "T1"
+  },
+  {
+   "source": "delving",
+   "title": "Waystone in the Fog of War",
+   "url": "https://delvingbitcoin.org/t/waystone-in-the-fog-of-war/3980/60",
+   "published": "2026-12-26T17:31:45Z",
+   "tier": "T1"
+  },
+  {
+   "source": "delving",
+   "title": "Implementing Opt-In Tripwire via UTXO Existence (`OP_UTXOEXISTS` / Canary Outpoints)",
+   "url": "https://delvingbitcoin.org/t/implementing-opt-in-tripwire-via-utxo-existence-op-utxoexists-canary-outpoints/3995/10",
+   "published": "2026-12-26T17:10:02Z",
+   "tier": "T1"
+  },
   {
    "source": "delving",
    "title": "Waystone: Bitcoin cryptography upgrade proposal",
@@ -20,20 +90,6 @@
    "title": "Unmigrated coins: getting the data on the table",
    "url": "https://delvingbitcoin.org/t/unmigrated-coins-getting-the-data-on-the-table/3834/34",
    "published": "2026-12-26T15:37:08Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "Waystone in the Fog of War",
-   "url": "https://delvingbitcoin.org/t/waystone-in-the-fog-of-war/3980/59",
-   "published": "2026-12-26T15:05:03Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "Implementing Opt-In Tripwire via UTXO Existence (`OP_UTXOEXISTS` / Canary Outpoints)",
-   "url": "https://delvingbitcoin.org/t/implementing-opt-in-tripwire-via-utxo-existence-op-utxoexists-canary-outpoints/3995/9",
-   "published": "2026-12-26T11:51:43Z",
    "tier": "T1"
   },
   {
@@ -503,62 +559,6 @@
    "title": "Security/cryptographic design considerations for PQ/AI",
    "url": "https://delvingbitcoin.org/t/security-cryptographic-design-considerations-for-pq-ai/3898/1",
    "published": "2026-12-21T19:29:25Z",
-   "tier": "T1"
-  },
-  {
-   "source": "core",
-   "title": "Merge bitcoin/bitcoin#37303: guix: drop vendored realpath.bash",
-   "url": "https://github.com/bitcoin/bitcoin/commit/b391b5ce5bf1c019654acbb9e1c0074e82cebad2",
-   "published": "2026-12-21T17:12:34Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "Exploring P-521 for Bitcoin: BIP 32, Schnorr, and MuSig2",
-   "url": "https://delvingbitcoin.org/t/exploring-p-521-for-bitcoin-bip-32-schnorr-and-musig2/3723/18",
-   "published": "2026-12-21T15:39:26Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "Witness transaction inclusion proofs: keeping one format",
-   "url": "https://delvingbitcoin.org/t/witness-transaction-inclusion-proofs-keeping-one-format/3886/1",
-   "published": "2026-12-21T15:07:43Z",
-   "tier": "T1"
-  },
-  {
-   "source": "core-releases",
-   "title": "bitcoin/bitcoin v30.6",
-   "url": "https://github.com/bitcoin/bitcoin/releases/tag/v30.6",
-   "published": "2026-12-21T15:04:32Z",
-   "tier": "T1"
-  },
-  {
-   "source": "core",
-   "title": "guix: drop unused basename from check_tools",
-   "url": "https://github.com/bitcoin/bitcoin/commit/75d76bcc68b2d7ad5fa5efeac3b9cf33704560e4",
-   "published": "2026-12-21T15:03:59Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "Q-Day: a simulator for teaching post-quantum signatures and Bitcoin migration trade-offs",
-   "url": "https://delvingbitcoin.org/t/q-day-a-simulator-for-teaching-post-quantum-signatures-and-bitcoin-migration-trade-offs/3885/1",
-   "published": "2026-12-21T14:34:11Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "P2QOP: Closing Notes and Unfinished Work",
-   "url": "https://delvingbitcoin.org/t/p2qop-closing-notes-and-unfinished-work/3884/2",
-   "published": "2026-12-21T13:23:56Z",
-   "tier": "T1"
-  },
-  {
-   "source": "delving",
-   "title": "SHRINCS: subaccounts for stateful signatures after a seed restore",
-   "url": "https://delvingbitcoin.org/t/shrincs-subaccounts-for-stateful-signatures-after-a-seed-restore/3666/28",
-   "published": "2026-12-21T12:56:16Z",
    "tier": "T1"
   }
  ]
