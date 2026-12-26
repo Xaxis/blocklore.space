@@ -1,0 +1,64 @@
+id: mining-and-pools.why-miners-join-pools
+statement: Bitcoin miners join pools to be paid small amounts often instead of large amounts rarely.
+  A miner working alone keeps the whole reward of any block it finds but may wait a very long time
+  for one; a pool finds blocks more often and shares the proceeds among its members.
+kind: mechanism
+topics:
+  - mining-and-pools
+depth: curious
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Bitcoin developer guide, Mining
+    url: https://developer.bitcoin.org/devguide/mining.html
+    locator: Introduction, pooled mining
+    quote: allowing the miner to receive small payments with a lower variance (shorter time between
+      payments)
+    accessed: 2026-12-26
+    supports: direct
+  - tier: T2
+    kind: paper
+    title: Analysis of Bitcoin Pooled Mining Reward Systems (arXiv:1112.4980)
+    url: https://ar5iv.labs.arxiv.org/html/1112.4980
+    locator: Section 1.2, Variance of solo mining
+    quote: will wait about 3 months on average to receive any payout at all
+    published: 2011-12-21
+    accessed: 2026-12-26
+    supports: direct
+first_seen:
+  time: 2026-12-26T01:17:28Z
+  height: 981624
+last_verified:
+  time: 2026-12-26T01:17:28Z
+  height: 981624
+  run: 2026-12-26-daily-mining-and-pools
+  method: quotes 2/2
+run: 2026-12-26-daily-mining-and-pools
+related:
+  - proof-of-work.mining-pools
+  - mining-and-pools.pooling-same-average
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: mining-and-pools"
+  at: 2026-12-26T01:13:24Z
+  batch: 2026-12-26-evaluate-4dd5b38540
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-26T01:17:28Z
+      height: 981624
+    run: 2026-12-26-daily-mining-and-pools
+    change: created

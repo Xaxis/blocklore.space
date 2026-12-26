@@ -1,0 +1,65 @@
+id: mining-and-pools.vardiff-slowing-miner
+statement: Pools adjust each miner's share difficulty to keep shares arriving at a steady rate
+  (variable difficulty, or vardiff). A Delving Bitcoin analysis of 15 July 2026 argued that a
+  controller that recalculates only when a share arrives can leave a slowed miner stuck at too high
+  a difficulty, and proposed adding a timer.
+kind: mechanism
+topics:
+  - mining-and-pools
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: delving
+    title: Delving Bitcoin, [Research] A clockless vardiff strands a slowing miner
+    url: https://delvingbitcoin.org/t/research-a-clockless-vardiff-strands-a-slowing-miner/2718/1
+    locator: Post 1
+    quote: The controller goes blind exactly when difficulty is set too high
+    published: 2026-07-15
+    accessed: 2026-12-26
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech newsletter of 18 September 2026
+    url: https://bitcoinops.org/en/newsletters/2026/09/18/#vardiff-controllers-that-strand-slowing-miners
+    locator: Vardiff controllers that strand slowing miners
+    quote: A controller that updates only when shares arrive may fail to notice the slowdown.
+    published: 2026-09-18
+    accessed: 2026-12-26
+    supports: direct
+first_seen:
+  time: 2026-12-26T01:17:28Z
+  height: 981624
+last_verified:
+  time: 2026-12-26T01:17:28Z
+  height: 981624
+  run: 2026-12-26-daily-mining-and-pools
+  method: quotes 2/2
+run: 2026-12-26-daily-mining-and-pools
+related:
+  - mining-and-pools.share-definition
+  - stratum-v2.set-target
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: mining-and-pools"
+  at: 2026-12-26T01:13:24Z
+  batch: 2026-12-26-evaluate-4dd5b38540
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-26T01:17:28Z
+      height: 981624
+    run: 2026-12-26-daily-mining-and-pools
+    change: created

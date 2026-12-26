@@ -1,0 +1,27 @@
+id: 2026-12-26-evaluate-4dd5b38540
+kind: review
+started:
+  time: 2026-12-26T01:13:24Z
+  height: 981624
+finished:
+  time: 2026-12-26T01:17:28Z
+  height: 981624
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 9 waiting claim(s): 8 published, 1 rejected, 0 held."
+read: []
+published:
+  - mining-and-pools.foundry-fpps-steps
+  - mining-and-pools.submitblock-result
+  - mining-and-pools.why-miners-join-pools
+  - mining-and-pools.stratum-v1-minimal-data
+  - mining-and-pools.vardiff-slowing-miner
+  - mining-and-pools.pool-hopping
+  - mining-and-pools.marathon-2021
+  - mining-and-pools.antpool-invalid-jobs-2025
+revised: []
+rejected:
+  - statement: "(mining-and-pools: withheld, rejected by the evaluator)"
+    reason: rejected at quotes and checks again
+gated: []
+open: []
+injections: []

@@ -1,0 +1,80 @@
+id: mining-and-pools.marathon-2021
+statement: The mining company Marathon Digital Holdings announced on 30 March 2021, as 0xB10C
+  recorded on the miningpool-observer project page, that it had licensed technology to set up a
+  mining pool able to filter transactions. In a press release of 31 May 2021, Marathon said the pool
+  "will no longer filter transactions".
+kind: event
+topics:
+  - mining-and-pools
+depth: holder
+status: established
+confidence: medium
+people:
+  - "0xB10C"
+attributed_to:
+  - name: "0xB10C"
+    url: https://b10c.me/projects/016-miningpool-observer/
+sources:
+  - tier: T2
+    kind: paper
+    title: "0xB10C, miningpool-observer: Observing Bitcoin Mining Pools"
+    url: https://b10c.me/projects/016-miningpool-observer/
+    locator: Marathon's announcement of 30 March 2021
+    quote: that they have licensed technology to set up a mining pool that allows them to filter
+      transactions
+    accessed: 2026-12-26
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Marathon Digital Holdings press release, Marathon Signals for Taproot
+    url: https://ir.mara.com/news-events/press-releases/detail/1244/marathon-signals-for-taproot
+    locator: Press release of 31 May 2021
+    quote: will no longer filter transactions
+    published: 2021-05-31
+    accessed: 2026-12-25
+    supports: direct
+  - tier: T3
+    kind: media
+    title: The Block, Marathon says its mining pool will stop censoring transactions
+    url: https://www.theblock.co/linked/106865/marathon-ofac-bitcoin-mining-pool-taproot
+    locator: Statement of 31 May 2021
+    quote: validating transactions on the blockchain in the exact same way as all other miners
+    published: 2021-06-02
+    accessed: 2026-12-26
+    supports: partial
+first_seen:
+  time: 2026-12-26T01:17:28Z
+  height: 981624
+last_verified:
+  time: 2026-12-26T01:17:28Z
+  height: 981624
+  run: 2026-12-26-daily-mining-and-pools
+  method: quotes 3/3
+run: 2026-12-26-daily-mining-and-pools
+related:
+  - mining-and-pools.miningpool-observer
+  - mining-and-pools.f2pool-filtering-2023
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: mining-and-pools"
+    - names 0xB10C
+  at: 2026-12-26T01:13:24Z
+  batch: 2026-12-26-evaluate-4dd5b38540
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-26-evaluate-d1be863b1f, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-26T01:17:28Z
+      height: 981624
+    run: 2026-12-26-daily-mining-and-pools
+    change: created

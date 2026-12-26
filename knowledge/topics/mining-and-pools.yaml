@@ -15,6 +15,7 @@ sections:
     depth: curious
     claims:
       - proof-of-work.mining-pools
+      - mining-and-pools.why-miners-join-pools
       - mining-and-pools.pooling-same-average
       - mining-and-pools.first-public-pool-2010
   - id: payouts
@@ -24,7 +25,9 @@ sections:
       - mining-and-pools.share-definition
       - mining-and-pools.pps-definition
       - mining-and-pools.pplns-definition
+      - mining-and-pools.pool-hopping
       - mining-and-pools.braiins-fpps
+      - mining-and-pools.foundry-fpps-steps
       - mining-and-pools.foundry-pplns-window
       - mining-and-pools.viabtc-pps-plus
       - mining-and-pools.ocean-tides-window
@@ -39,6 +42,7 @@ sections:
       - mining-and-pools.six-pools-95-percent
       - proof-of-work.ghash-2014
       - mining-and-pools.miningpool-observer
+      - mining-and-pools.marathon-2021
       - mining-and-pools.f2pool-filtering-2023
       - proof-of-work.selfish-mining-no-practical-fix
   - id: templates
@@ -46,6 +50,8 @@ sections:
     depth: builder
     claims:
       - proof-of-work.getblocktemplate-audit
+      - mining-and-pools.stratum-v1-minimal-data
+      - mining-and-pools.submitblock-result
       - mining-and-pools.bip23-block-proposal
       - mining-and-pools.bip23-coinbase-append
       - mining-and-pools.core-gbt-needs-sync
@@ -75,6 +81,7 @@ sections:
       - mining-and-pools.bip320-nonce-motivation
       - mining-and-pools.bip320-version-bits
       - mining-and-pools.bip310-version-rolling
+      - mining-and-pools.vardiff-slowing-miner
   - id: research
     title: Measurements and research
     depth: researcher
@@ -85,6 +92,7 @@ sections:
       - mining-and-pools.proxy-pooling
       - mining-and-pools.template-similarity-2024
       - mining-and-pools.f2pool-filtering-2025
+      - mining-and-pools.antpool-invalid-jobs-2025
       - mining-and-pools.block-955318-version
       - mining-and-pools.bip323-reserved-bits
       - mining-and-pools.block-withholding-loss

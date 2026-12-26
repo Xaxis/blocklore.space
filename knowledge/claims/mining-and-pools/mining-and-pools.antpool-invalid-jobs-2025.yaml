@@ -1,0 +1,82 @@
+id: mining-and-pools.antpool-invalid-jobs-2025
+statement: 0xB10C reported on 12 March 2025 that during a block race on 1 March 2025, AntPool,
+  Braiins, Poolin, Binance Pool and Ultimus sent miners invalid jobs for height 885,797. The
+  coinbase transactions in those jobs claimed more new coins than allowed, so these pools tried to
+  mine an invalid block for about 35 seconds.
+kind: event
+topics:
+  - mining-and-pools
+depth: researcher
+status: established
+confidence: medium
+people:
+  - "0xB10C"
+attributed_to:
+  - name: "0xB10C"
+    url: https://b10c.me/observations/14-antpool-and-friends-invalid-mining-jobs/
+sources:
+  - tier: T2
+    kind: paper
+    title: 0xB10C, Invalid mining jobs by AntPool & friends during forks
+    url: https://b10c.me/observations/14-antpool-and-friends-invalid-mining-jobs/
+    locator: Observation of 1 March 2025
+    quote: This means AntPool and the other pools tried to mine an invalid block for about 35 seconds.
+    published: 2025-03-12
+    accessed: 2026-12-26
+    supports: direct
+  - tier: T2
+    kind: paper
+    title: 0xB10C, Invalid mining jobs by AntPool & friends during forks
+    url: https://b10c.me/observations/14-antpool-and-friends-invalid-mining-jobs/
+    locator: Why the jobs are invalid
+    quote: These jobs are invalid as they attempt to create more new coins than allowed.
+    published: 2025-03-12
+    accessed: 2026-12-26
+    supports: direct
+  - tier: T1
+    kind: chain
+    title: Block 885,797
+    url: https://mempool.space/block/0000000000000000000274c482acede4e9759898c2ce7e6df2a7b551d17ef413
+    locator: Block 885,797, the valid block mined at that height
+    accessed: 2026-12-26
+    supports: background
+checks:
+  - type: chain.block-hash
+    height: 885797
+    expect: 0000000000000000000274c482acede4e9759898c2ce7e6df2a7b551d17ef413
+first_seen:
+  time: 2026-12-26T01:17:28Z
+  height: 981624
+last_verified:
+  time: 2026-12-26T01:17:28Z
+  height: 981624
+  run: 2026-12-26-daily-mining-and-pools
+  method: quotes 3/3, chain 1/1 (esplora pair agreed)
+run: 2026-12-26-daily-mining-and-pools
+related:
+  - mining-and-pools.proxy-pooling
+  - halvings-and-supply.coinbase-limit
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: mining-and-pools"
+    - names 0xB10C
+  at: 2026-12-26T01:13:24Z
+  batch: 2026-12-26-evaluate-4dd5b38540
+  checks:
+    - every quote and check confirmed again (quotes 3/3, chain 1/1 (esplora pair agreed))
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-26-evaluate-de2186366a, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-26T01:17:28Z
+      height: 981624
+    run: 2026-12-26-daily-mining-and-pools
+    change: created

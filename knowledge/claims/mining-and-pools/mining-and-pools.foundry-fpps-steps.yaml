@@ -1,0 +1,72 @@
+id: mining-and-pools.foundry-fpps-steps
+statement: "Foundry USA Pool's documentation, read on 26 December 2026, computes full pay per share
+  (FPPS) earnings in three steps: add up the daily pay per share base of every worker in a
+  subaccount, work out an FPPS rate that accounts for transaction fees, then multiply that base by
+  the rate, net of the pool's FPPS fee."
+kind: fact
+topics:
+  - mining-and-pools
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Foundry USA Pool knowledge base, payout methodology
+    url: https://pool-faq.foundrydigital.com/what-is-foundry-usa-pools-payout-methodology
+    locator: FPPS, step 1
+    quote: by summing the daily PPS base earnings for every worker in the subaccount
+    accessed: 2026-12-26
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Foundry USA Pool knowledge base, payout methodology
+    url: https://pool-faq.foundrydigital.com/what-is-foundry-usa-pools-payout-methodology
+    locator: FPPS, step 2
+    quote: calculate the FPPS rate, to account for the transaction fee aspect of the FPPS payout
+    accessed: 2026-12-26
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Foundry USA Pool knowledge base, payout methodology
+    url: https://pool-faq.foundrydigital.com/what-is-foundry-usa-pools-payout-methodology
+    locator: FPPS, step 3
+    quote: multiplying the daily PPS base per subaccount (1) with the FPPS rate (2), net of FPPS pool fees
+    accessed: 2026-12-26
+    supports: direct
+first_seen:
+  time: 2026-12-26T01:17:28Z
+  height: 981624
+last_verified:
+  time: 2026-12-26T01:17:28Z
+  height: 981624
+  run: 2026-12-26-daily-mining-and-pools
+  method: quotes 3/3
+run: 2026-12-26-daily-mining-and-pools
+related:
+  - mining-and-pools.braiins-fpps
+  - mining-and-pools.foundry-pplns-window
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: mining-and-pools"
+  at: 2026-12-26T01:13:24Z
+  batch: 2026-12-26-evaluate-4dd5b38540
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-26-evaluate-d1be863b1f, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-26T01:17:28Z
+      height: 981624
+    run: 2026-12-26-daily-mining-and-pools
+    change: created

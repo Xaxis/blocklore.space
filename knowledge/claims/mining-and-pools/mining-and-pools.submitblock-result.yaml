@@ -1,0 +1,70 @@
+id: mining-and-pools.submitblock-result
+statement: BIP 22 (status Deployed as of 26 December 2026) defines submitblock, the call that
+  submits a potential block or share to the server. Its first argument is the hex-encoded block
+  data, and it returns null on acceptance, a short text giving the reason for a rejection, or, for
+  merged mining, an object with such a result for each chain.
+kind: mechanism
+topics:
+  - mining-and-pools
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 22
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0022.mediawiki
+    locator: Block Submission, arguments
+    quote: the first is always a String of the hex-encoded block data to submit
+    accessed: 2026-12-26
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 22
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0022.mediawiki
+    locator: Block Submission, return value
+    quote: This method MUST return either null (when a share is accepted), a String describing briefly
+      the reason the share was rejected, or an Object of these with a key for each merged-mining
+      chain the share was submitted to.
+    accessed: 2026-12-26
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 22
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-12-26T01:17:28Z
+  height: 981624
+last_verified:
+  time: 2026-12-26T01:17:28Z
+  height: 981624
+  run: 2026-12-26-daily-mining-and-pools
+  method: quotes 2/2, code 1/1
+run: 2026-12-26-daily-mining-and-pools
+related:
+  - proof-of-work.getblocktemplate-audit
+  - mining-and-pools.bip23-block-proposal
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: mining-and-pools"
+  at: 2026-12-26T01:13:24Z
+  batch: 2026-12-26-evaluate-4dd5b38540
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-26T01:17:28Z
+      height: 981624
+    run: 2026-12-26-daily-mining-and-pools
+    change: created

@@ -1,0 +1,72 @@
+id: mining-and-pools.stratum-v1-minimal-data
+statement: "The Bitcoin developer guide contrasts two ways to hand out mining work: getblocktemplate
+  gives the miner the full list of suggested transactions, while the Stratum protocol it describes
+  (now called Stratum V1) gives only the minimal information needed to construct block headers, so
+  its miners cannot inspect or add transactions."
+kind: mechanism
+topics:
+  - mining-and-pools
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Bitcoin developer guide, Mining
+    url: https://developer.bitcoin.org/devguide/mining.html
+    locator: Stratum
+    quote: miners using Stratum cannot inspect or add transactions to the block
+    accessed: 2026-12-26
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin developer guide, Mining
+    url: https://developer.bitcoin.org/devguide/mining.html
+    locator: Stratum, first paragraph
+    quote: focuses on giving miners the minimal information they need to construct block headers on
+      their own
+    accessed: 2026-12-26
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin developer guide, Mining
+    url: https://developer.bitcoin.org/devguide/mining.html
+    locator: getblocktemplate RPC, what the template contains
+    quote: the mining pool suggests including in the block
+    accessed: 2026-12-26
+    supports: direct
+first_seen:
+  time: 2026-12-26T01:17:28Z
+  height: 981624
+last_verified:
+  time: 2026-12-26T01:17:28Z
+  height: 981624
+  run: 2026-12-26-daily-mining-and-pools
+  method: quotes 3/3
+run: 2026-12-26-daily-mining-and-pools
+related:
+  - proof-of-work.getblocktemplate-audit
+  - stratum-v2.what-it-is
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: mining-and-pools"
+  at: 2026-12-26T01:13:24Z
+  batch: 2026-12-26-evaluate-4dd5b38540
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-26T01:17:28Z
+      height: 981624
+    run: 2026-12-26-daily-mining-and-pools
+    change: created
