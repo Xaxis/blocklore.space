@@ -1,0 +1,75 @@
+id: privacy-tools.core-avoid-reuse-flag
+statement: Bitcoin Core wallets have an optional avoid_reuse flag, new in Bitcoin Core 0.19, that
+  can be turned on to prevent the wallet from spending bitcoin received at an address that was
+  previously used. Bitcoin Optech says this prevents certain privacy leaks, such as those from dust
+  flooding.
+kind: fact
+topics:
+  - privacy-tools
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 27 November 2019
+    url: https://bitcoinops.org/en/newsletters/2019/11/27/
+    locator: Bitcoin Core 0.19, Optional privacy-preserving address management
+    quote: can be enabled to prevent the wallet from spending bitcoins received to an address that was
+      previously used
+    published: 2019-11-27
+    accessed: 2026-12-26
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/wallet/rpc/wallet.cpp, createwallet
+    url: https://github.com/bitcoin/bitcoin/blob/f53ba7ee780a5d49b8bdaf0339c8a8c40fd2f55b/src/wallet/rpc/wallet.cpp
+    locator: createwallet, avoid_reuse argument
+    quote: Keep track of coin reuse, and treat dirty and clean coins differently with privacy
+      considerations in mind.
+    accessed: 2026-12-26
+    supports: partial
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f53ba7ee780a5d49b8bdaf0339c8a8c40fd2f55b
+    path: src/wallet/rpc/wallet.cpp
+    text: Keep track of coin reuse, and treat dirty and clean coins differently with privacy
+      considerations in mind.
+    live: true
+first_seen:
+  time: 2026-12-26T02:52:52Z
+  height: 981631
+last_verified:
+  time: 2026-12-26T02:52:52Z
+  height: 981631
+  run: 2026-12-26-daily-privacy-tools
+  method: quotes 2/2, code 1/1
+run: 2026-12-26-daily-privacy-tools
+related:
+  - utxo-model.avoid-partial-spends
+  - utxo-model.dust-attack
+  - privacy-tools.core-avoid-reuse-rescan
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: privacy-tools"
+  at: 2026-12-26T02:49:47Z
+  batch: 2026-12-26-evaluate-2441570b78
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-26T02:52:52Z
+      height: 981631
+    run: 2026-12-26-daily-privacy-tools
+    change: created

@@ -1,0 +1,66 @@
+id: privacy-tools.core-marks-spent-addresses
+statement: When the avoid_reuse flag is set, Bitcoin Core's CWallet::AddToWallet in
+  src/wallet/wallet.cpp goes through each input of a transaction and calls SetSpentKeyState, which
+  records the wallet's own address behind the spent output as previously spent (as of commit
+  f53ba7e).
+kind: trace
+topics:
+  - privacy-tools
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/wallet/wallet.cpp, CWallet::AddToWallet
+    url: https://github.com/bitcoin/bitcoin/blob/f53ba7ee780a5d49b8bdaf0339c8a8c40fd2f55b/src/wallet/wallet.cpp
+    locator: CWallet::AddToWallet and CWallet::SetSpentKeyState
+    quote: SetSpentKeyState(batch, op.hash, op.n, true, tx_destinations);
+    accessed: 2026-12-26
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f53ba7ee780a5d49b8bdaf0339c8a8c40fd2f55b
+    path: src/wallet/wallet.cpp
+    text: SetSpentKeyState(batch, op.hash, op.n, true, tx_destinations);
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f53ba7ee780a5d49b8bdaf0339c8a8c40fd2f55b
+    path: src/wallet/wallet.cpp
+    text: SetAddressPreviouslySpent(batch, dst, used);
+first_seen:
+  time: 2026-12-26T02:52:52Z
+  height: 981631
+last_verified:
+  time: 2026-12-26T02:52:52Z
+  height: 981631
+  run: 2026-12-26-daily-privacy-tools
+  method: quotes 1/1, code 2/2
+run: 2026-12-26-daily-privacy-tools
+related:
+  - privacy-tools.core-avoid-reuse-flag
+  - privacy-tools.core-avoid-reuse-rescan
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: privacy-tools"
+  at: 2026-12-26T02:49:47Z
+  batch: 2026-12-26-evaluate-2441570b78
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-26T02:52:52Z
+      height: 981631
+    run: 2026-12-26-daily-privacy-tools
+    change: created

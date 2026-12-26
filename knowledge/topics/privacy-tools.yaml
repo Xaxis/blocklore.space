@@ -26,6 +26,7 @@ sections:
     title: What lookups and servers reveal
     depth: user
     claims:
+      - privacy-tools.explorer-lookups
       - privacy-tools.ip-logging
   - id: coin-control-and-labels
     title: Coin control and labels
@@ -33,6 +34,8 @@ sections:
     claims:
       - utxo-model.coin-control
       - utxo-model.avoid-partial-spends
+      - privacy-tools.core-avoid-reuse-flag
+      - privacy-tools.core-avoid-reuse-rescan
       - privacy-tools.bip329-label-format
       - privacy-tools.bip329-labels-privacy
       - privacy-tools.bip329-spendable
@@ -62,12 +65,14 @@ sections:
       - privacy-tools.core-new-change-key
       - privacy-tools.core-random-change-position
       - privacy-tools.core-change-type-match
+      - privacy-tools.core-marks-spent-addresses
   - id: protocols
     title: CoinJoin, payjoin and silent payments
     depth: builder
     claims:
       - privacy-tools.coinjoin-maxwell-2013
       - privacy-tools.coinjoin-signatures
+      - privacy-tools.coinjoin-uniform-outputs
       - privacy-tools.bip78-helps-non-users
       - privacy-tools.bip77-async-payjoin
       - privacy-tools.bip77-fallback
@@ -93,6 +98,8 @@ sections:
       - privacy-tools.change-prediction-accuracy
       - privacy-tools.cluster-collapse
       - privacy-tools.cookie-meets-blockchain
+      - privacy-tools.coinjoin-post-mix-decrease
+      - privacy-tools.coinjoin-malicious-coordinator
       - p2p-network.deanonymisation-2014
       - privacy-tools.lightning-privacy-analysis
       - privacy-tools.sp-collaborative-inputs

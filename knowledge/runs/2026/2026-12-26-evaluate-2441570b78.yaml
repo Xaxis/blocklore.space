@@ -1,0 +1,26 @@
+id: 2026-12-26-evaluate-2441570b78
+kind: review
+started:
+  time: 2026-12-26T02:49:47Z
+  height: 981631
+finished:
+  time: 2026-12-26T02:52:52Z
+  height: 981631
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 7 published, 1 rejected, 0 held."
+read: []
+published:
+  - privacy-tools.coinjoin-post-mix-decrease
+  - privacy-tools.coinjoin-malicious-coordinator
+  - privacy-tools.explorer-lookups
+  - privacy-tools.core-avoid-reuse-flag
+  - privacy-tools.core-avoid-reuse-rescan
+  - privacy-tools.core-marks-spent-addresses
+  - privacy-tools.coinjoin-uniform-outputs
+revised: []
+rejected:
+  - statement: "(privacy-tools: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

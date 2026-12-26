@@ -1,0 +1,59 @@
+id: privacy-tools.core-avoid-reuse-rescan
+statement: "Turning on Bitcoin Core's avoid_reuse wallet flag does not by itself mark addresses used
+  in the past: the wallet's own warning, as of commit f53ba7e, says a blockchain rescan is needed,
+  and that until then some used destinations may be considered unused."
+kind: fact
+topics:
+  - privacy-tools
+depth: holder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/wallet/rpc/wallet.cpp, WALLET_FLAG_CAVEATS
+    url: https://github.com/bitcoin/bitcoin/blob/f53ba7ee780a5d49b8bdaf0339c8a8c40fd2f55b/src/wallet/rpc/wallet.cpp
+    locator: WALLET_FLAG_CAVEATS
+    quote: You need to rescan the blockchain in order to correctly mark used
+    accessed: 2026-12-26
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f53ba7ee780a5d49b8bdaf0339c8a8c40fd2f55b
+    path: src/wallet/rpc/wallet.cpp
+    text: You need to rescan the blockchain in order to correctly mark used
+first_seen:
+  time: 2026-12-26T02:52:52Z
+  height: 981631
+last_verified:
+  time: 2026-12-26T02:52:52Z
+  height: 981631
+  run: 2026-12-26-daily-privacy-tools
+  method: quotes 1/1, code 1/1
+run: 2026-12-26-daily-privacy-tools
+related:
+  - privacy-tools.core-avoid-reuse-flag
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: privacy-tools"
+  at: 2026-12-26T02:49:47Z
+  batch: 2026-12-26-evaluate-2441570b78
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-26T02:52:52Z
+      height: 981631
+    run: 2026-12-26-daily-privacy-tools
+    change: created

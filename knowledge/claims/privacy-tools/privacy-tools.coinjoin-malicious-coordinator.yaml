@@ -1,0 +1,73 @@
+id: privacy-tools.coinjoin-malicious-coordinator
+statement: Yuval Kogman, who helped design the WabiSabi coinjoin protocol, wrote on the bitcoindev
+  mailing list on 21 December 2024 that a malicious coordinator could trick existing Wasabi and
+  Samourai coinjoin clients into making fully deanonymized requests. Bitcoin Optech reported on 3
+  January 2025 that this concerned then-current versions of Wasabi and Ginger and past versions of
+  Samourai, Sparrow and Trezor Suite.
+kind: fact
+topics:
+  - privacy-tools
+depth: researcher
+status: established
+confidence: medium
+people:
+  - Yuval Kogman
+attributed_to:
+  - name: Yuval Kogman
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAAQdECCdRVV+3ZoJhOotKEvmUV4yrV7EYWE8SOWCE1CF9tZ6Yg@mail.gmail.com/
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: Reiterating centralized coinjoin (Wasabi & Samourai) deanonymization attacks
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAAQdECCdRVV+3ZoJhOotKEvmUV4yrV7EYWE8SOWCE1CF9tZ6Yg@mail.gmail.com/
+    locator: Message of 21 December 2024
+    quote: In both protocols a malicious coordinator can trick the existing client implementations into
+      making fully deanonymized requests.
+    published: 2024-12-21
+    accessed: 2026-12-26
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 3 January 2025
+    url: https://bitcoinops.org/en/newsletters/2025/01/03/#deanonymization-attacks-against-centralized-coinjoin
+    locator: Deanonymization attacks against centralized coinjoin
+    quote: used by current versions of the Wasabi and Ginger wallets, plus past versions of the
+      Samourai, Sparrow, and Trezor Suite software wallets
+    published: 2025-01-03
+    accessed: 2026-12-26
+    supports: direct
+first_seen:
+  time: 2026-12-26T02:52:52Z
+  height: 981631
+last_verified:
+  time: 2026-12-26T02:52:52Z
+  height: 981631
+  run: 2026-12-26-daily-privacy-tools
+  method: quotes 2/2
+run: 2026-12-26-daily-privacy-tools
+related:
+  - privacy-tools.coinjoin-coordinator-learns
+  - utxo-model.coinjoin
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: privacy-tools"
+    - names Yuval Kogman
+  at: 2026-12-26T02:49:47Z
+  batch: 2026-12-26-evaluate-2441570b78
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words, named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-26T02:52:52Z
+      height: 981631
+    run: 2026-12-26-daily-privacy-tools
+    change: created

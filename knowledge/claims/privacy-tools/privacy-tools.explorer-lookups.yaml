@@ -1,0 +1,55 @@
+id: privacy-tools.explorer-lookups
+statement: "Looking up a payment on a block explorer website can reveal who is interested in it: the
+  Bitcoin Wiki's Privacy page, read on 26 December 2026, says the website can easily link the user's
+  IP address to their transaction, unless Tor is used, and that the query itself shows the
+  transaction or address is of interest to somebody."
+kind: fact
+topics:
+  - privacy-tools
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Bitcoin Wiki, Privacy
+    url: https://en.bitcoin.it/wiki/Privacy
+    locator: Blockchain explorer websites
+    quote: the website can easily link the user's IP address to their bitcoin transaction
+    accessed: 2026-12-26
+    supports: direct
+first_seen:
+  time: 2026-12-26T02:52:52Z
+  height: 981631
+last_verified:
+  time: 2026-12-26T02:52:52Z
+  height: 981631
+  run: 2026-12-26-daily-privacy-tools
+  method: quotes 1/1
+run: 2026-12-26-daily-privacy-tools
+related:
+  - privacy-tools.ip-logging
+  - privacy-tools.wallet-server-queries
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: privacy-tools"
+  at: 2026-12-26T02:49:47Z
+  batch: 2026-12-26-evaluate-2441570b78
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-26T02:52:52Z
+      height: 981631
+    run: 2026-12-26-daily-privacy-tools
+    change: created
