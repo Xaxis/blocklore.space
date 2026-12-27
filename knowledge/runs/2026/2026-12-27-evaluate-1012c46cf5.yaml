@@ -1,0 +1,26 @@
+id: 2026-12-27-evaluate-1012c46cf5
+kind: review
+started:
+  time: 2026-12-27T02:35:58Z
+  height: 981779
+finished:
+  time: 2026-12-27T02:40:08Z
+  height: 981780
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 6 waiting claim(s): 3 published, 3 rejected, 0 held."
+read: []
+published:
+  - self-custody.physical-attacks-h1-2026
+  - self-custody.shamir-backup
+  - self-custody.wallet-metadata-export
+revised: []
+rejected:
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

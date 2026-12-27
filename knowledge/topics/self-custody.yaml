@@ -43,6 +43,7 @@ sections:
       - self-custody.backup-fire-water
       - self-custody.backup-discovery
       - self-custody.backup-check
+      - self-custody.shamir-backup
       - self-custody.passphrase
       - self-custody.passphrase-tradeoff
       - wallet-standards.passphrase-deniability
@@ -72,6 +73,7 @@ sections:
     claims:
       - self-custody.wrench-attacks
       - self-custody.physical-attack-list
+      - self-custody.physical-attacks-h1-2026
       - self-custody.physical-attack-list-recent
       - self-custody.coercion-data-leaks
       - self-custody.coercion-low-profile
@@ -96,6 +98,7 @@ sections:
       - wallet-standards.descriptor-checksum
       - self-custody.wallet-policies
       - self-custody.encrypted-descriptor-backup
+      - self-custody.wallet-metadata-export
       - self-custody.decaying-multisig-example
       - wallet-standards.descriptor-wallet-history
       - wallet-standards.core-legacy-removed
