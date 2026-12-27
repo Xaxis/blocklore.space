@@ -1,0 +1,63 @@
+id: stratum-v2.core-ipc-release-binaries-31802
+statement: "Bitcoin Core PR #31802, merged on 20 August 2025, put the IPC-capable bitcoin-node
+  binary in Bitcoin Core's releases. Its description says a sidecar application then sits between
+  Stratum V2 and the node, and quotes an assessment that having to run a forked Bitcoin Core was a
+  significant barrier to adoption."
+kind: event
+topics:
+  - stratum-v2
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: pr
+    title: "Bitcoin Core PR #31802, Add bitcoin-{node,gui} to release binaries for IPC"
+    url: https://github.com/bitcoin/bitcoin/pull/31802
+    locator: Description, blockquoted comment on adoption
+    quote: the need to run a forked version of Bitcoin Core remains a significant barrier to adoption
+    accessed: 2026-12-27
+    supports: direct
+  - tier: T1
+    kind: pr
+    title: "Bitcoin Core PR #31802, sidecar application"
+    url: https://github.com/bitcoin/bitcoin/pull/31802
+    locator: Description, motivation
+    quote: A client sidecar application then sits between the Stratum v2 world and our node.
+    accessed: 2026-12-27
+    supports: direct
+first_seen:
+  time: 2026-12-27T00:54:52Z
+  height: 981764
+last_verified:
+  time: 2026-12-27T00:54:52Z
+  height: 981764
+  run: 2026-12-27-daily-stratum-v2
+  method: quotes 2/2
+run: 2026-12-27-daily-stratum-v2
+related:
+  - proof-of-work.core-ipc-mining-interface
+  - stratum-v2.core-ipc-wrapper-30510
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: stratum-v2"
+  at: 2026-12-27T00:51:11Z
+  batch: 2026-12-27-evaluate-acbcd8d415
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-27T00:54:52Z
+      height: 981764
+    run: 2026-12-27-daily-stratum-v2
+    change: created

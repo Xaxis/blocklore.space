@@ -1,0 +1,62 @@
+id: stratum-v2.coinbase-output-constraints
+statement: In the Stratum V2 Template Distribution Protocol (sv2-spec commit 0e7f711), a client
+  first sends CoinbaseOutputConstraints, stating the extra size and sigops its payout outputs may
+  need, and the Template Provider must not send templates that would become consensus-invalid once
+  those are added.
+kind: mechanism
+topics:
+  - stratum-v2
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Stratum V2 specification, 07-Template-Distribution-Protocol.md, CoinbaseOutputConstraints
+    url: https://github.com/stratum-mining/sv2-spec/blob/0e7f711c7a928ddf5326c7a0c943a8c42437d299/07-Template-Distribution-Protocol.md
+    locator: CoinbaseOutputConstraints
+    quote: The Template Provider MUST NOT provide `NewTemplate` messages which would represent
+      consensus-invalid blocks
+    accessed: 2026-12-27
+    supports: direct
+checks:
+  - type: code.contains
+    repo: stratum-mining/sv2-spec
+    ref: 0e7f711c7a928ddf5326c7a0c943a8c42437d299
+    path: 07-Template-Distribution-Protocol.md
+    text: messages which would represent consensus-invalid blocks
+first_seen:
+  time: 2026-12-27T00:54:52Z
+  height: 981764
+last_verified:
+  time: 2026-12-27T00:54:52Z
+  height: 981764
+  run: 2026-12-27-daily-stratum-v2
+  method: quotes 1/1, code 1/1
+run: 2026-12-27-daily-stratum-v2
+related:
+  - stratum-v2.template-provider-role
+  - stratum-v2.jd-pool-payout-output
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: stratum-v2"
+  at: 2026-12-27T00:51:11Z
+  batch: 2026-12-27-evaluate-acbcd8d415
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-27T00:54:52Z
+      height: 981764
+    run: 2026-12-27-daily-stratum-v2
+    change: created

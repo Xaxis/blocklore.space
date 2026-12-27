@@ -1,0 +1,28 @@
+id: 2026-12-27-evaluate-acbcd8d415
+kind: review
+started:
+  time: 2026-12-27T00:51:11Z
+  height: 981764
+finished:
+  time: 2026-12-27T00:54:52Z
+  height: 981764
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 5 published, 3 rejected, 0 held."
+read: []
+published:
+  - stratum-v2.core-submit-block-34644
+  - stratum-v2.core-get-transactions-34020
+  - stratum-v2.coinbase-output-constraints
+  - stratum-v2.core-ipc-release-binaries-31802
+  - stratum-v2.fee-share-extension-2024
+revised: []
+rejected:
+  - statement: "(stratum-v2: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(stratum-v2: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(stratum-v2: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

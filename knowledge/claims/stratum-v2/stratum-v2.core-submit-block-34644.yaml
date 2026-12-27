@@ -1,0 +1,71 @@
+id: stratum-v2.core-submit-block-34644
+statement: "Bitcoin Core PR #34644, merged on 28 May 2026, added a submitBlock method to the IPC
+  Mining interface, which lets Stratum V2 clients submit a fully assembled block. Unlike with the
+  submitblock RPC, callers must supply the coinbase witness themselves when the block has a witness
+  commitment."
+kind: event
+topics:
+  - stratum-v2
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: pr
+    title: "Bitcoin Core PR #34644, mining: add submitBlock to IPC Mining interface"
+    url: https://github.com/bitcoin/bitcoin/pull/34644
+    locator: Description
+    quote: It accepts a serialized block over IPC, validates/processes it via the normal
+      block-processing path.
+    accessed: 2026-12-27
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 5 June 2026
+    url: https://bitcoinops.org/en/newsletters/2026/06/05/#bitcoin-core-34644
+    locator: "Notable code changes, Bitcoin Core #34644"
+    quote: Unlike the RPC, IPC callers must submit a complete block, including the coinbase witness
+    published: 2026-06-05
+    accessed: 2026-12-27
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 9d9b97ec4d1c546455f184a86639e933fc8b63d0
+    path: src/ipc/capnp/mining.capnp
+    text: submitBlock @7
+first_seen:
+  time: 2026-12-27T00:54:52Z
+  height: 981764
+last_verified:
+  time: 2026-12-27T00:54:52Z
+  height: 981764
+  run: 2026-12-27-daily-stratum-v2
+  method: quotes 2/2, code 1/1
+run: 2026-12-27-daily-stratum-v2
+related:
+  - stratum-v2.core-submit-solution-30955
+  - stratum-v2.jd-block-broadcast
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: stratum-v2"
+  at: 2026-12-27T00:51:11Z
+  batch: 2026-12-27-evaluate-acbcd8d415
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-27T00:54:52Z
+      height: 981764
+    run: 2026-12-27-daily-stratum-v2
+    change: created

@@ -54,6 +54,7 @@ sections:
       - stratum-v2.ellswift-encoding
       - stratum-v2.custom-job-requirements
       - stratum-v2.jd-fallback
+      - stratum-v2.coinbase-output-constraints
   - id: bitcoin-core
     title: Bitcoin Core and template providers
     depth: researcher
@@ -61,7 +62,10 @@ sections:
       - stratum-v2.core-mining-interface-30200
       - stratum-v2.core-ipc-wrapper-30510
       - stratum-v2.core-submit-solution-30955
+      - stratum-v2.core-ipc-release-binaries-31802
       - proof-of-work.core-ipc-mining-interface
+      - stratum-v2.core-submit-block-34644
+      - stratum-v2.core-get-transactions-34020
   - id: implementations
     title: The reference implementation
     depth: researcher
@@ -73,5 +77,6 @@ sections:
     depth: researcher
     claims:
       - stratum-v2.argument-towns-validation-cost
+      - stratum-v2.fee-share-extension-2024
       - stratum-v2.datum-alternative
       - ecash.hashpool-shares

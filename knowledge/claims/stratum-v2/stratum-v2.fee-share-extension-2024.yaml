@@ -1,0 +1,55 @@
+id: stratum-v2.fee-share-extension-2024
+statement: Bitcoin Optech's newsletter of 6 September 2024 described a proposed Stratum V2 extension
+  that tracks the fees included in shares whose transactions an individual miner selected, so that a
+  pool can pay more to miners who select higher feerate transactions.
+kind: event
+topics:
+  - stratum-v2
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 6 September 2024
+    url: https://bitcoinops.org/en/newsletters/2024/09/06/#stratum-v2-extension-for-fee-revenue-sharing
+    locator: Stratum v2 extension for fee revenue sharing
+    quote: included in shares when the shares contain transactions selected by an individual miner
+    published: 2024-09-06
+    accessed: 2026-12-27
+    supports: direct
+first_seen:
+  time: 2026-12-27T00:54:52Z
+  height: 981764
+last_verified:
+  time: 2026-12-27T00:54:52Z
+  height: 981764
+  run: 2026-12-27-daily-stratum-v2
+  method: quotes 1/1
+run: 2026-12-27-daily-stratum-v2
+related:
+  - stratum-v2.jd-pool-payout-output
+  - mining-and-pools.pplns-definition
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: stratum-v2"
+  at: 2026-12-27T00:51:11Z
+  batch: 2026-12-27-evaluate-acbcd8d415
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-27T00:54:52Z
+      height: 981764
+    run: 2026-12-27-daily-stratum-v2
+    change: created
