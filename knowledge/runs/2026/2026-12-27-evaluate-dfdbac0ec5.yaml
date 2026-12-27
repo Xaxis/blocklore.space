@@ -1,0 +1,26 @@
+id: 2026-12-27-evaluate-dfdbac0ec5
+kind: review
+started:
+  time: 2026-12-27T00:58:21Z
+  height: 981764
+finished:
+  time: 2026-12-27T01:07:28Z
+  height: 981765
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 7 published, 1 rejected, 0 held."
+read: []
+published:
+  - stratum-v2.sri-unmodified-core-2025
+  - stratum-v2.sv2-apps-0-9-0
+  - stratum-v2.pool-key-in-url
+  - stratum-v2.share-ack-60-seconds
+  - stratum-v2.share-data-privacy
+  - stratum-v2.spec-version-2-duplicate-shares
+  - stratum-v2.stark-fee-proof-2025
+revised: []
+rejected:
+  - statement: "(stratum-v2: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

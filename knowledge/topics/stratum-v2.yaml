@@ -34,6 +34,8 @@ sections:
     depth: holder
     claims:
       - stratum-v2.job-integrity
+      - stratum-v2.share-data-privacy
+      - stratum-v2.pool-key-in-url
   - id: protocol
     title: How the protocol works
     depth: builder
@@ -45,6 +47,7 @@ sections:
       - stratum-v2.channel-types
       - stratum-v2.header-only-mining
       - stratum-v2.set-target
+      - stratum-v2.share-ack-60-seconds
   - id: who-chooses
     title: Who chooses the transactions
     depth: builder
@@ -66,6 +69,7 @@ sections:
       - stratum-v2.custom-job-requirements
       - stratum-v2.jd-fallback
       - stratum-v2.coinbase-output-constraints
+      - stratum-v2.spec-version-2-duplicate-shares
   - id: bitcoin-core
     title: Bitcoin Core and template providers
     depth: researcher
@@ -82,12 +86,15 @@ sections:
     depth: researcher
     claims:
       - stratum-v2.sri-2023-work-selection
+      - stratum-v2.sri-unmodified-core-2025
       - stratum-v2.sri-repositories
+      - stratum-v2.sv2-apps-0-9-0
   - id: open-problems
     title: Open problems and alternatives
     depth: researcher
     claims:
       - stratum-v2.argument-towns-validation-cost
       - stratum-v2.fee-share-extension-2024
+      - stratum-v2.stark-fee-proof-2025
       - stratum-v2.datum-alternative
       - ecash.hashpool-shares

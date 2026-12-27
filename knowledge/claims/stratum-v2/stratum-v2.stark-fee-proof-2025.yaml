@@ -1,0 +1,54 @@
+id: stratum-v2.stark-fee-proof-2025
+statement: Bitcoin Optech's newsletter of 20 June 2025 reported that StarkWare demonstrated a
+  modified Stratum V2 mining client that uses a STARK proof to show that a block's fees belong to a
+  valid block template without revealing the transactions in the block.
+kind: event
+topics:
+  - stratum-v2
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 20 June 2025
+    url: https://bitcoinops.org/en/newsletters/2025/06/20/#stratum-v2-stark-proof-demo
+    locator: Stratum v2 STARK proof demo
+    quote: StarkWare demonstrated a modified Stratum v2 mining client using a STARK proof
+    published: 2025-06-20
+    accessed: 2026-12-27
+    supports: direct
+first_seen:
+  time: 2026-12-27T01:07:28Z
+  height: 981765
+last_verified:
+  time: 2026-12-27T01:07:28Z
+  height: 981765
+  run: 2026-12-27-daily-stratum-v2
+  method: quotes 1/1
+run: 2026-12-27-daily-stratum-v2
+related:
+  - stratum-v2.jd-coinbase-only-mode
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: stratum-v2"
+  at: 2026-12-27T00:58:21Z
+  batch: 2026-12-27-evaluate-dfdbac0ec5
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-27T01:07:28Z
+      height: 981765
+    run: 2026-12-27-daily-stratum-v2
+    change: created
