@@ -1,0 +1,139 @@
+id: 2026-12-27-daily-stratum-v2
+kind: daily
+started:
+  time: 2026-12-27T00:00:12Z
+  height: 981756
+finished:
+  time: 2026-12-27T00:12:39Z
+  height: 981758
+agent: Claude Code headless, research role and verifier role (opus)
+summary: "Added 27 candidate claims to the 27 published ones, read against the Stratum V2
+  specification at commit 0e7f711 (22 December 2026), the reference implementation's and sv2-tp's
+  repositories, Bitcoin Core pull requests and Bitcoin Optech. The new claims fill the thin Curious
+  and Holder depths, cover the 2026 pool announcements from named, dated sources (one, on block
+  955,318, rests only on the pool's own post and a media report, and says so by attribution and low
+  confidence), and bring Bitcoin Core's IPC mining interface up to PR #34020 and PR #34644. No
+  debate map was written, as the task says the topic is not contested. Pages were read through a
+  fetch tool that returns excerpts, so quotes are short and rest on those excerpts until the checker
+  reads the pages."
+read:
+  - url: https://github.com/stratum-mining/sv2-spec/blob/0e7f711c7a928ddf5326c7a0c943a8c42437d299/01-Motivation.md
+    why: stated aims, data transfer, integrity of jobs
+  - url: https://github.com/stratum-mining/sv2-spec/blob/0e7f711c7a928ddf5326c7a0c943a8c42437d299/02-Design-Goals.md
+    why: background on the design goals
+  - url: https://github.com/stratum-mining/sv2-spec/blob/0e7f711c7a928ddf5326c7a0c943a8c42437d299/04-Protocol-Security.md
+    why: share privacy and the pool authority key
+  - url: https://github.com/stratum-mining/sv2-spec/blob/0e7f711c7a928ddf5326c7a0c943a8c42437d299/05-Mining-Protocol.md
+    why: future jobs, group channels, share acknowledgement
+  - url: https://github.com/stratum-mining/sv2-spec/blob/0e7f711c7a928ddf5326c7a0c943a8c42437d299/06-Job-Declaration-Protocol.md
+    why: pool payout output, early hashing, block propagation
+  - url: https://github.com/stratum-mining/sv2-spec/blob/0e7f711c7a928ddf5326c7a0c943a8c42437d299/07-Template-Distribution-Protocol.md
+    why: CoinbaseOutputConstraints and SubmitSolution
+  - url: https://github.com/stratum-mining/sv2-spec/blob/0e7f711c7a928ddf5326c7a0c943a8c42437d299/CHANGELOG.md
+    why: specification version 2
+  - url: https://github.com/stratum-mining/sv2-spec/pull/260
+    why: the duplicate share change
+  - url: https://github.com/stratum-mining/sv2-tp/blob/77bcadcb62a61dfda019238cadf9c21b0e7240d5/README.md
+    why: the standalone Template Provider
+  - url: https://github.com/stratum-mining/sv2-apps/releases/tag/v0.9.0
+    why: Bitcoin Core 32.x support in the reference implementation
+  - url: https://github.com/stratum-mining/stratum/releases/tag/v1.6.0
+    why: the repository split
+  - url: https://github.com/bitcoin/bitcoin/pull/29432
+    why: the in-node Template Provider that was not merged
+  - url: https://github.com/bitcoin/bitcoin/pull/31802
+    why: IPC binaries in releases
+  - url: https://github.com/bitcoin/bitcoin/pull/34644
+    why: submitBlock over IPC
+  - url: https://github.com/bitcoin/bitcoin/pull/34020
+    why: transaction lookup over IPC
+  - url: https://github.com/bitcoin/bitcoin/blob/9d9b97ec4d1c546455f184a86639e933fc8b63d0/src/ipc/capnp/mining.capnp
+    why: confirming both methods in the code
+  - url: https://bitcoinops.org/en/topics/pooled-mining/
+    why: index of Optech coverage
+  - url: https://bitcoinops.org/en/newsletters/2024/09/06/
+    why: the fee revenue sharing extension
+  - url: https://bitcoinops.org/en/newsletters/2025/06/20/
+    why: the STARK proof demo
+  - url: https://bitcoinops.org/en/newsletters/2025/12/12/
+    why: the reference implementation v1.6.0 and sv2-apps
+  - url: https://bitcoinops.org/en/newsletters/2026/06/05/
+    why: "Bitcoin Core PR #34644"
+  - url: https://bitcoinops.org/en/newsletters/2026/07/10/
+    why: "Bitcoin Core PR #34020"
+  - url: https://bitcoinops.org/en/newsletters/2026/09/18/
+    why: vardiff analysis, not used in a claim
+  - url: https://bitcoinops.org/en/newsletters/2026/11/20/
+    why: MARA, Foundry and sv2-apps v0.9.0
+  - url: https://bitcoinops.org/en/newsletters/2026/12/11/
+    why: the Stratum Local draft BIP
+  - url: https://bitcoinops.org/en/newsletters/2026/12/18/
+    why: the 2026 review of Stratum V2 and mining IPC
+  - url: https://stratumprotocol.org/blog/new-members/
+    why: Working Group members of May 2026
+  - url: https://stratumprotocol.org/blog/ocean-sv2-datum/
+    why: OCEAN joining the Working Group
+  - url: https://ocean.xyz/docs/ocean-sv2
+    why: scope of OCEAN's preview
+  - url: https://stratumprotocol.org/blog/case-study/hashlabs/
+    why: the Hashlabs benchmark
+  - url: https://blog.dmnd.work/dmnd-mines-the-first-known-bitcoin-block-using-stratum-v2-job-declaration/
+    why: DMND's announcement of block 955,318 and the block's hash
+  - url: https://bitcoinmagazine.com/bitcoin-mining/bitcoin-mining-pool-dmnd-mines
+    why: a media report of block 955,318
+  - url: https://mempool.space/api/block-height/955318
+    why: confirming the hash of block 955,318
+  - url: https://blockstream.info/api/block-height/955318
+    why: confirming the hash of block 955,318
+  - url: https://stratumprotocol.org/blog/
+    why: looking for a record of block 955,318; the listing shows none
+  - url: https://stratumprotocol.org/
+    why: looking for a record of block 955,318; the page does not mention it
+  - url: https://bitcoinmagazine.com/news/antpool-block-inc-f2pool-foundry-spiderpool-dmnd-join-stratum-v2-working-group
+    why: Working Group members of May 2026
+published: []
+revised: []
+rejected:
+  - statement: "(stratum-v2.first-declared-block-955318: withheld, it touches a gated subject)"
+    reason: "verifier: The deterministic report marks this candidate not ok: no T1 or T2 source supports
+      it directly, only the pool's own blog and a Bitcoin Magazine article based on a note shared
+      with the magazine, both T3. The block hash check confirms that block 955,318 exists, not that
+      its template came from GoMining or that Job Declaration was used, so the central point rests
+      on the pool's word. The date is also shaky: Bitcoin Magazine reported it on 25 June 2026, a
+      day before the 26 June announcement date given. I have no T1 or T2 source to add, so a
+      rewording cannot repair it."
+  - statement: Block 955,318 was the first block produced with Stratum V2 Job Declaration.
+    reason: "research: Only the pool's own statement and media reports say so, and the chain does not
+      show who chose the transactions. The claim written instead reports what DMND announced, at low
+      confidence."
+  - statement: The seven members that joined the Working Group in May 2026 hold about 75% of hashrate.
+    reason: "research: Media figures vary and state no method, and membership is not use of the protocol."
+  - statement: Stratum V2 carries 3% to 5% of Bitcoin's hashrate.
+    reason: "research: Found only in a search summary of a vendor blog, with no method."
+  - statement: Stratum V2 raises a miner's net profit by about 7%.
+    reason: "research: The case study gives two different totals (7.75% and up to 7.4%) and calls its
+      results directional."
+  - statement: Vardiff controllers that update only on shares can strand a slowing miner.
+    reason: "research: It concerns pool software in general and fits the mining-and-pools topic better."
+  - statement: sv2-apps v0.10.0-rc.1 replaces the authority secret key setting with a pre-issued certificate.
+    reason: "research: It is a release candidate of 22 December 2026; better written when v0.10.0 is
+      final."
+gated:
+  - topic: stratum-v2
+    count: 26
+    reasons:
+      - contested topic
+open:
+  - The earlier layout listed stratum-v2.stated-aims, stratum-v2.man-in-the-middle,
+    stratum-v2.server-authority-key, stratum-v2.core-template-provider-pr-closed and
+    stratum-v2.sv2-tp-standalone, which are not among the published claims given to this run and are
+    not in the waiting list. The new layout drops them, and new claims with new ids cover their
+    subjects. Knowing whether they were withdrawn, and why, would settle whether the new claims
+    repeat a fault.
+  - Whether block 955,318 is the first block made with Job Declaration rests on the pool's own
+    statement and media reports, so the claim attributes it to DMND; one search result in the first
+    attempt gave an earlier date (May 2026) for the miner. A public list of declared blocks, or
+    coinbase evidence, would settle it.
+  - How much hashrate uses Stratum V2 is unknown from any source with a stated method. Per-pool
+    disclosures or a measurement study would settle it.
+injections: []

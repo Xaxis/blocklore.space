@@ -20,6 +20,10 @@ sections:
       - stratum-v2.v1-json-no-authentication
       - proof-of-work.stratum-v2-transaction-selection
       - stratum-v2.translator-proxy
+  - id: pools
+    title: Pools using or testing it
+    depth: user
+    claims:
       - stratum-v2.demand-pool-2023
       - stratum-v2.dmnd-pooled-2025
   - id: protocol
@@ -50,19 +54,24 @@ sections:
       - stratum-v2.ellswift-encoding
       - stratum-v2.custom-job-requirements
       - stratum-v2.jd-fallback
-  - id: implementations
-    title: Implementations and Bitcoin Core
+  - id: bitcoin-core
+    title: Bitcoin Core and template providers
     depth: researcher
     claims:
-      - stratum-v2.sri-2023-work-selection
-      - stratum-v2.sri-repositories
       - stratum-v2.core-mining-interface-30200
       - stratum-v2.core-ipc-wrapper-30510
       - stratum-v2.core-submit-solution-30955
       - proof-of-work.core-ipc-mining-interface
+  - id: implementations
+    title: The reference implementation
+    depth: researcher
+    claims:
+      - stratum-v2.sri-2023-work-selection
+      - stratum-v2.sri-repositories
   - id: open-problems
     title: Open problems and alternatives
     depth: researcher
     claims:
       - stratum-v2.argument-towns-validation-cost
       - stratum-v2.datum-alternative
+      - ecash.hashpool-shares
