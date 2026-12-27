@@ -1,0 +1,104 @@
+id: 2026-12-27-daily-self-custody
+kind: daily
+started:
+  time: 2026-12-27T01:50:30Z
+  height: 981773
+finished:
+  time: 2026-12-27T02:01:05Z
+  height: 981776
+agent: Claude Code headless, research role and verifier role (opus)
+summary: Wrote 12 new candidates and one correction on self-custody. The new ones cover the hardware
+  implants Ledger and Trezor reported in October and November 2026, checking and splitting backups,
+  SLIP 39 shares and their limits, instructions for heirs, physical attack counts for the first half
+  of 2026, BIP 85, BIP 139, and two recent draft proposals (canonical descriptors and anti-exfil
+  signing). The clipboard malware claim, whose recheck failed, now rests on Microsoft, arXiv and
+  Trezor. Two ids in the old layout have no published claim in the folder and were left out.
+read:
+  - url: https://trezor.io/blog/news/our-cryptobilis-investigation-what-we-found-and-what-weve-changed
+    why: Trezor's own account of the implants found in Safe 5 devices
+  - url: https://www.theblock.co/news/business/2026-10-13-ledger-confirms-hardware-implant-cryptobilis-units-mediamarkt-suspends-sales-europe-418442
+    why: Ledger's statement on the implant, as reported
+  - url: https://decrypt.co/380826/ledger-finds-lte-implant-that-stole-recovery-phrases-in-suspected-86m-drain
+    why: cross-check of Ledger's statement and of what remains unknown; not cited
+  - url: https://trezor.io/learn/a/test-recovery-seed-on-model-one
+    why: checking a backup
+  - url: https://support.mycrypto.com/how-to/hardware-wallets/ledger/how-to-verify-your-recovery-phrase
+    why: checking a backup, independent publisher, and the risk of doing it on a computer
+  - url: https://bitcoin.design/guide/how-it-works/backups/
+    why: splitting a phrase, and documentation for next-of-kin
+  - url: https://btctranscripts.com/andreas-antonopoulos/2020-04-08-andreas-antonopoulos-seed-splitting
+    why: entropy lost by splitting a phrase
+  - url: https://raw.githubusercontent.com/satoshilabs/slips/b95747f3b2116e1e46967d7d4103b4dcdb3a7043/slip-0039.md
+    why: SLIP 39 specification
+  - url: https://raw.githubusercontent.com/bitcoin/bips/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0093.mediawiki
+    why: how codex32 relates to SLIP 39
+  - url: https://blog.casa.io/shamirs-secret-sharing-security-shortcomings/
+    why: the single-device limit of secret sharing
+  - url: https://www.spark.money/research/bitcoin-shamir-secret-sharing-backup
+    why: secret sharing compared with multisig, independent publisher
+  - url: https://coldcard.com/learn/seed-phrases/bitcoin-inheritance-planning
+    why: instructions for heirs and rehearsing a recovery
+  - url: https://www.certik.com/certik-report/intel3d/intel3d-wrench-h1-2026
+    why: physical attack counts for the first half of 2026
+  - url: https://www.theblock.co/news/regulation/2026-08-06-more-than-30-million-stolen-in-violent-crypto-attacks-in-2026-as-france-emerges-as-wrench-attack-hotspot-chainalysis-410984
+    why: Chainalysis's mid-year figures, as reported
+  - url: https://raw.githubusercontent.com/jlopp/physical-bitcoin-attacks/080aedac8a18aaa92b2161a1e6d53939c3c6bf31/README.md
+    why: checked how recent the public incident index is; not cited
+  - url: https://raw.githubusercontent.com/bitcoin/bips/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0085.mediawiki
+    why: BIP 85 text and status
+  - url: https://coldcard.com/docs/bip85/
+    why: what a leaked child or parent reveals under BIP 85
+  - url: https://raw.githubusercontent.com/bitcoin/bips/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0139.md
+    why: BIP 139 text and status
+  - url: https://bitcoinops.org/en/newsletters/2026/04/03/
+    why: Optech on the wallet metadata format
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAPR5oBOVkQAy5aOVM-dCtJvEcw_PSqV_De3z234Yph+n7PFGWQ@mail.gmail.com/
+    why: canonical descriptors proposal
+  - url: https://bitcoinops.org/en/newsletters/2026/12/11/
+    why: Optech on canonical descriptors
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAOuFX60em-d=JW+FmQe6G6mP58Gs6kpwuRwVLC5nwT8oO9HsXg@mail.gmail.com/
+    why: anti-exfil signing proposal
+  - url: https://bitcoinops.org/en/newsletters/2026/11/13/
+    why: Optech on anti-exfil signing
+  - url: https://www.microsoft.com/en-us/security/blog/2022/05/17/in-hot-pursuit-of-cryware-defending-hot-wallets-from-attacks/
+    why: replacement source for clipboard malware
+  - url: https://arxiv.org/abs/2108.14004
+    why: look-alike address replacement in clipboard malware
+  - url: https://trezor.io/learn/basics/what-is-a-trusted-display
+    why: clipboard malware, already cited by a claim that passed its recheck
+published: []
+revised: []
+rejected:
+  - statement: More than 86 million US dollars was stolen through the implanted hardware signers.
+    reason: "research: unverified; it is an estimate by onchain researchers that Ledger has not confirmed"
+  - statement: Counterfeit hardware signers have shipped with firmware that uses a known set of seed phrases.
+    reason: "research: the Kaspersky case study could not be fetched (redirect loop), so there was no
+      quote to cite"
+  - statement: Voltage glitching can extract a seed from some hardware signers with physical access, and
+      a passphrase mitigates it.
+    reason: "research: Kraken's write-up returned 404 at the address tried, leaving only media coverage"
+  - statement: The public physical attack index now lists incidents up to 18 December 2026.
+    reason: "research: the published claim is pinned to its commit and still true, so a revision would
+      add little"
+  - statement: A draft BIP for co-signer spending policies was posted to Delving Bitcoin in October 2026.
+    reason: "research: already covered by covenants.cosigner-emulation"
+  - statement: A recovery phrase kept in a will can become public through probate.
+    reason: "research: found only in search summaries; the two guides opened did not say it"
+gated:
+  - topic: self-custody
+    count: 13
+    reasons:
+      - safety topic
+      - names Andreas Antonopoulos
+open:
+  - Who fitted the 2026 implants, and at what point in distribution, is not known. A final report
+    from Ledger, Trezor or a law enforcement agency would settle it.
+  - Which source of self-custody.clipboard-malware failed its recheck is not recorded in the task.
+    The recheck log would show whether ESET or Unit 42 can still be cited.
+  - self-custody.tradeoff and self-custody.coercion-in-person-trades were in the layout but not in
+    context/existing/, so the new layout leaves them out. If they are still published, they belong
+    back in the sections "What it is" and "Physical threats".
+  - The Block gives Chainalysis's count of 30 cases under the heading "France stands apart", between
+    sentences about France, but does not repeat the country in that sentence. Chainalysis's own
+    report would confirm that the count covers France alone.
+injections: []
