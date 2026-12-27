@@ -1,0 +1,87 @@
+id: self-custody.anti-exfil-drafts
+statement: Two draft BIPs posted to the bitcoindev mailing list on 5 November 2026 would standardize
+  anti-exfil signing, in which the host contributes to each signature's nonce and checks the result,
+  to keep a compromised signing device from leaking its seed through nonces. The post says devices
+  already ship versions without an agreed specification, and that no cryptographer had reviewed the
+  drafts.
+kind: trace
+topics:
+  - self-custody
+depth: researcher
+status: speculative
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: "bitcoindev, Draft BIPs: anti-exfil signing for BIP340 and ECDSA, with PSBT fields, 5
+      November 2026"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAOuFX60em-d=JW+FmQe6G6mP58Gs6kpwuRwVLC5nwT8oO9HsXg@mail.gmail.com/
+    locator: Opening paragraph
+    quote: fixes this by having the host contribute to each nonce and check the result
+    published: 2026-11-05
+    accessed: 2026-12-27
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: "bitcoindev, Draft BIPs: anti-exfil signing for BIP340 and ECDSA, with PSBT fields, 5
+      November 2026"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAOuFX60em-d=JW+FmQe6G6mP58Gs6kpwuRwVLC5nwT8oO9HsXg@mail.gmail.com/
+    locator: Opening paragraph, existing devices
+    quote: Devices already ship versions of it, but there's no agreed specification and no standard PSBT
+      field for it.
+    published: 2026-11-05
+    accessed: 2026-12-27
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: "bitcoindev, Draft BIPs: anti-exfil signing for BIP340 and ECDSA, with PSBT fields, 5
+      November 2026"
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAOuFX60em-d=JW+FmQe6G6mP58Gs6kpwuRwVLC5nwT8oO9HsXg@mail.gmail.com/
+    locator: Review status
+    quote: No cryptographer has reviewed this and it hasn't been audited.
+    published: 2026-11-05
+    accessed: 2026-12-27
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: "Bitcoin Optech Newsletter #431, 13 November 2026"
+    url: https://bitcoinops.org/en/newsletters/2026/11/13/#draft-bips-for-anti-exfil-signing
+    locator: News, draft BIPs for anti-exfil signing
+    quote: a technique already used by several manufacturers but never standardized
+    published: 2026-11-13
+    accessed: 2026-12-27
+    supports: direct
+first_seen:
+  time: 2026-12-27T02:35:53Z
+  height: 981779
+last_verified:
+  time: 2026-12-27T02:35:53Z
+  height: 981779
+  run: 2026-12-27-daily-self-custody
+  method: quotes 4/4
+run: 2026-12-27-daily-self-custody
+related:
+  - cryptography.key-exfiltration-dark-skippy
+  - cryptography.optech-exfiltration-defenses
+review:
+  by: evaluator
+  reasons:
+    - "safety topic: self-custody"
+  at: 2026-12-27T02:31:48Z
+  batch: 2026-12-27-evaluate-f4e87248c1
+  checks:
+    - every quote and check confirmed again (quotes 4/4)
+    - "structural rules held: primary evidence, independent sources, no advice voice, no accusation"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-27T02:35:53Z
+      height: 981779
+    run: 2026-12-27-daily-self-custody
+    change: created

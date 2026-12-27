@@ -1,0 +1,85 @@
+id: self-custody.bip85-child-seeds
+statement: "BIP 85, Deployed as of block 981,773, derives entropy for new wallet seeds, such as BIP
+  39 phrases, from one BIP 32 keychain. Coldcard's documentation says a child can be recreated from
+  the same parent wallet, application, format and index. The tradeoff is concentration: it says a
+  child cannot be used to derive the parent, but anyone who obtains the parent wallet and the
+  derivation context can reproduce every child."
+kind: mechanism
+topics:
+  - self-custody
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 85, Deterministic Entropy From BIP32 Keychains
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0085.mediawiki
+    locator: Abstract
+    quote: As HD keychains are essentially derived from initial entropy, this proposal provides a way to
+      derive entropy
+    accessed: 2026-12-27
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Coldcard documentation, BIP-85
+    url: https://coldcard.com/docs/bip85/
+    locator: Recreating a child
+    quote: you can recreate a child from the same parent wallet and BIP-85 application, format, and index
+    accessed: 2026-12-27
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Coldcard documentation, BIP-85
+    url: https://coldcard.com/docs/bip85/
+    locator: Parent and child
+    quote: A child cannot be used to derive the parent through the BIP-85 construction.
+    accessed: 2026-12-27
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Coldcard documentation, BIP-85
+    url: https://coldcard.com/docs/bip85/
+    locator: Parent and child
+    quote: anyone who obtains the parent wallet and derivation context can reproduce every child below it
+    accessed: 2026-12-27
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 85
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-12-27T02:35:53Z
+  height: 981779
+last_verified:
+  time: 2026-12-27T02:35:53Z
+  height: 981779
+  run: 2026-12-27-daily-self-custody
+  method: quotes 4/4, code 1/1
+run: 2026-12-27-daily-self-custody
+related:
+  - self-custody.bip32-tree
+  - self-custody.bip39-seed-derivation
+review:
+  by: evaluator
+  reasons:
+    - "safety topic: self-custody"
+  at: 2026-12-27T02:31:48Z
+  batch: 2026-12-27-evaluate-f4e87248c1
+  checks:
+    - every quote and check confirmed again (quotes 4/4, code 1/1)
+    - "structural rules held: primary evidence, independent sources, no advice voice, no accusation"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-27T02:35:53Z
+      height: 981779
+    run: 2026-12-27-daily-self-custody
+    change: created

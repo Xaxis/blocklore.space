@@ -1,0 +1,90 @@
+id: self-custody.backup-check
+statement: Checking a seed phrase backup can catch a mistake made when writing it down. Trezor's
+  Model One guide recommends testing the backup before wiping the device or updating its firmware,
+  and MyCrypto's guide for Ledger devices calls verifying the phrase good practice. MyCrypto warns
+  that methods which enter the phrase on a computer may expose it to malware or phishers, and
+  describes a Ledger application that checks it on the device itself.
+kind: mechanism
+topics:
+  - self-custody
+depth: holder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Trezor Learn, Check wallet backup on Model One
+    url: https://trezor.io/learn/a/test-recovery-seed-on-model-one
+    locator: When to check the backup
+    quote: It is recommended to test your wallet backup before you wipe the Trezor device or before
+      every firmware update.
+    accessed: 2026-12-27
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Trezor Learn, Check wallet backup on Model One
+    url: https://trezor.io/learn/a/test-recovery-seed-on-model-one
+    locator: Why a valid backup matters
+    quote: Without a valid backup, losing access to your Trezor will result in permanent loss of your
+      funds.
+    accessed: 2026-12-27
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: MyCrypto support, How to verify your recovery phrase (Ledger)
+    url: https://support.mycrypto.com/how-to/hardware-wallets/ledger/how-to-verify-your-recovery-phrase
+    locator: Introduction
+    quote: It is good practice to verify the recovery phrase, to make sure you didn't make any mistakes
+      when writing it down.
+    accessed: 2026-12-27
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: MyCrypto support, How to verify your recovery phrase (Ledger)
+    url: https://support.mycrypto.com/how-to/hardware-wallets/ledger/how-to-verify-your-recovery-phrase
+    locator: Problem with checking on a computer
+    quote: potentially exposing it to malware or phishers
+    accessed: 2026-12-27
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: MyCrypto support, How to verify your recovery phrase (Ledger)
+    url: https://support.mycrypto.com/how-to/hardware-wallets/ledger/how-to-verify-your-recovery-phrase
+    locator: Checking on the device
+    quote: to verify the recovery phrase on the device itself, using an application called Recovery Check
+    accessed: 2026-12-27
+    supports: direct
+first_seen:
+  time: 2026-12-27T02:35:53Z
+  height: 981779
+last_verified:
+  time: 2026-12-27T02:35:53Z
+  height: 981779
+  run: 2026-12-27-daily-self-custody
+  method: quotes 5/5
+run: 2026-12-27-daily-self-custody
+related:
+  - self-custody.backup-fire-water
+  - self-custody.never-enter-seed
+review:
+  by: evaluator
+  reasons:
+    - "safety topic: self-custody"
+  at: 2026-12-27T02:31:48Z
+  batch: 2026-12-27-evaluate-f4e87248c1
+  checks:
+    - every quote and check confirmed again (quotes 5/5)
+    - "structural rules held: primary evidence, independent sources, no advice voice, no accusation"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-27T02:35:53Z
+      height: 981779
+    run: 2026-12-27-daily-self-custody
+    change: created

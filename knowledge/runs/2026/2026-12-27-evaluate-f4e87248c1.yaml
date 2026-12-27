@@ -1,0 +1,26 @@
+id: 2026-12-27-evaluate-f4e87248c1
+kind: review
+started:
+  time: 2026-12-27T02:31:48Z
+  height: 981779
+finished:
+  time: 2026-12-27T02:35:53Z
+  height: 981779
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 7 published, 1 rejected, 0 held."
+read: []
+published:
+  - self-custody.implanted-signers-2026
+  - self-custody.bip85-child-seeds
+  - self-custody.inheritance-instructions
+  - self-custody.anti-exfil-drafts
+  - self-custody.backup-check
+  - self-custody.canonical-descriptors
+  - self-custody.clipboard-malware
+revised: []
+rejected:
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

@@ -42,6 +42,7 @@ sections:
     claims:
       - self-custody.backup-fire-water
       - self-custody.backup-discovery
+      - self-custody.backup-check
       - self-custody.passphrase
       - self-custody.passphrase-tradeoff
       - wallet-standards.passphrase-deniability
@@ -53,6 +54,7 @@ sections:
     claims:
       - self-custody.hardware-signer
       - self-custody.untrusted-host
+      - self-custody.implanted-signers-2026
       - self-custody.multisig
       - self-custody.multisig-costs
       - self-custody.descriptor-backup
@@ -60,6 +62,7 @@ sections:
     title: Inheritance
     depth: holder
     claims:
+      - self-custody.inheritance-instructions
       - self-custody.inheritance-timelock
       - self-custody.inheritance-costs
       - script.holder-timelock
@@ -84,6 +87,7 @@ sections:
       - wallet-standards.hardened-derivation
       - wallet-standards.xpub-plus-child-key
       - self-custody.bip39-seed-derivation
+      - self-custody.bip85-child-seeds
   - id: descriptors
     title: Descriptors
     depth: builder
@@ -113,6 +117,8 @@ sections:
       - self-custody.threshold-signatures
       - self-custody.frost-keygen-question
       - self-custody.codex32
+      - self-custody.canonical-descriptors
       - self-custody.coercion-threat-models
       - cryptography.key-exfiltration-dark-skippy
       - cryptography.optech-exfiltration-defenses
+      - self-custody.anti-exfil-drafts
