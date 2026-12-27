@@ -1,0 +1,90 @@
+id: self-custody.shamir-single-device
+statement: Backing up a key with Shamir's secret sharing does not protect the moments when the key
+  is whole. A Casa blog post says the key must exist on one device when it is split and again when
+  it is rebuilt to sign, so funds can be stolen if that device is compromised at either point.
+  Spark's comparison says Shamir's scheme protects a key's backup while multisig protects the use of
+  keys, whose full set never exists in a single location.
+kind: mechanism
+topics:
+  - self-custody
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Casa blog, Shamir's Secret Sharing shortcomings
+    url: https://blog.casa.io/shamirs-secret-sharing-security-shortcomings/
+    locator: Single point of failure, reconstruction
+    quote: it is later reconstructed onto a single device in order to sign transactions
+    accessed: 2026-12-27
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Casa blog, Shamir's Secret Sharing shortcomings
+    url: https://blog.casa.io/shamirs-secret-sharing-security-shortcomings/
+    locator: Single point of failure, consequence
+    quote: If the device is compromised at either of these points, a user's funds can be stolen.
+    accessed: 2026-12-27
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Spark research, Shamir's Secret Sharing for Bitcoin
+    url: https://www.spark.money/research/bitcoin-shamir-secret-sharing-backup
+    locator: Comparison with multisig, the distinction
+    quote: SSS protects the backup of a key, while multisig protects the use of keys
+    accessed: 2026-12-27
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Spark research, Shamir's Secret Sharing for Bitcoin
+    url: https://www.spark.money/research/bitcoin-shamir-secret-sharing-backup
+    locator: Comparison with multisig
+    quote: With multisig, the full set of private keys never exists in a single location
+    accessed: 2026-12-27
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Spark research, Shamir's Secret Sharing for Bitcoin
+    url: https://www.spark.money/research/bitcoin-shamir-secret-sharing-backup
+    locator: Limitations and the Reconstruction Problem
+    quote: At both creation and recovery, the complete secret must exist on a single device.
+    accessed: 2026-12-27
+    supports: direct
+first_seen:
+  time: 2026-12-27T02:43:02Z
+  height: 981780
+last_verified:
+  time: 2026-12-27T02:43:02Z
+  height: 981780
+  run: 2026-12-27-daily-self-custody
+  method: quotes 5/5
+run: 2026-12-27-daily-self-custody
+related:
+  - self-custody.shamir-backup
+  - self-custody.multisig
+  - self-custody.multisig-costs
+  - self-custody.threshold-signatures
+review:
+  by: evaluator
+  reasons:
+    - "safety topic: self-custody"
+  at: 2026-12-27T02:40:14Z
+  batch: 2026-12-27-evaluate-85b07b60f5
+  checks:
+    - every quote and check confirmed again (quotes 5/5)
+    - "structural rules held: primary evidence, independent sources, no advice voice, no accusation"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-27-evaluate-1012c46cf5, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-27T02:43:02Z
+      height: 981780
+    run: 2026-12-27-daily-self-custody
+    change: created

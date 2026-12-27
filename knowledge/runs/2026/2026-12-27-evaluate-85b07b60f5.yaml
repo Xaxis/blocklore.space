@@ -1,0 +1,20 @@
+id: 2026-12-27-evaluate-85b07b60f5
+kind: review
+started:
+  time: 2026-12-27T02:40:14Z
+  height: 981780
+finished:
+  time: 2026-12-27T02:43:02Z
+  height: 981780
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 2 waiting claim(s): 1 published, 1 rejected, 0 held."
+read: []
+published:
+  - self-custody.shamir-single-device
+revised: []
+rejected:
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise
+gated: []
+open: []
+injections: []
