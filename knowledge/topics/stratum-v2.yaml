@@ -14,6 +14,7 @@ sections:
       - stratum-v2.what-it-is
       - proof-of-work.mining-pools
       - stratum-v2.less-data-steadier-payouts
+      - stratum-v2.working-group-may-2026
   - id: for-miners
     title: What changes for miners
     depth: user
@@ -21,6 +22,7 @@ sections:
       - stratum-v2.v1-json-no-authentication
       - proof-of-work.stratum-v2-transaction-selection
       - stratum-v2.translator-proxy
+      - stratum-v2.stratum-local-draft
   - id: pools
     title: Pools using or testing it
     depth: user
@@ -45,6 +47,7 @@ sections:
       - stratum-v2.encryption-optional-locally
       - stratum-v2.three-subprotocols
       - stratum-v2.channel-types
+      - stratum-v2.group-channels
       - stratum-v2.header-only-mining
       - stratum-v2.set-target
       - stratum-v2.share-ack-60-seconds
@@ -74,6 +77,7 @@ sections:
     title: Bitcoin Core and template providers
     depth: researcher
     claims:
+      - stratum-v2.core-pr-29432-unmerged
       - stratum-v2.core-mining-interface-30200
       - stratum-v2.core-ipc-wrapper-30510
       - stratum-v2.core-submit-solution-30955
@@ -81,6 +85,7 @@ sections:
       - proof-of-work.core-ipc-mining-interface
       - stratum-v2.core-submit-block-34644
       - stratum-v2.core-get-transactions-34020
+      - stratum-v2.sv2-tp-separate-program
   - id: implementations
     title: The reference implementation
     depth: researcher
@@ -89,6 +94,7 @@ sections:
       - stratum-v2.sri-unmodified-core-2025
       - stratum-v2.sri-repositories
       - stratum-v2.sv2-apps-0-9-0
+      - stratum-v2.hashlabs-benchmark-2025
   - id: open-problems
     title: Open problems and alternatives
     depth: researcher

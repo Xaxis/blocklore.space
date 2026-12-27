@@ -1,0 +1,58 @@
+id: stratum-v2.stratum-local-draft
+statement: Bitcoin Optech's newsletter of 11 December 2026 described Stratum Local, a proposed
+  protocol for home miners to mine directly through Bitcoin Core's IPC mining interface over a local
+  network. The proposal comes with a draft BIP, which requires no consensus change, and a reference
+  implementation.
+kind: event
+topics:
+  - stratum-v2
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 11 December 2026
+    url: https://bitcoinops.org/en/newsletters/2026/12/11/#draft-bip-for-a-local-mining-protocol
+    locator: Draft BIP for a local mining protocol
+    quote: The proposal comes with a draft BIP, which does not require a consensus change, a reference
+      implementation
+    published: 2026-12-11
+    accessed: 2026-12-27
+    supports: direct
+first_seen:
+  time: 2026-12-27T01:11:28Z
+  height: 981765
+last_verified:
+  time: 2026-12-27T01:11:28Z
+  height: 981765
+  run: 2026-12-27-daily-stratum-v2
+  method: quotes 1/1
+run: 2026-12-27-daily-stratum-v2
+related:
+  - stratum-v2.encryption-optional-locally
+  - stratum-v2.noise-handshake
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: stratum-v2"
+  at: 2026-12-27T01:07:32Z
+  batch: 2026-12-27-evaluate-5a62895787
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-27-evaluate-dfdbac0ec5, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-27T01:11:28Z
+      height: 981765
+    run: 2026-12-27-daily-stratum-v2
+    change: created

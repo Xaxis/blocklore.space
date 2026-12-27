@@ -1,0 +1,56 @@
+id: stratum-v2.core-pr-29432-unmerged
+statement: 'Bitcoin Core PR #29432, "Stratum v2 Template Provider (take 3)", which would have put a
+  Stratum V2 Template Provider inside Bitcoin Core itself, was opened on 14 February 2024 and closed
+  without being merged on 16 October 2024.'
+kind: event
+topics:
+  - stratum-v2
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: pr
+    title: "Bitcoin Core PR #29432, Stratum v2 Template Provider (take 3)"
+    url: https://github.com/bitcoin/bitcoin/pull/29432
+    locator: Description and pull request state (opened and closed dates, not merged)
+    quote: Starting the Template Provider from init, and misc stuff (this PR)
+    published: 2024-02-14
+    accessed: 2026-12-27
+    supports: direct
+first_seen:
+  time: 2026-12-27T01:11:28Z
+  height: 981765
+last_verified:
+  time: 2026-12-27T01:11:28Z
+  height: 981765
+  run: 2026-12-27-daily-stratum-v2
+  method: quotes 1/1
+run: 2026-12-27-daily-stratum-v2
+related:
+  - stratum-v2.core-ipc-release-binaries-31802
+  - stratum-v2.sv2-tp-separate-program
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: stratum-v2"
+  at: 2026-12-27T01:07:32Z
+  batch: 2026-12-27-evaluate-5a62895787
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-27-evaluate-acbcd8d415, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-27T01:11:28Z
+      height: 981765
+    run: 2026-12-27-daily-stratum-v2
+    change: created

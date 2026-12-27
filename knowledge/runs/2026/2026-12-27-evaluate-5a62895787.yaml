@@ -1,0 +1,25 @@
+id: 2026-12-27-evaluate-5a62895787
+kind: review
+started:
+  time: 2026-12-27T01:07:32Z
+  height: 981765
+finished:
+  time: 2026-12-27T01:11:28Z
+  height: 981765
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 7 waiting claim(s): 6 published, 1 rejected, 0 held."
+read: []
+published:
+  - stratum-v2.working-group-may-2026
+  - stratum-v2.sv2-tp-separate-program
+  - stratum-v2.group-channels
+  - stratum-v2.hashlabs-benchmark-2025
+  - stratum-v2.stratum-local-draft
+  - stratum-v2.core-pr-29432-unmerged
+revised: []
+rejected:
+  - statement: "(stratum-v2: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise
+gated: []
+open: []
+injections: []

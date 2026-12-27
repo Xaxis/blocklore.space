@@ -1,0 +1,69 @@
+id: stratum-v2.group-channels
+statement: In the Stratum V2 Mining Protocol (sv2-spec commit 0e7f711), every mining channel belongs
+  to a group channel. A server can broadcast one NewExtendedMiningJob message to a group, and a
+  proxy must translate it into NewMiningJob messages for downstream standard channels that require
+  standard jobs.
+kind: mechanism
+topics:
+  - stratum-v2
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Stratum V2 specification, 05-Mining-Protocol.md, Group Channel
+    url: https://github.com/stratum-mining/sv2-spec/blob/0e7f711c7a928ddf5326c7a0c943a8c42437d299/05-Mining-Protocol.md
+    locator: Section 5.2.3, Group Channel
+    quote: Every mining channel is a member of a group identified by its `group_channel_id`.
+    accessed: 2026-12-27
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Stratum V2 specification, 05-Mining-Protocol.md, NewExtendedMiningJob
+    url: https://github.com/stratum-mining/sv2-spec/blob/0e7f711c7a928ddf5326c7a0c943a8c42437d299/05-Mining-Protocol.md
+    locator: Section 5.3.16, NewExtendedMiningJob
+    quote: This acts as a broadcast message that distributes work to all channels under the same group
+    accessed: 2026-12-27
+    supports: direct
+checks:
+  - type: code.contains
+    repo: stratum-mining/sv2-spec
+    ref: 0e7f711c7a928ddf5326c7a0c943a8c42437d299
+    path: 05-Mining-Protocol.md
+    text: Every mining channel is a member of a group
+first_seen:
+  time: 2026-12-27T01:11:28Z
+  height: 981765
+last_verified:
+  time: 2026-12-27T01:11:28Z
+  height: 981765
+  run: 2026-12-27-daily-stratum-v2
+  method: quotes 2/2, code 1/1
+run: 2026-12-27-daily-stratum-v2
+related:
+  - stratum-v2.channel-types
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: stratum-v2"
+  at: 2026-12-27T01:07:32Z
+  batch: 2026-12-27-evaluate-5a62895787
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-27-evaluate-acbcd8d415, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-27T01:11:28Z
+      height: 981765
+    run: 2026-12-27-daily-stratum-v2
+    change: created

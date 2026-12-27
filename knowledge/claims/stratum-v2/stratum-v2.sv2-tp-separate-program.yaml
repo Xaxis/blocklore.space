@@ -1,0 +1,69 @@
+id: stratum-v2.sv2-tp-separate-program
+statement: The Stratum V2 project's sv2-tp is a Template Provider written in C++ that runs as a
+  separate program beside a Bitcoin Core node and talks to it over IPC. As of commit 77bcadc (1
+  December 2026) its README says its code is originally based on Bitcoin Core and that v1.1.3
+  supports Bitcoin Core v31 and v32.
+kind: fact
+topics:
+  - stratum-v2
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: stratum-mining/sv2-tp README.md, origin
+    url: https://github.com/stratum-mining/sv2-tp/blob/77bcadcb62a61dfda019238cadf9c21b0e7240d5/README.md
+    locator: README, origin of the code
+    quote: The code for this project is originally based on Bitcoin Core
+    accessed: 2026-12-27
+    supports: direct
+  - tier: T1
+    kind: code
+    title: stratum-mining/sv2-tp README.md, node versions
+    url: https://github.com/stratum-mining/sv2-tp/blob/77bcadcb62a61dfda019238cadf9c21b0e7240d5/README.md
+    locator: README, usage
+    quote: Download or compile Bitcoin Core v31 or v32.
+    accessed: 2026-12-27
+    supports: direct
+checks:
+  - type: code.contains
+    repo: stratum-mining/sv2-tp
+    ref: 77bcadcb62a61dfda019238cadf9c21b0e7240d5
+    path: README.md
+    text: Download or compile Bitcoin Core v31 or v32.
+first_seen:
+  time: 2026-12-27T01:11:28Z
+  height: 981765
+last_verified:
+  time: 2026-12-27T01:11:28Z
+  height: 981765
+  run: 2026-12-27-daily-stratum-v2
+  method: quotes 2/2, code 1/1
+run: 2026-12-27-daily-stratum-v2
+related:
+  - stratum-v2.template-provider-role
+  - stratum-v2.core-pr-29432-unmerged
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: stratum-v2"
+  at: 2026-12-27T01:07:32Z
+  batch: 2026-12-27-evaluate-5a62895787
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-27T01:11:28Z
+      height: 981765
+    run: 2026-12-27-daily-stratum-v2
+    change: created
