@@ -1,0 +1,89 @@
+id: 2026-12-27-reverify
+kind: reverify
+started:
+  time: 2026-12-27T04:28:20Z
+  height: 981790
+finished:
+  time: 2026-12-27T04:28:35Z
+  height: 981790
+agent: "Deterministic recheck (no model): the same checks a claim passed to publish"
+summary: Checked the 30 least recently verified claims again against their sources and the chain.
+  All still hold as cited.
+read:
+  - url: https://bitcoinops.org/en/topics/selfish-mining/
+    why: recheck of proof-of-work.selfish-mining-no-practical-fix
+  - url: https://bitcoinops.org/en/topics/pooled-mining/
+    why: recheck of proof-of-work.stratum-v2-transaction-selection
+  - url: https://bitcoin.org/bitcoin.pdf
+    why: recheck of proof-of-work.temporary-forks
+  - url: https://github.com/bitcoin/bitcoin/blob/0e8f70a86314bc73539b110d947c41d40c4886fc/src/pow.cpp#L24-L27
+    why: recheck of proof-of-work.testnet-min-difficulty
+  - url: https://github.com/bitcoin/bitcoin/blob/0e8f70a86314bc73539b110d947c41d40c4886fc/src/kernel/chainparams.cpp
+    why: recheck of proof-of-work.testnet-min-difficulty
+  - url: https://delvingbitcoin.org/t/disclosure-eclair-preimage-extraction-exploit/2010/1
+    why: recheck of lightning.eclair-preimage-extraction
+  - url: https://bitcoinops.org/en/newsletters/2025/09/26/#eclair-vulnerability
+    why: recheck of lightning.eclair-preimage-extraction
+  - url: https://github.com/bitcoin/bitcoin/blob/52562c9546dc3196bf2d7dda67fd40723d70bed5/src/policy/policy.cpp
+    why: recheck of taproot.annex-nonstandard
+  - url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0341.mediawiki
+    why: recheck of taproot.annex-nonstandard
+  - url: https://github.com/bitcoin/bitcoin/blob/52562c9546dc3196bf2d7dda67fd40723d70bed5/src/script/interpreter.cpp
+    why: recheck of taproot.annex-reserved
+  - url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0340.mediawiki
+    why: recheck of taproot.batch-verification
+  - url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0350.mediawiki
+    why: recheck of taproot.bech32m-breaks-old-senders
+  - url: https://github.com/bitcoin/bitcoin/pull/26201
+    why: recheck of taproot.bip9-deployment-removed
+  - url: https://github.com/bitcoin/bitcoin/commit/483769c0461b4c6d0b619de0e27c496dfc0ad734
+    why: recheck of taproot.bip9-deployment-removed
+  - url: https://github.com/bitcoin/bitcoin/blob/19c947474260d18558db4121f28fba01028c9dab/src/kernel/chainparams.cpp
+    why: recheck of taproot.bip9-deployment-removed
+  - url: https://github.com/bitcoin/bitcoin/blob/52562c9546dc3196bf2d7dda67fd40723d70bed5/doc/bips.md
+    why: recheck of taproot.core-bech32m-22
+  - url: https://github.com/bitcoin/bitcoin/blob/52562c9546dc3196bf2d7dda67fd40723d70bed5/doc/release-notes/release-notes-23.0.md
+    why: recheck of taproot.core-wallet-tr-default
+  - url: https://bitcoinops.org/en/newsletters/2021/06/16/
+    why: recheck of taproot.schnorr-added
+  - url: https://bitcoinops.org/en/newsletters/2021/06/30/
+    why: recheck of taproot.single-sig-size
+  - url: https://bitcoinops.org/en/newsletters/2021/06/16/#taproot-locked-in
+    why: recheck of taproot.three-bips
+  - url: https://github.com/bitcoin/bips/blob/a7f91321f25b5be8d93e901775621c21519e80b7/bip-0342.mediawiki
+    why: recheck of taproot.three-bips
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAAS2fgTXg5kk6TyUM9dS=tf5N0_Z-GKVmzMLwTW1HxUgrqdo+Q@mail.gmail.com/
+    why: recheck of taproot.first-described-2018
+  - url: https://github.com/bitcoin/bips/blob/a7f91321f25b5be8d93e901775621c21519e80b7/bip-0003.md
+    why: recheck of bip-process.anyone-may-submit
+  - url: https://github.com/bitcoin/bips/blob/a7f91321f25b5be8d93e901775621c21519e80b7/bip-0002.mediawiki
+    why: recheck of bip-process.bip2-closed
+  - url: https://github.com/bitcoin/bips/pull/1820
+    why: recheck of bip-process.bip3-activated
+  - url: https://bitcoinops.org/en/newsletters/2025/11/28/#motion-to-activate-bip3
+    why: recheck of bip-process.bip3-activated
+  - url: https://github.com/bitcoin/bips/blob/a7f91321f25b5be8d93e901775621c21519e80b7/bip-0008.mediawiki
+    why: recheck of bip-process.bip8-mechanism
+  - url: https://bitcoinops.org/en/topics/soft-fork-activation/
+    why: recheck of bip-process.bip8-mechanism
+  - url: https://github.com/bitcoin/bips/blob/a7f91321f25b5be8d93e901775621c21519e80b7/bip-0009.mediawiki
+    why: recheck of bip-process.bip9-mechanism
+  - url: https://github.com/bitcoin/bitcoin/blob/a690300ee0d523de0b91e59b00a16fe47297cb85/src/consensus/params.h
+    why: recheck of bip-process.bip9-mechanism
+  - url: https://github.com/bitcoin/bitcoin/blob/a690300ee0d523de0b91e59b00a16fe47297cb85/src/kernel/chainparams.cpp
+    why: recheck of bip-process.buried-deployments
+  - url: https://github.com/bitcoin/bitcoin/blob/a690300ee0d523de0b91e59b00a16fe47297cb85/doc/bips.md
+    why: recheck of bip-process.check-your-software
+  - url: https://github.com/bitcoin/bitcoin/blob/a690300ee0d523de0b91e59b00a16fe47297cb85/doc/release-notes/release-notes-0.12.1.md
+    why: recheck of bip-process.csv-activation
+  - url: https://github.com/bitcoin/bips/blob/a7f91321f25b5be8d93e901775621c21519e80b7/bip-0009/assignments.mediawiki
+    why: recheck of bip-process.csv-activation
+published: []
+revised: []
+rejected: []
+gated: []
+open:
+  - "cryptography.bip461-deterministic-ecdsa: check 1 (bip.field): BIP 461 Status: Complete"
+  - "self-custody.clipboard-malware: source 1: quote not found at the locator; source 2: quote not
+    found at the locator"
+injections: []
