@@ -1,0 +1,70 @@
+id: stratum-v2.jd-pool-payout-output
+statement: When a miner declares its own job in Stratum V2 (sv2-spec commit 0e7f711), the pool's
+  side reserves the first coinbase output for the pool payout. The miner's Job Declarator Client
+  must allocate sats to that output to qualify for pooled mining rewards, and the pool may pay
+  proportionally less if the client adds other outputs that carry value.
+kind: mechanism
+topics:
+  - stratum-v2
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Stratum V2 specification, 06-Job-Declaration-Protocol.md, reserved output
+    url: https://github.com/stratum-mining/sv2-spec/blob/0e7f711c7a928ddf5326c7a0c943a8c42437d299/06-Job-Declaration-Protocol.md
+    locator: AllocateMiningJobToken.Success, coinbase outputs
+    quote: JDS MUST reserve the first output with a locking script where the pool payout will go.
+    accessed: 2026-12-27
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Stratum V2 specification, 06-Job-Declaration-Protocol.md, pool payout
+    url: https://github.com/stratum-mining/sv2-spec/blob/0e7f711c7a928ddf5326c7a0c943a8c42437d299/06-Job-Declaration-Protocol.md
+    locator: AllocateMiningJobToken.Success, coinbase outputs
+    quote: JDC MUST allocate sats into the pool payout output in order to qualify for pooled mining
+      rewards.
+    accessed: 2026-12-27
+    supports: direct
+checks:
+  - type: code.contains
+    repo: stratum-mining/sv2-spec
+    ref: 0e7f711c7a928ddf5326c7a0c943a8c42437d299
+    path: 06-Job-Declaration-Protocol.md
+    text: in order to qualify for pooled mining rewards
+first_seen:
+  time: 2026-12-27T00:58:14Z
+  height: 981764
+last_verified:
+  time: 2026-12-27T00:58:14Z
+  height: 981764
+  run: 2026-12-27-daily-stratum-v2
+  method: quotes 2/2, code 1/1
+run: 2026-12-27-daily-stratum-v2
+related:
+  - stratum-v2.jd-full-template-mode
+  - stratum-v2.jd-coinbase-only-mode
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: stratum-v2"
+  at: 2026-12-27T00:54:58Z
+  batch: 2026-12-27-evaluate-83ce11bfb8
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-27T00:58:14Z
+      height: 981764
+    run: 2026-12-27-daily-stratum-v2
+    change: created

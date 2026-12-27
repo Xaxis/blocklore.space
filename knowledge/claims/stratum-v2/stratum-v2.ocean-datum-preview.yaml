@@ -1,0 +1,64 @@
+id: stratum-v2.ocean-datum-preview
+statement: On 10 December 2026 the Stratum V2 project announced that OCEAN had joined its Working
+  Group and released a technical preview of Stratum V2 support in DATUM Gateway. The preview covers
+  only the Mining Protocol between the miner and the gateway; templates still come from the
+  gateway's own node.
+kind: event
+topics:
+  - stratum-v2
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Stratum V2 project blog, OCEAN joins the Working Group
+    url: https://stratumprotocol.org/blog/ocean-sv2-datum/
+    locator: Announcement of 10 December 2026
+    quote: This preview covers the Stratum V2 Mining Protocol between the miner and DATUM Gateway.
+    published: 2026-12-10
+    accessed: 2026-12-27
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: OCEAN documentation, Stratum V2 preview
+    url: https://ocean.xyz/docs/ocean-sv2
+    locator: Scope of the first phase
+    quote: Templates still come from the gateway's own node
+    accessed: 2026-12-27
+    supports: direct
+first_seen:
+  time: 2026-12-27T00:58:14Z
+  height: 981764
+last_verified:
+  time: 2026-12-27T00:58:14Z
+  height: 981764
+  run: 2026-12-27-daily-stratum-v2
+  method: quotes 2/2
+run: 2026-12-27-daily-stratum-v2
+related:
+  - stratum-v2.datum-alternative
+  - stratum-v2.working-group-may-2026
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: stratum-v2"
+  at: 2026-12-27T00:54:58Z
+  batch: 2026-12-27-evaluate-83ce11bfb8
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-27T00:58:14Z
+      height: 981764
+    run: 2026-12-27-daily-stratum-v2
+    change: created

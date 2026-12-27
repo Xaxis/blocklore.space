@@ -1,0 +1,70 @@
+id: stratum-v2.jd-block-broadcast
+statement: When a job declared in Stratum V2's Full-Template mode yields a valid block (sv2-spec
+  commit 0e7f711), the miner's Job Declarator Client sends it to the network through its Template
+  Provider with SubmitSolution, and also sends PushSolution so that the pool's Job Declarator Server
+  can propagate the block too.
+kind: mechanism
+topics:
+  - stratum-v2
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Stratum V2 specification, 06-Job-Declaration-Protocol.md, SubmitSolution
+    url: https://github.com/stratum-mining/sv2-spec/blob/0e7f711c7a928ddf5326c7a0c943a8c42437d299/06-Job-Declaration-Protocol.md
+    locator: Section 6.4.9, PushSolution, block propagation
+    quote: the block is always transmitted to the network by JDC through the `SubmitSolution` message
+    accessed: 2026-12-27
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Stratum V2 specification, 06-Job-Declaration-Protocol.md, PushSolution
+    url: https://github.com/stratum-mining/sv2-spec/blob/0e7f711c7a928ddf5326c7a0c943a8c42437d299/06-Job-Declaration-Protocol.md
+    locator: Section 6.4.9, PushSolution
+    quote: Only used in Full-Template mode. Sent by JDC as soon as a valid block is found, so that it
+      can be propagated also by JDS.
+    accessed: 2026-12-27
+    supports: direct
+checks:
+  - type: code.contains
+    repo: stratum-mining/sv2-spec
+    ref: 0e7f711c7a928ddf5326c7a0c943a8c42437d299
+    path: 06-Job-Declaration-Protocol.md
+    text: the block is always transmitted to the network by JDC
+first_seen:
+  time: 2026-12-27T00:58:14Z
+  height: 981764
+last_verified:
+  time: 2026-12-27T00:58:14Z
+  height: 981764
+  run: 2026-12-27-daily-stratum-v2
+  method: quotes 2/2, code 1/1
+run: 2026-12-27-daily-stratum-v2
+related:
+  - stratum-v2.template-provider-role
+  - stratum-v2.jd-full-template-mode
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: stratum-v2"
+  at: 2026-12-27T00:54:58Z
+  batch: 2026-12-27-evaluate-83ce11bfb8
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-27T00:58:14Z
+      height: 981764
+    run: 2026-12-27-daily-stratum-v2
+    change: created

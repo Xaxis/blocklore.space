@@ -1,0 +1,63 @@
+id: stratum-v2.mara-foundry-2026
+statement: "Bitcoin Optech's newsletter of 20 November 2026 reported two pool announcements about
+  Stratum V2: MARA Foundation said MARA had mined its first block using the protocol, and Foundry
+  said it had begun testing the protocol on its pool."
+kind: event
+topics:
+  - stratum-v2
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 20 November 2026
+    url: https://bitcoinops.org/en/newsletters/2026/11/20/#stratum-v2-releases-and-pool-adoption
+    locator: Stratum v2 releases and pool adoption
+    quote: and Foundry announced that it has begun testing Stratum v2 on its pool.
+    published: 2026-11-20
+    accessed: 2026-12-27
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 2026 Year-in-Review Special
+    url: https://bitcoinops.org/en/newsletters/2026/12/18/#stratumv2
+    locator: Stratum v2 and Mining IPC
+    quote: and Foundry said it had begun testing the protocol on its pool.
+    published: 2026-12-18
+    accessed: 2026-12-27
+    supports: direct
+first_seen:
+  time: 2026-12-27T00:58:14Z
+  height: 981764
+last_verified:
+  time: 2026-12-27T00:58:14Z
+  height: 981764
+  run: 2026-12-27-daily-stratum-v2
+  method: quotes 2/2
+run: 2026-12-27-daily-stratum-v2
+related:
+  - stratum-v2.working-group-may-2026
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: stratum-v2"
+  at: 2026-12-27T00:54:58Z
+  batch: 2026-12-27-evaluate-83ce11bfb8
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-27T00:58:14Z
+      height: 981764
+    run: 2026-12-27-daily-stratum-v2
+    change: created

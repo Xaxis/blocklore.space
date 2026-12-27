@@ -1,0 +1,26 @@
+id: 2026-12-27-evaluate-83ce11bfb8
+kind: review
+started:
+  time: 2026-12-27T00:54:58Z
+  height: 981764
+finished:
+  time: 2026-12-27T00:58:14Z
+  height: 981764
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 7 published, 1 rejected, 0 held."
+read: []
+published:
+  - stratum-v2.jd-pool-payout-output
+  - stratum-v2.less-data-steadier-payouts
+  - stratum-v2.mara-foundry-2026
+  - stratum-v2.jd-optimistic-mining
+  - stratum-v2.jd-block-broadcast
+  - stratum-v2.job-integrity
+  - stratum-v2.ocean-datum-preview
+revised: []
+rejected:
+  - statement: "(stratum-v2: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

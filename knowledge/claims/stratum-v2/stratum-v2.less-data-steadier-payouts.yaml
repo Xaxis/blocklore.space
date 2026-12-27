@@ -1,0 +1,60 @@
+id: stratum-v2.less-data-steadier-payouts
+statement: One stated aim of Stratum V2 is to send as little data as possible between miners and
+  mining pools. Its specification says the saved bandwidth lets miners report their work more often,
+  which makes the pool's measure of that work, and so the miners' payouts, less variable.
+kind: fact
+topics:
+  - stratum-v2
+depth: curious
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Stratum V2 specification, 01-Motivation.md
+    url: https://github.com/stratum-mining/sv2-spec/blob/0e7f711c7a928ddf5326c7a0c943a8c42437d299/01-Motivation.md
+    locator: Motivation, data transfers
+    quote: This will enable stratum servers to use the saved bandwidth for higher submission rates, thus
+      yielding a reduced variance
+    accessed: 2026-12-27
+    supports: direct
+checks:
+  - type: code.contains
+    repo: stratum-mining/sv2-spec
+    ref: 0e7f711c7a928ddf5326c7a0c943a8c42437d299
+    path: 01-Motivation.md
+    text: yielding a reduced variance
+first_seen:
+  time: 2026-12-27T00:58:14Z
+  height: 981764
+last_verified:
+  time: 2026-12-27T00:58:14Z
+  height: 981764
+  run: 2026-12-27-daily-stratum-v2
+  method: quotes 1/1, code 1/1
+run: 2026-12-27-daily-stratum-v2
+related:
+  - stratum-v2.what-it-is
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: stratum-v2"
+  at: 2026-12-27T00:54:58Z
+  batch: 2026-12-27-evaluate-83ce11bfb8
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-27T00:58:14Z
+      height: 981764
+    run: 2026-12-27-daily-stratum-v2
+    change: created

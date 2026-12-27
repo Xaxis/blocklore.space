@@ -1,0 +1,69 @@
+id: stratum-v2.jd-optimistic-mining
+statement: "Under the Stratum V2 Job Declaration Protocol (sv2-spec commit 0e7f711), a miner need
+  not wait for the pool's approval to start hashing its own job: the Job Declarator Client should
+  send the job downstream right away and cache the resulting shares until SetCustomMiningJob.Success
+  arrives."
+kind: mechanism
+topics:
+  - stratum-v2
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Stratum V2 specification, 06-Job-Declaration-Protocol.md, starting work
+    url: https://github.com/stratum-mining/sv2-spec/blob/0e7f711c7a928ddf5326c7a0c943a8c42437d299/06-Job-Declaration-Protocol.md
+    locator: Job Declarator Client, hashing before acknowledgement
+    quote: It SHOULD start sending the jobs downstream for hashing right away.
+    accessed: 2026-12-27
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Stratum V2 specification, 06-Job-Declaration-Protocol.md, cached shares
+    url: https://github.com/stratum-mining/sv2-spec/blob/0e7f711c7a928ddf5326c7a0c943a8c42437d299/06-Job-Declaration-Protocol.md
+    locator: Job Declarator Client, hashing before acknowledgement
+    quote: SHOULD be cached until JDC receives an acknowledgement via `SetCustomMiningJob.Success`
+    accessed: 2026-12-27
+    supports: direct
+checks:
+  - type: code.contains
+    repo: stratum-mining/sv2-spec
+    ref: 0e7f711c7a928ddf5326c7a0c943a8c42437d299
+    path: 06-Job-Declaration-Protocol.md
+    text: SHOULD start sending the jobs downstream for hashing right away
+first_seen:
+  time: 2026-12-27T00:58:14Z
+  height: 981764
+last_verified:
+  time: 2026-12-27T00:58:14Z
+  height: 981764
+  run: 2026-12-27-daily-stratum-v2
+  method: quotes 2/2, code 1/1
+run: 2026-12-27-daily-stratum-v2
+related:
+  - stratum-v2.jd-fallback
+  - stratum-v2.custom-job-requirements
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: stratum-v2"
+  at: 2026-12-27T00:54:58Z
+  batch: 2026-12-27-evaluate-83ce11bfb8
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-27T00:58:14Z
+      height: 981764
+    run: 2026-12-27-daily-stratum-v2
+    change: created

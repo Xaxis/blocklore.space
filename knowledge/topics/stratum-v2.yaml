@@ -13,6 +13,7 @@ sections:
     claims:
       - stratum-v2.what-it-is
       - proof-of-work.mining-pools
+      - stratum-v2.less-data-steadier-payouts
   - id: for-miners
     title: What changes for miners
     depth: user
@@ -26,6 +27,13 @@ sections:
     claims:
       - stratum-v2.demand-pool-2023
       - stratum-v2.dmnd-pooled-2025
+      - stratum-v2.mara-foundry-2026
+      - stratum-v2.ocean-datum-preview
+  - id: security
+    title: Protecting the connection
+    depth: holder
+    claims:
+      - stratum-v2.job-integrity
   - id: protocol
     title: How the protocol works
     depth: builder
@@ -45,6 +53,9 @@ sections:
       - mining-and-pools.sv2-job-declaration
       - stratum-v2.jd-full-template-mode
       - stratum-v2.jd-coinbase-only-mode
+      - stratum-v2.jd-pool-payout-output
+      - stratum-v2.jd-optimistic-mining
+      - stratum-v2.jd-block-broadcast
       - stratum-v2.template-provider-role
       - stratum-v2.template-distribution-replaces-gbt
   - id: specification-details
