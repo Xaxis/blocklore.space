@@ -1,0 +1,104 @@
+id: self-custody.implant-capture
+statement: The hardware implant Trezor reported in November 2026 sits between a Trezor Safe 5's main
+  board and its screen. Trezor says it stores recovery words, and a passphrase if one appears on the
+  screen, and sends them over the mobile network without changing the firmware or Secure Element.
+  Ledger said in October 2026 that hidden components fitted in genuine Ledger devices were designed
+  to capture the recovery phrase during setup.
+kind: mechanism
+topics:
+  - self-custody
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Trezor blog, Our CryptoBilis investigation, 12 November 2026
+    url: https://trezor.io/blog/news/our-cryptobilis-investigation-what-we-found-and-what-weve-changed
+    locator: How the implant works
+    quote: The implant is an extra circuit board fitted between the Trezor Safe 5's main board and its
+      screen.
+    published: 2026-11-12
+    accessed: 2026-12-28
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Trezor blog, Our CryptoBilis investigation, 12 November 2026
+    url: https://trezor.io/blog/news/our-cryptobilis-investigation-what-we-found-and-what-weve-changed
+    locator: How the implant works
+    quote: and never changes anything on the device itself, including the firmware and Secure Element.
+    published: 2026-11-12
+    accessed: 2026-12-28
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Trezor blog, Our CryptoBilis investigation, 12 November 2026
+    url: https://trezor.io/blog/news/our-cryptobilis-investigation-what-we-found-and-what-weve-changed
+    locator: How the implant works
+    quote: It encrypts what it captures and sends it over the mobile network to a server controlled by
+      the attackers.
+    published: 2026-11-12
+    accessed: 2026-12-28
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Trezor blog, Our CryptoBilis investigation, 12 November 2026
+    url: https://trezor.io/blog/news/our-cryptobilis-investigation-what-we-found-and-what-weve-changed
+    locator: What the implant captures
+    quote: Whenever recovery words appear on the screen, the implant recognizes and stores them.
+    published: 2026-11-12
+    accessed: 2026-12-28
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Trezor blog, Our CryptoBilis investigation, 12 November 2026
+    url: https://trezor.io/blog/news/our-cryptobilis-investigation-what-we-found-and-what-weve-changed
+    locator: What the implant captures
+    quote: It does the same with a passphrase if one appears on the screen.
+    published: 2026-11-12
+    accessed: 2026-12-28
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Ledger, response to the hardware implant attack, 15 October 2026
+    url: https://www.ledger.com/blog-response-hardware-implant-attack
+    locator: What the attackers did
+    quote: hidden components designed to capture the recovery phrase during setup
+    published: 2026-10-15
+    accessed: 2026-12-28
+    supports: direct
+first_seen:
+  time: 2026-12-28T00:57:20Z
+  height: 981912
+last_verified:
+  time: 2026-12-28T00:57:20Z
+  height: 981912
+  run: 2026-12-28-daily-self-custody
+  method: quotes 6/6
+run: 2026-12-28-daily-self-custody
+related:
+  - self-custody.implanted-signers-2026
+  - self-custody.hardware-signer
+review:
+  by: evaluator
+  reasons:
+    - "safety topic: self-custody"
+  at: 2026-12-28T00:53:13Z
+  batch: 2026-12-28-evaluate-312afe9346
+  checks:
+    - every quote and check confirmed again (quotes 6/6)
+    - "structural rules held: primary evidence, independent sources, no advice voice, no accusation"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the first verifier (opus) of 2026-12-28-evaluate-12aea4093f, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-28T00:57:20Z
+      height: 981912
+    run: 2026-12-28-daily-self-custody
+    change: created

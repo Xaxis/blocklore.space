@@ -1,0 +1,81 @@
+id: self-custody.seed-splitting
+statement: Cutting a seed phrase into groups of words kept in different places weakens it once one
+  group is found. The Bitcoin Wiki calls storing 6 words in one place and the other 6 in another a
+  bad idea, because finding one set makes the rest far easier to brute-force. In a talk dated 8
+  April 2020, Andreas Antonopoulos said that with 16 of 24 words exposed, an attacker brute-forces
+  80 bits instead of 256.
+kind: mechanism
+topics:
+  - self-custody
+depth: holder
+status: established
+confidence: high
+people:
+  - Andreas Antonopoulos
+attributed_to:
+  - name: Andreas Antonopoulos
+    url: https://btctranscripts.com/andreas-antonopoulos/2020-04-08-andreas-antonopoulos-seed-splitting
+sources:
+  - tier: T2
+    kind: docs
+    title: Bitcoin Wiki, Seed phrase
+    url: https://en.bitcoin.it/wiki/Seed_phrase
+    locator: Methods that are not recommended
+    quote: if one set of 6 words is discovered then it becomes far easier to brute-force the rest of the
+      phrase
+    accessed: 2026-12-28
+    supports: direct
+  - tier: T2
+    kind: transcript
+    title: Bitcoin Transcripts, Andreas Antonopoulos, Why is seed splitting a bad idea?, 8 April 2020
+    url: https://btctranscripts.com/andreas-antonopoulos/2020-04-08-andreas-antonopoulos-seed-splitting
+    locator: Answer, the size of one share
+    quote: that split of your mnemonic phrase contains 16 of 24 words
+    published: 2020-04-08
+    accessed: 2026-12-28
+    supports: direct
+  - tier: T2
+    kind: transcript
+    title: Bitcoin Transcripts, Andreas Antonopoulos, Why is seed splitting a bad idea?, 8 April 2020
+    url: https://btctranscripts.com/andreas-antonopoulos/2020-04-08-andreas-antonopoulos-seed-splitting
+    locator: Answer, the remaining search
+    quote: You are talking about brute forcing 80 bits instead of 256 bits.
+    published: 2020-04-08
+    accessed: 2026-12-28
+    supports: direct
+first_seen:
+  time: 2026-12-28T00:57:20Z
+  height: 981912
+last_verified:
+  time: 2026-12-28T00:57:20Z
+  height: 981912
+  run: 2026-12-28-daily-self-custody
+  method: quotes 3/3
+run: 2026-12-28-daily-self-custody
+related:
+  - self-custody.shamir-backup
+  - self-custody.multisig
+  - self-custody.backup-discovery
+review:
+  by: evaluator
+  reasons:
+    - "safety topic: self-custody"
+    - names Andreas Antonopoulos
+  at: 2026-12-28T00:53:13Z
+  batch: 2026-12-28-evaluate-312afe9346
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, independent sources, no advice voice, no accusation,
+      named as listed, person attributed, their words or a primary record"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-28T00:57:20Z
+      height: 981912
+    run: 2026-12-28-daily-self-custody
+    change: created

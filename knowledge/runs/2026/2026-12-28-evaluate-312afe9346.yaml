@@ -1,0 +1,24 @@
+id: 2026-12-28-evaluate-312afe9346
+kind: review
+started:
+  time: 2026-12-28T00:53:13Z
+  height: 981912
+finished:
+  time: 2026-12-28T00:57:20Z
+  height: 981912
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 6 waiting claim(s): 5 published, 1 rejected, 0 held."
+read: []
+published:
+  - self-custody.coldcard-weak-seeds
+  - self-custody.secure-multisig-setup
+  - self-custody.implant-capture
+  - self-custody.seed-splitting
+  - self-custody.signing-message-encoding
+revised: []
+rejected:
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise
+gated: []
+open: []
+injections: []

@@ -43,6 +43,7 @@ sections:
       - self-custody.backup-fire-water
       - self-custody.backup-discovery
       - self-custody.backup-check
+      - self-custody.seed-splitting
       - self-custody.shamir-backup
       - self-custody.shamir-single-device
       - self-custody.passphrase
@@ -53,6 +54,7 @@ sections:
     title: Seeds made with weak randomness
     depth: holder
     claims:
+      - self-custody.coldcard-weak-seeds
       - self-custody.coldcard-seed-replacement
       - cryptography.milk-sad-cve-2023-39910
       - self-custody.weak-randomness-recovery
@@ -63,6 +65,7 @@ sections:
       - self-custody.hardware-signer
       - self-custody.untrusted-host
       - self-custody.implanted-signers-2026
+      - self-custody.implant-capture
       - self-custody.multisig
       - self-custody.multisig-costs
       - self-custody.descriptor-backup
@@ -104,6 +107,7 @@ sections:
       - self-custody.descriptors
       - wallet-standards.descriptor-checksum
       - self-custody.wallet-policies
+      - self-custody.secure-multisig-setup
       - self-custody.encrypted-descriptor-backup
       - self-custody.wallet-metadata-export
       - self-custody.decaying-multisig-example
@@ -129,6 +133,7 @@ sections:
       - self-custody.frost-keygen-question
       - self-custody.codex32
       - self-custody.canonical-descriptors
+      - self-custody.signing-message-encoding
       - self-custody.coercion-threat-models
       - cryptography.key-exfiltration-dark-skippy
       - cryptography.optech-exfiltration-defenses

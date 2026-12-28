@@ -1,0 +1,104 @@
+id: self-custody.secure-multisig-setup
+statement: BIP 129, Bitcoin Secure Multisig Setup (BSMS), Complete as of block 981,907, addresses
+  tampering and leaks while a multisig wallet is being created. A coordinator collects each signer's
+  information and builds the output script descriptor, and each signer checks that its own key is in
+  that descriptor. Unless encryption is disabled, which the BIP allows, a token encrypts the two
+  rounds of communication between them.
+kind: mechanism
+topics:
+  - self-custody
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 129
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0129.mediawiki
+    locator: Motivation, list of concerns
+    quote: Whether the keys or the multisig configuration are leaked during the setup.
+    accessed: 2026-12-28
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 129
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0129.mediawiki
+    locator: Motivation, list of concerns
+    quote: and number of signatures required, is correct and not tampered with
+    accessed: 2026-12-28
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 129
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0129.mediawiki
+    locator: Security
+    quote: is used to encrypt the two rounds of communication between the Signer and the Coordinator
+    accessed: 2026-12-28
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 129
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0129.mediawiki
+    locator: Setup Process, Round 1, Coordinator, when encryption is disabled
+    quote: and all the encryption/decryption steps below can be skipped
+    accessed: 2026-12-28
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: "Bitcoin Optech Newsletter #150, BIPs #1097"
+    url: https://bitcoinops.org/en/newsletters/2021/05/26/
+    locator: "Notable code and documentation changes, BIPs #1097"
+    quote: The protocol uses a coordinator to collect the required information and create an output
+      script descriptor
+    published: 2021-05-26
+    accessed: 2026-12-28
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: "Bitcoin Optech Newsletter #150, BIPs #1097"
+    url: https://bitcoinops.org/en/newsletters/2021/05/26/
+    locator: "Notable code and documentation changes, BIPs #1097"
+    quote: which the individual signers then verify to ensure it properly includes their key
+    published: 2021-05-26
+    accessed: 2026-12-28
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 129
+    field: Status
+    expect: Complete
+first_seen:
+  time: 2026-12-28T00:57:20Z
+  height: 981912
+last_verified:
+  time: 2026-12-28T00:57:20Z
+  height: 981912
+  run: 2026-12-28-daily-self-custody
+  method: quotes 6/6, code 1/1
+run: 2026-12-28-daily-self-custody
+related:
+  - self-custody.multisig
+  - self-custody.descriptor-backup
+  - self-custody.wallet-policies
+review:
+  by: evaluator
+  reasons:
+    - "safety topic: self-custody"
+  at: 2026-12-28T00:53:13Z
+  batch: 2026-12-28-evaluate-312afe9346
+  checks:
+    - every quote and check confirmed again (quotes 6/6, code 1/1)
+    - "structural rules held: primary evidence, independent sources, no advice voice, no accusation"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-28T00:57:20Z
+      height: 981912
+    run: 2026-12-28-daily-self-custody
+    change: created
