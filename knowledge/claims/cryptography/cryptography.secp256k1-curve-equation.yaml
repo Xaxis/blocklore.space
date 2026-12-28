@@ -1,0 +1,70 @@
+id: cryptography.secp256k1-curve-equation
+statement: Bitcoin's ECDSA and BIP 340 Schnorr signatures use the same elliptic curve, secp256k1,
+  whose equation is y^2 = x^3 + 7. BIP 340 says that reusing ECDSA's curve and hash function keeps
+  existing ways of choosing keys and avoids new assumptions about the security of elliptic curves
+  and hash functions.
+kind: fact
+topics:
+  - cryptography
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: libsecp256k1 README, as bundled in Bitcoin Core src/secp256k1
+    url: https://github.com/bitcoin/bitcoin/blob/9d9b97ec4d1c546455f184a86639e933fc8b63d0/src/secp256k1/README.md
+    locator: Implementation details, Group operations
+    quote: Point addition formula specifically simplified for the curve equation (y^2 = x^3 + 7).
+    accessed: 2026-12-28
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 340, Schnorr Signatures for secp256k1
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0340.mediawiki
+    locator: Description, reuse of the curve and hash function
+    quote: we avoid introducing new assumptions about the security of elliptic curves and hash functions.
+    accessed: 2026-12-28
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 9d9b97ec4d1c546455f184a86639e933fc8b63d0
+    path: src/secp256k1/README.md
+    text: curve equation (y^2 = x^3 + 7)
+first_seen:
+  time: 2026-12-28T02:32:09Z
+  height: 981925
+last_verified:
+  time: 2026-12-28T02:32:09Z
+  height: 981925
+  run: 2026-12-28-daily-cryptography
+  method: quotes 2/2, code 1/1
+run: 2026-12-28-daily-cryptography
+related:
+  - cryptography.ecdsa-secp256k1-sha256
+  - cryptography.bip340-schnorr
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: cryptography"
+  at: 2026-12-28T02:29:40Z
+  batch: 2026-12-28-evaluate-b2df42aec9
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-28-evaluate-6843e1480d, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-28T02:32:09Z
+      height: 981925
+    run: 2026-12-28-daily-cryptography
+    change: created

@@ -62,6 +62,7 @@ sections:
     depth: builder
     claims:
       - cryptography.ecdsa-secp256k1-sha256
+      - cryptography.secp256k1-curve-equation
       - cryptography.bip340-schnorr
       - cryptography.verify-after-signing
       - cryptography.core-low-r-grinding

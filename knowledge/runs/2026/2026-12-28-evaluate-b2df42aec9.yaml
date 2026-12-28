@@ -1,0 +1,20 @@
+id: 2026-12-28-evaluate-b2df42aec9
+kind: review
+started:
+  time: 2026-12-28T02:29:40Z
+  height: 981925
+finished:
+  time: 2026-12-28T02:32:09Z
+  height: 981925
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 2 waiting claim(s): 1 published, 1 rejected, 0 held."
+read: []
+published:
+  - cryptography.secp256k1-curve-equation
+revised: []
+rejected:
+  - statement: "(cryptography: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise
+gated: []
+open: []
+injections: []
