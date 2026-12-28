@@ -1,0 +1,26 @@
+id: 2026-12-28-evaluate-6843e1480d
+kind: review
+started:
+  time: 2026-12-28T02:25:34Z
+  height: 981925
+finished:
+  time: 2026-12-28T02:29:32Z
+  height: 981925
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 6 waiting claim(s): 3 published, 3 rejected, 0 held."
+read: []
+published:
+  - cryptography.signmessage-key-recovery
+  - cryptography.libsecp256k1-scalar-proof
+  - cryptography.verify-after-signing
+revised: []
+rejected:
+  - statement: "(cryptography: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(cryptography: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise
+  - statement: "(cryptography: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

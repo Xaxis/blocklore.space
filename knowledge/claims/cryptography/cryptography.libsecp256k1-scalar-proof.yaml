@@ -1,0 +1,75 @@
+id: cryptography.libsecp256k1-scalar-proof
+statement: A bitcoindev post of 7 April 2026 announced a machine-checked proof that libsecp256k1's
+  function for multiplying two scalars modulo the curve order, secp256k1_scalar_mul, is correct for
+  all representable inputs. The proof covers the 64-bit code path without assembly, not the whole
+  library. The post says the verified code differs from upstream in having assert statements removed
+  and macros converted to inline functions.
+kind: event
+topics:
+  - cryptography
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: mailing-list
+    title: Formal verification of secp256k1 modular scalar multiplication
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/09b8adf7-0faa-4efa-b53a-7d29a5f40c12@mailbox.org/
+    locator: Opening message, statement of the result
+    quote: I produced a machine-checked proof that secp256k1_scalar_mul computes
+    published: 2026-04-07
+    accessed: 2026-12-28
+    supports: direct
+  - tier: T1
+    kind: mailing-list
+    title: Formal verification of secp256k1 modular scalar multiplication
+    url: https://mailing-list.bitcoindevs.xyz/bitcoindev/09b8adf7-0faa-4efa-b53a-7d29a5f40c12@mailbox.org/
+    locator: Opening message, code path verified
+    quote: I verified the non-assembly, 64-bit only fallback path using the
+    published: 2026-04-07
+    accessed: 2026-12-28
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 17 April 2026
+    url: https://bitcoinops.org/en/newsletters/2026/04/17/#formal-verification-of-secp256k1-modular-scalar-multiplication
+    locator: News, Formal verification of secp256k1 modular scalar multiplication
+    quote: The project demonstrates that formal verification of a subset of bitcoin-core/secp256k1 is
+      practical.
+    published: 2026-04-17
+    accessed: 2026-12-28
+    supports: direct
+first_seen:
+  time: 2026-12-28T02:29:32Z
+  height: 981925
+last_verified:
+  time: 2026-12-28T02:29:32Z
+  height: 981925
+  run: 2026-12-28-daily-cryptography
+  method: quotes 3/3
+run: 2026-12-28-daily-cryptography
+related:
+  - cryptography.libsecp256k1
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: cryptography"
+  at: 2026-12-28T02:25:34Z
+  batch: 2026-12-28-evaluate-6843e1480d
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-28T02:29:32Z
+      height: 981925
+    run: 2026-12-28-daily-cryptography
+    change: created

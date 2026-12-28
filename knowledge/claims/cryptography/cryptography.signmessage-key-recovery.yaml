@@ -1,0 +1,81 @@
+id: cryptography.signmessage-key-recovery
+statement: "Bitcoin Core's legacy signed messages rely on ECDSA public key recovery: MessageVerify
+  in src/common/signmessage.cpp recovers a public key from the signature and a hash of the message.
+  That hash also covers the prefix \"Bitcoin Signed Message:\" (as of master commit 9d9b97e)."
+kind: trace
+topics:
+  - cryptography
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/common/signmessage.cpp, MessageVerify
+    url: https://github.com/bitcoin/bitcoin/blob/9d9b97ec4d1c546455f184a86639e933fc8b63d0/src/common/signmessage.cpp
+    locator: MessageVerify
+    quote: if (!pubkey.RecoverCompact(MessageHash(message), *signature_bytes)) {
+    accessed: 2026-12-28
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/common/signmessage.cpp, MessageHash
+    url: https://github.com/bitcoin/bitcoin/blob/9d9b97ec4d1c546455f184a86639e933fc8b63d0/src/common/signmessage.cpp
+    locator: MessageHash
+    quote: hasher << MESSAGE_MAGIC << message;
+    accessed: 2026-12-28
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/pubkey.cpp, CPubKey::RecoverCompact
+    url: https://github.com/bitcoin/bitcoin/blob/9d9b97ec4d1c546455f184a86639e933fc8b63d0/src/pubkey.cpp
+    locator: CPubKey::RecoverCompact
+    quote: if (!secp256k1_ecdsa_recover(secp256k1_context_static, &pubkey, &sig, hash.begin())) {
+    accessed: 2026-12-28
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 9d9b97ec4d1c546455f184a86639e933fc8b63d0
+    path: src/common/signmessage.cpp
+    text: const std::string MESSAGE_MAGIC = "Bitcoin Signed Message:\n";
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 9d9b97ec4d1c546455f184a86639e933fc8b63d0
+    path: src/common/signmessage.cpp
+    text: pubkey.RecoverCompact(MessageHash(message), *signature_bytes)
+first_seen:
+  time: 2026-12-28T02:29:32Z
+  height: 981925
+last_verified:
+  time: 2026-12-28T02:29:32Z
+  height: 981925
+  run: 2026-12-28-daily-cryptography
+  method: quotes 3/3, code 2/2
+run: 2026-12-28-daily-cryptography
+related:
+  - cryptography.bip322-generic-signed-message
+  - cryptography.libsecp256k1-bundled-version
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: cryptography"
+  at: 2026-12-28T02:25:34Z
+  batch: 2026-12-28-evaluate-6843e1480d
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-28T02:29:32Z
+      height: 981925
+    run: 2026-12-28-daily-cryptography
+    change: created

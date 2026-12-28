@@ -63,8 +63,10 @@ sections:
     claims:
       - cryptography.ecdsa-secp256k1-sha256
       - cryptography.bip340-schnorr
+      - cryptography.verify-after-signing
       - cryptography.core-low-r-grinding
       - cryptography.core-low-s-trace
+      - cryptography.signmessage-key-recovery
   - id: key-generation
     title: How Bitcoin Core makes keys
     depth: builder
@@ -111,6 +113,7 @@ sections:
       - cryptography.bip146-ecdsa-malleability
       - cryptography.bip340-non-malleable
       - cryptography.core-der-check-trace
+      - cryptography.libsecp256k1-scalar-proof
   - id: aggregation
     title: Combining signatures
     depth: researcher
