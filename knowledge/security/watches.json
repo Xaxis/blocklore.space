@@ -1,18 +1,13 @@
 {
- "updated": "2026-12-28T20:03:27Z",
+ "updated": "2026-12-28T21:04:32Z",
  "watches": [
   {
    "id": "hashrate",
-   "at": "2026-12-28T20:03:27Z",
+   "at": "2026-12-28T21:04:32Z",
    "height": null,
    "status": "ok",
-   "value": 26,
+   "value": 26.4,
    "history": [
-    {
-     "at": "2026-12-26T11:03:46Z",
-     "value": 25.4,
-     "status": "ok"
-    },
     {
      "at": "2026-12-26T12:05:11Z",
      "value": 25.3,
@@ -247,14 +242,19 @@
      "at": "2026-12-28T20:03:27Z",
      "value": 26,
      "status": "ok"
+    },
+    {
+     "at": "2026-12-28T21:04:32Z",
+     "value": 26.4,
+     "status": "ok"
     }
    ],
    "data": {
-    "blocks": 956,
+    "blocks": 960,
     "pools": [
      {
       "name": "Foundry USA",
-      "blocks": 249
+      "blocks": 253
      },
      {
       "name": "AntPool",
@@ -266,11 +266,11 @@
      },
      {
       "name": "SpiderPool",
-      "blocks": 93
+      "blocks": 94
      },
      {
       "name": "ViaBTC",
-      "blocks": 81
+      "blocks": 80
      },
      {
       "name": "MARA Pool",
@@ -535,6 +535,7 @@
      "status": "ok"
     }
    ],
+   "error": "https://mempool.space/api/v1/blocks/982063: 0 TimeoutError: The operation was aborted due to timeout",
    "data": {
     "from": 981912,
     "to": 982056,
@@ -793,6 +794,7 @@
      "status": "ok"
     }
    ],
+   "error": "https://mempool.space/api/v1/blocks/982063: 0 TimeoutError: The operation was aborted due to timeout",
    "data": {
     "from": 981912,
     "to": 982056,
@@ -1039,6 +1041,7 @@
      "status": "ok"
     }
    ],
+   "error": "https://mempool.space/api/v1/blocks/982063: 0 TimeoutError: The operation was aborted due to timeout",
    "data": {
     "period": 981792,
     "last": -5.94,
@@ -1289,6 +1292,7 @@
      "status": "ok"
     }
    ],
+   "error": "https://mempool.space/api/v1/blocks/982063: 0 TimeoutError: The operation was aborted due to timeout",
    "data": {
     "followed": 160,
     "events": []
