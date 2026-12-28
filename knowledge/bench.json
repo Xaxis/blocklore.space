@@ -1,47 +1,47 @@
 {
  "at": {
-  "time": "2026-12-21T04:29:40Z",
-  "height": 981016
+  "time": "2026-12-28T04:30:54Z",
+  "height": 981938
  },
  "golden": "072dfcb9beeafd715430dc470aeb6f9ec37e4e621fb4388e0cbe23b0a4076b7b",
  "questions": 200,
- "claims": 1265,
+ "claims": 1543,
  "retrieval": [
   {
    "kind": "all",
    "n": 160,
-   "hit1": 0.475,
-   "hit5": 0.7938,
-   "hit12": 0.8875,
-   "must12": 0.875,
-   "mrr": 0.6113
+   "hit1": 0.6625,
+   "hit5": 0.9438,
+   "hit12": 0.9688,
+   "must12": 0.9563,
+   "mrr": 0.7873
   },
   {
    "kind": "covered",
    "n": 130,
-   "hit1": 0.4923,
-   "hit5": 0.8,
-   "hit12": 0.9154,
-   "must12": 0.8846,
-   "mrr": 0.6262
+   "hit1": 0.7154,
+   "hit5": 0.9769,
+   "hit12": 1,
+   "must12": 0.9769,
+   "mrr": 0.8337
   },
   {
    "kind": "partial",
    "n": 15,
-   "hit1": 0.2,
+   "hit1": 0.2667,
    "hit5": 0.8,
-   "hit12": 0.8,
-   "must12": 0.6667,
-   "mrr": 0.4267
+   "hit12": 0.8667,
+   "must12": 0.7333,
+   "mrr": 0.504
   },
   {
    "kind": "value",
    "n": 15,
    "hit1": 0.6,
-   "hit5": 0.7333,
-   "hit12": 0.7333,
+   "hit5": 0.8,
+   "hit12": 0.8,
    "must12": 1,
-   "mrr": 0.6667
+   "mrr": 0.6689
   }
  ],
  "misses": [
@@ -52,154 +52,22 @@
    "rank": 9
   },
   {
-   "id": "g009",
+   "id": "g039",
    "kind": "covered",
-   "q": "What happens to a draft BIP that the author abandons?",
-   "rank": 10
-  },
-  {
-   "id": "g017",
-   "kind": "covered",
-   "q": "Why do Bitcoin fees go up when lots of people are transacting?",
-   "rank": null
-  },
-  {
-   "id": "g032",
-   "kind": "covered",
-   "q": "What's the block reward right now?",
-   "rank": 9
-  },
-  {
-   "id": "g035",
-   "kind": "covered",
-   "q": "List the halvings so far: when each happened and how much the reward fell.",
-   "rank": null
-  },
-  {
-   "id": "g038",
-   "kind": "covered",
-   "q": "Could a miner award itself 100 BTC in a block if it wanted to?",
+   "q": "What happens to bitcoin a miner forgets to claim in its block?",
    "rank": 7
-  },
-  {
-   "id": "g040",
-   "kind": "covered",
-   "q": "Can the coins created in the very first block ever be spent?",
-   "rank": 8
-  },
-  {
-   "id": "g041",
-   "kind": "covered",
-   "q": "How much of miners' income comes from fees compared with newly issued coins?",
-   "rank": 9
-  },
-  {
-   "id": "g048",
-   "kind": "covered",
-   "q": "I opened a Lightning channel but nobody can pay me. Why?",
-   "rank": 10
-  },
-  {
-   "id": "g056",
-   "kind": "covered",
-   "q": "How do nodes charge for forwarding Lightning payments?",
-   "rank": 6
-  },
-  {
-   "id": "g065",
-   "kind": "covered",
-   "q": "What are Bitcoin miners actually doing?",
-   "rank": 10
-  },
-  {
-   "id": "g068",
-   "kind": "covered",
-   "q": "If half the miners switched off tomorrow, what would happen to block times?",
-   "rank": null
   },
   {
    "id": "g069",
    "kind": "covered",
    "q": "Why is a transaction with more confirmations harder to undo?",
+   "rank": 8
+  },
+  {
+   "id": "g134",
+   "kind": "partial",
+   "q": "My phone with my Lightning wallet app died. How do I get my money back?",
    "rank": 7
-  },
-  {
-   "id": "g070",
-   "kind": "covered",
-   "q": "When two versions of the chain compete, how does a node pick the real one?",
-   "rank": 10
-  },
-  {
-   "id": "g071",
-   "kind": "covered",
-   "q": "What's inside a block header and how big is it?",
-   "rank": null
-  },
-  {
-   "id": "g072",
-   "kind": "covered",
-   "q": "Which hash function is used to mine Bitcoin blocks?",
-   "rank": null
-  },
-  {
-   "id": "g076",
-   "kind": "covered",
-   "q": "What rule stops a miner from backdating a block's timestamp?",
-   "rank": null
-  },
-  {
-   "id": "g080",
-   "kind": "covered",
-   "q": "What is SegWit and what did it change?",
-   "rank": 6
-  },
-  {
-   "id": "g086",
-   "kind": "covered",
-   "q": "Can someone change my transaction's ID by tweaking its signature after I broadcast it?",
-   "rank": 9
-  },
-  {
-   "id": "g099",
-   "kind": "covered",
-   "q": "If my Taproot wallet has a backup recovery script, can people see that it exists?",
-   "rank": null
-  },
-  {
-   "id": "g104",
-   "kind": "covered",
-   "q": "How long was the gap between Taproot locking in and taking effect?",
-   "rank": null
-  },
-  {
-   "id": "g112",
-   "kind": "covered",
-   "q": "What is a UTXO?",
-   "rank": 6
-  },
-  {
-   "id": "g113",
-   "kind": "covered",
-   "q": "Why did part of my payment go back to a new address of mine?",
-   "rank": null
-  },
-  {
-   "id": "g116",
-   "kind": "covered",
-   "q": "Why does my wallet show a fresh receive address every time?",
-   "rank": null
-  },
-  {
-   "id": "g119",
-   "kind": "covered",
-   "q": "Can I pick exactly which coins my Bitcoin Core wallet spends?",
-   "rank": null
-  },
-  {
-   "id": "g120",
-   "kind": "covered",
-   "q": "How does a transaction input point at the coin it spends?",
-   "rank": 10
   },
   {
    "id": "g138",
@@ -214,12 +82,6 @@
    "rank": null
   },
   {
-   "id": "g143",
-   "kind": "partial",
-   "q": "How many unspent outputs exist right now?",
-   "rank": null
-  },
-  {
    "id": "g172",
    "kind": "value",
    "q": "Should Bitcoin Core relay transactions carrying large OP_RETURN data?",
@@ -229,12 +91,6 @@
    "id": "g173",
    "kind": "value",
    "q": "Is it right for node runners to filter out transactions they consider spam?",
-   "rank": null
-  },
-  {
-   "id": "g175",
-   "kind": "value",
-   "q": "Is Bitcoin's energy use a waste, or is it what keeps the network secure?",
    "rank": null
   },
   {
