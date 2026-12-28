@@ -1,0 +1,28 @@
+id: 2026-12-28-evaluate-12aea4093f
+kind: review
+started:
+  time: 2026-12-28T00:48:41Z
+  height: 981912
+finished:
+  time: 2026-12-28T00:53:07Z
+  height: 981912
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 5 published, 3 rejected, 0 held."
+read: []
+published:
+  - self-custody.presigned-recovery-plan
+  - self-custody.coldcard-seed-replacement
+  - self-custody.core-migration-deletion
+  - self-custody.clipboard-malware
+  - self-custody.physical-attack-list-recent
+revised: []
+rejected:
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+  - statement: "(self-custody: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

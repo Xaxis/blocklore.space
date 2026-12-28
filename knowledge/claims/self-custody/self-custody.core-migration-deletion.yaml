@@ -1,0 +1,82 @@
+id: self-custody.core-migration-deletion
+statement: "Bitcoin Core 30.0 and 30.1 had a bug that could destroy wallet files: a notice of 5
+  January 2026 said that, under rare circumstances, a failed migration of a legacy wallet.dat file
+  could delete all files in the wallet directory. It applied to default, unnamed wallets. Bitcoin
+  Core 30.2, published on 10 January 2026, fixed the bug."
+kind: event
+topics:
+  - self-custody
+depth: holder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core notice, wallet migration bug, 5 January 2026
+    url: https://bitcoincore.org/en/2026/01/05/wallet-migration-bug/
+    locator: Description of the bug
+    quote: Under rare circumstances, when the migration of a wallet.dat file fails, all files in the
+      wallet directory may be deleted
+    published: 2026-01-05
+    accessed: 2026-12-28
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core notice, wallet migration bug, 5 January 2026
+    url: https://bitcoincore.org/en/2026/01/05/wallet-migration-bug/
+    locator: Conditions
+    quote: a default (unnamed) wallet.dat file
+    published: 2026-01-05
+    accessed: 2026-12-28
+    supports: direct
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 30.2 release notes
+    url: https://bitcoincore.org/en/releases/30.2/
+    locator: Notable changes, Wallet
+    quote: "wallet: fix unnamed legacy wallet migration failure"
+    published: 2026-01-10
+    accessed: 2026-12-28
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: "Bitcoin Optech Newsletter #436, 2026 Year-in-Review Special"
+    url: https://bitcoinops.org/en/newsletters/2026/12/18/
+    locator: January, Bitcoin Core wallet migration bug
+    quote: Version 30.2 fixed the bug.
+    published: 2026-12-18
+    accessed: 2026-12-28
+    supports: direct
+first_seen:
+  time: 2026-12-28T00:53:07Z
+  height: 981912
+last_verified:
+  time: 2026-12-28T00:53:07Z
+  height: 981912
+  run: 2026-12-28-daily-self-custody
+  method: quotes 4/4
+run: 2026-12-28-daily-self-custody
+related:
+  - wallet-standards.core-legacy-removed
+review:
+  by: evaluator
+  reasons:
+    - "safety topic: self-custody"
+  at: 2026-12-28T00:48:41Z
+  batch: 2026-12-28-evaluate-12aea4093f
+  checks:
+    - every quote and check confirmed again (quotes 4/4)
+    - "structural rules held: primary evidence, independent sources, no advice voice, no accusation"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-28T00:53:07Z
+      height: 981912
+    run: 2026-12-28-daily-self-custody
+    change: created
