@@ -36,6 +36,8 @@ sections:
       - cryptography.weak-randomness-keys-findable
       - cryptography.milk-sad-cve-2023-39910
       - self-custody.weak-randomness-recovery
+      - self-custody.coldcard-weak-seeds
+      - self-custody.coldcard-seed-replacement
       - cryptography.android-securerandom-2013
       - cryptography.android-2013-key-rotation
       - cryptography.brain-wallet-offline-guessing
@@ -129,3 +131,4 @@ sections:
       - cryptography.bip361-hardened-rescue
       - cryptography.qsave-alternative
       - quantum-migration.poinsot-design
+      - quantum-migration.waystone
