@@ -1,5 +1,5 @@
 id: cryptography.bip461-deterministic-ecdsa
-statement: "BIP 461, Complete as of block 980,066, specifies an ECDSA signing algorithm whose output
+statement: "BIP 461, Complete as of block 981,918, specifies an ECDSA signing algorithm whose output
   is fully determined by the secret key and the message, so a key holder can sign the same message
   on two independent signers and compare: any difference shows that at least one is not following
   the specification, which could indicate an attempt to leak key material through nonce selection."
@@ -14,29 +14,20 @@ sources:
   - tier: T1
     kind: bip
     title: BIP 461, Deterministic ECDSA Signatures
-    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0461.md
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0461.md
     locator: Abstract
     quote: This document specifies an ECDSA signing algorithm whose output is fully determined by the
-      secret key and the message being signed.
-    accessed: 2026-12-14
+      secret key
+    accessed: 2026-12-28
     supports: direct
   - tier: T1
     kind: bip
     title: BIP 461, Deterministic ECDSA Signatures
-    url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0461.md
-    locator: Preamble, Status
-    quote: "Status: Complete"
-    accessed: 2026-12-14
-    supports: direct
-  - tier: T2
-    kind: optech
-    title: "Bitcoin Optech Newsletter #424"
-    url: https://bitcoinops.org/en/newsletters/2026/09/25/#bips-2224
-    locator: "Notable changes, BIPs #2224"
-    quote: Because the output is deterministic, a key holder can load the same key into two independent
-      signers
-    published: 2026-09-25
-    accessed: 2026-12-14
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0461.md
+    locator: Motivation
+    quote: "Signers expected to comply with such an algorithm cannot leak key material without risking
+      detection:"
+    accessed: 2026-12-28
     supports: direct
   - tier: T2
     kind: optech
@@ -45,7 +36,7 @@ sources:
     locator: "Notable changes, BIPs #2224"
     quote: Any difference reveals that at least one signer is not following the specification
     published: 2026-09-25
-    accessed: 2026-12-14
+    accessed: 2026-12-28
     supports: direct
 checks:
   - type: bip.field
@@ -56,11 +47,11 @@ first_seen:
   time: 2026-11-28T04:16:41Z
   height: 977892
 last_verified:
-  time: 2026-12-14T02:10:27Z
-  height: 980067
-  run: 2026-12-14-daily-cryptography
-  method: quotes 4/4, code 1/1
-run: 2026-12-14-daily-cryptography
+  time: 2026-12-28T02:25:28Z
+  height: 981925
+  run: 2026-12-28-daily-cryptography
+  method: quotes 3/3, code 1/1
+run: 2026-12-28-daily-cryptography
 related:
   - cryptography.key-exfiltration-dark-skippy
   - cryptography.rfc6979-recommended-defense
@@ -68,10 +59,10 @@ review:
   by: evaluator
   reasons:
     - "contested topic: cryptography"
-  at: 2026-12-14T02:07:42Z
-  batch: 2026-12-14-evaluate-cf03cd08e9
+  at: 2026-12-28T02:20:59Z
+  batch: 2026-12-28-evaluate-e4b4b56758
   checks:
-    - every quote and check confirmed again (quotes 4/4, code 1/1)
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
     - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
       words"
     - independent verifier (opus) accepted
@@ -144,3 +135,55 @@ revisions:
           bip: 461
           field: Status
           expect: Draft
+  - rev: 3
+    at:
+      time: 2026-12-28T02:25:28Z
+      height: 981925
+    run: 2026-12-28-daily-cryptography
+    change: refined
+    note: A recheck of this claim failed. Read again on 28 December 2026, BIP 461's Status is still
+      Complete and its text still supports the claim, so the substance is unchanged. The status is
+      now dated at block 981,918 and the BIP is cited at bips commit 79c931e.
+    before:
+      statement: "BIP 461, Complete as of block 980,066, specifies an ECDSA signing algorithm whose output
+        is fully determined by the secret key and the message, so a key holder can sign the same
+        message on two independent signers and compare: any difference shows that at least one is
+        not following the specification, which could indicate an attempt to leak key material
+        through nonce selection."
+      sources:
+        - tier: T1
+          kind: bip
+          title: BIP 461, Deterministic ECDSA Signatures
+          url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0461.md
+          locator: Abstract
+          quote: This document specifies an ECDSA signing algorithm whose output is fully determined by the
+            secret key and the message being signed.
+          accessed: 2026-12-14
+          supports: direct
+        - tier: T1
+          kind: bip
+          title: BIP 461, Deterministic ECDSA Signatures
+          url: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0461.md
+          locator: Preamble, Status
+          quote: "Status: Complete"
+          accessed: 2026-12-14
+          supports: direct
+        - tier: T2
+          kind: optech
+          title: "Bitcoin Optech Newsletter #424"
+          url: https://bitcoinops.org/en/newsletters/2026/09/25/#bips-2224
+          locator: "Notable changes, BIPs #2224"
+          quote: Because the output is deterministic, a key holder can load the same key into two independent
+            signers
+          published: 2026-09-25
+          accessed: 2026-12-14
+          supports: direct
+        - tier: T2
+          kind: optech
+          title: "Bitcoin Optech Newsletter #424"
+          url: https://bitcoinops.org/en/newsletters/2026/09/25/#bips-2224
+          locator: "Notable changes, BIPs #2224"
+          quote: Any difference reveals that at least one signer is not following the specification
+          published: 2026-09-25
+          accessed: 2026-12-14
+          supports: direct

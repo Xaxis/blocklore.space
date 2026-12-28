@@ -41,6 +41,7 @@ sections:
       - cryptography.android-securerandom-2013
       - cryptography.android-2013-key-rotation
       - cryptography.brain-wallet-offline-guessing
+      - cryptography.brain-wallets-drained
   - id: exfiltration
     title: Signing devices that leak keys
     depth: holder
@@ -89,6 +90,7 @@ sections:
     claims:
       - cryptography.libsecp256k1
       - cryptography.libsecp256k1-bundled-version
+      - cryptography.libsecp256k1-0-8-0
       - cryptography.libsecp256k1-side-channels
       - cryptography.core-verify-trace
       - cryptography.bip66-openssl-consensus-risk
@@ -109,6 +111,13 @@ sections:
       - cryptography.bip146-ecdsa-malleability
       - cryptography.bip340-non-malleable
       - cryptography.core-der-check-trace
+  - id: aggregation
+    title: Combining signatures
+    depth: researcher
+    claims:
+      - cryptography.bip458-half-aggregation
+      - cryptography.bip459-dahlias
+      - cryptography.bip460-cisa
   - id: quantum
     title: Quantum computers and the proposals that respond
     depth: researcher
