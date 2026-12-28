@@ -48,6 +48,10 @@ sections:
       - self-custody.passphrase
       - self-custody.passphrase-tradeoff
       - wallet-standards.passphrase-deniability
+  - id: weak-randomness
+    title: Seeds made with weak randomness
+    depth: holder
+    claims:
       - cryptography.milk-sad-cve-2023-39910
       - self-custody.weak-randomness-recovery
   - id: signers-and-multisig

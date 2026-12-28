@@ -1,0 +1,26 @@
+id: 2026-12-28-daily-self-custody
+kind: daily
+started:
+  time: 2026-12-28T00:00:17Z
+  height: 981907
+finished:
+  time: 2026-12-28T00:09:02Z
+  height: 981908
+agent: Claude Code headless, research role and verifier role (opus)
+summary: The notes of this run are withheld, since part of it was held as a possible security finding.
+read: []
+published: []
+revised: []
+rejected:
+  - statement: BIP 87 raises the account level for every new multisig wallet so that keys are not reused.
+    reason: "research: Only the BIP itself was read, and a safety claim needs two independent publishers."
+  - statement: Co-signer spending policies could be standardized across wallets.
+    reason: "research: Already published as covenants.cosigner-emulation."
+gated:
+  - topic: self-custody
+    count: 9
+    reasons:
+      - safety topic
+      - a security subject in its sources' own words
+open: []
+injections: []
