@@ -1,18 +1,13 @@
 {
- "updated": "2026-12-28T21:04:32Z",
+ "updated": "2026-12-28T22:04:23Z",
  "watches": [
   {
    "id": "hashrate",
-   "at": "2026-12-28T21:04:32Z",
+   "at": "2026-12-28T22:04:23Z",
    "height": null,
    "status": "ok",
-   "value": 26.4,
+   "value": 26.5,
    "history": [
-    {
-     "at": "2026-12-26T12:05:11Z",
-     "value": 25.3,
-     "status": "ok"
-    },
     {
      "at": "2026-12-26T13:02:18Z",
      "value": 25.1,
@@ -247,18 +242,23 @@
      "at": "2026-12-28T21:04:32Z",
      "value": 26.4,
      "status": "ok"
+    },
+    {
+     "at": "2026-12-28T22:04:23Z",
+     "value": 26.5,
+     "status": "ok"
     }
    ],
    "data": {
-    "blocks": 960,
+    "blocks": 959,
     "pools": [
      {
       "name": "Foundry USA",
-      "blocks": 253
+      "blocks": 254
      },
      {
       "name": "AntPool",
-      "blocks": 196
+      "blocks": 195
      },
      {
       "name": "F2Pool",
@@ -266,7 +266,7 @@
      },
      {
       "name": "SpiderPool",
-      "blocks": 94
+      "blocks": 92
      },
      {
       "name": "ViaBTC",
@@ -278,7 +278,7 @@
      },
      {
       "name": "Luxor",
-      "blocks": 41
+      "blocks": 42
      },
      {
       "name": "SECPOOL",
@@ -289,16 +289,11 @@
   },
   {
    "id": "block-gaps",
-   "at": "2026-12-28T20:03:27Z",
-   "height": 982056,
+   "at": "2026-12-28T22:04:23Z",
+   "height": 982065,
    "status": "ok",
-   "value": 36.4,
+   "value": 49,
    "history": [
-    {
-     "at": "2026-12-04T10:03:49Z",
-     "value": 53.4,
-     "status": "ok"
-    },
     {
      "at": "2026-12-05T05:02:43Z",
      "value": 58.8,
@@ -533,23 +528,27 @@
      "at": "2026-12-28T15:19:44Z",
      "value": 36.4,
      "status": "ok"
+    },
+    {
+     "at": "2026-12-28T22:04:23Z",
+     "value": 49,
+     "status": "ok"
     }
    ],
-   "error": "https://mempool.space/api/v1/blocks/982063: 0 TimeoutError: The operation was aborted due to timeout",
    "data": {
-    "from": 981912,
-    "to": 982056,
+    "from": 981921,
+    "to": 982065,
     "longest": {
-     "height": 981966,
-     "minutes": 36.4
+     "height": 982065,
+     "minutes": 49
     },
     "median": 7
    }
   },
   {
    "id": "timestamps",
-   "at": "2026-12-28T20:03:27Z",
-   "height": 982056,
+   "at": "2026-12-28T22:04:23Z",
+   "height": 982065,
    "status": "ok",
    "value": 5.7,
    "history": [
@@ -794,10 +793,9 @@
      "status": "ok"
     }
    ],
-   "error": "https://mempool.space/api/v1/blocks/982063: 0 TimeoutError: The operation was aborted due to timeout",
    "data": {
-    "from": 981912,
-    "to": 982056,
+    "from": 981921,
+    "to": 982065,
     "backward": [
      {
       "height": 981983,
@@ -808,16 +806,16 @@
       "minutes": 4.7
      },
      {
-      "height": 981917,
-      "minutes": 4.2
-     },
-     {
       "height": 981978,
       "minutes": 4
      },
      {
       "height": 982038,
       "minutes": 3.7
+     },
+     {
+      "height": 982058,
+      "minutes": 2
      },
      {
       "height": 981949,
@@ -845,8 +843,8 @@
   },
   {
    "id": "difficulty",
-   "at": "2026-12-28T20:03:27Z",
-   "height": 982056,
+   "at": "2026-12-28T22:04:23Z",
+   "height": 982065,
    "status": "ok",
    "value": -5.94,
    "history": [
@@ -1041,12 +1039,11 @@
      "status": "ok"
     }
    ],
-   "error": "https://mempool.space/api/v1/blocks/982063: 0 TimeoutError: The operation was aborted due to timeout",
    "data": {
     "period": 981792,
     "last": -5.94,
     "projected": null,
-    "minutes": 8.82,
+    "minutes": 8.96,
     "adjustments": [
      {
       "height": 959616,
@@ -1101,8 +1098,8 @@
   },
   {
    "id": "reorgs",
-   "at": "2026-12-28T20:03:27Z",
-   "height": 982056,
+   "at": "2026-12-28T22:04:23Z",
+   "height": 982065,
    "status": "ok",
    "value": 0,
    "history": [
@@ -1292,7 +1289,6 @@
      "status": "ok"
     }
    ],
-   "error": "https://mempool.space/api/v1/blocks/982063: 0 TimeoutError: The operation was aborted due to timeout",
    "data": {
     "followed": 160,
     "events": []
@@ -1300,8 +1296,8 @@
   },
   {
    "id": "advisories",
-   "at": "2026-12-28T16:04:54Z",
-   "height": null,
+   "at": "2026-12-28T22:04:23Z",
+   "height": 982065,
    "status": "ok",
    "value": 0,
    "history": [
