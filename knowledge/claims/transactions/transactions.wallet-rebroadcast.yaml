@@ -1,0 +1,77 @@
+id: transactions.wallet-rebroadcast
+statement: Bitcoin Core's wallet periodically resends its own transactions that remain unconfirmed.
+  Each attempt is scheduled a random 12 to 36 hours ahead, and a code comment says resending is
+  infrequent and random to avoid giving away that the transactions belong to this wallet (as of
+  commit b28d07c5).
+kind: mechanism
+topics:
+  - transactions
+depth: user
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/wallet/wallet.cpp, ShouldResend
+    url: https://github.com/bitcoin/bitcoin/blob/b28d07c5e936a104ece57ded48e316bfc40ac623/src/wallet/wallet.cpp
+    locator: CWallet::ShouldResend, comment on timing
+    quote: Do this infrequently and randomly to avoid giving away
+    accessed: 2026-12-29
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/wallet/wallet.cpp, GetDefaultNextResend
+    url: https://github.com/bitcoin/bitcoin/blob/b28d07c5e936a104ece57ded48e316bfc40ac623/src/wallet/wallet.cpp
+    locator: CWallet::GetDefaultNextResend
+    quote: rand_uniform_delay(NodeClock::now() + 12h, 24h)
+    accessed: 2026-12-29
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/wallet/wallet.cpp, ResubmitWalletTransactions
+    url: https://github.com/bitcoin/bitcoin/blob/b28d07c5e936a104ece57ded48e316bfc40ac623/src/wallet/wallet.cpp
+    locator: CWallet::ResubmitWalletTransactions
+    quote: Only rebroadcast unconfirmed txs
+    accessed: 2026-12-29
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: b28d07c5e936a104ece57ded48e316bfc40ac623
+    path: src/wallet/wallet.cpp
+    text: rand_uniform_delay(NodeClock::now() + 12h, 24h)
+first_seen:
+  time: 2026-12-29T02:40:52Z
+  height: 982090
+last_verified:
+  time: 2026-12-29T02:40:52Z
+  height: 982090
+  run: 2026-12-29-daily-transactions
+  method: quotes 3/3, code 1/1
+run: 2026-12-29-daily-transactions
+related:
+  - fees-and-mempool.stuck-transaction
+  - transactions.abandon-transaction
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-29T02:38:50Z
+  batch: 2026-12-29-evaluate-a9935cf161
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-29T02:40:52Z
+      height: 982090
+    run: 2026-12-29-daily-transactions
+    change: created

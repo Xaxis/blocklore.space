@@ -30,6 +30,7 @@ sections:
       - utxo-model.confirmations
       - transactions.wallet-confirmations-field
       - fees-and-mempool.stuck-transaction
+      - transactions.wallet-rebroadcast
       - fees-and-mempool.mempool-full-eviction
       - fees-and-mempool.mempool-expiry
       - transactions.abandon-transaction
@@ -64,6 +65,7 @@ sections:
       - transactions.hex-decode-ambiguity
       - transactions.coinbase-input-rules
       - transactions.version-policy
+      - transactions.version-unsigned
   - id: identifiers
     title: Transaction ids
     depth: builder
