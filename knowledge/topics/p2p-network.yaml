@@ -21,6 +21,7 @@ sections:
       - p2p-network.several-connections
       - p2p-network.depends-on-honest-peers
       - p2p-network.eclipse-attack-what
+      - p2p-network.compact-blocks
       - p2p-network.bip324-default
       - p2p-network.advisory-disclosure-policy
   - id: privacy
@@ -43,7 +44,9 @@ sections:
     claims:
       - p2p-network.heilman-2015
       - p2p-network.netgroup-diversity
+      - p2p-network.dns-seed-limit
       - p2p-network.block-relay-only
+      - p2p-network.block-relay-rotation
       - p2p-network.anchors
       - p2p-network.eviction-protection
       - p2p-network.asmap-option
@@ -89,6 +92,7 @@ sections:
       - p2p-network.peer-dos-banlist
       - p2p-network.addr-spam-crash
       - p2p-network.blocktxn-crash
+      - p2p-network.crash-32-bit
       - p2p-network.inv-to-send-dos
       - p2p-network.tx-validation-cpu
       - p2p-network.log-disk-fill
@@ -106,6 +110,7 @@ sections:
       - p2p-network.upnp-oom
       - p2p-network.upnp-overflow
       - p2p-network.socks-overflow
+      - p2p-network.bip72-uri-crash
   - id: encrypted-transport
     title: Encrypted transport
     depth: builder
@@ -115,6 +120,7 @@ sections:
     title: Code and research details
     depth: researcher
     claims:
+      - p2p-network.erebus-paper
       - p2p-network.asmap-erebus
       - p2p-network.eviction-netgroup
       - p2p-network.eviction-uptime-networks
@@ -122,4 +128,5 @@ sections:
       - p2p-network.addr-spam-64bit
       - p2p-network.project-loupe
       - p2p-network.tx-trickle
+      - p2p-network.erlay
       - p2p-network.deanonymisation-2014

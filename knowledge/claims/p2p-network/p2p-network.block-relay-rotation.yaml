@@ -1,0 +1,71 @@
+id: p2p-network.block-relay-rotation
+statement: "To make eclipse attacks more difficult, Bitcoin Core PR #19858, merged in December 2020,
+  makes a node connect to an extra peer about every 5 minutes and sync headers with it. If that peer
+  reveals new blocks, it replaces an existing block-relay-only peer; otherwise it is dropped."
+kind: mechanism
+topics:
+  - p2p-network
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: pr
+    title: "Bitcoin Core PR #19858, Periodically make block-relay connections and sync headers"
+    url: https://github.com/bitcoin/bitcoin/pull/19858
+    locator: Description
+    quote: If we learn a new block, rotate out an existing block-relay peer in favor of the new peer.
+    accessed: 2026-12-29
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 16 December 2020
+    url: https://bitcoinops.org/en/newsletters/2020/12/16/#bitcoin-core-19858
+    locator: "Notable code changes, Bitcoin Core #19858"
+    quote: It opens an outbound connection every five minutes on average to a new peer and syncs headers
+      with it.
+    published: 2020-12-16
+    accessed: 2026-12-29
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: b28d07c5e936a104ece57ded48e316bfc40ac623
+    path: src/net.h
+    text: inline constexpr auto EXTRA_BLOCK_RELAY_ONLY_PEER_INTERVAL = 5min;
+    live: true
+first_seen:
+  time: 2026-12-29T00:56:30Z
+  height: 982085
+last_verified:
+  time: 2026-12-29T00:56:30Z
+  height: 982085
+  run: 2026-12-29-daily-p2p-network
+  method: quotes 2/2, code 1/1
+run: 2026-12-29-daily-p2p-network
+related:
+  - p2p-network.block-relay-only
+  - p2p-network.anchors
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: p2p-network"
+  at: 2026-12-29T00:52:11Z
+  batch: 2026-12-29-evaluate-7805ba8654
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-29T00:56:30Z
+      height: 982085
+    run: 2026-12-29-daily-p2p-network
+    change: created

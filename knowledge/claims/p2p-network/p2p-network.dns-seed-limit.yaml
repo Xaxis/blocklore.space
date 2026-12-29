@@ -1,0 +1,70 @@
+id: p2p-network.dns-seed-limit
+statement: "Bitcoin Core PR #29850, merged in April 2024, accepts at most 32 IP addresses from each
+  DNS seed query, so that no single seed dominates the addresses a new node learns. Bitcoin Optech
+  explains that a malicious seed returning far more addresses than others could otherwise isolate a
+  new node, an eclipse attack."
+kind: mechanism
+topics:
+  - p2p-network
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: pr
+    title: "Bitcoin Core PR #29850, net: Decrease nMaxIPs when learning from DNS seeds"
+    url: https://github.com/bitcoin/bitcoin/pull/29850
+    locator: Description
+    quote: to prevent the results from one DNS seed from dominating AddrMan
+    accessed: 2026-12-29
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 24 April 2024
+    url: https://bitcoinops.org/en/newsletters/2024/04/24/#bitcoin-core-29850
+    locator: "Notable code changes, Bitcoin Core #29850"
+    quote: If the seed was malicious, that could allow it to isolate the new node from the honest network.
+    published: 2024-04-24
+    accessed: 2026-12-29
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: b28d07c5e936a104ece57ded48e316bfc40ac623
+    path: src/net.cpp
+    text: unsigned int nMaxIPs = 32;
+    live: true
+first_seen:
+  time: 2026-12-29T00:56:30Z
+  height: 982085
+last_verified:
+  time: 2026-12-29T00:56:30Z
+  height: 982085
+  run: 2026-12-29-daily-p2p-network
+  method: quotes 2/2, code 1/1
+run: 2026-12-29-daily-p2p-network
+related:
+  - p2p-network.finding-peers
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: p2p-network"
+  at: 2026-12-29T00:52:11Z
+  batch: 2026-12-29-evaluate-7805ba8654
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-29T00:56:30Z
+      height: 982085
+    run: 2026-12-29-daily-p2p-network
+    change: created
