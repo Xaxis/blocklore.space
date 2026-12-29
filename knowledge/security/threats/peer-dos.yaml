@@ -3,7 +3,7 @@ title: "Peers that try to crash a node or exhaust its memory, disk or CPU"
 layer: network
 status: watching
 topic: p2p-network
-claims: [p2p-network.addr-spam-crash, p2p-network.blocktxn-crash, p2p-network.log-disk-fill]
+claims: [p2p-network.addr-spam-crash, p2p-network.blocktxn-crash, p2p-network.log-disk-fill, p2p-network.invdos]
 mitigations: [p2p-network.addr-rate-limit, p2p-network.addr-spam-64bit, p2p-network.log-rate-limit]
 history:
   - ref: "CVE-2024-35202"
