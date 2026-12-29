@@ -1,0 +1,74 @@
+id: p2p-network.invdos
+statement: InvDoS (CVE-2018-17145) was a peer DoS (denial-of-service) attack in which an excessive
+  number of inv messages could run a node out of memory. Bitcoin Optech's newsletter of 16 September
+  2020 listed Bitcoin Core 0.16.0 and 0.16.1, Bitcoin Knots 0.16.0, and versions of bcoin and btcd
+  among the affected software, and said the latest releases of all four contained fixes.
+kind: fact
+topics:
+  - p2p-network
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 16 September 2020
+    url: https://bitcoinops.org/en/newsletters/2020/09/16/#inventory-out-of-memory-denial-of-service-attack-invdos
+    locator: News, Inventory out-of-memory Denial-of-Service attack (InvDoS)
+    quote: an excessive number of inv messages
+    published: 2020-09-16
+    accessed: 2026-12-29
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 16 September 2020
+    url: https://bitcoinops.org/en/newsletters/2020/09/16/#inventory-out-of-memory-denial-of-service-attack-invdos
+    locator: Action items, affected versions
+    quote: Bitcoin Core v0.16.0, Bitcoin Core v0.16.1, Bitcoin Knots v0.16.0
+    published: 2020-09-16
+    accessed: 2026-12-29
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 16 September 2020
+    url: https://bitcoinops.org/en/newsletters/2020/09/16/#inventory-out-of-memory-denial-of-service-attack-invdos
+    locator: Action items, fixes
+    quote: The latest released versions of Bitcoin Core, Bitcoin Knots, bcoin, and btcd all contain fixes.
+    published: 2020-09-16
+    accessed: 2026-12-29
+    supports: direct
+first_seen:
+  time: 2026-12-29T01:01:21Z
+  height: 982086
+last_verified:
+  time: 2026-12-29T01:01:21Z
+  height: 982086
+  run: 2026-12-29-daily-p2p-network
+  method: quotes 3/3
+run: 2026-12-29-daily-p2p-network
+related:
+  - p2p-network.peer-dos-inv-memory
+review:
+  by: evaluator
+  reasons:
+    - "contested subject: Bitcoin Knots"
+    - "contested topic: p2p-network"
+  at: 2026-12-29T00:56:36Z
+  batch: 2026-12-29-evaluate-70fec6ce0a
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-29T01:01:21Z
+      height: 982086
+    run: 2026-12-29-daily-p2p-network
+    change: created

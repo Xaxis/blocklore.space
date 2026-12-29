@@ -38,12 +38,19 @@ sections:
     depth: holder
     claims:
       - p2p-network.orphan-inv-eol
+  - id: addresses-and-services
+    title: Sharing addresses and services
+    depth: builder
+    claims:
+      - p2p-network.pruned-node-signal
+      - p2p-network.inbound-capacity
   - id: eclipse-defenses
     title: Eclipse attacks and defenses
     depth: builder
     claims:
       - p2p-network.heilman-2015
       - p2p-network.netgroup-diversity
+      - p2p-network.network-type-diversity
       - p2p-network.dns-seed-limit
       - p2p-network.block-relay-only
       - p2p-network.block-relay-rotation
@@ -62,6 +69,7 @@ sections:
     depth: builder
     claims:
       - p2p-network.header-spam-what
+      - p2p-network.header-spam-2017
       - p2p-network.headers-presync
   - id: stalling
     title: Stalling peers
@@ -87,6 +95,7 @@ sections:
     claims:
       - p2p-network.peer-dos-getdata
       - p2p-network.peer-dos-inv-memory
+      - p2p-network.invdos
       - p2p-network.peer-dos-orphans
       - p2p-network.peer-dos-receive-buffer
       - p2p-network.peer-dos-banlist
@@ -126,6 +135,7 @@ sections:
       - p2p-network.eviction-uptime-networks
       - p2p-network.headers-presync-two-passes
       - p2p-network.addr-spam-64bit
+      - p2p-network.getaddr-cache
       - p2p-network.project-loupe
       - p2p-network.tx-trickle
       - p2p-network.erlay

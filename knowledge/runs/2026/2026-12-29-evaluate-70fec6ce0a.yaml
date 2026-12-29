@@ -1,0 +1,27 @@
+id: 2026-12-29-evaluate-70fec6ce0a
+kind: review
+started:
+  time: 2026-12-29T00:56:36Z
+  height: 982085
+finished:
+  time: 2026-12-29T01:01:21Z
+  height: 982086
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 6 published, 2 rejected, 0 held."
+read: []
+published:
+  - p2p-network.getaddr-cache
+  - p2p-network.header-spam-2017
+  - p2p-network.invdos
+  - p2p-network.inbound-capacity
+  - p2p-network.network-type-diversity
+  - p2p-network.pruned-node-signal
+revised: []
+rejected:
+  - statement: "(p2p-network: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(p2p-network: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

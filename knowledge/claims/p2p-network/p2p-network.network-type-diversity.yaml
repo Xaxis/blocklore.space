@@ -1,0 +1,81 @@
+id: p2p-network.network-type-diversity
+statement: "Bitcoin Core PR #27213, merged in August 2023, makes a node try to keep at least one
+  outbound connection on each network it can reach, such as IPv4, IPv6, Tor or I2P, and protects the
+  only peer on a network from automatic eviction. Bitcoin Optech says this reduces the risk of
+  eclipse attacks in some situations."
+kind: mechanism
+topics:
+  - p2p-network
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 16 August 2023
+    url: https://bitcoinops.org/en/newsletters/2023/08/16/#bitcoin-core-27213
+    locator: "Notable code changes, Bitcoin Core #27213"
+    quote: The merged PR attempts to open a connection to at least one peer on each reachable network
+    published: 2023-08-16
+    accessed: 2026-12-29
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech Newsletter, 16 August 2023
+    url: https://bitcoinops.org/en/newsletters/2023/08/16/#bitcoin-core-27213
+    locator: "Notable code changes, Bitcoin Core #27213, purpose"
+    quote: reducing the risk of eclipse attacks in some situations.
+    published: 2023-08-16
+    accessed: 2026-12-29
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/net.cpp, ThreadOpenConnections
+    url: https://github.com/bitcoin/bitcoin/blob/b28d07c5e936a104ece57ded48e316bfc40ac623/src/net.cpp
+    locator: ThreadOpenConnections, comment on extra network peers
+    quote: outbound peer from each reachable network by making extra connections
+    accessed: 2026-12-29
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: b28d07c5e936a104ece57ded48e316bfc40ac623
+    path: src/net.cpp
+    text: outbound peer from each reachable network by making extra connections
+    live: true
+first_seen:
+  time: 2026-12-29T01:01:21Z
+  height: 982086
+last_verified:
+  time: 2026-12-29T01:01:21Z
+  height: 982086
+  run: 2026-12-29-daily-p2p-network
+  method: quotes 3/3, code 1/1
+run: 2026-12-29-daily-p2p-network
+related:
+  - p2p-network.tor-support
+  - p2p-network.i2p-support
+  - p2p-network.netgroup-diversity
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: p2p-network"
+  at: 2026-12-29T00:56:36Z
+  batch: 2026-12-29-evaluate-70fec6ce0a
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-29T01:01:21Z
+      height: 982086
+    run: 2026-12-29-daily-p2p-network
+    change: created

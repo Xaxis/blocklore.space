@@ -1,0 +1,73 @@
+id: p2p-network.pruned-node-signal
+statement: BIP 159 defines NODE_NETWORK_LIMITED, service bit 10, with which a pruned node tells
+  peers that it can serve at least the last 288 blocks, about 2 days. To avoid revealing how much a
+  node has pruned, which could help fingerprint it, the BIP says such nodes should not serve deeper
+  blocks.
+kind: definition
+topics:
+  - p2p-network
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 159, NODE_NETWORK_LIMITED service bit
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0159.mediawiki
+    locator: Specification
+    quote: be capable of serving at least the last 288 blocks (~2 days).
+    accessed: 2026-12-29
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 159, NODE_NETWORK_LIMITED service bit
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0159.mediawiki
+    locator: Counter-measures for peer fingerprinting
+    quote: Pruned nodes should therefore avoid leaking the prune depth
+    accessed: 2026-12-29
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: b28d07c5e936a104ece57ded48e316bfc40ac623
+    path: src/net_processing.cpp
+    text: static const unsigned int NODE_NETWORK_LIMITED_MIN_BLOCKS = 288;
+    live: true
+  - type: bip.field
+    bip: 159
+    field: Status
+    expect: Deployed
+first_seen:
+  time: 2026-12-29T01:01:21Z
+  height: 982086
+last_verified:
+  time: 2026-12-29T01:01:21Z
+  height: 982086
+  run: 2026-12-29-daily-p2p-network
+  method: quotes 2/2, code 2/2
+run: 2026-12-29-daily-p2p-network
+related:
+  - utxo-model.pruned-node
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: p2p-network"
+  at: 2026-12-29T00:56:36Z
+  batch: 2026-12-29-evaluate-70fec6ce0a
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-29T01:01:21Z
+      height: 982086
+    run: 2026-12-29-daily-p2p-network
+    change: created
