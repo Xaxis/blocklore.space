@@ -1,0 +1,24 @@
+id: 2026-12-29-daily-p2p-network
+kind: daily
+started:
+  time: 2026-12-29T00:00:27Z
+  height: 982078
+finished:
+  time: 2026-12-29T00:12:36Z
+  height: 982080
+agent: Claude Code headless, research role and verifier role (opus)
+summary: The notes of this run are withheld, since part of it was held as a possible security finding.
+read: []
+published: []
+revised: []
+rejected:
+  - statement: New claims on the eight listed advisories that published claims already explain
+    reason: "research: they would restate published claims"
+gated:
+  - topic: p2p-network
+    count: 19
+    reasons:
+      - contested topic
+      - a security subject in its sources' own words
+open: []
+injections: []

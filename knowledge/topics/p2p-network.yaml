@@ -4,7 +4,8 @@ lede: p2p-network.what-a-node-is
 group: protocol
 contested: false
 safety: false
-related: []
+related:
+  - fees-and-mempool
 sections:
   - id: what-it-is
     title: What it is
@@ -97,7 +98,7 @@ sections:
       - p2p-network.tor-whitelist-bug
       - p2p-network.tor-whitelist-fix
   - id: other-advisories
-    title: Other disclosed network bugs
+    title: Other disclosed bugs
     depth: builder
     claims:
       - p2p-network.tx-rerequest-censorship
