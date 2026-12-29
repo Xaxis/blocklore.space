@@ -1,0 +1,87 @@
+id: 2026-12-29-reverify
+kind: reverify
+started:
+  time: 2026-12-29T04:27:35Z
+  height: 982105
+finished:
+  time: 2026-12-29T04:27:56Z
+  height: 982105
+agent: "Deterministic recheck (no model): the same checks a claim passed to publish"
+summary: Checked the 30 least recently verified claims again against their sources and the chain.
+  All still hold as cited.
+read:
+  - url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0443.mediawiki
+    why: recheck of covenants.ccv-what-it-does
+  - url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0348.md
+    why: recheck of covenants.csfs-proponents
+  - url: https://github.com/bitcoin/bitcoin/pull/31989
+    why: recheck of covenants.ctv-core-pr
+  - url: https://github.com/bitcoin/bitcoin/pull/32247
+    why: recheck of covenants.ctv-core-pr
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/a86c2737-db79-4f54-9c1d-51beeb765163n@googlegroups.com/
+    why: recheck of covenants.ctv-proponents
+  - url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0119.mediawiki
+    why: recheck of covenants.ctv-proponents
+  - url: https://delvingbitcoin.org/t/bitcoin-inquisition-29-4/2739/1
+    why: recheck of covenants.signet-not-included
+  - url: https://delvingbitcoin.org/t/bitcoin-inquisition-29-4/2739/2
+    why: recheck of covenants.signet-templatehash
+  - url: https://bitcoinops.org/en/newsletters/2026/07/24/#bitcoin-inquisition-29-4
+    why: recheck of covenants.signet-templatehash
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/195051b7c393b9a28727e87647ac002b@dtrt.org/
+    why: recheck of covenants.argument-harding-open-letter
+  - url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0448.md
+    why: recheck of covenants.templatehash-bundle
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/26b96fb1-d916-474a-bd23-920becc3412cn@googlegroups.com/
+    why: recheck of covenants.templatehash-bundle
+  - url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0446.md
+    why: recheck of covenants.templatehash-proponents
+  - url: https://bitcoinops.org/en/topics/covenants/
+    why: recheck of covenants.covenant-example
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/g66Df5xz1qORjBz4xirSJNBBCUPo8mWf7InVGww1nRqk_gyJE0utZ-EB_VyT9GN6l1yaxbXHl27y6ii6aK6aAoal4vA2ArU7kQg5LzPs93w=@protonmail.com/
+    why: recheck of covenants.lnhance-bundle
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/F5vsDVNGXP_hmCvp4kFnptFLBCXOoRxWk9d05kSInq_kXj0ePqVAJGADkBFJxYIGkjk8Pw1gzBonTivH6WUUb4f6mwNCmJIwdXBMrjjQ0lI=@protonmail.com/
+    why: recheck of covenants.open-introspection-needed
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/8a9a2299-ab4b-45a4-8b9d-95798e6bb62a@mattcorallo.com/
+    why: recheck of covenants.open-introspection-needed
+  - url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0442.md
+    why: recheck of covenants.paircommit-what-it-does
+  - url: https://bitcoinops.org/en/newsletters/2019/03/19/
+    why: recheck of segwit.bech32-sending-gap
+  - url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0148.mediawiki
+    why: recheck of segwit.bip148
+  - url: https://bitcoinops.org/en/topics/soft-fork-activation/
+    why: recheck of segwit.bip148
+  - url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0091.mediawiki
+    why: recheck of segwit.bip91
+  - url: https://github.com/bitcoin/bitcoin/blob/e8a59362c9589f327f87a30b3ce03cd7d1bb3edc/doc/release-notes/release-notes-0.13.1.md
+    why: recheck of segwit.capacity-estimate
+  - url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0143.mediawiki
+    why: recheck of segwit.compressed-keys-policy
+  - url: https://github.com/bitcoin/bitcoin/blob/e8a59362c9589f327f87a30b3ce03cd7d1bb3edc/src/script/interpreter.cpp
+    why: recheck of segwit.compressed-keys-policy
+  - url: https://github.com/bitcoin/bitcoin/blob/e8a59362c9589f327f87a30b3ce03cd7d1bb3edc/src/policy/policy.h
+    why: recheck of segwit.compressed-keys-policy
+  - url: https://github.com/bitcoin/bitcoin/blob/e8a59362c9589f327f87a30b3ce03cd7d1bb3edc/doc/release-notes/release-notes-0.16.0.md
+    why: recheck of segwit.core-016-wallet
+  - url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0009.mediawiki
+    why: recheck of segwit.lock-in-period
+  - url: https://github.com/bitcoin/bitcoin/blob/e8a59362c9589f327f87a30b3ce03cd7d1bb3edc/src/kernel/chainparams.cpp
+    why: recheck of segwit.lock-in-period
+  - url: https://mempool.space/block/0000000000000000012e6060980c6475a9a8e62a1bf44b76c5d51f707d54522c
+    why: recheck of segwit.lock-in-period
+  - url: https://github.com/bitcoin/bips/blob/c597d68e983096f623817c9feb1692d46722eb89/bip-0141.mediawiki
+    why: recheck of segwit.old-nodes-keep-working
+  - url: https://bitcoinops.org/en/topics/segregated-witness/
+    why: recheck of segwit.old-nodes-keep-working
+  - url: https://github.com/bitcoin/bitcoin/pull/21009
+    why: recheck of segwit.rewind-removed
+published: []
+revised: []
+rejected: []
+gated: []
+open:
+  - "cryptography.bip461-deterministic-ecdsa: check 1 (bip.field): BIP 461 Status: Complete"
+  - "self-custody.clipboard-malware: source 1: quote not found at the locator; source 2: quote not
+    found at the locator"
+injections: []
