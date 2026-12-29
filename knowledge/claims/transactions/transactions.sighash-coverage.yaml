@@ -1,0 +1,72 @@
+id: transactions.sighash-coverage
+statement: "A signature's hash type sets which parts of a Bitcoin transaction it covers: ALL covers
+  all inputs and outputs, NONE all inputs but no outputs, and SINGLE all inputs and only the output
+  with the same index as the signed input. Adding the ANYONECANPAY flag narrows the inputs covered
+  to the one being signed."
+kind: mechanism
+topics:
+  - transactions
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Mastering Bitcoin, chapter "Digital Signatures" (ch08_signatures.adoc)
+    url: https://github.com/bitcoinbook/bitcoinbook/blob/275c4eb8eab8800c6adc39f8def8e8f8fa356a57/ch08_signatures.adoc
+    locator: Signature Hash Types, table of SIGHASH types, SINGLE
+    quote: Signature applies to all inputs but only the one output with the same index number as the
+      signed input
+    accessed: 2026-12-29
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Mastering Bitcoin, chapter "Digital Signatures" (ch08_signatures.adoc)
+    url: https://github.com/bitcoinbook/bitcoinbook/blob/275c4eb8eab8800c6adc39f8def8e8f8fa356a57/ch08_signatures.adoc
+    locator: Signature Hash Types, table of SIGHASH types, NONE
+    quote: Signature applies to all inputs, none of the outputs
+    accessed: 2026-12-29
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Mastering Bitcoin, chapter "Digital Signatures" (ch08_signatures.adoc)
+    url: https://github.com/bitcoinbook/bitcoinbook/blob/275c4eb8eab8800c6adc39f8def8e8f8fa356a57/ch08_signatures.adoc
+    locator: Signature Hash Types, ANYONECANPAY
+    quote: is set, only one input is signed
+    accessed: 2026-12-29
+    supports: direct
+first_seen:
+  time: 2026-12-29T02:38:38Z
+  height: 982089
+last_verified:
+  time: 2026-12-29T02:38:38Z
+  height: 982089
+  run: 2026-12-29-daily-transactions
+  method: quotes 3/3
+run: 2026-12-29-daily-transactions
+related:
+  - transactions.sighash-types
+  - transactions.legacy-sighash-single
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-29T02:35:02Z
+  batch: 2026-12-29-evaluate-b720fd5b4e
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-29T02:38:38Z
+      height: 982089
+    run: 2026-12-29-daily-transactions
+    change: created

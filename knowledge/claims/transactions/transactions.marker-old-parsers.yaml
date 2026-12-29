@@ -1,0 +1,64 @@
+id: transactions.marker-old-parsers
+statement: "BIP 144 sets the marker byte of the extended transaction format to zero so that software
+  unaware of the format never parses it as a valid transaction: such a parser reads the marker as an
+  input count of zero and, if parsing succeeded, would see a transaction with no inputs and a single
+  output."
+kind: mechanism
+topics:
+  - transactions
+  - segwit
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 144
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0144.mediawiki
+    locator: Specification, Serialization, marker byte
+    quote: The marker byte is set to zero so that this structure will never parse as a valid transaction
+    accessed: 2026-12-29
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 144
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0144.mediawiki
+    locator: Specification, Serialization, marker byte
+    quote: such a transaction would contain no inputs and a single output
+    accessed: 2026-12-29
+    supports: direct
+first_seen:
+  time: 2026-12-29T02:38:38Z
+  height: 982089
+last_verified:
+  time: 2026-12-29T02:38:38Z
+  height: 982089
+  run: 2026-12-29-daily-transactions
+  method: quotes 2/2
+run: 2026-12-29-daily-transactions
+related:
+  - transactions.serialization-extended
+  - segwit.bip144-p2p
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-29T02:35:02Z
+  batch: 2026-12-29-evaluate-b720fd5b4e
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-29T02:38:38Z
+      height: 982089
+    run: 2026-12-29-daily-transactions
+    change: created

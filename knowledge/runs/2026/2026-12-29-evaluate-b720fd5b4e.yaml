@@ -1,0 +1,25 @@
+id: 2026-12-29-evaluate-b720fd5b4e
+kind: review
+started:
+  time: 2026-12-29T02:35:02Z
+  height: 982089
+finished:
+  time: 2026-12-29T02:38:38Z
+  height: 982089
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 8 published, 0 rejected, 0 held."
+read: []
+published:
+  - transactions.sighash-sequences
+  - transactions.unserialize-flag-errors
+  - transactions.marker-old-parsers
+  - transactions.sighash-coverage
+  - transactions.sequence-original-idea
+  - transactions.refund-by-recipient
+  - transactions.same-txid-mempool
+  - transactions.offline-signing
+revised: []
+rejected: []
+gated: []
+open: []
+injections: []

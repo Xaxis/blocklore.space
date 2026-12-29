@@ -19,7 +19,9 @@ sections:
       - utxo-model.output-structure
       - fees-and-mempool.fee-definition
       - transactions.fee-not-by-amount
+      - transactions.offline-signing
       - transactions.broadcast-then-mined
+      - transactions.refund-by-recipient
   - id: sending-and-waiting
     title: Sending and waiting
     depth: user
@@ -56,7 +58,9 @@ sections:
       - transactions.compactsize
       - transactions.serialization-extended
       - segwit.bip144-p2p
+      - transactions.marker-old-parsers
       - transactions.empty-witness-old-format
+      - transactions.unserialize-flag-errors
       - transactions.hex-decode-ambiguity
       - transactions.coinbase-input-rules
       - transactions.version-policy
@@ -68,6 +72,7 @@ sections:
       - transactions.wtxid-equals-txid
       - transactions.txid-display-order
       - transactions.wtxid-relay
+      - transactions.same-txid-mempool
   - id: timelocks
     title: Lock time and sequence
     depth: builder
@@ -85,6 +90,7 @@ sections:
     depth: builder
     claims:
       - transactions.sighash-types
+      - transactions.sighash-coverage
       - transactions.taproot-sighash-default
       - segwit.bip143-sighash
       - transactions.bip143-digest
@@ -121,9 +127,11 @@ sections:
     title: Edge cases in the specifications
     depth: researcher
     claims:
+      - transactions.sequence-original-idea
       - transactions.bip68-time-start
       - transactions.legacy-sighash-single
       - transactions.bip143-single-permutation
+      - transactions.sighash-sequences
       - transactions.taproot-sighash-failures
       - transactions.bip341-scriptpubkeys
       - self-custody.fee-overpayment-taproot

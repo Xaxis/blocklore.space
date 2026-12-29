@@ -1,0 +1,62 @@
+id: transactions.refund-by-recipient
+statement: Bitcoin.org's FAQ describes Bitcoin transactions as irreversible and immune to fraudulent
+  chargebacks, and says that, once confirmed, they can only be refunded by the person who received
+  the funds.
+kind: fact
+topics:
+  - transactions
+depth: curious
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Bitcoin.org, Frequently Asked Questions
+    url: https://bitcoin.org/en/faq
+    locator: Transactions, What happens if I send bitcoins to the wrong address?
+    quote: once confirmed, they can only be refunded by the person receiving the funds
+    accessed: 2026-12-29
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin.org, Frequently Asked Questions
+    url: https://bitcoin.org/en/faq
+    locator: Legal, Is Bitcoin useful for illegal activities?
+    quote: Bitcoin transactions are irreversible and immune to fraudulent chargebacks
+    accessed: 2026-12-29
+    supports: direct
+first_seen:
+  time: 2026-12-29T02:38:38Z
+  height: 982089
+last_verified:
+  time: 2026-12-29T02:38:38Z
+  height: 982089
+  run: 2026-12-29-daily-transactions
+  method: quotes 2/2
+run: 2026-12-29-daily-transactions
+related:
+  - utxo-model.confirmations
+  - proof-of-work.attacker-must-redo-work
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-29T02:35:02Z
+  batch: 2026-12-29-evaluate-b720fd5b4e
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-29T02:38:38Z
+      height: 982089
+    run: 2026-12-29-daily-transactions
+    change: created

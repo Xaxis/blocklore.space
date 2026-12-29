@@ -1,0 +1,74 @@
+id: transactions.same-txid-mempool
+statement: "Bitcoin Core's mempool checks both identifiers of an arriving transaction: a matching
+  wtxid is refused as txn-already-in-mempool, and a matching txid with a different wtxid, meaning
+  only the witness differs, is refused as txn-same-nonwitness-data-in-mempool (as of commit
+  b28d07c5)."
+kind: trace
+topics:
+  - transactions
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/validation.cpp, MemPoolAccept::PreChecks
+    url: https://github.com/bitcoin/bitcoin/blob/b28d07c5e936a104ece57ded48e316bfc40ac623/src/validation.cpp
+    locator: MemPoolAccept::PreChecks, duplicate checks
+    quote: Transaction with the same non-witness data but different witness (same txid, different
+    accessed: 2026-12-29
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/validation.cpp, MemPoolAccept::PreChecks
+    url: https://github.com/bitcoin/bitcoin/blob/b28d07c5e936a104ece57ded48e316bfc40ac623/src/validation.cpp
+    locator: MemPoolAccept::PreChecks, duplicate checks
+    quote: Exact transaction already exists in the mempool.
+    accessed: 2026-12-29
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: b28d07c5e936a104ece57ded48e316bfc40ac623
+    path: src/validation.cpp
+    text: txn-same-nonwitness-data-in-mempool
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: b28d07c5e936a104ece57ded48e316bfc40ac623
+    path: src/validation.cpp
+    text: txn-already-in-mempool
+first_seen:
+  time: 2026-12-29T02:38:38Z
+  height: 982089
+last_verified:
+  time: 2026-12-29T02:38:38Z
+  height: 982089
+  run: 2026-12-29-daily-transactions
+  method: quotes 2/2, code 2/2
+run: 2026-12-29-daily-transactions
+related:
+  - segwit.txid-and-wtxid
+  - transactions.wtxid-relay
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-29T02:35:02Z
+  batch: 2026-12-29-evaluate-b720fd5b4e
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-29T02:38:38Z
+      height: 982089
+    run: 2026-12-29-daily-transactions
+    change: created
