@@ -1,0 +1,69 @@
+id: transactions.hex-decode-ambiguity
+statement: The bytes 0x0001 after a raw transaction's version can mean either a witness marker and
+  flag or an incomplete transaction with 0 inputs and 1 output. Bitcoin Core's DecodeTx in
+  src/core_io.cpp can try both readings, and when both decode it prefers the one whose scripts pass
+  a sanity check, or the extended reading if that does not decide (as of commit b28d07c5).
+kind: trace
+topics:
+  - transactions
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/core_io.cpp, DecodeTx
+    url: https://github.com/bitcoin/bitcoin/blob/b28d07c5e936a104ece57ded48e316bfc40ac623/src/core_io.cpp
+    locator: DecodeTx, comment "General strategy"
+    quote: Decode both with extended serialization (which interprets the 0x0001 tag as a marker for
+    accessed: 2026-12-29
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/core_io.cpp, DecodeTx
+    url: https://github.com/bitcoin/bitcoin/blob/b28d07c5e936a104ece57ded48e316bfc40ac623/src/core_io.cpp
+    locator: DecodeTx, comment "General strategy", last rule
+    quote: If neither or both pass CheckTxScriptsSanity, return the extended one.
+    accessed: 2026-12-29
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: b28d07c5e936a104ece57ded48e316bfc40ac623
+    path: src/core_io.cpp
+    text: 0-input 1-output incomplete transaction
+first_seen:
+  time: 2026-12-29T02:34:59Z
+  height: 982089
+last_verified:
+  time: 2026-12-29T02:34:59Z
+  height: 982089
+  run: 2026-12-29-daily-transactions
+  method: quotes 2/2, code 1/1
+run: 2026-12-29-daily-transactions
+related:
+  - transactions.serialization-extended
+  - transactions.marker-old-parsers
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-29T02:31:17Z
+  batch: 2026-12-29-evaluate-78042e85c1
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-29T02:34:59Z
+      height: 982089
+    run: 2026-12-29-daily-transactions
+    change: created

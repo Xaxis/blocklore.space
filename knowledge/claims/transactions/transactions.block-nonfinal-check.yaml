@@ -1,0 +1,63 @@
+id: transactions.block-nonfinal-check
+statement: "Transaction lock times are a consensus rule, not only mempool policy: Bitcoin Core's
+  ContextualCheckBlock runs IsFinalTx on every transaction in a block and rejects the whole block
+  with the reason bad-txns-nonfinal if any of them is not final at that block's height and time
+  cutoff (as of commit b28d07c5)."
+kind: trace
+topics:
+  - transactions
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/validation.cpp, ContextualCheckBlock
+    url: https://github.com/bitcoin/bitcoin/blob/b28d07c5e936a104ece57ded48e316bfc40ac623/src/validation.cpp
+    locator: ContextualCheckBlock, finality check
+    quote: return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-txns-nonfinal", "non-final
+      transaction");
+    accessed: 2026-12-29
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: b28d07c5e936a104ece57ded48e316bfc40ac623
+    path: src/validation.cpp
+    text: if (!IsFinalTx(*tx, nHeight, nLockTimeCutoff)) {
+first_seen:
+  time: 2026-12-29T02:34:59Z
+  height: 982089
+last_verified:
+  time: 2026-12-29T02:34:59Z
+  height: 982089
+  run: 2026-12-29-daily-transactions
+  method: quotes 1/1, code 1/1
+run: 2026-12-29-daily-transactions
+related:
+  - transactions.locktime-threshold
+  - transactions.sequence-final
+  - transactions.non-final-mempool
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-29T02:31:17Z
+  batch: 2026-12-29-evaluate-78042e85c1
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-29T02:34:59Z
+      height: 982089
+    run: 2026-12-29-daily-transactions
+    change: created

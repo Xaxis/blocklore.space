@@ -1,0 +1,25 @@
+id: 2026-12-29-evaluate-78042e85c1
+kind: review
+started:
+  time: 2026-12-29T02:31:17Z
+  height: 982089
+finished:
+  time: 2026-12-29T02:34:59Z
+  height: 982089
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 8 published, 0 rejected, 0 held."
+read: []
+published:
+  - transactions.malleability-mtgox-study
+  - transactions.hex-decode-ambiguity
+  - transactions.bip341-single-sha256
+  - transactions.fee-not-by-amount
+  - transactions.block-nonfinal-check
+  - transactions.bip143-single-permutation
+  - transactions.bip140-normalized-txid
+  - transactions.forgotten-change
+revised: []
+rejected: []
+gated: []
+open: []
+injections: []

@@ -1,0 +1,69 @@
+id: transactions.bip140-normalized-txid
+statement: BIP 140, assigned on 14 October 2015 and Closed as of block 982,087, proposed a soft fork
+  against transaction malleability that would use a normalized transaction ID, computed after
+  removing the signature scripts. The BIP says this ID would not change even if a signer replaced
+  their own signature.
+kind: fact
+topics:
+  - transactions
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 140
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0140.mediawiki
+    locator: Abstract
+    quote: The transaction ID is normalized by removing the signature scripts from transactions before
+      computing its hash
+    accessed: 2026-12-29
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 140
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0140.mediawiki
+    locator: Text on signers replacing a signature
+    quote: Normalized transaction IDs force the ID not to change, even if a party replaces its signature
+    accessed: 2026-12-29
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 140
+    field: Status
+    expect: Closed
+first_seen:
+  time: 2026-12-29T02:34:59Z
+  height: 982089
+last_verified:
+  time: 2026-12-29T02:34:59Z
+  height: 982089
+  run: 2026-12-29-daily-transactions
+  method: quotes 2/2, code 1/1
+run: 2026-12-29-daily-transactions
+related:
+  - transactions.sender-can-resign
+  - segwit.malleability-fix
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-29T02:31:17Z
+  batch: 2026-12-29-evaluate-78042e85c1
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-29T02:34:59Z
+      height: 982089
+    run: 2026-12-29-daily-transactions
+    change: created

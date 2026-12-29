@@ -1,0 +1,64 @@
+id: transactions.bip143-single-permutation
+statement: Under BIP 143, a SIGHASH_SINGLE signature commits to the index of the input it signs only
+  implicitly, through hashPrevouts and the outpoint. When SIGHASH_ANYONECANPAY is also set, that
+  commitment is gone, and signed input-output pairs can be moved to other positions in a transaction
+  as long as each pair stays at an equivalent index.
+kind: mechanism
+topics:
+  - transactions
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 143
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0143.mediawiki
+    locator: Specification, changes to the semantics of the original sighash types
+    quote: allows permutation of the input-output pairs, as long as each pair is located at an
+      equivalent index
+    accessed: 2026-12-29
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 143
+    url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0143.mediawiki
+    locator: Specification, changes to the semantics of the original sighash types
+    quote: together implicitly commit to the input index
+    accessed: 2026-12-29
+    supports: direct
+first_seen:
+  time: 2026-12-29T02:34:59Z
+  height: 982089
+last_verified:
+  time: 2026-12-29T02:34:59Z
+  height: 982089
+  run: 2026-12-29-daily-transactions
+  method: quotes 2/2
+run: 2026-12-29-daily-transactions
+related:
+  - transactions.sighash-coverage
+  - transactions.legacy-sighash-single
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: transactions"
+  at: 2026-12-29T02:31:17Z
+  batch: 2026-12-29-evaluate-78042e85c1
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-29T02:34:59Z
+      height: 982089
+    run: 2026-12-29-daily-transactions
+    change: created

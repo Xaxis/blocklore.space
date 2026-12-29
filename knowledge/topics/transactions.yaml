@@ -18,6 +18,7 @@ sections:
       - utxo-model.spending-consumes-outputs
       - utxo-model.output-structure
       - fees-and-mempool.fee-definition
+      - transactions.fee-not-by-amount
       - transactions.broadcast-then-mined
   - id: sending-and-waiting
     title: Sending and waiting
@@ -36,6 +37,7 @@ sections:
     claims:
       - transactions.change-output
       - utxo-model.spent-in-full
+      - transactions.forgotten-change
       - utxo-model.input-linking
       - fees-and-mempool.rbf-definition
       - transactions.rbf-sender-only
@@ -55,6 +57,7 @@ sections:
       - transactions.serialization-extended
       - segwit.bip144-p2p
       - transactions.empty-witness-old-format
+      - transactions.hex-decode-ambiguity
       - transactions.coinbase-input-rules
       - transactions.version-policy
   - id: identifiers
@@ -71,6 +74,7 @@ sections:
     claims:
       - transactions.locktime-threshold
       - transactions.sequence-final
+      - transactions.block-nonfinal-check
       - transactions.bip113-mtp
       - script.cltv
       - transactions.bip68-encoding
@@ -84,6 +88,7 @@ sections:
       - transactions.taproot-sighash-default
       - segwit.bip143-sighash
       - transactions.bip143-digest
+      - transactions.bip341-single-sha256
       - taproot.sighash-trace
   - id: size-and-limits
     title: Size, weight and limits
@@ -106,6 +111,8 @@ sections:
       - transactions.bip62-sources
       - transactions.sender-can-resign
       - cryptography.bip146-ecdsa-malleability
+      - transactions.malleability-mtgox-study
+      - transactions.bip140-normalized-txid
       - segwit.malleability-fix
       - transactions.witness-malleated-check
       - transactions.witness-unexpected
@@ -116,6 +123,7 @@ sections:
     claims:
       - transactions.bip68-time-start
       - transactions.legacy-sighash-single
+      - transactions.bip143-single-permutation
       - transactions.taproot-sighash-failures
       - transactions.bip341-scriptpubkeys
       - self-custody.fee-overpayment-taproot
