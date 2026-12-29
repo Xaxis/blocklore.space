@@ -1,0 +1,70 @@
+id: p2p-network.stale-tip-peer
+statement: "When a Bitcoin Core node's newest known block looks stale, the node tries to connect to
+  an additional outbound peer rather than dropping an existing one, a behavior added in PR #11560 in
+  November 2017. As of block 982,078, the code checks for a stale tip every 10 minutes."
+kind: mechanism
+topics:
+  - p2p-network
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: pr
+    title: "Bitcoin Core PR #11560, Connect to a new outbound peer if our tip is stale"
+    url: https://github.com/bitcoin/bitcoin/pull/11560
+    locator: Description
+    quote: Rather than disconnect an outbound peer when our tip looks stale, instead try to connect to
+      an additional outbound peer.
+    accessed: 2026-12-29
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/net_processing.cpp, STALE_CHECK_INTERVAL
+    url: https://github.com/bitcoin/bitcoin/blob/b28d07c5e936a104ece57ded48e316bfc40ac623/src/net_processing.cpp
+    locator: STALE_CHECK_INTERVAL
+    quote: static constexpr auto STALE_CHECK_INTERVAL{10min};
+    accessed: 2026-12-29
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: b28d07c5e936a104ece57ded48e316bfc40ac623
+    path: src/net_processing.cpp
+    text: static constexpr auto STALE_CHECK_INTERVAL{10min};
+    live: true
+first_seen:
+  time: 2026-12-29T01:10:24Z
+  height: 982086
+last_verified:
+  time: 2026-12-29T01:10:24Z
+  height: 982086
+  run: 2026-12-29-daily-p2p-network
+  method: quotes 2/2, code 1/1
+run: 2026-12-29-daily-p2p-network
+related:
+  - p2p-network.depends-on-honest-peers
+  - p2p-network.several-connections
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: p2p-network"
+  at: 2026-12-29T01:01:25Z
+  batch: 2026-12-29-evaluate-671ae73000
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-29T01:10:24Z
+      height: 982086
+    run: 2026-12-29-daily-p2p-network
+    change: created

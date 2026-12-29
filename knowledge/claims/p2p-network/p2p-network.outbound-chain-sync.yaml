@@ -1,0 +1,93 @@
+id: p2p-network.outbound-chain-sync
+statement: "As of block 982,078, Bitcoin Core's ConsiderEviction (src/net_processing.cpp)
+  disconnects an unprotected automatic (not manually added) outbound peer whose best known chain
+  stays behind the node's own: the peer gets 20 minutes to catch up, then one getheaders request as
+  a last chance. Up to 4 outbound peers that have shown a chain with at least as much work as the
+  node's tip are protected from this disconnection."
+kind: mechanism
+topics:
+  - p2p-network
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/net_processing.cpp, ConsiderEviction
+    url: https://github.com/bitcoin/bitcoin/blob/b28d07c5e936a104ece57ded48e316bfc40ac623/src/net_processing.cpp
+    locator: ConsiderEviction
+    quote: announce a block with as much work as the current tip within
+    accessed: 2026-12-29
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/net_processing.cpp, ConsiderEviction
+    url: https://github.com/bitcoin/bitcoin/blob/b28d07c5e936a104ece57ded48e316bfc40ac623/src/net_processing.cpp
+    locator: ConsiderEviction, getheaders request
+    quote: of our tip, when we first detected it was behind. Send a single getheaders
+    accessed: 2026-12-29
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/net_processing.cpp, UpdatePeerStateForReceivedHeaders
+    url: https://github.com/bitcoin/bitcoin/blob/b28d07c5e936a104ece57ded48e316bfc40ac623/src/net_processing.cpp
+    locator: UpdatePeerStateForReceivedHeaders, condition for protecting a peer
+    quote: m_outbound_peers_with_protect_from_disconnect < MAX_OUTBOUND_PEERS_TO_PROTECT_FROM_DISCONNECT
+    accessed: 2026-12-29
+    supports: direct
+  - tier: T1
+    kind: pr
+    title: "Bitcoin Core PR #11490, Disconnect from outbound peers with bad headers chains"
+    url: https://github.com/bitcoin/bitcoin/pull/11490
+    locator: Description
+    quote: We protect 4 of our outbound peers
+    accessed: 2026-12-29
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: b28d07c5e936a104ece57ded48e316bfc40ac623
+    path: src/net_processing.cpp
+    text: static constexpr auto CHAIN_SYNC_TIMEOUT{20min};
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: b28d07c5e936a104ece57ded48e316bfc40ac623
+    path: src/net_processing.cpp
+    text: static constexpr int32_t MAX_OUTBOUND_PEERS_TO_PROTECT_FROM_DISCONNECT = 4;
+    live: true
+first_seen:
+  time: 2026-12-29T01:10:24Z
+  height: 982086
+last_verified:
+  time: 2026-12-29T01:10:24Z
+  height: 982086
+  run: 2026-12-29-daily-p2p-network
+  method: quotes 4/4, code 2/2
+run: 2026-12-29-daily-p2p-network
+related:
+  - p2p-network.stale-tip-peer
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: p2p-network"
+  at: 2026-12-29T01:01:25Z
+  batch: 2026-12-29-evaluate-671ae73000
+  checks:
+    - every quote and check confirmed again (quotes 4/4, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-29-evaluate-70fec6ce0a, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-29T01:10:24Z
+      height: 982086
+    run: 2026-12-29-daily-p2p-network
+    change: created

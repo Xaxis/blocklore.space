@@ -1,0 +1,24 @@
+id: 2026-12-29-evaluate-671ae73000
+kind: review
+started:
+  time: 2026-12-29T01:01:25Z
+  height: 982086
+finished:
+  time: 2026-12-29T01:10:24Z
+  height: 982086
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 7 waiting claim(s): 7 published, 0 rejected, 0 held."
+read: []
+published:
+  - p2p-network.outbound-chain-sync
+  - p2p-network.script-interpreter-crash
+  - p2p-network.truc-reorg-template
+  - p2p-network.addrv2
+  - p2p-network.stale-tip-peer
+  - p2p-network.undo-file-overflow
+  - p2p-network.feeler-connections
+revised: []
+rejected: []
+gated: []
+open: []
+injections: []

@@ -1,0 +1,93 @@
+id: p2p-network.undo-file-overflow
+statement: In CVE-2026-117346, rated Low severity, Bitcoin Core stored positions in its undo files
+  as 32-bit integers, which blocks with extremely large undo data could overflow, so a later
+  reorganization could shut the node down. The project's October 2026 advisory calls it impractical
+  to exploit and says Bitcoin Core 29.5, 30.4, 31.2 and 32.1 fixed it for 64-bit systems, while
+  32-bit systems and nodes storing blocks on FAT32 remain affected.
+kind: fact
+topics:
+  - p2p-network
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, CVE-2026-117346, Undo file overflow under extreme conditions
+    url: https://bitcoincore.org/en/2026/10/28/disclose-undo-overflow/
+    locator: Details
+    quote: If a reorg later disconnects an affected block, the node cannot read its undo data and shuts
+      down.
+    published: 2026-10-28
+    accessed: 2026-12-29
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, CVE-2026-117346, Undo file overflow under extreme conditions
+    url: https://bitcoincore.org/en/2026/10/28/disclose-undo-overflow/
+    locator: Details, cause
+    quote: positions within them were stored as 32-bit integers.
+    published: 2026-10-28
+    accessed: 2026-12-29
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, CVE-2026-117346, Undo file overflow under extreme conditions
+    url: https://bitcoincore.org/en/2026/10/28/disclose-undo-overflow/
+    locator: Summary, fix
+    quote: A fix for 64-bit systems was released in Bitcoin Core versions 29.5, 30.4, 31.2 and 32.1.
+    published: 2026-10-28
+    accessed: 2026-12-29
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, CVE-2026-117346, Undo file overflow under extreme conditions
+    url: https://bitcoincore.org/en/2026/10/28/disclose-undo-overflow/
+    locator: Summary, systems still affected
+    quote: 32-bit systems and nodes storing blocks on FAT32 remain affected.
+    published: 2026-10-28
+    accessed: 2026-12-29
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Bitcoin Core security advisory, CVE-2026-117346, Undo file overflow under extreme conditions
+    url: https://bitcoincore.org/en/2026/10/28/disclose-undo-overflow/
+    locator: Summary, difficulty
+    quote: It is impractical to exploit.
+    published: 2026-10-28
+    accessed: 2026-12-29
+    supports: direct
+first_seen:
+  time: 2026-12-29T01:10:24Z
+  height: 982086
+last_verified:
+  time: 2026-12-29T01:10:24Z
+  height: 982086
+  run: 2026-12-29-daily-p2p-network
+  method: quotes 5/5
+run: 2026-12-29-daily-p2p-network
+related:
+  - utxo-model.undo-data
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: p2p-network"
+  at: 2026-12-29T01:01:25Z
+  batch: 2026-12-29-evaluate-671ae73000
+  checks:
+    - every quote and check confirmed again (quotes 5/5)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-29T01:10:24Z
+      height: 982086
+    run: 2026-12-29-daily-p2p-network
+    change: created

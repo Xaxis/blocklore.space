@@ -1,0 +1,92 @@
+id: p2p-network.feeler-connections
+statement: "Feeler connections are short-lived outbound connections that test whether a stored peer
+  address is online, a countermeasure from the 2015 eclipse attack paper that Bitcoin Core PR #8282
+  added in August 2016. As of block 982,078, Bitcoin Core starts a feeler at randomized intervals of
+  2 minutes on average, with at most 1 feeler connection at a time."
+kind: mechanism
+topics:
+  - p2p-network
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: pr
+    title: "Bitcoin Core PR #8282, net: Feeler connections to increase online addrs in the tried table"
+    url: https://github.com/bitcoin/bitcoin/pull/8282
+    locator: Description
+    quote: These changes implement countermeasures 3 (feeler connections) suggested in our paper
+    accessed: 2026-12-29
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/net.h, FEELER_INTERVAL
+    url: https://github.com/bitcoin/bitcoin/blob/b28d07c5e936a104ece57ded48e316bfc40ac623/src/net.h
+    locator: FEELER_INTERVAL
+    quote: Run the feeler connection loop once every 2 minutes.
+    accessed: 2026-12-29
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/net.cpp, ThreadOpenConnections
+    url: https://github.com/bitcoin/bitcoin/blob/b28d07c5e936a104ece57ded48e316bfc40ac623/src/net.cpp
+    locator: ThreadOpenConnections, feeler scheduling
+    quote: next_feeler = now + rng.rand_exp_duration(FEELER_INTERVAL);
+    accessed: 2026-12-29
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/net.h, MAX_FEELER_CONNECTIONS
+    url: https://github.com/bitcoin/bitcoin/blob/b28d07c5e936a104ece57ded48e316bfc40ac623/src/net.h
+    locator: MAX_FEELER_CONNECTIONS
+    quote: inline constexpr int MAX_FEELER_CONNECTIONS = 1;
+    accessed: 2026-12-29
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: b28d07c5e936a104ece57ded48e316bfc40ac623
+    path: src/net.h
+    text: inline constexpr auto FEELER_INTERVAL = 2min;
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: b28d07c5e936a104ece57ded48e316bfc40ac623
+    path: src/net.h
+    text: inline constexpr int MAX_FEELER_CONNECTIONS = 1;
+    live: true
+first_seen:
+  time: 2026-12-29T01:10:24Z
+  height: 982086
+last_verified:
+  time: 2026-12-29T01:10:24Z
+  height: 982086
+  run: 2026-12-29-daily-p2p-network
+  method: quotes 4/4, code 2/2
+run: 2026-12-29-daily-p2p-network
+related:
+  - p2p-network.heilman-2015
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: p2p-network"
+  at: 2026-12-29T01:01:25Z
+  batch: 2026-12-29-evaluate-671ae73000
+  checks:
+    - every quote and check confirmed again (quotes 4/4, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-29-evaluate-70fec6ce0a, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-29T01:10:24Z
+      height: 982086
+    run: 2026-12-29-daily-p2p-network
+    change: created
