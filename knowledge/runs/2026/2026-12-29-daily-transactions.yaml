@@ -1,0 +1,69 @@
+id: 2026-12-29-daily-transactions
+kind: daily
+started:
+  time: 2026-12-29T01:47:04Z
+  height: 982087
+finished:
+  time: 2026-12-29T01:55:11Z
+  height: 982087
+agent: Claude Code headless, research role and verifier role (opus)
+summary: Added 18 candidate claims to the Transactions topic, three of them for Curious readers, the
+  depth the task named as thin. The others cover wallet rebroadcasting, a forgotten change output,
+  how Bitcoin Core parses the extended format, lock times as a consensus rule, what each signature
+  hash type covers, differences between the BIP 143 and BIP 341 digests, and the history of
+  malleability. Quotes were read through a fetch tool that returns excerpts, so the deterministic
+  check is the first full comparison of each quote with its source.
+read:
+  - url: https://github.com/bitcoin/bitcoin/blob/b28d07c5e936a104ece57ded48e316bfc40ac623/src/primitives/transaction.h
+    why: serialization, flag errors and the type of the version field
+  - url: https://github.com/bitcoin/bitcoin/blob/b28d07c5e936a104ece57ded48e316bfc40ac623/src/validation.cpp
+    why: the finality check on blocks and the mempool's txid and wtxid checks
+  - url: https://github.com/bitcoin/bitcoin/blob/b28d07c5e936a104ece57ded48e316bfc40ac623/src/core_io.cpp
+    why: how DecodeTx resolves the ambiguity between the two serializations
+  - url: https://github.com/bitcoin/bitcoin/blob/b28d07c5e936a104ece57ded48e316bfc40ac623/src/script/interpreter.cpp
+    why: when nSequence values enter the version 0 and Taproot digests
+  - url: https://github.com/bitcoin/bitcoin/blob/b28d07c5e936a104ece57ded48e316bfc40ac623/src/wallet/wallet.cpp
+    why: the wallet's rebroadcast schedule
+  - url: https://github.com/bitcoin/bitcoin/pull/29325
+    why: the change of the version field to an unsigned type
+  - url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0068.mediawiki
+    why: the original idea behind sequence numbers
+  - url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0140.mediawiki
+    why: the normalized transaction ID proposal and its status
+  - url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0143.mediawiki
+    why: signature hash semantics for SegWit version 0
+  - url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0144.mediawiki
+    why: the reason for the zero marker byte
+  - url: https://github.com/bitcoin/bips/blob/79c931ea252c154f3afee2e2ca2c174f329e97cc/bip-0341.mediawiki
+    why: the Taproot signature message and its differences from BIP 143
+  - url: https://github.com/bitcoinbook/bitcoinbook/blob/275c4eb8eab8800c6adc39f8def8e8f8fa356a57/ch02_overview.adoc
+    why: preparing a transaction offline
+  - url: https://github.com/bitcoinbook/bitcoinbook/blob/275c4eb8eab8800c6adc39f8def8e8f8fa356a57/ch08_signatures.adoc
+    why: what each signature hash type covers
+  - url: https://github.com/bitcoinbook/bitcoinbook/blob/275c4eb8eab8800c6adc39f8def8e8f8fa356a57/ch09_fees.adoc
+    why: the missing fee field and the forgotten change output
+  - url: https://bitcoin.org/en/faq
+    why: fees and irreversibility for Curious readers
+  - url: https://arxiv.org/abs/1403.6676
+    why: the 2014 measurement of malleability attacks
+published: []
+revised: []
+rejected:
+  - statement: Bitcoin Core treats a transaction above 400,000 weight units as non-standard to limit CPU
+      exhaustion.
+    reason: "research: The limit is already published as fees-and-mempool.max-standard-tx-weight, and no
+      write-up other than code was sought for the reason behind it, so the held draft was left
+      alone."
+  - statement: The BIP 341 signature message is at most 206 bytes long.
+    reason: "research: The BIP excludes the data behind the sub-hashes from this figure, and the claim
+      adds little for a reader."
+gated:
+  - topic: transactions
+    count: 18
+    reasons:
+      - contested topic
+open:
+  - The previous layout listed transactions.scriptsig-pushonly-policy, which is in neither
+    context/existing/ nor context/elsewhere.tsv. It was left out of the new layout; the publisher's
+    record of that id would settle whether it should return.
+injections: []
