@@ -1,0 +1,69 @@
+id: software-supply-chain.guix-normalized-metadata
+statement: To help separate builders get identical archives, Bitcoin Core's Guix setup script, as of
+  commit f7a9dbf0 (December 2026), fixes the time zone to UTC and tells tar to use zero for owner
+  and group, sort entries by name, and set file times to a shared reference timestamp,
+  SOURCE_DATE_EPOCH.
+kind: mechanism
+topics:
+  - software-supply-chain
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core contrib/guix/libexec/setup.sh
+    url: https://github.com/bitcoin/bitcoin/blob/f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d/contrib/guix/libexec/setup.sh
+    locator: TAR_OPTIONS
+    quote: --no-same-owner --owner=0 --group=0 --numeric-owner --mtime='@${SOURCE_DATE_EPOCH}' --sort=name
+    accessed: 2026-12-30
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core contrib/guix/README.md
+    url: https://github.com/bitcoin/bitcoin/blob/f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d/contrib/guix/README.md
+    locator: Recognized environment variables, SOURCE_DATE_EPOCH
+    quote: Override the reference UNIX timestamp used for bit-for-bit reproducibility
+    accessed: 2026-12-30
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d
+    path: contrib/guix/libexec/setup.sh
+    text: export TZ=UTC
+first_seen:
+  time: 2026-12-30T02:21:37Z
+  height: 982240
+last_verified:
+  time: 2026-12-30T02:21:37Z
+  height: 982240
+  run: 2026-12-30-daily-software-supply-chain
+  method: quotes 2/2, code 1/1
+run: 2026-12-30-daily-software-supply-chain
+related:
+  - software-supply-chain.guix-pinned-commit
+  - software-supply-chain.reproducible-build
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: software-supply-chain"
+  at: 2026-12-30T02:17:47Z
+  batch: 2026-12-30-evaluate-44e7192d13
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-30T02:21:37Z
+      height: 982240
+    run: 2026-12-30-daily-software-supply-chain
+    change: created

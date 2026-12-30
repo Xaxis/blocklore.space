@@ -1,0 +1,68 @@
+id: bitcoin-core-development.translations-transifex
+statement: Translations of Bitcoin Core are contributed through the Transifex website, not as GitHub
+  pull requests, because the next pull from Transifex would overwrite them, according to the README
+  at commit f7a9dbf0.
+kind: fact
+topics:
+  - bitcoin-core-development
+depth: user
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core README.md
+    url: https://github.com/bitcoin/bitcoin/blob/f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d/README.md
+    locator: Translations
+    quote: We do not accept translation changes as GitHub pull requests because the next
+    accessed: 2026-12-30
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core doc/translation_process.md
+    url: https://github.com/bitcoin/bitcoin/blob/f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d/doc/translation_process.md
+    locator: Introduction
+    quote: Transifex is setup to monitor the GitHub repo for updates, and when code containing
+    accessed: 2026-12-30
+    supports: partial
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d
+    path: README.md
+    text: We do not accept translation changes as GitHub pull requests
+    live: true
+first_seen:
+  time: 2026-12-30T02:21:37Z
+  height: 982240
+last_verified:
+  time: 2026-12-30T02:21:37Z
+  height: 982240
+  run: 2026-12-30-daily-bitcoin-core-development
+  method: quotes 2/2, code 1/1
+run: 2026-12-30-daily-bitcoin-core-development
+related:
+  - bitcoin-core-development.pull-requests-for-all
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: bitcoin-core-development"
+  at: 2026-12-30T02:17:47Z
+  batch: 2026-12-30-evaluate-44e7192d13
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-30T02:21:37Z
+      height: 982240
+    run: 2026-12-30-daily-bitcoin-core-development
+    change: created

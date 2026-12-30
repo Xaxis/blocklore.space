@@ -1,6 +1,6 @@
 slug: bitcoin-core-development
 title: How Bitcoin Core is built and released
-lede: bitcoin-core-development.renamed-0-9-0
+lede: bitcoin-core-development.what-the-software-does
 group: governance
 contested: false
 safety: false
@@ -11,6 +11,7 @@ sections:
     title: What it is
     depth: curious
     claims:
+      - bitcoin-core-development.what-the-software-does
       - bitcoin-core-development.renamed-0-9-0
       - bitcoin-core-development.what-it-is
       - bitcoin-core-development.open-contributor-model
@@ -29,6 +30,7 @@ sections:
       - bitcoin-core-development.latest-version
       - bitcoin-core-development.master-not-stable
       - bitcoin-core-development.supported-os-31
+      - bitcoin-core-development.translations-transifex
   - id: verifying
     title: Checking a download and upgrading
     depth: holder
@@ -94,6 +96,7 @@ sections:
       - bitcoin-core-development.fuzzing
       - bitcoin-core-development.fuzz-engines
       - bitcoin-core-development.ci-sanitizers
+      - bitcoin-core-development.ci-every-commit
   - id: security
     title: Security disclosure and audit
     depth: builder
@@ -108,6 +111,7 @@ sections:
     title: Repository details
     depth: researcher
     claims:
+      - bitcoin-core-development.subtrees
       - bitcoin-core-development.eol-branch-final-tag
       - bitcoin-core-development.fuzz-target-macro
       - bitcoin-core-development.fuzz-corpora-oss-fuzz
