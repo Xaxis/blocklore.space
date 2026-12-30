@@ -1,0 +1,64 @@
+id: software-supply-chain.release-timestamp-torrent
+statement: When a Bitcoin Core release is uploaded to bitcoincore.org, the server automatically
+  creates an OpenTimestamps file and a torrent of the release directory, according to the project's
+  release process at commit f7a9dbf0 (December 2026). The checksum files are uploaded last, after
+  all the binaries.
+kind: mechanism
+topics:
+  - software-supply-chain
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core doc/release-process.md
+    url: https://github.com/bitcoin/bitcoin/blob/f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d/doc/release-process.md
+    locator: After 6 or more people have guix-built and their results match
+    quote: The server will automatically create an OpenTimestamps file and torrent of the directory.
+    accessed: 2026-12-30
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core doc/release-process.md
+    url: https://github.com/bitcoin/bitcoin/blob/f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d/doc/release-process.md
+    locator: Upload to the bitcoincore.org server
+    quote: Wait until all of these files have finished uploading before uploading the SHA256SUMS(.asc)
+      files.
+    accessed: 2026-12-30
+    supports: direct
+first_seen:
+  time: 2026-12-30T02:25:04Z
+  height: 982240
+last_verified:
+  time: 2026-12-30T02:25:04Z
+  height: 982240
+  run: 2026-12-30-daily-software-supply-chain
+  method: quotes 2/2
+run: 2026-12-30-daily-software-supply-chain
+related:
+  - software-supply-chain.combined-signatures
+  - software-supply-chain.download-files
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: software-supply-chain"
+  at: 2026-12-30T02:21:44Z
+  batch: 2026-12-30-evaluate-52588e0656
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-30T02:25:04Z
+      height: 982240
+    run: 2026-12-30-daily-software-supply-chain
+    change: created

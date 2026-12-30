@@ -1,0 +1,73 @@
+id: software-supply-chain.security-check
+statement: Bitcoin Core's Guix packaging step runs security-check.py, a script that performs what it
+  calls basic security checks, on the release programs. As of commit f7a9dbf0 (December 2026), its
+  checks on Linux programs include position-independent code, which allows address space
+  randomization, a stack that cannot be executed, read-only relocations and stack canaries.
+kind: mechanism
+topics:
+  - software-supply-chain
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core contrib/guix/security-check.py
+    url: https://github.com/bitcoin/bitcoin/blob/f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d/contrib/guix/security-check.py
+    locator: Docstring
+    quote: Perform basic security checks on a series of executables.
+    accessed: 2026-12-30
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core contrib/guix/security-check.py
+    url: https://github.com/bitcoin/bitcoin/blob/f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d/contrib/guix/security-check.py
+    locator: check_PIE, position independent executables
+    quote: Check for position independent executable (PIE)
+    accessed: 2026-12-30
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d
+    path: contrib/guix/libexec/package.sh
+    text: contrib/guix/security-check.py
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d
+    path: contrib/guix/security-check.py
+    text: Check for use of stack canary
+first_seen:
+  time: 2026-12-30T02:25:04Z
+  height: 982240
+last_verified:
+  time: 2026-12-30T02:25:04Z
+  height: 982240
+  run: 2026-12-30-daily-software-supply-chain
+  method: quotes 2/2, code 2/2
+run: 2026-12-30-daily-software-supply-chain
+related:
+  - software-supply-chain.symbol-check
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: software-supply-chain"
+  at: 2026-12-30T02:21:44Z
+  batch: 2026-12-30-evaluate-52588e0656
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-30T02:25:04Z
+      height: 982240
+    run: 2026-12-30-daily-software-supply-chain
+    change: created

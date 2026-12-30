@@ -1,0 +1,66 @@
+id: software-supply-chain.monero-website-2019
+statement: An official download site can itself serve tampered software. On 19 November 2019, the
+  Monero cryptocurrency project reported that its website had briefly served a malicious version of
+  its command-line wallet, a problem found after someone reported that file hashes (fingerprints of
+  a file's contents) did not match.
+kind: event
+topics:
+  - software-supply-chain
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: docs
+    title: "Monero Project, Warning: The binaries of the CLI wallet were compromised for a short time"
+    url: https://web.getmonero.org/2019/11/19/warning-compromised-binaries.html
+    locator: Second sentence
+    quote: A quick investigation found that the binaries of the CLI wallet had been compromised and a
+      malicious version was being served
+    published: 2019-11-19
+    accessed: 2026-12-30
+    supports: direct
+  - tier: T1
+    kind: docs
+    title: "Monero Project, Warning: The binaries of the CLI wallet were compromised for a short time"
+    url: https://web.getmonero.org/2019/11/19/warning-compromised-binaries.html
+    locator: First sentence
+    quote: Yesterday a GitHub issue about mismatching hashes coming from this website was opened.
+    published: 2019-11-19
+    accessed: 2026-12-30
+    supports: direct
+first_seen:
+  time: 2026-12-30T02:25:04Z
+  height: 982240
+last_verified:
+  time: 2026-12-30T02:25:04Z
+  height: 982240
+  run: 2026-12-30-daily-software-supply-chain
+  method: quotes 2/2
+run: 2026-12-30-daily-software-supply-chain
+related:
+  - software-supply-chain.checksum-step
+  - software-supply-chain.signature-step
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: software-supply-chain"
+  at: 2026-12-30T02:21:44Z
+  batch: 2026-12-30-evaluate-52588e0656
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-30T02:25:04Z
+      height: 982240
+    run: 2026-12-30-daily-software-supply-chain
+    change: created

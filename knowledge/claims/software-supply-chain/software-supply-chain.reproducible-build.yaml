@@ -1,0 +1,63 @@
+id: software-supply-chain.reproducible-build
+statement: A reproducible build is one that anyone can repeat, using the same source code, build
+  tools and instructions, and get exactly the same program, bit for bit. Bitcoin Optech says this
+  means no one person or computer needs to be trusted to produce the finished programs, called
+  executable binaries.
+kind: definition
+topics:
+  - software-supply-chain
+depth: curious
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Reproducible Builds project, Definitions
+    url: https://reproducible-builds.org/docs/definition/
+    locator: Definition of a reproducible build
+    quote: any party can recreate bit-by-bit identical copies of all specified artifacts
+    accessed: 2026-12-30
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech topic, Reproducible builds
+    url: https://bitcoinops.org/en/topics/reproducible-builds/
+    locator: Introduction
+    quote: This means no one person or computer needs to be trusted to produce the executable binaries
+    accessed: 2026-12-30
+    supports: direct
+first_seen:
+  time: 2026-12-30T02:25:04Z
+  height: 982240
+last_verified:
+  time: 2026-12-30T02:25:04Z
+  height: 982240
+  run: 2026-12-30-daily-software-supply-chain
+  method: quotes 2/2
+run: 2026-12-30-daily-software-supply-chain
+related:
+  - software-supply-chain.guix-builds
+  - software-supply-chain.verified-reproduction
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: software-supply-chain"
+  at: 2026-12-30T02:21:44Z
+  batch: 2026-12-30-evaluate-52588e0656
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-30T02:25:04Z
+      height: 982240
+    run: 2026-12-30-daily-software-supply-chain
+    change: created

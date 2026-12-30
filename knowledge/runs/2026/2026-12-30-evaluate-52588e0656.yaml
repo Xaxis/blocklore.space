@@ -1,0 +1,25 @@
+id: 2026-12-30-evaluate-52588e0656
+kind: review
+started:
+  time: 2026-12-30T02:21:44Z
+  height: 982240
+finished:
+  time: 2026-12-30T02:25:04Z
+  height: 982240
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 8 published, 0 rejected, 0 held."
+read: []
+published:
+  - software-supply-chain.monero-website-2019
+  - software-supply-chain.reproducible-build
+  - software-supply-chain.libevent-removed
+  - software-supply-chain.hwi-not-reproducible
+  - software-supply-chain.release-timestamp-torrent
+  - software-supply-chain.guix-pinned-commit
+  - software-supply-chain.npm-debug-2025
+  - software-supply-chain.security-check
+revised: []
+rejected: []
+gated: []
+open: []
+injections: []

@@ -1,0 +1,72 @@
+id: software-supply-chain.libevent-removed
+statement: "Bitcoin Core dropped the libevent library as a dependency in June 2026: PR #35182
+  replaced it with the project's own HTTP and socket-handling code, and PR #34411, merged on 23 June
+  2026, completed the removal. The 32.1 release notes list the change."
+kind: event
+topics:
+  - software-supply-chain
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: pr
+    title: "Bitcoin Core PR #34411, Full Libevent removal"
+    url: https://github.com/bitcoin/bitcoin/pull/34411
+    locator: Description, first sentence
+    quote: to fully remove libevent from the codebase
+    accessed: 2026-12-30
+    supports: direct
+  - tier: T1
+    kind: pr
+    title: "Bitcoin Core PR #35182, Replace libevent with our own HTTP and socket-handling implementation"
+    url: https://github.com/bitcoin/bitcoin/pull/35182
+    locator: Description
+    quote: by replacing the HTTP server used for RPC and REST with one implemented entirely within the
+      Bitcoin Core codebase
+    accessed: 2026-12-30
+    supports: direct
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 32.1 release notes
+    url: https://github.com/bitcoin/bitcoin/blob/f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d/doc/release-notes/release-notes-32.1.md
+    locator: Libevent
+    quote: Libevent has been replaced with a custom HTTP server
+    accessed: 2026-12-30
+    supports: direct
+first_seen:
+  time: 2026-12-30T02:25:04Z
+  height: 982240
+last_verified:
+  time: 2026-12-30T02:25:04Z
+  height: 982240
+  run: 2026-12-30-daily-software-supply-chain
+  method: quotes 3/3
+run: 2026-12-30-daily-software-supply-chain
+related:
+  - software-supply-chain.few-dependencies
+  - software-supply-chain.libevent-rationale
+  - software-supply-chain.drop-miniupnpc
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: software-supply-chain"
+  at: 2026-12-30T02:21:44Z
+  batch: 2026-12-30-evaluate-52588e0656
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-30T02:25:04Z
+      height: 982240
+    run: 2026-12-30-daily-software-supply-chain
+    change: created

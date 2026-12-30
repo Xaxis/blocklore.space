@@ -1,0 +1,60 @@
+id: software-supply-chain.guix-pinned-commit
+statement: Bitcoin Core's release build scripts run Guix through its time-machine command at one
+  fixed Guix commit, so builders use the same version of Guix whatever version they have installed.
+  As of Bitcoin Core commit f7a9dbf0 (December 2026), the pinned Guix commit begins 60f6956a.
+kind: mechanism
+topics:
+  - software-supply-chain
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core contrib/guix/libexec/prelude.bash
+    url: https://github.com/bitcoin/bitcoin/blob/f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d/contrib/guix/libexec/prelude.bash
+    locator: Comment above the time-machine function
+    quote: in a pinned, possibly older version of Guix, for reproducibility
+    accessed: 2026-12-30
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d
+    path: contrib/guix/libexec/prelude.bash
+    text: --commit=60f6956aeffa7f30285745bd0ea615e9acfc74f8
+first_seen:
+  time: 2026-12-30T02:25:04Z
+  height: 982240
+last_verified:
+  time: 2026-12-30T02:25:04Z
+  height: 982240
+  run: 2026-12-30-daily-software-supply-chain
+  method: quotes 1/1, code 1/1
+run: 2026-12-30-daily-software-supply-chain
+related:
+  - software-supply-chain.guix-builds
+  - software-supply-chain.guix-normalized-metadata
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: software-supply-chain"
+  at: 2026-12-30T02:21:44Z
+  batch: 2026-12-30-evaluate-52588e0656
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-30T02:25:04Z
+      height: 982240
+    run: 2026-12-30-daily-software-supply-chain
+    change: created

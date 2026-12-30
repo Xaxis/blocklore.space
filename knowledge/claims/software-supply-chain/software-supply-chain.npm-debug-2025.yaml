@@ -1,0 +1,74 @@
+id: software-supply-chain.npm-debug-2025
+statement: On 8 September 2025, a phishing attack took over the npm publishing account for debug, a
+  JavaScript package, and version 4.4.2 was published with malware that tried to redirect
+  cryptocurrency transactions to the attacker's addresses in web browsers. The project's advisory
+  says server and command-line uses were not affected, and lists 4.4.3 as the patched version.
+kind: event
+topics:
+  - software-supply-chain
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: docs
+    title: GitHub advisory GHSA-4x49-vf9v-38px, debug@4.4.2 contains malware after npm account takeover
+    url: https://github.com/advisories/GHSA-4x49-vf9v-38px
+    locator: Impact, second sentence
+    quote: attempting to redirect cryptocurrency transactions to the attacker's own addresses from
+      within browser environments
+    published: 2025-09-15
+    accessed: 2026-12-30
+    supports: direct
+  - tier: T1
+    kind: docs
+    title: GitHub advisory GHSA-4x49-vf9v-38px, debug@4.4.2 contains malware after npm account takeover
+    url: https://github.com/advisories/GHSA-4x49-vf9v-38px
+    locator: Impact, first sentence
+    quote: was taken over after a phishing attack
+    published: 2025-09-15
+    accessed: 2026-12-30
+    supports: direct
+  - tier: T1
+    kind: docs
+    title: GitHub advisory GHSA-4x49-vf9v-38px, debug@4.4.2 contains malware after npm account takeover
+    url: https://github.com/advisories/GHSA-4x49-vf9v-38px
+    locator: Impact, unaffected environments
+    quote: Local environments, server environments, command line applications, etc. are not affected.
+    published: 2025-09-15
+    accessed: 2026-12-30
+    supports: direct
+first_seen:
+  time: 2026-12-30T02:25:04Z
+  height: 982240
+last_verified:
+  time: 2026-12-30T02:25:04Z
+  height: 982240
+  run: 2026-12-30-daily-software-supply-chain
+  method: quotes 3/3
+run: 2026-12-30-daily-software-supply-chain
+related:
+  - software-supply-chain.event-stream-incident
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: software-supply-chain"
+  at: 2026-12-30T02:21:44Z
+  batch: 2026-12-30-evaluate-52588e0656
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-30T02:25:04Z
+      height: 982240
+    run: 2026-12-30-daily-software-supply-chain
+    change: created

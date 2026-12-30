@@ -15,11 +15,13 @@ sections:
       - software-supply-chain.supply-chain-attack
       - software-supply-chain.tampered-binaries
       - software-supply-chain.fake-wallet-apps
+      - software-supply-chain.reproducible-build
   - id: verifying-a-download
     title: Verifying a Bitcoin Core download
     depth: user
     claims:
       - software-supply-chain.verification-optional
+      - software-supply-chain.monero-website-2019
       - software-supply-chain.download-files
       - software-supply-chain.checksum-step
       - bitcoin-core-development.checksum-macos-windows
@@ -41,9 +43,12 @@ sections:
     claims:
       - software-supply-chain.guix-builds
       - software-supply-chain.guix-first-release
+      - software-supply-chain.guix-pinned-commit
+      - software-supply-chain.security-check
       - software-supply-chain.guix-sigs
       - software-supply-chain.guix-attest-verify
       - software-supply-chain.combined-signatures
+      - software-supply-chain.release-timestamp-torrent
       - software-supply-chain.codesign-threshold
       - software-supply-chain.signed-tag
       - software-supply-chain.verify-binaries
@@ -54,6 +59,8 @@ sections:
       - software-supply-chain.few-dependencies
       - software-supply-chain.depends-hash-check
       - software-supply-chain.drop-miniupnpc
+      - software-supply-chain.libevent-removed
+      - software-supply-chain.hwi-not-reproducible
   - id: incidents
     title: Incidents elsewhere
     depth: builder
@@ -62,6 +69,7 @@ sections:
       - software-supply-chain.event-stream-response
       - software-supply-chain.xz-backdoor
       - software-supply-chain.xz-cisa-downgrade
+      - software-supply-chain.npm-debug-2025
   - id: signed-commits
     title: Checking commits
     depth: builder
