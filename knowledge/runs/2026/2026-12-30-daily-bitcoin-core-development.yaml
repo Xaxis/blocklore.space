@@ -1,0 +1,29 @@
+id: 2026-12-30-daily-bitcoin-core-development
+kind: daily
+started:
+  time: 2026-12-30T00:00:16Z
+  height: 982222
+finished:
+  time: 2026-12-30T00:09:44Z
+  height: 982226
+agent: Claude Code headless, research role and verifier role (opus)
+summary: The notes of this run are withheld, since part of it was held as a possible security finding.
+read: []
+published: []
+revised: []
+rejected:
+  - statement: The 2025 Quarkslab audit was the first public third-party audit of Bitcoin Core.
+    reason: "research: only media search results said so, and the primary pages read here were not found
+      to say it"
+  - statement: The next major release is planned to drop support for building on Windows with MSVC.
+    reason: "research: a plan that may change, with little value to most readers"
+  - statement: Bitcoin Core 32.0 was tagged but never fully announced or released.
+    reason: "research: already published as taproot.removal-shipped-32-1, which the layout now lists"
+gated:
+  - topic: bitcoin-core-development
+    count: 28
+    reasons:
+      - contested topic
+      - a security subject in its sources' own words
+open: []
+injections: []
