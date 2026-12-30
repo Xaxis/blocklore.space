@@ -1,0 +1,69 @@
+id: bitcoin-core-development.rpc-deprecation
+statement: When Bitcoin Core deprecates part of its RPC interface, the old behavior should stay
+  available through the -deprecatedrpc option for a grace period of at least one major release,
+  under the guidelines in doc/developer-notes.md at commit f7a9dbf0.
+kind: mechanism
+topics:
+  - bitcoin-core-development
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core doc/developer-notes.md
+    url: https://github.com/bitcoin/bitcoin/blob/f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d/doc/developer-notes.md
+    locator: RPC interface guidelines, deprecation
+    quote: for a feature that is going to be removed is one major release
+    accessed: 2026-12-30
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core doc/developer-notes.md
+    url: https://github.com/bitcoin/bitcoin/blob/f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d/doc/developer-notes.md
+    locator: RPC interface guidelines, deprecation
+    quote: Deprecated features should remain accessible via this flag during the grace period so
+      downstream users are
+    accessed: 2026-12-30
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d
+    path: doc/developer-notes.md
+    text: -deprecatedrpc=<feature>
+    live: true
+first_seen:
+  time: 2026-12-30T02:17:41Z
+  height: 982240
+last_verified:
+  time: 2026-12-30T02:17:41Z
+  height: 982240
+  run: 2026-12-30-daily-bitcoin-core-development
+  method: quotes 2/2, code 1/1
+run: 2026-12-30-daily-bitcoin-core-development
+related:
+  - bitcoin-core-development.major-release-cadence
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: bitcoin-core-development"
+  at: 2026-12-30T02:14:15Z
+  batch: 2026-12-30-evaluate-91616b3070
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-30T02:17:41Z
+      height: 982240
+    run: 2026-12-30-daily-bitcoin-core-development
+    change: created

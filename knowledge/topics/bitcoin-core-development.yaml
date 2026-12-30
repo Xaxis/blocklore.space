@@ -1,6 +1,6 @@
 slug: bitcoin-core-development
 title: How Bitcoin Core is built and released
-lede: bitcoin-core-development.what-it-is
+lede: bitcoin-core-development.renamed-0-9-0
 group: governance
 contested: false
 safety: false
@@ -11,6 +11,7 @@ sections:
     title: What it is
     depth: curious
     claims:
+      - bitcoin-core-development.renamed-0-9-0
       - bitcoin-core-development.what-it-is
       - bitcoin-core-development.open-contributor-model
       - bitcoin-core-development.pull-requests-for-all
@@ -49,13 +50,17 @@ sections:
       - bitcoin-core-development.concept-ack
       - bitcoin-core-development.ack-commit
       - bitcoin-core-development.nack-rationale
+      - bitcoin-core-development.reviewer-weight
       - bitcoin-core-development.review-bottleneck
       - bitcoin-core-development.independent-testing
       - bitcoin-core-development.consensus-changes-bip
       - bitcoin-core-development.pr-test-requirements
       - bitcoin-core-development.pr-title-prefix
       - bitcoin-core-development.commit-messages
+      - bitcoin-core-development.refactoring-rules
+      - bitcoin-core-development.scripted-diffs
       - bitcoin-core-development.feature-maintenance
+      - bitcoin-core-development.rpc-deprecation
       - bitcoin-core-development.backports
       - bitcoin-core-development.irc-communication
       - bitcoin-core-development.ai-policy
@@ -64,9 +69,11 @@ sections:
     depth: builder
     claims:
       - taproot.removal-shipped-32-1
+      - bitcoin-core-development.no-semver
       - bitcoin-core-development.branch-off-steps
       - bitcoin-core-development.release-candidates
       - bitcoin-core-development.rc-testing-issue
+      - bitcoin-core-development.release-note-fragments
       - bitcoin-core-development.release-notes-wiki
       - software-supply-chain.signed-tag
       - bitcoin-core-development.guix-bootstrappable

@@ -1,0 +1,64 @@
+id: bitcoin-core-development.reviewer-weight
+statement: Bitcoin Core's contributing guide, at commit f7a9dbf0, lets project maintainers weigh the
+  opinions of a pull request's reviewers, and says those who have shown deeper commitment and
+  understanding of the project over time, or have clear domain expertise, may naturally have more
+  weight.
+kind: fact
+topics:
+  - bitcoin-core-development
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core CONTRIBUTING.md
+    url: https://github.com/bitcoin/bitcoin/blob/f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d/CONTRIBUTING.md
+    locator: Peer Review, Code Review
+    quote: Project maintainers reserve the right to weigh the opinions of peer reviewers
+    accessed: 2026-12-30
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core CONTRIBUTING.md
+    url: https://github.com/bitcoin/bitcoin/blob/f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d/CONTRIBUTING.md
+    locator: Peer Review, Code Review
+    quote: Reviewers that have demonstrated a deeper commitment and understanding of the project over
+      time or who have clear domain expertise may naturally have more weight
+    accessed: 2026-12-30
+    supports: direct
+first_seen:
+  time: 2026-12-30T02:17:41Z
+  height: 982240
+last_verified:
+  time: 2026-12-30T02:17:41Z
+  height: 982240
+  run: 2026-12-30-daily-bitcoin-core-development
+  method: quotes 2/2
+run: 2026-12-30-daily-bitcoin-core-development
+related:
+  - bitcoin-core-development.merge-maintainers
+  - bitcoin-core-development.ack-commit
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: bitcoin-core-development"
+  at: 2026-12-30T02:14:15Z
+  batch: 2026-12-30-evaluate-91616b3070
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-30T02:17:41Z
+      height: 982240
+    run: 2026-12-30-daily-bitcoin-core-development
+    change: created

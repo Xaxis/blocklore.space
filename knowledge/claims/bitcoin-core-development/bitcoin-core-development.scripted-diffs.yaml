@@ -1,0 +1,62 @@
+id: bitcoin-core-development.scripted-diffs
+statement: 'For mechanical changes such as renaming, a Bitcoin Core commit can be a "scripted-diff":
+  its message contains the bash script that made the change, and the tool
+  test/lint/commit-script-check.sh reruns the script to confirm it produces the same result,
+  according to doc/developer-notes.md at commit f7a9dbf0.'
+kind: mechanism
+topics:
+  - bitcoin-core-development
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core doc/developer-notes.md
+    url: https://github.com/bitcoin/bitcoin/blob/f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d/doc/developer-notes.md
+    locator: Scripted diffs
+    quote: our CI job checks that the result of the script is identical to the commit.
+    accessed: 2026-12-30
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d
+    path: doc/developer-notes.md
+    text: The scripted-diff is verified by the tool `test/lint/commit-script-check.sh`.
+    live: true
+first_seen:
+  time: 2026-12-30T02:17:41Z
+  height: 982240
+last_verified:
+  time: 2026-12-30T02:17:41Z
+  height: 982240
+  run: 2026-12-30-daily-bitcoin-core-development
+  method: quotes 1/1, code 1/1
+run: 2026-12-30-daily-bitcoin-core-development
+related:
+  - bitcoin-core-development.refactoring-rules
+  - bitcoin-core-development.commit-messages
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: bitcoin-core-development"
+  at: 2026-12-30T02:14:15Z
+  batch: 2026-12-30-evaluate-91616b3070
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-30T02:17:41Z
+      height: 982240
+    run: 2026-12-30-daily-bitcoin-core-development
+    change: created

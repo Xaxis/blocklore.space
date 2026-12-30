@@ -1,0 +1,26 @@
+id: 2026-12-30-evaluate-91616b3070
+kind: review
+started:
+  time: 2026-12-30T02:14:15Z
+  height: 982239
+finished:
+  time: 2026-12-30T02:17:41Z
+  height: 982240
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 7 published, 1 rejected, 0 held."
+read: []
+published:
+  - bitcoin-core-development.rpc-deprecation
+  - bitcoin-core-development.refactoring-rules
+  - bitcoin-core-development.renamed-0-9-0
+  - bitcoin-core-development.no-semver
+  - bitcoin-core-development.scripted-diffs
+  - bitcoin-core-development.release-note-fragments
+  - bitcoin-core-development.reviewer-weight
+revised: []
+rejected:
+  - statement: "(bitcoin-core-development: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

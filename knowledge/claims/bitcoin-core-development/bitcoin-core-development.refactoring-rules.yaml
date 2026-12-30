@@ -1,0 +1,61 @@
+id: bitcoin-core-development.refactoring-rules
+statement: Bitcoin Core's contributing guide, at commit f7a9dbf0, says pull requests that refactor
+  code (restructure it) must not change its behavior, even to fix a bug, and should not be made by
+  new contributors.
+kind: fact
+topics:
+  - bitcoin-core-development
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core CONTRIBUTING.md
+    url: https://github.com/bitcoin/bitcoin/blob/f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d/CONTRIBUTING.md
+    locator: Refactoring
+    quote: refactoring PRs must not change the behaviour of code within the pull request (bugs must be
+      preserved as is).
+    accessed: 2026-12-30
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d
+    path: CONTRIBUTING.md
+    text: Pull requests that refactor the code should not be made by new contributors.
+    live: true
+first_seen:
+  time: 2026-12-30T02:17:41Z
+  height: 982240
+last_verified:
+  time: 2026-12-30T02:17:41Z
+  height: 982240
+  run: 2026-12-30-daily-bitcoin-core-development
+  method: quotes 1/1, code 1/1
+run: 2026-12-30-daily-bitcoin-core-development
+related:
+  - bitcoin-core-development.scripted-diffs
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: bitcoin-core-development"
+  at: 2026-12-30T02:14:15Z
+  batch: 2026-12-30-evaluate-91616b3070
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-30T02:17:41Z
+      height: 982240
+    run: 2026-12-30-daily-bitcoin-core-development
+    change: created
