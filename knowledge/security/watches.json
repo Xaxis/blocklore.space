@@ -1,18 +1,13 @@
 {
- "updated": "2026-12-30T17:01:25Z",
+ "updated": "2026-12-30T18:02:27Z",
  "watches": [
   {
    "id": "hashrate",
-   "at": "2026-12-30T17:01:25Z",
+   "at": "2026-12-30T18:02:27Z",
    "height": null,
    "status": "ok",
-   "value": 25.4,
+   "value": 25.5,
    "history": [
-    {
-     "at": "2026-12-28T08:03:16Z",
-     "value": 25.5,
-     "status": "ok"
-    },
     {
      "at": "2026-12-28T09:03:23Z",
      "value": 25.8,
@@ -247,18 +242,23 @@
      "at": "2026-12-30T17:01:25Z",
      "value": 25.4,
      "status": "ok"
+    },
+    {
+     "at": "2026-12-30T18:02:27Z",
+     "value": 25.5,
+     "status": "ok"
     }
    ],
    "data": {
-    "blocks": 1001,
+    "blocks": 1002,
     "pools": [
      {
       "name": "Foundry USA",
-      "blocks": 254
+      "blocks": 256
      },
      {
       "name": "AntPool",
-      "blocks": 207
+      "blocks": 206
      },
      {
       "name": "F2Pool",
@@ -266,18 +266,18 @@
      },
      {
       "name": "SpiderPool",
-      "blocks": 103
+      "blocks": 104
      },
      {
       "name": "ViaBTC",
       "blocks": 87
      },
      {
-      "name": "MARA Pool",
-      "blocks": 46
+      "name": "Luxor",
+      "blocks": 45
      },
      {
-      "name": "Luxor",
+      "name": "MARA Pool",
       "blocks": 45
      },
      {
@@ -289,8 +289,8 @@
   },
   {
    "id": "block-gaps",
-   "at": "2026-12-30T17:01:25Z",
-   "height": 982330,
+   "at": "2026-12-30T18:02:27Z",
+   "height": 982333,
    "status": "ok",
    "value": 54.1,
    "history": [
@@ -536,8 +536,8 @@
     }
    ],
    "data": {
-    "from": 982186,
-    "to": 982330,
+    "from": 982189,
+    "to": 982333,
     "longest": {
      "height": 982202,
      "minutes": 54.1
@@ -547,8 +547,8 @@
   },
   {
    "id": "timestamps",
-   "at": "2026-12-30T17:01:25Z",
-   "height": 982330,
+   "at": "2026-12-30T18:02:27Z",
+   "height": 982333,
    "status": "ok",
    "value": 1.2,
    "history": [
@@ -794,8 +794,8 @@
     }
    ],
    "data": {
-    "from": 982186,
-    "to": 982330,
+    "from": 982189,
+    "to": 982333,
     "backward": [
      {
       "height": 982289,
@@ -815,8 +815,8 @@
   },
   {
    "id": "difficulty",
-   "at": "2026-12-30T17:01:25Z",
-   "height": 982330,
+   "at": "2026-12-30T18:02:27Z",
+   "height": 982333,
    "status": "ok",
    "value": -5.94,
    "history": [
@@ -1024,8 +1024,8 @@
    "data": {
     "period": 981792,
     "last": -5.94,
-    "projected": 6.95,
-    "minutes": 9.35,
+    "projected": 6.27,
+    "minutes": 9.41,
     "adjustments": [
      {
       "height": 959616,
@@ -1080,8 +1080,8 @@
   },
   {
    "id": "reorgs",
-   "at": "2026-12-30T17:01:25Z",
-   "height": 982330,
+   "at": "2026-12-30T18:02:27Z",
+   "height": 982333,
    "status": "ok",
    "value": 1,
    "history": [
