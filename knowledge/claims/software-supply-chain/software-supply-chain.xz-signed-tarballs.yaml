@@ -1,0 +1,63 @@
+id: software-supply-chain.xz-signed-tarballs
+statement: The backdoored xz 5.6.0 and 5.6.1 release tarballs (CVE-2024-3094) were signed by the
+  person who created them, according to the xz project's own page on the backdoor. In this case, a
+  signature on the release files did not mean they were free of malicious code.
+kind: fact
+topics:
+  - software-supply-chain
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: docs
+    title: Tukaani Project, XZ Utils backdoor
+    url: https://tukaani.org/xz-backdoor/
+    locator: Facts, release tarballs
+    quote: XZ Utils 5.6.0 and 5.6.1 release tarballs contain a backdoor.
+    accessed: 2026-12-30
+    supports: direct
+  - tier: T1
+    kind: docs
+    title: Tukaani Project, XZ Utils backdoor
+    url: https://tukaani.org/xz-backdoor/
+    locator: Facts, who signed the tarballs
+    quote: These tarballs were created and signed by
+    accessed: 2026-12-30
+    supports: direct
+first_seen:
+  time: 2026-12-30T02:29:41Z
+  height: 982240
+last_verified:
+  time: 2026-12-30T02:29:41Z
+  height: 982240
+  run: 2026-12-30-daily-software-supply-chain
+  method: quotes 2/2
+run: 2026-12-30-daily-software-supply-chain
+related:
+  - software-supply-chain.xz-backdoor
+  - software-supply-chain.xz-tarball-not-git
+  - software-supply-chain.choose-signers
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: software-supply-chain"
+  at: 2026-12-30T02:25:19Z
+  batch: 2026-12-30-evaluate-311b6b29d8
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-30T02:29:41Z
+      height: 982240
+    run: 2026-12-30-daily-software-supply-chain
+    change: created

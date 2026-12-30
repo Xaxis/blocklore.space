@@ -1,0 +1,67 @@
+id: software-supply-chain.symbol-check
+statement: Bitcoin Core's Guix packaging step runs symbol-check.py on the release programs, a script
+  that checks they contain only certain symbols and link only against an allowed list of system
+  libraries. As of commit f7a9dbf0 (December 2026), Linux programs may need no glibc symbol version
+  newer than 2.31.
+kind: mechanism
+topics:
+  - software-supply-chain
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core contrib/guix/symbol-check.py
+    url: https://github.com/bitcoin/bitcoin/blob/f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d/contrib/guix/symbol-check.py
+    locator: Docstring
+    quote: A script to check that release executables only contain certain symbols and are only linked
+      against allowed libraries.
+    accessed: 2026-12-30
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d
+    path: contrib/guix/libexec/package.sh
+    text: contrib/guix/symbol-check.py
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d
+    path: contrib/guix/symbol-check.py
+    text: "lief.ELF.ARCH.X86_64: (2,31),"
+first_seen:
+  time: 2026-12-30T02:29:41Z
+  height: 982240
+last_verified:
+  time: 2026-12-30T02:29:41Z
+  height: 982240
+  run: 2026-12-30-daily-software-supply-chain
+  method: quotes 1/1, code 2/2
+run: 2026-12-30-daily-software-supply-chain
+related:
+  - software-supply-chain.security-check
+  - software-supply-chain.few-dependencies
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: software-supply-chain"
+  at: 2026-12-30T02:25:19Z
+  batch: 2026-12-30-evaluate-311b6b29d8
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-30T02:29:41Z
+      height: 982240
+    run: 2026-12-30-daily-software-supply-chain
+    change: created

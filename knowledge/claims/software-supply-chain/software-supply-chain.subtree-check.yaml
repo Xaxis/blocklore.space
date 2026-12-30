@@ -1,0 +1,65 @@
+id: software-supply-chain.subtree-check
+statement: Bitcoin Core keeps copies of some separately maintained code, such as libsecp256k1 and
+  LevelDB, in its own repository as git subtrees. As of commit f7a9dbf0 (December 2026), its
+  git-subtree-check.sh script, when run with the -r option, checks that such a directory matches the
+  upstream commit it claims to have been updated to.
+kind: mechanism
+topics:
+  - software-supply-chain
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core test/lint/README.md
+    url: https://github.com/bitcoin/bitcoin/blob/f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d/test/lint/README.md
+    locator: git-subtree-check.sh
+    quote: that a subtree matches the contents of the commit it claims to have been updated to
+    accessed: 2026-12-30
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d
+    path: test/lint/git-subtree-check.sh
+    text: "FAIL: subtree update commit differs from upstream tree!"
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d
+    path: test/lint/README.md
+    text: src/secp256k1
+first_seen:
+  time: 2026-12-30T02:29:41Z
+  height: 982240
+last_verified:
+  time: 2026-12-30T02:29:41Z
+  height: 982240
+  run: 2026-12-30-daily-software-supply-chain
+  method: quotes 1/1, code 2/2
+run: 2026-12-30-daily-software-supply-chain
+related:
+  - software-supply-chain.depends-hash-check
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: software-supply-chain"
+  at: 2026-12-30T02:25:19Z
+  batch: 2026-12-30-evaluate-311b6b29d8
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-30T02:29:41Z
+      height: 982240
+    run: 2026-12-30-daily-software-supply-chain
+    change: created

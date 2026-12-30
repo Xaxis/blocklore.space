@@ -1,0 +1,61 @@
+id: bitcoin-core-development.gui-repository
+statement: According to Bitcoin Core's README at commit f7a9dbf0, the bitcoin-core/gui repository on
+  GitHub is used exclusively for developing the graphical interface. Its master branch is identical
+  to the main repository's, and it has no release branches or tags.
+kind: fact
+topics:
+  - bitcoin-core-development
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core README.md
+    url: https://github.com/bitcoin/bitcoin/blob/f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d/README.md
+    locator: Development Process
+    quote: Its master branch is identical in all monotree repositories.
+    accessed: 2026-12-30
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d
+    path: README.md
+    text: The https://github.com/bitcoin-core/gui repository is used exclusively for the
+    live: true
+first_seen:
+  time: 2026-12-30T02:29:41Z
+  height: 982240
+last_verified:
+  time: 2026-12-30T02:29:41Z
+  height: 982240
+  run: 2026-12-30-daily-bitcoin-core-development
+  method: quotes 1/1, code 1/1
+run: 2026-12-30-daily-bitcoin-core-development
+related:
+  - bitcoin-core-development.pull-requests-for-all
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: bitcoin-core-development"
+  at: 2026-12-30T02:25:19Z
+  batch: 2026-12-30-evaluate-311b6b29d8
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-30-evaluate-4371e9c7af, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-30T02:29:41Z
+      height: 982240
+    run: 2026-12-30-daily-bitcoin-core-development
+    change: created

@@ -1,0 +1,26 @@
+id: 2026-12-30-evaluate-311b6b29d8
+kind: review
+started:
+  time: 2026-12-30T02:25:19Z
+  height: 982240
+finished:
+  time: 2026-12-30T02:29:41Z
+  height: 982240
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 7 published, 1 rejected, 0 held."
+read: []
+published:
+  - software-supply-chain.subtree-check
+  - software-supply-chain.verify-commits
+  - bitcoin-core-development.credits-32-1
+  - bitcoin-core-development.gui-repository
+  - software-supply-chain.xz-signed-tarballs
+  - software-supply-chain.xz-indirect-dependency
+  - software-supply-chain.symbol-check
+revised: []
+rejected:
+  - statement: "(software-supply-chain: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

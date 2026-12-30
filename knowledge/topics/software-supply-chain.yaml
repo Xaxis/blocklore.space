@@ -44,6 +44,7 @@ sections:
       - software-supply-chain.guix-builds
       - software-supply-chain.guix-first-release
       - software-supply-chain.guix-pinned-commit
+      - software-supply-chain.symbol-check
       - software-supply-chain.security-check
       - software-supply-chain.guix-sigs
       - software-supply-chain.guix-attest-verify
@@ -58,6 +59,7 @@ sections:
     claims:
       - software-supply-chain.few-dependencies
       - software-supply-chain.depends-hash-check
+      - software-supply-chain.subtree-check
       - software-supply-chain.drop-miniupnpc
       - software-supply-chain.libevent-removed
       - software-supply-chain.hwi-not-reproducible
@@ -68,6 +70,7 @@ sections:
       - software-supply-chain.event-stream-incident
       - software-supply-chain.event-stream-response
       - software-supply-chain.xz-backdoor
+      - software-supply-chain.xz-signed-tarballs
       - software-supply-chain.xz-cisa-downgrade
       - software-supply-chain.npm-debug-2025
   - id: signed-commits
@@ -92,5 +95,6 @@ sections:
       - software-supply-chain.miniupnpc-rce
       - software-supply-chain.xz-discovery
       - software-supply-chain.xz-tarball-not-git
+      - software-supply-chain.xz-indirect-dependency
       - software-supply-chain.nix-reproduction
       - software-supply-chain.static-binaries-test
