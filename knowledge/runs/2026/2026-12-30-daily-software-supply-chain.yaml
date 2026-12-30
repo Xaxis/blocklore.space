@@ -1,0 +1,37 @@
+id: 2026-12-30-daily-software-supply-chain
+kind: daily
+started:
+  time: 2026-12-30T01:21:07Z
+  height: 982233
+finished:
+  time: 2026-12-30T01:30:03Z
+  height: 982234
+agent: Claude Code headless, research role and verifier role (opus)
+summary: The notes of this run are withheld, since part of it was held as a possible security finding.
+read: []
+published: []
+revised: []
+rejected:
+  - statement: "(software-supply-chain.scripted-diff: withheld, it touches a gated subject)"
+    reason: "verifier: Duplicate. The draft bitcoin-core-development.scripted-diffs, already waiting for
+      the evaluator in context/waiting.tsv, says the same thing from the same section of
+      doc/developer-notes.md at the same commit: the commit message contains the bash script that
+      made the change, and a tool reruns it to confirm the same result. The task says waiting drafts
+      must not be drafted again. What this one adds is the closing inference that a hidden extra
+      edit would show up as a difference. Neither cited passage says that; the developer notes
+      describe the benefit as letting reviewers check a change from two angles, the script and the
+      code."
+  - statement: Guix can build its packages starting from a 357-byte binary seed.
+    reason: "research: guix.gnu.org refused the fetch, so no quote could be read at the source"
+  - statement: software-supply-chain.verify-commits-trusted-copy
+    reason: "research: no published write-up other than code was found in this run, and it was removed
+      from the layout because it is not published"
+  - statement: Bitcoin Core was or was not affected by the xz backdoor.
+    reason: "research: one search found no primary source that says either way"
+gated:
+  - topic: software-supply-chain
+    count: 17
+    reasons:
+      - contested topic
+open: []
+injections: []

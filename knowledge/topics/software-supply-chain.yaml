@@ -22,6 +22,7 @@ sections:
       - software-supply-chain.verification-optional
       - software-supply-chain.download-files
       - software-supply-chain.checksum-step
+      - bitcoin-core-development.checksum-macos-windows
       - software-supply-chain.signature-step
       - software-supply-chain.choose-signers
       - software-supply-chain.verified-reproduction
@@ -46,19 +47,23 @@ sections:
       - software-supply-chain.codesign-threshold
       - software-supply-chain.signed-tag
       - software-supply-chain.verify-binaries
-  - id: dependencies-and-incidents
-    title: Dependencies and incidents
+  - id: dependencies
+    title: Keeping dependencies few
     depth: builder
     claims:
       - software-supply-chain.few-dependencies
       - software-supply-chain.depends-hash-check
       - software-supply-chain.drop-miniupnpc
+  - id: incidents
+    title: Incidents elsewhere
+    depth: builder
+    claims:
       - software-supply-chain.event-stream-incident
       - software-supply-chain.event-stream-response
       - software-supply-chain.xz-backdoor
       - software-supply-chain.xz-cisa-downgrade
   - id: signed-commits
-    title: Checking signed commits
+    title: Checking commits
     depth: builder
     claims:
       - software-supply-chain.verify-commits
