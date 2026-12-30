@@ -22,9 +22,11 @@ sections:
       - bitcoin-core-development.version-numbering
       - bitcoin-core-development.major-release-cadence
       - bitcoin-core-development.maintenance-releases
+      - bitcoin-core-development.consensus-in-maintenance-releases
       - bitcoin-core-development.three-majors-maintained
       - bitcoin-core-development.end-of-life
       - bitcoin-core-development.latest-version
+      - bitcoin-core-development.master-not-stable
       - bitcoin-core-development.supported-os-31
   - id: verifying
     title: Checking a download and upgrading
@@ -48,10 +50,12 @@ sections:
       - bitcoin-core-development.ack-commit
       - bitcoin-core-development.nack-rationale
       - bitcoin-core-development.review-bottleneck
+      - bitcoin-core-development.independent-testing
       - bitcoin-core-development.consensus-changes-bip
       - bitcoin-core-development.pr-test-requirements
       - bitcoin-core-development.pr-title-prefix
       - bitcoin-core-development.commit-messages
+      - bitcoin-core-development.feature-maintenance
       - bitcoin-core-development.backports
       - bitcoin-core-development.irc-communication
       - bitcoin-core-development.ai-policy
@@ -97,6 +101,7 @@ sections:
     title: Repository details
     depth: researcher
     claims:
+      - bitcoin-core-development.eol-branch-final-tag
       - bitcoin-core-development.fuzz-target-macro
       - bitcoin-core-development.fuzz-corpora-oss-fuzz
   - id: history
@@ -110,5 +115,6 @@ sections:
       - software-supply-chain.guix-linux-2019
       - bitcoin-core-development.guix-replaced-gitian
       - bitcoin-core-development.dropped-leading-zero
+      - bitcoin-core-development.credits-29-0
       - bitcoin-core-development.credits-30-0
       - bitcoin-core-development.credits-31-0

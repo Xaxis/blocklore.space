@@ -1,0 +1,55 @@
+id: bitcoin-core-development.consensus-in-maintenance-releases
+statement: The bitcoincore.org lifecycle page, as read on 30 December 2026, says proposals to change
+  consensus rules ship first in maintenance versions of Bitcoin Core, such as 22.2 or 23.1, whose
+  smaller set of changes makes a proposal easier for enterprise users to assess and test.
+kind: fact
+topics:
+  - bitcoin-core-development
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: bitcoincore.org, Software Life Cycle
+    url: https://bitcoincore.org/en/lifecycle/
+    locator: Versioning, consensus rules
+    quote: Proposals to change consensus rules are always shipped first in maintenance versions such as
+      22.2, 23.1 etc.
+    accessed: 2026-12-30
+    supports: direct
+first_seen:
+  time: 2026-12-30T02:14:11Z
+  height: 982239
+last_verified:
+  time: 2026-12-30T02:14:11Z
+  height: 982239
+  run: 2026-12-30-daily-bitcoin-core-development
+  method: quotes 1/1
+run: 2026-12-30-daily-bitcoin-core-development
+related:
+  - bitcoin-core-development.maintenance-releases
+  - bitcoin-core-development.consensus-changes-bip
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: bitcoin-core-development"
+  at: 2026-12-30T02:10:18Z
+  batch: 2026-12-30-evaluate-4371e9c7af
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-30T02:14:11Z
+      height: 982239
+    run: 2026-12-30-daily-bitcoin-core-development
+    change: created

@@ -1,0 +1,60 @@
+id: bitcoin-core-development.eol-branch-final-tag
+statement: Once a Bitcoin Core release branch is past its end of life, the project's release process
+  at commit f7a9dbf0 calls for deleting the branch and creating a git tag named with the letter "v",
+  the branch's name and the suffix "-final".
+kind: mechanism
+topics:
+  - bitcoin-core-development
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core doc/release-process.md
+    url: https://github.com/bitcoin/bitcoin/blob/f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d/doc/release-process.md
+    locator: After the final release
+    quote: and create a tag `v${branch_name}-final`
+    accessed: 2026-12-30
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d
+    path: doc/release-process.md
+    text: v${branch_name}-final
+    live: true
+first_seen:
+  time: 2026-12-30T02:14:11Z
+  height: 982239
+last_verified:
+  time: 2026-12-30T02:14:11Z
+  height: 982239
+  run: 2026-12-30-daily-bitcoin-core-development
+  method: quotes 1/1, code 1/1
+run: 2026-12-30-daily-bitcoin-core-development
+related:
+  - bitcoin-core-development.end-of-life
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: bitcoin-core-development"
+  at: 2026-12-30T02:10:18Z
+  batch: 2026-12-30-evaluate-4371e9c7af
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-30T02:14:11Z
+      height: 982239
+    run: 2026-12-30-daily-bitcoin-core-development
+    change: created

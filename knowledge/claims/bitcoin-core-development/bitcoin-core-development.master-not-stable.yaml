@@ -1,0 +1,60 @@
+id: bitcoin-core-development.master-not-stable
+statement: According to its README at commit f7a9dbf0, Bitcoin Core's master branch is regularly
+  built and tested but is not guaranteed to be completely stable. Official stable versions are
+  marked by tags created from release branches.
+kind: fact
+topics:
+  - bitcoin-core-development
+depth: user
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core README.md
+    url: https://github.com/bitcoin/bitcoin/blob/f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d/README.md
+    locator: Development Process
+    quote: and tested, but it is not guaranteed to be completely stable.
+    accessed: 2026-12-30
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d
+    path: README.md
+    text: and tested, but it is not guaranteed to be
+    live: true
+first_seen:
+  time: 2026-12-30T02:14:11Z
+  height: 982239
+last_verified:
+  time: 2026-12-30T02:14:11Z
+  height: 982239
+  run: 2026-12-30-daily-bitcoin-core-development
+  method: quotes 1/1, code 1/1
+run: 2026-12-30-daily-bitcoin-core-development
+related:
+  - bitcoin-core-development.version-numbering
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: bitcoin-core-development"
+  at: 2026-12-30T02:10:18Z
+  batch: 2026-12-30-evaluate-4371e9c7af
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-30T02:14:11Z
+      height: 982239
+    run: 2026-12-30-daily-bitcoin-core-development
+    change: created

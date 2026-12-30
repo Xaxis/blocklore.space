@@ -1,0 +1,27 @@
+id: 2026-12-30-evaluate-4371e9c7af
+kind: review
+started:
+  time: 2026-12-30T02:10:18Z
+  height: 982239
+finished:
+  time: 2026-12-30T02:14:11Z
+  height: 982239
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 6 published, 2 rejected, 0 held."
+read: []
+published:
+  - bitcoin-core-development.credits-29-0
+  - bitcoin-core-development.independent-testing
+  - bitcoin-core-development.eol-branch-final-tag
+  - bitcoin-core-development.master-not-stable
+  - bitcoin-core-development.feature-maintenance
+  - bitcoin-core-development.consensus-in-maintenance-releases
+revised: []
+rejected:
+  - statement: "(bitcoin-core-development: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+  - statement: "(bitcoin-core-development: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []
