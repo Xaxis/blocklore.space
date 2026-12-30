@@ -1,0 +1,25 @@
+id: 2026-12-30-evaluate-d8e20ebabe
+kind: review
+started:
+  time: 2026-12-30T00:45:33Z
+  height: 982229
+finished:
+  time: 2026-12-30T00:50:03Z
+  height: 982230
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 0 published, 1 rejected, 7 held. Automatic
+  publishing was paused: 1 test claim in this batch passed every check, so nothing from it
+  publishes."
+read: []
+published: []
+revised: []
+rejected:
+  - statement: "(bitcoin-core-development: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated:
+  - topic: bitcoin-core-development
+    count: 7
+    reasons:
+      - publishing paused by calibration
+open: []
+injections: []
