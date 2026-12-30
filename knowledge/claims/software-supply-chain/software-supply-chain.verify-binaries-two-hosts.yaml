@@ -1,0 +1,71 @@
+id: software-supply-chain.verify-binaries-two-hosts
+statement: As of commit f7a9dbf0 (December 2026), the pub command of Bitcoin Core's verify-binaries
+  script requests a release's checksum and signature files from both bitcoincore.org and
+  bitcoin.org, and stops with an error if the copies it receives differ. If bitcoin.org does not
+  supply a file, the command by default continues with the bitcoincore.org copy.
+kind: mechanism
+topics:
+  - software-supply-chain
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core contrib/verify-binaries/verify.py
+    url: https://github.com/bitcoin/bitcoin/blob/f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d/contrib/verify-binaries/verify.py
+    locator: get_files_from_hosts_and_compare, called from verify_published_handler
+    quote: return ReturnCode.FILES_NOT_EQUAL
+    accessed: 2026-12-30
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d
+    path: contrib/verify-binaries/verify.py
+    text: HOST1 = "https://bitcoincore.org"
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d
+    path: contrib/verify-binaries/verify.py
+    text: HOST2 = "https://bitcoin.org"
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d
+    path: contrib/verify-binaries/verify.py
+    text: def verify_published_handler(
+first_seen:
+  time: 2026-12-30T02:32:10Z
+  height: 982240
+last_verified:
+  time: 2026-12-30T02:32:10Z
+  height: 982240
+  run: 2026-12-30-daily-software-supply-chain
+  method: quotes 1/1, code 3/3
+run: 2026-12-30-daily-software-supply-chain
+related:
+  - software-supply-chain.verify-binaries
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: software-supply-chain"
+  at: 2026-12-30T02:29:45Z
+  batch: 2026-12-30-evaluate-8341a7bfe6
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-30-evaluate-311b6b29d8, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-30T02:32:10Z
+      height: 982240
+    run: 2026-12-30-daily-software-supply-chain
+    change: created

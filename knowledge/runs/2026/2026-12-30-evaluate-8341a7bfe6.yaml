@@ -1,0 +1,23 @@
+id: 2026-12-30-evaluate-8341a7bfe6
+kind: review
+started:
+  time: 2026-12-30T02:29:45Z
+  height: 982240
+finished:
+  time: 2026-12-30T02:32:10Z
+  height: 982240
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 5 waiting claim(s): 4 published, 1 rejected, 0 held."
+read: []
+published:
+  - bitcoin-core-development.trusted-keys-count
+  - software-supply-chain.event-stream-targeting
+  - software-supply-chain.verify-binaries-two-hosts
+  - software-supply-chain.event-stream-takeover
+revised: []
+rejected:
+  - statement: "(bitcoin-core-development: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise
+gated: []
+open: []
+injections: []

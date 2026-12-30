@@ -1,0 +1,67 @@
+id: software-supply-chain.event-stream-targeting
+statement: npm's account of the 2018 event-stream incident says that when a Copay developer ran one
+  of the wallet's release build scripts, the resulting code was modified before being bundled into
+  the application, and that running the payload outside the targeted development setup had no
+  effect.
+kind: mechanism
+topics:
+  - software-supply-chain
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: npm Blog, Details about the event-stream incident (27 November 2018)
+    url: https://blog.npmjs.org/post/180565383195/details-about-the-event-stream-incident
+    locator: What the payload did, build scripts
+    quote: When a developer at Copay runs one of their release build scripts, the resulting code is
+      modified before being bundled
+    published: 2018-11-27
+    accessed: 2026-12-30
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: npm Blog, Details about the event-stream incident (27 November 2018)
+    url: https://blog.npmjs.org/post/180565383195/details-about-the-event-stream-incident
+    locator: What the payload did, other environments
+    quote: running the payload in any other environment has no effect
+    published: 2018-11-27
+    accessed: 2026-12-30
+    supports: direct
+first_seen:
+  time: 2026-12-30T02:32:10Z
+  height: 982240
+last_verified:
+  time: 2026-12-30T02:32:10Z
+  height: 982240
+  run: 2026-12-30-daily-software-supply-chain
+  method: quotes 2/2
+run: 2026-12-30-daily-software-supply-chain
+related:
+  - software-supply-chain.event-stream-incident
+  - software-supply-chain.event-stream-takeover
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: software-supply-chain"
+  at: 2026-12-30T02:29:45Z
+  batch: 2026-12-30-evaluate-8341a7bfe6
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-30-evaluate-44e7192d13, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-30T02:32:10Z
+      height: 982240
+    run: 2026-12-30-daily-software-supply-chain
+    change: created

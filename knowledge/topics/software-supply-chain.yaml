@@ -53,6 +53,7 @@ sections:
       - software-supply-chain.codesign-threshold
       - software-supply-chain.signed-tag
       - software-supply-chain.verify-binaries
+      - software-supply-chain.verify-binaries-two-hosts
   - id: dependencies
     title: Keeping dependencies few
     depth: builder
@@ -68,6 +69,7 @@ sections:
     depth: builder
     claims:
       - software-supply-chain.event-stream-incident
+      - software-supply-chain.event-stream-takeover
       - software-supply-chain.event-stream-response
       - software-supply-chain.xz-backdoor
       - software-supply-chain.xz-signed-tarballs
@@ -77,7 +79,6 @@ sections:
     title: Checking commits
     depth: builder
     claims:
-      - software-supply-chain.verify-commits
       - software-supply-chain.verify-commits-root-of-trust
       - software-supply-chain.verify-commits-tree-sha512
       - software-supply-chain.verify-commits-clean-merge
@@ -93,6 +94,7 @@ sections:
       - software-supply-chain.guix-normalized-metadata
       - software-supply-chain.miniupnpc-rationale
       - software-supply-chain.miniupnpc-rce
+      - software-supply-chain.event-stream-targeting
       - software-supply-chain.xz-discovery
       - software-supply-chain.xz-tarball-not-git
       - software-supply-chain.xz-indirect-dependency

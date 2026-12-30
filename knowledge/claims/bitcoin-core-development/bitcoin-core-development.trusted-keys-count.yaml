@@ -1,0 +1,79 @@
+id: bitcoin-core-development.trusted-keys-count
+statement: As of commit f7a9dbf0 (December 2026), Bitcoin Core's contrib/verify-commits/trusted-keys
+  file, the list its verification script uses to check who signed commits, holds 5 PGP key
+  fingerprints.
+kind: fact
+topics:
+  - bitcoin-core-development
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core contrib/verify-commits/trusted-keys
+    url: https://github.com/bitcoin/bitcoin/blob/f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d/contrib/verify-commits/trusted-keys
+    locator: Whole file, 5 lines
+    quote: E777299FC265DD04793070EB944D35F9AC3DB76A D1DBF2C4B96F2DEBF4C16654410108112E7EA81F
+      152812300785C96444D3334D17565732E08E5E41 4D1B3D5ECBA1A7E05371EEBE46800E30FC748A66
+      A8FC55F3B04BA3146F3492E79303B33A305224CB
+    accessed: 2026-12-30
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core contrib/verify-commits/README.md
+    url: https://github.com/bitcoin/bitcoin/blob/f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d/contrib/verify-commits/README.md
+    locator: Configuration files, trusted-keys
+    quote: PGP fingerprints of authorized commit signers (primary, not subkeys)
+    accessed: 2026-12-29
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core contrib/verify-commits/verify-commits.py
+    url: https://github.com/bitcoin/bitcoin/blob/f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d/contrib/verify-commits/verify-commits.py
+    locator: Signature check against trusted keys
+    quote: valid_sig = key in trusted_keys
+    accessed: 2026-12-29
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d
+    path: contrib/verify-commits/trusted-keys
+    text: E777299FC265DD04793070EB944D35F9AC3DB76A
+first_seen:
+  time: 2026-12-30T02:32:10Z
+  height: 982240
+last_verified:
+  time: 2026-12-30T02:32:10Z
+  height: 982240
+  run: 2026-12-30-daily-bitcoin-core-development
+  method: quotes 3/3, code 1/1
+run: 2026-12-30-daily-bitcoin-core-development
+related:
+  - software-supply-chain.verify-commits
+  - bitcoin-core-development.merge-maintainers
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: bitcoin-core-development"
+  at: 2026-12-30T02:29:45Z
+  batch: 2026-12-30-evaluate-8341a7bfe6
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2026-12-30-evaluate-44e7192d13, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-30T02:32:10Z
+      height: 982240
+    run: 2026-12-30-daily-bitcoin-core-development
+    change: created
