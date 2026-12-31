@@ -22,7 +22,10 @@ export async function generateMetadata({
     description: getClaim(t.lede)?.statement,
     alternates: {
       canonical: `/topics/${t.slug}`,
-      types: { "application/atom+xml": `/topics/${t.slug}/changes.xml` },
+      types: {
+        "application/atom+xml": `/topics/${t.slug}/changes.xml`,
+        "text/markdown": `/topics/${t.slug}.md`,
+      },
     },
   };
 }

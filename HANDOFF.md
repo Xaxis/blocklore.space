@@ -68,6 +68,12 @@ owner can still overrule any of it from the admin.
 
 ## Done since 2026-12-09
 
+- **Every claim and topic has a Markdown twin** for assistants and agents: the page's address plus
+  `.md`, or the page's own address asked for with `Accept: text/markdown` (`web/lib/markdown.ts`,
+  rewrites in `web/next.config.ts`). A claim's twin is its whole record in about 1.3 KB where the page
+  is 57 KB: sources with quotes, the checks with the command that repeats each, every revision. It
+  names the page as canonical in a `Link` header, so search engines index the page; each page names
+  its twin in a `<link rel="alternate">`, and `/llms.txt` says where they are.
 - **A crawler's page costs one request, not twenty**: Meta's indexer renders pages in a browser,
   and on 2026-12-31 it made 24,042 requests to read about 1,800: each page fetched every page its
   links pointed to (Next fetches a link's page when it scrolls into view, the bar's modes twice),

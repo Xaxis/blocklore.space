@@ -62,6 +62,18 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // Every claim and topic as Markdown for assistants and agents (web/lib/markdown.ts): the page's
+  // address plus ".md", or the page's own address asked for with Accept: text/markdown. A rewrite
+  // is decided before the edge's cache, so the page and its twin are cached apart.
+  async rewrites() {
+    const md = { type: "header" as const, key: "accept", value: "(.*)text/markdown(.*)" };
+    return [
+      { source: "/claims/:id.md", destination: "/md/claims/:id" },
+      { source: "/topics/:slug.md", destination: "/md/topics/:slug" },
+      { source: "/claims/:id", has: [md], destination: "/md/claims/:id" },
+      { source: "/topics/:slug", has: [md], destination: "/md/topics/:slug" },
+    ];
+  },
   async headers() {
     return [
       {

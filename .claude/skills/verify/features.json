@@ -424,6 +424,22 @@
       "tests": []
     },
     {
+      "id": "api:GET /md/claims/[id]",
+      "kind": "api",
+      "entry": "web/app/md/claims/[id]/route.ts",
+      "reach": "GET http://localhost:3721/md/claims/[id]",
+      "area": "md",
+      "tests": []
+    },
+    {
+      "id": "api:GET /md/topics/[slug]",
+      "kind": "api",
+      "entry": "web/app/md/topics/[slug]/route.ts",
+      "reach": "GET http://localhost:3721/md/topics/[slug]",
+      "area": "md",
+      "tests": []
+    },
+    {
       "id": "api:GET /opengraph-image",
       "kind": "api",
       "entry": "web/app/opengraph-image.tsx",

@@ -31,6 +31,7 @@ ${topics.join("\n")}
 ## Machine access
 
 - [All claims, full text](${SITE.url}/llms-full.txt): every published claim with its sources, grouped by topic
+- Markdown pages: every claim and topic page as Markdown at its address plus .md, such as ${SITE.url}/topics/taproot.md, or at its own address with Accept: text/markdown; a claim's has its sources and quotes, the checks anyone can repeat and every revision
 - [API](${SITE.url}/api/v1): JSON for claims, topics, changes since a block height or on one topic, any claim or topic as it stood at a past block height or date (?at=), search, the BIP index and the Lightning specification's index (BOLT #0)
 - [Version bits](${SITE.url}/api/v1/signaling): the version bits blocks set this difficulty period and the last, read from two explorers that must agree on every block: counts and shares per BIP 9 deployment bit, BIP 320's general purpose bits apart, never a forecast; shown at ${SITE.url}/proposals#version-bits
 - [BOLTs](${SITE.url}/bolts): the Lightning specification as its own index lists it at a pinned commit, each BOLT with the SHA-256 of its text, the claims citing it and every change seen to its text; JSON at ${SITE.url}/api/v1/bolts

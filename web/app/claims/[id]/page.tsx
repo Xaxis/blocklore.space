@@ -21,7 +21,10 @@ export async function generateMetadata({
   return {
     title: c.withdrawal ? `Withdrawn: ${title}` : title,
     description: c.statement,
-    alternates: { canonical: `/claims/${c.id}` },
+    alternates: {
+      canonical: `/claims/${c.id}`,
+      types: { "text/markdown": `/claims/${c.id}.md` },
+    },
     ...(c.withdrawal ? { robots: { index: false, follow: true } } : {}),
   };
 }
