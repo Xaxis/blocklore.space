@@ -1,18 +1,13 @@
 {
- "updated": "2026-12-31T00:04:16Z",
+ "updated": "2026-12-31T01:00:51Z",
  "watches": [
   {
    "id": "hashrate",
-   "at": "2026-12-31T00:04:16Z",
+   "at": "2026-12-31T01:00:51Z",
    "height": null,
    "status": "ok",
-   "value": 25.1,
+   "value": 25.2,
    "history": [
-    {
-     "at": "2026-12-28T14:01:49Z",
-     "value": 26.1,
-     "status": "ok"
-    },
     {
      "at": "2026-12-28T15:19:44Z",
      "value": 26,
@@ -247,10 +242,15 @@
      "at": "2026-12-31T00:04:16Z",
      "value": 25.1,
      "status": "ok"
+    },
+    {
+     "at": "2026-12-31T01:00:51Z",
+     "value": 25.2,
+     "status": "ok"
     }
    ],
    "data": {
-    "blocks": 1017,
+    "blocks": 1012,
     "pools": [
      {
       "name": "Foundry USA",
@@ -258,11 +258,11 @@
      },
      {
       "name": "AntPool",
-      "blocks": 209
+      "blocks": 207
      },
      {
       "name": "F2Pool",
-      "blocks": 169
+      "blocks": 168
      },
      {
       "name": "SpiderPool",
@@ -270,11 +270,11 @@
      },
      {
       "name": "ViaBTC",
-      "blocks": 89
+      "blocks": 88
      },
      {
       "name": "MARA Pool",
-      "blocks": 49
+      "blocks": 48
      },
      {
       "name": "Luxor",
@@ -289,8 +289,8 @@
   },
   {
    "id": "block-gaps",
-   "at": "2026-12-31T00:04:16Z",
-   "height": 982379,
+   "at": "2026-12-31T01:00:51Z",
+   "height": 982382,
    "status": "ok",
    "value": 42.1,
    "history": [
@@ -536,19 +536,19 @@
     }
    ],
    "data": {
-    "from": 982235,
-    "to": 982379,
+    "from": 982238,
+    "to": 982382,
     "longest": {
      "height": 982324,
      "minutes": 42.1
     },
-    "median": 6.9
+    "median": 7.1
    }
   },
   {
    "id": "timestamps",
-   "at": "2026-12-31T00:04:16Z",
-   "height": 982379,
+   "at": "2026-12-31T01:00:51Z",
+   "height": 982382,
    "status": "ok",
    "value": 4.7,
    "history": [
@@ -794,8 +794,8 @@
     }
    ],
    "data": {
-    "from": 982235,
-    "to": 982379,
+    "from": 982238,
+    "to": 982382,
     "backward": [
      {
       "height": 982359,
@@ -812,10 +812,6 @@
      {
       "height": 982342,
       "minutes": 1
-     },
-     {
-      "height": 982238,
-      "minutes": 0.1
      }
     ],
     "boundary": []
@@ -823,8 +819,8 @@
   },
   {
    "id": "difficulty",
-   "at": "2026-12-31T00:04:16Z",
-   "height": 982379,
+   "at": "2026-12-31T01:00:51Z",
+   "height": 982382,
    "status": "ok",
    "value": -5.94,
    "history": [
@@ -1032,8 +1028,8 @@
    "data": {
     "period": 981792,
     "last": -5.94,
-    "projected": 7.64,
-    "minutes": 9.29,
+    "projected": 7.53,
+    "minutes": 9.3,
     "adjustments": [
      {
       "height": 959616,
@@ -1088,8 +1084,8 @@
   },
   {
    "id": "reorgs",
-   "at": "2026-12-31T00:04:16Z",
-   "height": 982379,
+   "at": "2026-12-31T01:00:51Z",
+   "height": 982382,
    "status": "ok",
    "value": 1,
    "history": [
