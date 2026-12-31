@@ -377,6 +377,14 @@
       "tests": []
     },
     {
+      "id": "api:GET /e6e81a84882c8f3d88b2d49a1a5afaba.txt",
+      "kind": "api",
+      "entry": "web/app/e6e81a84882c8f3d88b2d49a1a5afaba.txt/route.ts",
+      "reach": "GET http://localhost:3721/e6e81a84882c8f3d88b2d49a1a5afaba.txt",
+      "area": "e6e81a84882c8f3d88b2d49a1a5afaba",
+      "tests": []
+    },
+    {
       "id": "api:GET /exports/claims.jsonl",
       "kind": "api",
       "entry": "web/app/exports/claims.jsonl/route.ts",
@@ -498,6 +506,7 @@
       "reach": "GET http://localhost:3721/snapshots/[file]",
       "area": "snapshots",
       "tests": [
+        "brain/test/indexnow.test.ts",
         "brain/test/orangecheck.test.ts",
         "core/test/mirror.test.ts",
         "core/test/reach.test.ts"
@@ -1623,7 +1632,9 @@
       "entry": "web/app/changes/page.tsx",
       "reach": "http://localhost:3721/changes",
       "area": "changes",
-      "tests": []
+      "tests": [
+        "brain/test/indexnow.test.ts"
+      ]
     },
     {
       "id": "page:/changes/corrections",
@@ -1659,6 +1670,7 @@
         "brain/test/debates.test.ts",
         "brain/test/disclosurereview.test.ts",
         "brain/test/evaluator.test.ts",
+        "brain/test/indexnow.test.ts",
         "brain/test/modelyaml.test.ts",
         "brain/test/nostr.test.ts",
         "brain/test/notescheck.test.ts",
@@ -1685,6 +1697,7 @@
         "brain/test/debates.test.ts",
         "brain/test/disclosurereview.test.ts",
         "brain/test/evaluator.test.ts",
+        "brain/test/indexnow.test.ts",
         "brain/test/modelyaml.test.ts",
         "brain/test/nostr.test.ts",
         "brain/test/notescheck.test.ts",
@@ -1724,7 +1737,8 @@
       "reach": "http://localhost:3721/debates",
       "area": "debates",
       "tests": [
-        "brain/test/debates.test.ts"
+        "brain/test/debates.test.ts",
+        "brain/test/indexnow.test.ts"
       ]
     },
     {
@@ -1734,7 +1748,8 @@
       "reach": "http://localhost:3721/debates/[slug]",
       "area": "debates",
       "tests": [
-        "brain/test/debates.test.ts"
+        "brain/test/debates.test.ts",
+        "brain/test/indexnow.test.ts"
       ]
     },
     {
@@ -1801,7 +1816,9 @@
       "entry": "web/app/log/page.tsx",
       "reach": "http://localhost:3721/log",
       "area": "log",
-      "tests": []
+      "tests": [
+        "brain/test/indexnow.test.ts"
+      ]
     },
     {
       "id": "page:/log/[run]",
@@ -1809,7 +1826,9 @@
       "entry": "web/app/log/[run]/page.tsx",
       "reach": "http://localhost:3721/log/[run]",
       "area": "log",
-      "tests": []
+      "tests": [
+        "brain/test/indexnow.test.ts"
+      ]
     },
     {
       "id": "page:/progress",
@@ -1880,6 +1899,7 @@
         "brain/test/disclosurereview.test.ts",
         "brain/test/eclair.test.ts",
         "brain/test/evaluator.test.ts",
+        "brain/test/indexnow.test.ts",
         "brain/test/lab.test.ts",
         "brain/test/ldk.test.ts",
         "brain/test/lnd.test.ts",
@@ -1906,6 +1926,7 @@
         "brain/test/disclosurereview.test.ts",
         "brain/test/eclair.test.ts",
         "brain/test/evaluator.test.ts",
+        "brain/test/indexnow.test.ts",
         "brain/test/lab.test.ts",
         "brain/test/ldk.test.ts",
         "brain/test/lnd.test.ts",
@@ -1927,6 +1948,7 @@
         "brain/test/athead.test.ts",
         "brain/test/debates.test.ts",
         "brain/test/evaluator.test.ts",
+        "brain/test/indexnow.test.ts",
         "brain/test/policy.test.ts",
         "core/test/address.test.ts",
         "core/test/athead.test.ts",
@@ -1946,6 +1968,7 @@
         "brain/test/athead.test.ts",
         "brain/test/debates.test.ts",
         "brain/test/evaluator.test.ts",
+        "brain/test/indexnow.test.ts",
         "brain/test/policy.test.ts",
         "core/test/address.test.ts",
         "core/test/athead.test.ts",
@@ -1979,7 +2002,8 @@
       "area": "verify",
       "tests": [
         "brain/test/evaluator.test.ts",
-        "brain/test/feed.test.ts"
+        "brain/test/feed.test.ts",
+        "brain/test/indexnow.test.ts"
       ]
     },
     {

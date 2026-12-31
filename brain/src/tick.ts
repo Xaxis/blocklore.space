@@ -41,6 +41,7 @@ import { sendDigest } from "./digest.ts";
 import { KNOWLEDGE, LAB_LOCK, ROOT, SITE, SITE_HEADERS } from "./env.ts";
 import { feedDone, feedEvent, feedNow } from "./feed.ts";
 import { commitAsOwner, takeInOrigin } from "./git.ts";
+import { announceDeploy } from "./indexnow.ts";
 import { ingest } from "./ingest.ts";
 import { lockHeld } from "./lock.ts";
 import { LOOP, recordStep, recordStops } from "./looplog.ts";
@@ -175,7 +176,9 @@ export async function ship(): Promise<string> {
   const err = deployError(r);
   if (err) throw new Error(err);
   writeState({ ...state, deployedAt: new Date().toISOString() });
-  return `pushed ${ahead}; deployed ${head.slice(0, 7)} (${d.why})`;
+  // The pages this deploy changed, to the search engines that share IndexNow (indexnow.ts).
+  const indexed = await announceDeploy(live, head);
+  return `pushed ${ahead}; deployed ${head.slice(0, 7)} (${d.why}); ${indexed}`;
 }
 
 /** How long a tick lets tools/deploy.sh run; its checks took 3.5 minutes on 2026-12-01. */

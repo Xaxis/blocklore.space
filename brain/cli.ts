@@ -25,6 +25,8 @@
 //   pnpm brain daemon [--cycles N]        the admin's devbox side (ADMIN.md); systemd runs it
 //   pnpm brain session [--topic <slug>] [--focus "..."]   one research session, publish under the lock
 //   pnpm brain ship                       push, and deploy when the live site is behind
+//   pnpm brain indexnow --all             every sitemap address to IndexNow once; each deploy
+//                                         sends its own changed pages (brain/src/indexnow.ts)
 //   pnpm brain admin-link                 a one-time sign-in link to the admin
 //   pnpm brain job <id>                   one queued admin command (the daemon starts these)
 //   pnpm brain evaluate [run | apply <batch>]   the evaluator: its state, a session now, apply a batch
@@ -47,6 +49,7 @@ import { refreshChainparams } from "./src/chainparams.ts";
 import { checkClaim, formatReport } from "./src/check.ts";
 import { daemon } from "./src/daemon.ts";
 import { evaluateCli } from "./src/evaljob.ts";
+import { announceSitemap } from "./src/indexnow.ts";
 import { ingest } from "./src/ingest.ts";
 import { job } from "./src/jobs.ts";
 import { reviewLoop } from "./src/loopreview.ts";
@@ -147,6 +150,15 @@ const commands: Record<string, () => Promise<number>> = {
   ship: async () => {
     console.log(await ship());
     return 0;
+  },
+  indexnow: async () => {
+    if (!has("--all")) {
+      console.error("usage: pnpm brain indexnow --all (each deploy sends its own changed pages)");
+      return 2;
+    }
+    const said = await announceSitemap();
+    console.log(said);
+    return said.startsWith("IndexNow took") ? 0 : 1;
   },
   "admin-link": () => adminLink(),
   job: () => job(args[0]),
