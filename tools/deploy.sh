@@ -15,7 +15,7 @@
 # A deploy counts only when a production domain proves it:
 #   - / answers 200 with the security headers and this commit's build marker;
 #   - its share card, icons, stylesheet, manifest, robots, sitemap and Atom feed answer with their
-#     types;
+#     types, and a topic answers Markdown at its .md address and when asked for text/markdown;
 #   - the sitemap's pages answer 200 on one domain (both serve the same deployment): every page
 #     when code changed since the build that was live, or the store changed only, each kind of
 #     page and the pages the change touched (Vercel's build has already rendered every page, and a
@@ -206,6 +206,17 @@ for domain in "${live[@]}"; do
   [[ "$(jq -r '.result.serverInfo.name + " " + .result.serverInfo.version' <<<"$mcp")" == "blocklore $sha" ]] ||
     fail "$url/mcp did not initialize as build $sha: ${mcp:0:200}"
   echo "  ok  $url/mcp (initialize, build $sha)"
+  checks=$((checks + 1))
+
+  # Markdown for agents: a topic's .md address, and its page asked for text/markdown, both answer
+  # Markdown. On 2026-12-31 the second answered HTML on Vercel only, where a prerendered page is a
+  # file that wins over a later rewrite (web/next.config.ts); `next start` did not show it.
+  topic="$(curl -sS --max-time 20 "$url/llms.txt" | grep -oE "https://$apex/topics/[a-z0-9-]+\.md" | sed -nE "1s#https://$apex(.*)\.md#\1#p" || true)"
+  [[ -n "$topic" ]] || fail "$url/llms.txt links no topic's Markdown"
+  expect_asset "$url$topic.md" "text/markdown"
+  type="$(curl -sS --max-time 20 -H 'Accept: text/markdown' -o /dev/null -w '%{content_type}' "$url$topic")"
+  [[ "$type" == text/markdown* ]] || fail "$url$topic asked for text/markdown answered ${type:-nothing}"
+  echo "  ok  $url$topic with Accept: text/markdown ($type)"
   checks=$((checks + 1))
 
   # The newest snapshot and its proof come back byte for byte; a proof verifies only exact bytes.

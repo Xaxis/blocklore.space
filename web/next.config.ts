@@ -67,12 +67,20 @@ const nextConfig: NextConfig = {
   // is decided before the edge's cache, so the page and its twin are cached apart.
   async rewrites() {
     const md = { type: "header" as const, key: "accept", value: "(.*)text/markdown(.*)" };
-    return [
-      { source: "/claims/:id.md", destination: "/md/claims/:id" },
-      { source: "/topics/:slug.md", destination: "/md/topics/:slug" },
-      { source: "/claims/:id", has: [md], destination: "/md/claims/:id" },
-      { source: "/topics/:slug", has: [md], destination: "/md/topics/:slug" },
-    ];
+    return {
+      // Before files: on Vercel a prerendered claim or topic page is a file, which wins over any
+      // later rewrite, so asking its address for Markdown got the HTML (2026-12-31). `next start`
+      // checks these before dynamic routes and did not show it.
+      beforeFiles: [
+        { source: "/claims/:id", has: [md], destination: "/md/claims/:id" },
+        { source: "/topics/:slug", has: [md], destination: "/md/topics/:slug" },
+      ],
+      afterFiles: [
+        { source: "/claims/:id.md", destination: "/md/claims/:id" },
+        { source: "/topics/:slug.md", destination: "/md/topics/:slug" },
+      ],
+      fallback: [],
+    };
   },
   async headers() {
     return [
