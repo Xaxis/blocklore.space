@@ -8,7 +8,7 @@ export const dynamic = "force-static";
 /** The llms.txt index (llmstxt.org): what Blocklore is and where its machine-readable parts are. */
 export function GET() {
   const topics = GROUPS.flatMap((g) => bundle.topics.filter((t) => t.group === g.id)).map(
-    (t) => `- [${t.title}](${topicUrl(t.slug)}): ${getClaim(t.lede)?.statement ?? ""}`,
+    (t) => `- [${t.title}](${topicUrl(t.slug)}.md): ${getClaim(t.lede)?.statement ?? ""}`,
   );
   const sealed = bundle.snapshots.reduce<number | null>(
     (h, x) => (h === null || x.at.height > h ? x.at.height : h),
