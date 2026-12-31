@@ -1,0 +1,24 @@
+id: 2026-12-31-evaluate-a136dee9f9
+kind: review
+started:
+  time: 2026-12-31T00:43:20Z
+  height: 982382
+finished:
+  time: 2026-12-31T00:48:47Z
+  height: 982382
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 7 waiting claim(s): 7 published, 0 rejected, 0 held."
+read: []
+published:
+  - bitcoin-core-development.ci-job-range
+  - bitcoin-core-development.audit-2025-findings
+  - bitcoin-core-development.audit-2025
+  - bitcoin-core-development.audit-2025-fuzzing
+  - bitcoin-core-development.consensus-critical-bar
+  - bitcoin-core-development.cmake-migration
+  - bitcoin-core-development.chainparams-review
+revised: []
+rejected: []
+gated: []
+open: []
+injections: []

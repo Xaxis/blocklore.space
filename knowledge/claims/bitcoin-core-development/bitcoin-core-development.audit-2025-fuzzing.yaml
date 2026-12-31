@@ -1,0 +1,54 @@
+id: bitcoin-core-development.audit-2025-fuzzing
+statement: "Besides its findings, Quarkslab's 2025 audit of Bitcoin Core produced testing work: the
+  firm says it developed new fuzzing harnesses for block connections and chain reorganizations, and
+  a set of test inputs that improved existing coverage."
+kind: fact
+topics:
+  - bitcoin-core-development
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Quarkslab, Bitcoin Core audit
+    url: https://blog.quarkslab.com/bitcoin-core-audit.html
+    locator: Fuzzing contributions
+    quote: developing new fuzzing harnesses for block connections and chain reorganizations
+    accessed: 2026-12-30
+    supports: direct
+first_seen:
+  time: 2026-12-31T00:48:47Z
+  height: 982382
+last_verified:
+  time: 2026-12-31T00:48:47Z
+  height: 982382
+  run: 2026-12-30-daily-bitcoin-core-development
+  method: quotes 1/1
+run: 2026-12-30-daily-bitcoin-core-development
+related:
+  - bitcoin-core-development.audit-2025
+  - bitcoin-core-development.fuzzing
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: bitcoin-core-development"
+  at: 2026-12-31T00:43:20Z
+  batch: 2026-12-31-evaluate-a136dee9f9
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-31T00:48:47Z
+      height: 982382
+    run: 2026-12-30-daily-bitcoin-core-development
+    change: created

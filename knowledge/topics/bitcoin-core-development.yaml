@@ -55,6 +55,7 @@ sections:
       - bitcoin-core-development.reviewer-weight
       - bitcoin-core-development.review-bottleneck
       - bitcoin-core-development.independent-testing
+      - bitcoin-core-development.consensus-critical-bar
       - bitcoin-core-development.consensus-changes-bip
       - bitcoin-core-development.pr-test-requirements
       - bitcoin-core-development.pr-title-prefix
@@ -97,6 +98,7 @@ sections:
       - bitcoin-core-development.fuzzing
       - bitcoin-core-development.fuzz-engines
       - bitcoin-core-development.ci-sanitizers
+      - bitcoin-core-development.ci-job-range
       - bitcoin-core-development.ci-every-commit
   - id: security
     title: Security disclosure and audit
@@ -108,15 +110,19 @@ sections:
       - bitcoin-core-development.disclosure-low
       - bitcoin-core-development.disclosure-medium-high
       - bitcoin-core-development.disclosure-critical
+      - bitcoin-core-development.audit-2025
+      - bitcoin-core-development.audit-2025-findings
   - id: maintenance-details
     title: Repository details
     depth: researcher
     claims:
       - bitcoin-core-development.trusted-keys-count
       - bitcoin-core-development.subtrees
+      - bitcoin-core-development.chainparams-review
       - bitcoin-core-development.eol-branch-final-tag
       - bitcoin-core-development.fuzz-target-macro
       - bitcoin-core-development.fuzz-corpora-oss-fuzz
+      - bitcoin-core-development.audit-2025-fuzzing
   - id: history
     title: History and records
     depth: researcher
@@ -128,6 +134,7 @@ sections:
       - software-supply-chain.guix-linux-2019
       - bitcoin-core-development.guix-replaced-gitian
       - bitcoin-core-development.dropped-leading-zero
+      - bitcoin-core-development.cmake-migration
       - bitcoin-core-development.credits-29-0
       - bitcoin-core-development.credits-30-0
       - bitcoin-core-development.credits-31-0

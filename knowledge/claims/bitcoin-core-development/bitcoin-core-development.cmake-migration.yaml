@@ -1,0 +1,67 @@
+id: bitcoin-core-development.cmake-migration
+statement: Bitcoin Core 29.0 moved the project's build system, the tooling that compiles the source
+  code, from Autotools to CMake. Autotools had been in use since version 0.9.0, according to the two
+  versions' release notes.
+kind: event
+topics:
+  - bitcoin-core-development
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 29.0 release notes
+    url: https://github.com/bitcoin/bitcoin/blob/f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d/doc/release-notes/release-notes-29.0.md
+    locator: Build System
+    quote: The build system has been migrated from Autotools to CMake
+    accessed: 2026-12-30
+    supports: direct
+  - tier: T1
+    kind: release-notes
+    title: Bitcoin Core 0.9.0 release notes
+    url: https://github.com/bitcoin/bitcoin/blob/f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d/doc/release-notes/release-notes-0.9.0.md
+    locator: Autotools build system
+    quote: For 0.9.0 we switched to an autotools-based build system
+    accessed: 2026-12-30
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d
+    path: doc/release-notes/release-notes-29.0.md
+    text: The build system has been migrated from Autotools to CMake
+first_seen:
+  time: 2026-12-31T00:48:47Z
+  height: 982382
+last_verified:
+  time: 2026-12-31T00:48:47Z
+  height: 982382
+  run: 2026-12-30-daily-bitcoin-core-development
+  method: quotes 2/2, code 1/1
+run: 2026-12-30-daily-bitcoin-core-development
+related:
+  - bitcoin-core-development.guix-replaced-gitian
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: bitcoin-core-development"
+  at: 2026-12-31T00:43:20Z
+  batch: 2026-12-31-evaluate-a136dee9f9
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-31T00:48:47Z
+      height: 982382
+    run: 2026-12-30-daily-bitcoin-core-development
+    change: created

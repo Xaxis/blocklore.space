@@ -1,0 +1,72 @@
+id: bitcoin-core-development.audit-2025-findings
+statement: Quarkslab's 2025 audit of Bitcoin Core, which focused on the peer-to-peer networking
+  layer, reported 2 low-severity findings and 13 informational recommendations. Quarkslab and Brink,
+  the audit's sponsor, both say none counted as a vulnerability under Bitcoin Core's own
+  classification.
+kind: fact
+topics:
+  - bitcoin-core-development
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Quarkslab, Bitcoin Core audit
+    url: https://blog.quarkslab.com/bitcoin-core-audit.html
+    locator: Findings
+    quote: Quarkslab identified 2 low-severity findings and 13 informational recommendations.
+    accessed: 2026-12-30
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Quarkslab, Bitcoin Core audit
+    url: https://blog.quarkslab.com/bitcoin-core-audit.html
+    locator: Scope
+    quote: the scope of work focuses on the peer-to-peer networking layer
+    accessed: 2026-12-30
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Brink, Bitcoin Core security audit
+    url: https://brink.dev/blog/2025/11/19/bitcoin-core-security-audit/
+    locator: Results
+    quote: none of which were classified as security vulnerabilities under Bitcoin Core’s criteria
+    published: 2025-11-19
+    accessed: 2026-12-30
+    supports: direct
+first_seen:
+  time: 2026-12-31T00:48:47Z
+  height: 982382
+last_verified:
+  time: 2026-12-31T00:48:47Z
+  height: 982382
+  run: 2026-12-30-daily-bitcoin-core-development
+  method: quotes 3/3
+run: 2026-12-30-daily-bitcoin-core-development
+related:
+  - bitcoin-core-development.audit-2025
+  - bitcoin-core-development.severity-levels
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: bitcoin-core-development"
+  at: 2026-12-31T00:43:20Z
+  batch: 2026-12-31-evaluate-a136dee9f9
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-31T00:48:47Z
+      height: 982382
+    run: 2026-12-30-daily-bitcoin-core-development
+    change: created

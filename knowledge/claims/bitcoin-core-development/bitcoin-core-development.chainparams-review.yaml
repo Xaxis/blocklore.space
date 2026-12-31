@@ -1,0 +1,56 @@
+id: bitcoin-core-development.chainparams-review
+statement: Before a major release, Bitcoin Core updates hardcoded chain values such as
+  defaultAssumeValid (a block hash) and nMinimumChainWork. Its release process at commit f7a9dbf0
+  says such updates should be reviewed with reindex-chainstate and assumevalid=0, to catch any
+  defect that would cause past blocks to be rejected.
+kind: mechanism
+topics:
+  - bitcoin-core-development
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core doc/release-process.md
+    url: https://github.com/bitcoin/bitcoin/blob/f7a9dbf0e304a0aed1e237c1f3c29571954fbc9d/doc/release-process.md
+    locator: Before branch-off
+    quote: The following updates should be reviewed with `reindex-chainstate` and `assumevalid=0` to
+      catch any defect that causes rejection of blocks in the past history.
+    accessed: 2026-12-30
+    supports: direct
+first_seen:
+  time: 2026-12-31T00:48:47Z
+  height: 982382
+last_verified:
+  time: 2026-12-31T00:48:47Z
+  height: 982382
+  run: 2026-12-30-daily-bitcoin-core-development
+  method: quotes 1/1
+run: 2026-12-30-daily-bitcoin-core-development
+related:
+  - bitcoin-core-development.branch-off-steps
+  - utxo-model.assumeutxo-release-process
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: bitcoin-core-development"
+  at: 2026-12-31T00:43:20Z
+  batch: 2026-12-31-evaluate-a136dee9f9
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-31T00:48:47Z
+      height: 982382
+    run: 2026-12-30-daily-bitcoin-core-development
+    change: created

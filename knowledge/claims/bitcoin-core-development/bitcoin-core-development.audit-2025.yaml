@@ -1,0 +1,64 @@
+id: bitcoin-core-development.audit-2025
+statement: Between May and September 2025 the security firm Quarkslab carried out an independent
+  audit of Bitcoin Core, amounting to 100 person-days of work. Brink, a Bitcoin research and
+  development centre, sponsored it, and the Open Source Technology Improvement Fund (OSTIF) helped
+  coordinate it.
+kind: event
+topics:
+  - bitcoin-core-development
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Brink, Bitcoin Core security audit
+    url: https://brink.dev/blog/2025/11/19/bitcoin-core-security-audit/
+    locator: Audit announcement
+    quote: Quarkslab conducted a 100 man day technical review of Bitcoin Core
+    published: 2025-11-19
+    accessed: 2026-12-30
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: Quarkslab, Bitcoin Core audit
+    url: https://blog.quarkslab.com/bitcoin-core-audit.html
+    locator: Introduction
+    quote: Carried out between May and September, the assessment represented a total of 100 man-days of
+      work.
+    accessed: 2026-12-30
+    supports: direct
+first_seen:
+  time: 2026-12-31T00:48:47Z
+  height: 982382
+last_verified:
+  time: 2026-12-31T00:48:47Z
+  height: 982382
+  run: 2026-12-30-daily-bitcoin-core-development
+  method: quotes 2/2
+run: 2026-12-30-daily-bitcoin-core-development
+related:
+  - bitcoin-core-development.audit-2025-findings
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: bitcoin-core-development"
+  at: 2026-12-31T00:43:20Z
+  batch: 2026-12-31-evaluate-a136dee9f9
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2026-12-31T00:48:47Z
+      height: 982382
+    run: 2026-12-30-daily-bitcoin-core-development
+    change: created
