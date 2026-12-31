@@ -61,7 +61,9 @@ or failed). There is no model on the site to switch or budget: readers bring the
 ```
 
 - The devbox takes no inbound connection and holds no Redis credential. The daemon calls the
-  sync endpoint every 20 seconds, every 3 while the owner has the admin open (`ctl:watch`).
+  sync endpoint every minute, every 10 seconds while a reader has a page open (`ctl:readers`,
+  set by each read of the public feed) and every 3 while the owner has the admin open
+  (`ctl:watch`); `syncWaitMs` in `core/src/control.ts` decides.
 - A command is applied only with a valid HMAC under `CONTROL_KEY`, at most 15 minutes old, and
   once (`core/src/control.ts`). Redis never sees the key, so a leaked Redis or sync token can show
   or delay state but cannot approve a claim, start a run or change a setting.

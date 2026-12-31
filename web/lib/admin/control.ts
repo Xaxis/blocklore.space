@@ -25,8 +25,11 @@ import { getJson, pushTail, readLive, setJson, TTL } from "./store";
 // The admin's side of the control plane (ADMIN.md): read what the daemon last sent, and queue the
 // owner's commands signed under CONTROL_KEY.
 
-/** The daemon counts as online when it synced within this window (it syncs every 20 s at most). */
-export const ONLINE_MS = 75_000;
+/**
+ * The daemon counts as online when it synced within this window: two of its slowest syncs, once a
+ * minute when no page is open (syncWaitMs), plus the time a sync takes.
+ */
+export const ONLINE_MS = 150_000;
 
 export async function readState(): Promise<{ state: DaemonState | null; online: boolean }> {
   const raw = await getJson(KEYS.state);

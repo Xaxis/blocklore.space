@@ -1,9 +1,9 @@
 "use client";
 
 import { addressWords, nearest } from "@blocklore/core/address";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import Link from "@/components/Link";
 import { Block } from "@/components/ui";
 
 // On the 404 page, the published claims or topics nearest the address a reader asked for: a typo

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Flow } from "@/components/Flow";
+import Link from "@/components/Link";
 import { Block, Page, PageHeader } from "@/components/ui";
 import { bundle, followChannel } from "@/lib/data";
 import { DOCS } from "@/lib/docs";

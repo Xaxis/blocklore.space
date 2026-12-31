@@ -1,6 +1,6 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { JsonLd } from "@/components/JsonLd";
+import Link from "@/components/Link";
 import { SITE } from "@/lib/site";
 
 // The page vocabulary. Every page opens with PageHeader and groups its content in Blocks, so pages

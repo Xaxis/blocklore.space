@@ -1,7 +1,7 @@
 "use client";
 
 import type { DaemonState } from "@blocklore/core/control";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { TableWrap } from "@/components/TableWrap";
 import { Ago, BrainStatus, SentList, useBrain } from "./live";
 

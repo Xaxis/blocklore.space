@@ -1,5 +1,5 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
+import Link from "@/components/Link";
 
 /**
  * The time machine's notice, under the page header: which moment the page shows, what has changed

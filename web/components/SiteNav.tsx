@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname, useSelectedLayoutSegment } from "next/navigation";
+import Link from "@/components/Link";
 import { locate, VIEWS } from "@/lib/nav";
 
 /**

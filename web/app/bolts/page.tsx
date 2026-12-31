@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { TableWrap } from "@/components/TableWrap";
 import { Page, PageHeader } from "@/components/ui";
 import { boltRows } from "@/lib/bolts";

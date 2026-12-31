@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { CopyCommand } from "@/components/CopyCommand";
+import Link from "@/components/Link";
 import { Block, Page, PageHeader } from "@/components/ui";
 import { followChannel } from "@/lib/data";
 import { MCP_SERVER } from "@/lib/mcp";

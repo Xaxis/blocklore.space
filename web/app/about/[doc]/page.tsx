@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isValidElement, type ReactNode } from "react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { JsonLd } from "@/components/JsonLd";
+import Link from "@/components/Link";
 import { Page, PageHeader } from "@/components/ui";
 import { DOCS, type DocSlug, readDoc } from "@/lib/docs";
 import { SITE } from "@/lib/site";

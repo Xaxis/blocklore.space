@@ -1,5 +1,5 @@
 import type { ChangeEvent } from "@blocklore/core";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { dateTime } from "@/lib/format";
 import { FeedItem } from "./ui";
 

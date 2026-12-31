@@ -10,7 +10,7 @@ import {
   type Signaling,
   share,
 } from "@blocklore/core";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { TableWrap } from "@/components/TableWrap";
 import { Block } from "@/components/ui";
 import { dateTime, height } from "@/lib/format";

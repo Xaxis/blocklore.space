@@ -8,8 +8,9 @@ file is the state. Updated 2026-12-24.
 - **The site**, blocklore.space on Vercel. The hourly tick deploys it whenever claims, topics or
   snapshots change, and at least every 6 hours (`deployDecision` in `brain/src/tick.ts`).
 - **The brain on the devbox**, as systemd user units (`tools/timers.sh`):
-  - the daemon (`blocklore-brain.service`), always on, syncing with the site every 20 s, and
-    restarting itself when the brain's code changes at HEAD;
+  - the daemon (`blocklore-brain.service`), always on, syncing with the site every minute (every
+    10 s while a reader has a page open, 3 s in the admin), and restarting itself when the brain's
+    code changes at HEAD;
   - ticks hourly, daily at 04:20 UTC and weekly on Monday at 05:10 UTC;
   - the lab in its own unit (`blocklore-lab.service`), which the weekly tick starts.
 
@@ -67,6 +68,22 @@ owner can still overrule any of it from the admin.
 
 ## Done since 2026-12-09
 
+- **A crawler's page costs one request, not twenty**: Meta's indexer renders pages in a browser,
+  and on 2026-12-31 it made 24,042 requests to read about 1,800: each page fetched every page its
+  links pointed to (Next fetches a link's page when it scrolls into view, the bar's modes twice),
+  plus the claim's reader reports from a function. Every link is now `web/components/Link.tsx`,
+  which fetches on intent (pointer, touch or focus; biome refuses `next/link` elsewhere), and a
+  claim page picks its reports out of `GET /api/v1/reports`, which the edge keeps for a minute.
+  The daemon syncs once a minute when no page is open (it was every 20 s, 3,942 calls a day, the
+  site's most frequent function), every 10 s while a reader has one open (`ctl:readers`, set by
+  the public feed) and every 3 s in the admin (`syncWaitMs`). `robots.txt` lets assistants that
+  fetch for a reader into the time machine; the sitemap's `lastmod` is left off pages whose date
+  is unknown rather than set to every build. Vercel's bill for the project was $0.70 to $0.82 a
+  day at the end of December (builds the largest part, then observability events and the Pulse's
+  minutely rebuilds, which the crawler's prefetches kept due), down from $1.26 to $2.61 early in
+  the month. The time machine's scraper (about 500 renders a day from rotating browser agents in
+  many countries) is left alone: a per-address limit would not catch it and a challenge would
+  stop assistants too.
 - **The site deploys again after 39 hours of failed builds**: on 2026-12-30 at 02:29 UTC the
   evaluator published a correction that gave `software-supply-chain.verify-commits` its first
   `checks`, and the revision recorded the missing field as `checks: null`. The publisher's compile

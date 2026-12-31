@@ -1,9 +1,9 @@
 import { asOfPath } from "@blocklore/core";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AsOfNotice } from "@/components/AsOfNotice";
 import { CHANGE, ClaimView } from "@/components/ClaimView";
+import Link from "@/components/Link";
 import { Page, PageHeader } from "@/components/ui";
 import { anyClaim, asOfName, asOfTitle, changesSince, claimAt, readAsOf } from "@/lib/asof";
 import { eventsFor, snapshotFor } from "@/lib/data";

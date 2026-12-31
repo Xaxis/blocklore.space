@@ -9,8 +9,8 @@ import {
   QUOTE_FAILED_AT,
   STALE_TOPIC_DAYS,
 } from "@blocklore/core/loopreview";
-import Link from "next/link";
 import { useState } from "react";
+import Link from "@/components/Link";
 import { TableWrap } from "@/components/TableWrap";
 import s from "./LoopReview.module.css";
 import { Ago, SentList, useBrain } from "./live";

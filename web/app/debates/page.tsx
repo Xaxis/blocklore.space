@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Page, PageHeader } from "@/components/ui";
 import { allDebates, debateTopics } from "@/lib/debates";
 import { date, height, plural } from "@/lib/format";

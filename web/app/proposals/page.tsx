@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Fragment } from "react";
 import { BipTable } from "@/components/BipTable";
+import Link from "@/components/Link";
 import { Block, Page, PageHeader } from "@/components/ui";
 import { VersionBits } from "@/components/VersionBits";
 import { bipRows } from "@/lib/bips";

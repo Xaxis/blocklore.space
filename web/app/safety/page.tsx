@@ -1,7 +1,7 @@
 import { deskView } from "@blocklore/core/desk";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ClaimLine } from "@/components/ClaimLine";
+import Link from "@/components/Link";
 import s from "@/components/security/Security.module.css";
 import { Page, PageHeader } from "@/components/ui";
 import { plural } from "@/lib/format";

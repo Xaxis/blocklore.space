@@ -1,6 +1,6 @@
 import { MUTATION_LABEL, type Mutation } from "@blocklore/core";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { TableWrap } from "@/components/TableWrap";
 import { Block, Page, PageHeader, Stat } from "@/components/ui";
 import { allClaims, allWithdrawn, bundle } from "@/lib/data";

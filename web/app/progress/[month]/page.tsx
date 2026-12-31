@@ -6,8 +6,8 @@ import {
   type ReachDay,
 } from "@blocklore/core";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import Link from "@/components/Link";
 import { Block, Page, PageHeader, Stat } from "@/components/ui";
 import { digests, getTopic, progressInput } from "@/lib/data";
 import { dateLong, height, monthLong, plural } from "@/lib/format";

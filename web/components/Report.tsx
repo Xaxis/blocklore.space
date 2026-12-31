@@ -10,8 +10,8 @@ import {
   type ReportStatus,
   reportOutcomeText,
 } from "@blocklore/core/vocab";
-import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import Link from "@/components/Link";
 import { date } from "@/lib/format";
 
 export const REPORT_TONE: Record<ReportStatus, string> = {
@@ -54,8 +54,19 @@ export function ReportLine({ r }: { r: PublicReport }) {
 }
 
 /**
+ * Read by a page for itself, so the proxy leaves it out of the reach counts and does not run for it
+ * (proxy.ts's matcher). Same-origin, so the header costs no preflight.
+ */
+const PAGE_READ = { "X-Blocklore-Page": "1" };
+
+/**
  * The reports on one claim and a quiet way to file one. The page is built ahead of time, so the
  * record is fetched here. A note goes to the brain and the owner only; this list never shows one.
+ *
+ * Each view reads the list of every report, which the edge keeps for a minute, and picks out this
+ * claim's: one cached answer serves every claim page, where a read of the claim's own list ran a
+ * function and a Redis read on every view (551 a day, most of them crawlers rendering pages, while
+ * no claim had a report). The claim's own list, read fresh, shows a report the reader just filed.
  */
 export function ClaimReports({ id, open: canReport }: { id: string; open: boolean }) {
   const [reports, setReports] = useState<PublicReport[] | null>(null);
@@ -69,17 +80,25 @@ export function ClaimReports({ id, open: canReport }: { id: string; open: boolea
   });
   const url = `/api/v1/claims/${id}/reports`;
 
-  const load = useCallback(() => {
-    fetch(url, { cache: "no-store" })
-      // Read a refusal's body too, or the browser holds the connection open for it.
-      .then((r) => (r.ok ? r.json() : r.text().then(() => Promise.reject())))
-      .then((b) => {
-        setReports(b.reports as PublicReport[]);
-        setFailed(false);
+  const load = useCallback(
+    (fresh: boolean) => {
+      // The edge's copy, not the browser's: a minute old at most, never an earlier visit's.
+      fetch(fresh ? url : "/api/v1/reports", {
+        cache: fresh ? "no-store" : "no-cache",
+        headers: fresh ? {} : PAGE_READ,
       })
-      .catch(() => setFailed(true));
-  }, [url]);
-  useEffect(load, [load]);
+        // Read a refusal's body too, or the browser holds the connection open for it.
+        .then((r) => (r.ok ? r.json() : r.text().then(() => Promise.reject())))
+        .then((b) => {
+          const all = b.reports as PublicReport[];
+          setReports(fresh ? all : all.filter((r) => r.claim === id));
+          setFailed(false);
+        })
+        .catch(() => setFailed(true));
+    },
+    [url, id],
+  );
+  useEffect(() => load(false), [load]);
 
   if (failed)
     return (
@@ -144,7 +163,7 @@ export function ClaimReports({ id, open: canReport }: { id: string; open: boolea
               });
               setNote("");
               setForm(false);
-              load();
+              load(true);
             } else setState({ kind: "error", text: body?.error ?? "The site did not answer." });
           }}
         >

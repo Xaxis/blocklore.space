@@ -8,9 +8,9 @@ import type {
   AdvisoryAdminView,
   AdvisoryCommand,
 } from "@blocklore/core/advisoryadmin";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import Link from "@/components/Link";
 import { date } from "@/lib/format";
 import s from "./AdvisoryMap.module.css";
 import { SentList, useBrain } from "./live";

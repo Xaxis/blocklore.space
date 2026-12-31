@@ -8,8 +8,8 @@ import {
   type ReportItem,
   type ReportStatus,
 } from "@blocklore/core";
-import Link from "next/link";
 import { useMemo, useState } from "react";
+import Link from "@/components/Link";
 import { REPORT_TONE, ReportLine } from "@/components/Report";
 import { dateTime } from "@/lib/format";
 

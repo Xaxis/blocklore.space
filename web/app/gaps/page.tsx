@@ -6,7 +6,7 @@ import {
   THIN_AT,
 } from "@blocklore/core";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Suggest } from "@/components/Suggest";
 import { Advisories } from "@/components/security/parts";
 import { Block, Page, PageHeader, Stat } from "@/components/ui";

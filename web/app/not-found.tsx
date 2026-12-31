@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { NearMiss } from "@/components/NearMiss";
 import { Page, PageHeader } from "@/components/ui";
 import { bundle } from "@/lib/data";

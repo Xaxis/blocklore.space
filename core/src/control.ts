@@ -41,6 +41,8 @@ export const KEYS = {
   result: (id: string) => `ctl:result:${id}`,
   /** Set (with a short expiry) while the owner has the admin open; the daemon polls faster. */
   watch: "ctl:watch",
+  /** Set (with the same expiry) while any page reads the public feed; the daemon keeps it fresh. */
+  readers: "ctl:readers",
   /** EvaluatorView as JSON: the evaluator's state and recent decisions, rewritten when it changes. */
   evaluator: "ctl:evaluator",
   /** EmbargoView[] as JSON: findings the disclosure gate keeps private, rewritten when they change. */
@@ -629,9 +631,23 @@ export const SyncResponse = z.object({
   commands: z.array(z.unknown()).max(SYNC_MAX_COMMANDS),
   /** Whether the owner has the admin open, so the daemon syncs every few seconds. */
   watch: z.boolean(),
+  /** Whether a page read the public feed lately. Absent from a site older than the field. */
+  readers: z.boolean().optional(),
   at: iso,
 });
 export type SyncResponse = z.infer<typeof SyncResponse>;
+
+/**
+ * How long the daemon waits before its next sync. At once while commands come; every 3 seconds
+ * while the owner has the admin open; every 10 while a reader has a page open, since each page
+ * reads the feed every 12; and every minute when no one is looking, well inside FEED_STALE_MS.
+ * It synced every 20 seconds whoever looked: 3,942 calls on 2026-12-31, the site's largest cost.
+ */
+export function syncWaitMs(reply: Pick<SyncResponse, "watch" | "readers"> & { commands: number }) {
+  if (reply.commands) return 500;
+  if (reply.watch) return 3000;
+  return reply.readers ? 10_000 : 60_000;
+}
 
 /**
  * A request from the devbox for a one-time sign-in link (`pnpm brain admin-link`), for when mail

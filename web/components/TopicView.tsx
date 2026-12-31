@@ -9,12 +9,12 @@ import {
   type Topic,
   type TopicGap,
 } from "@blocklore/core";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { AsOfForm } from "@/components/AsOfForm";
 import { ClaimLine } from "@/components/ClaimLine";
 import { DepthDial } from "@/components/DepthDial";
 import { Ladder } from "@/components/Ladder";
+import Link from "@/components/Link";
 import { Page, PageHeader } from "@/components/ui";
 import { GROUPS, getTopic } from "@/lib/data";
 import { date, height, plural } from "@/lib/format";

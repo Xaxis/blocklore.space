@@ -1,7 +1,7 @@
 import { type CitingGroups, DEPTH_LABEL } from "@blocklore/core";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { ClaimLine } from "@/components/ClaimLine";
+import Link from "@/components/Link";
 import { Block } from "@/components/ui";
 import { getClaim } from "@/lib/data";
 import { plural } from "@/lib/format";

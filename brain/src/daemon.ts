@@ -33,6 +33,7 @@ import {
   type Settings,
   SyncRequest,
   SyncResponse,
+  syncWaitMs,
   verifyEnvelope,
 } from "@blocklore/core/control";
 import { NO_TOKEN } from "./agent.ts";
@@ -471,6 +472,7 @@ export async function daemon(opts: { cycles?: number } = {}): Promise<number> {
   let liveBuild: { at: number; value: string | null } = { at: 0, value: null };
   const timerCache = new Map<string, { at: number; value: string | null }>();
   let watch = false;
+  let readers = false;
   let failures = 0;
 
   // Jobs a previous daemon left running died with it (systemd stops the whole unit).
@@ -821,7 +823,7 @@ export async function daemon(opts: { cycles?: number } = {}): Promise<number> {
   mkdirSync(path.dirname(TICK_LOCK), { recursive: true });
   console.log(`daemon: syncing with ${SITE} (pid ${process.pid})`);
   for (let cycle = 0; opts.cycles === undefined || cycle < opts.cycles; cycle++) {
-    let wait = watch ? 3000 : 20_000;
+    let wait = syncWaitMs({ commands: 0, watch, readers });
     try {
       const sched = schedule();
       startNext();
@@ -989,10 +991,11 @@ export async function daemon(opts: { cycles?: number } = {}): Promise<number> {
       liveOffset = live.offset;
       liveReset = false;
       watch = reply.watch;
+      readers = reply.readers ?? false;
       failures = 0;
       for (const raw of reply.commands) outbox.push(...dispatch(raw, deps));
       if (reply.commands.length) startNext();
-      wait = reply.commands.length ? 500 : watch ? 3000 : 20_000;
+      wait = syncWaitMs({ commands: reply.commands.length, watch, readers });
       if (
         shouldReload({
           started: code,

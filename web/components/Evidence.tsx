@@ -8,7 +8,7 @@ import {
   DEPTH_LABEL,
   readerCommand,
 } from "@blocklore/core";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { bipHref } from "@/lib/bips";
 import { boltHref } from "@/lib/bolts";
 import { date, dateTime, height } from "@/lib/format";

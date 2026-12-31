@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Page, PageHeader } from "@/components/ui";
 import { bundle } from "@/lib/data";
 import { dateTime, height, plural } from "@/lib/format";

@@ -1,8 +1,8 @@
 import type { ClaimMark, DebateNode, DebateView } from "@blocklore/core";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ClaimLine } from "@/components/ClaimLine";
+import Link from "@/components/Link";
 import { Block, Page, PageHeader } from "@/components/ui";
 import { getClaim } from "@/lib/data";
 import {

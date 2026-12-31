@@ -1,8 +1,8 @@
 "use client";
 
 import type { DaemonState } from "@blocklore/core/control";
-import Link from "next/link";
 import { useState } from "react";
+import Link from "@/components/Link";
 import { Ago, SentList, useBrain } from "./live";
 
 type Shown = { slug: string; question: string; positions: string[]; claims: number };

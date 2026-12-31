@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ChangeFeed } from "@/components/ChangeFeed";
+import Link from "@/components/Link";
 import { ReportLog } from "@/components/Report";
 import { Block, Page, PageHeader } from "@/components/ui";
 import { bundle } from "@/lib/data";

@@ -6,7 +6,9 @@ import {
   candidateHash,
   DEFAULT_SETTINGS,
   type Envelope,
+  SyncResponse,
   signCommand,
+  syncWaitMs,
   verifyEnvelope,
 } from "../src/control.ts";
 
@@ -93,4 +95,15 @@ test("a sign-in link request verifies only with the key, and only for five minut
   assert.equal(verifyLinkRequest("z".repeat(48), r, NOW), false);
   assert.equal(verifyLinkRequest(KEY, { ...r, nonce: "b".repeat(32) }, NOW), false);
   assert.equal(verifyLinkRequest(KEY, r, new Date("2026-11-21T12:04:00Z")), false);
+});
+
+test("the daemon syncs at once for commands, fast for the owner, often for readers, else once a minute", () => {
+  assert.equal(syncWaitMs({ commands: 2, watch: false, readers: false }), 500);
+  assert.equal(syncWaitMs({ commands: 0, watch: true, readers: true }), 3000);
+  assert.equal(syncWaitMs({ commands: 0, watch: false, readers: true }), 10_000);
+  assert.equal(syncWaitMs({ commands: 0, watch: false, readers: false }), 60_000);
+  // A site deployed before the field answers without it: the daemon waits the idle minute.
+  const old = SyncResponse.parse({ commands: [], watch: false, at: "2026-12-31T12:00:00.000Z" });
+  assert.equal(old.readers, undefined);
+  assert.equal(syncWaitMs({ commands: 0, watch: old.watch, readers: old.readers }), 60_000);
 });

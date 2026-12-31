@@ -7,9 +7,9 @@ import {
   MUTATION_LABEL,
   type Mutation,
 } from "@blocklore/core/evaluate";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import Link from "@/components/Link";
 import s from "./Evaluator.module.css";
 import { Ago, SentList, useBrain } from "./live";
 import { ReviewQueue } from "./ReviewQueue";

@@ -1,5 +1,5 @@
 import type { EditionSignature as Sig } from "@blocklore/core";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { dateTime } from "@/lib/format";
 import { OC_HOME, stampVerifierUrl } from "@/lib/orangecheck";
 

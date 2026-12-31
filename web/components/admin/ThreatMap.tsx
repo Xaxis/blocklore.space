@@ -10,9 +10,9 @@ import {
   type ThreatPart,
   threatCommandProblem,
 } from "@blocklore/core/threatadmin";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useState } from "react";
+import Link from "@/components/Link";
 import { SentList, useBrain } from "./live";
 import s from "./ThreatMap.module.css";
 

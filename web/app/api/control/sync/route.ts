@@ -62,7 +62,9 @@ export async function POST(req: Request) {
   for (const r of body.results) await setJson(KEYS.result(r.id), r, TTL.result);
 
   const commands = await popHead(KEYS.commands, SYNC_MAX_COMMANDS);
-  const watch = (await getJson(KEYS.watch)) !== null;
-  const out: SyncResponse = { commands, watch, at: new Date().toISOString() };
+  const [owner, reader] = await Promise.all([getJson(KEYS.watch), getJson(KEYS.readers)]);
+  const watch = owner !== null;
+  const readers = reader !== null;
+  const out: SyncResponse = { commands, watch, readers, at: new Date().toISOString() };
   return reply(out);
 }

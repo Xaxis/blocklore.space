@@ -1,8 +1,8 @@
 import { labReleaseList } from "@blocklore/core";
-import Link from "next/link";
 import { BrainDay, BrainEvents, BrainNext, BrainNow, BrainStatus } from "@/components/brain/Live";
 import { ChangeFeed } from "@/components/ChangeFeed";
 import { JsonLd } from "@/components/JsonLd";
+import Link from "@/components/Link";
 import { Block } from "@/components/ui";
 import { bundle } from "@/lib/data";
 import { height } from "@/lib/format";

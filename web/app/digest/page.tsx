@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { DigestSignup } from "@/components/DigestSignup";
+import Link from "@/components/Link";
 import { Page, PageHeader } from "@/components/ui";
 import { digests } from "@/lib/data";
 import { dateLong, height, plural } from "@/lib/format";

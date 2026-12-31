@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { CopyCommand } from "@/components/CopyCommand";
 import { SignatureBadge, SignatureRows } from "@/components/EditionSignature";
+import Link from "@/components/Link";
 import { Block, Page, PageHeader } from "@/components/ui";
 import { bundle } from "@/lib/data";
 import { dateTime, height, plural } from "@/lib/format";

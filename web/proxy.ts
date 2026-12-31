@@ -28,8 +28,12 @@ export function proxy(req: NextRequest, event: NextFetchEvent) {
 export const config = {
   matcher: [
     "/api/v1",
-    // Not the brain's own routes: every open page polls /api/v1/brain.
-    "/api/v1/((?!brain|queue/|reports/).+)",
+    // Not the brain's own routes: every open page polls /api/v1/brain. Nor a page reading for
+    // itself (the reports on a claim page), which says so in a header.
+    {
+      source: "/api/v1/((?!brain|queue/|reports/).+)",
+      missing: [{ type: "header", key: "x-blocklore-page" }],
+    },
     "/exports/claims.jsonl",
     "/llms.txt",
     "/llms-full.txt",

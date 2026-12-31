@@ -1,7 +1,7 @@
 "use client";
 
 import type { FeedEvent } from "@blocklore/core/feed";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { ACTIVITY_WORD, span, useBrainFeed, useNow } from "./feed";
 
 const TOPIC = (slug: string) => slug.replace(/-/g, " ");

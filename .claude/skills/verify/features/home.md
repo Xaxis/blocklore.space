@@ -38,6 +38,7 @@ Browser: `~/.claude/claude-core/bin/heavy node tools/shots.ts "$SCRATCH" https:/
 
 ## Gotchas
 
+- Every link imports `Link` from `web/components/Link.tsx`, never `next/link` (biome's `noRestrictedImports` refuses it): it fetches a page when the pointer rests on its link, a finger lands on it or the keyboard reaches it, never because the link scrolled into view. Next's default fetched every linked page on every view, the bar's modes twice, and a crawler that renders pages paid about 20 requests a page. In a production build, loading a claim page fetches no other page; hovering "Proof" fetches `/verify` once.
 - The shell (the modes, the view tabs, the panel and the scene) draws for `useShellPath()` in `web/components/SiteNav.tsx`, not `usePathname()`: on a 404 it is `/_not-found`. Every missing address is served the one static 404, rendered at build time for no address; drawn for the browser's path, `/claims/<typo>` would mark Knowledge and add its tabs, unlike that HTML, and React would discard the page with error 418 (production, until 2026-12-24, on every 404 under a view). Only a production build shows it: `next dev` renders each 404 for its own path. To check: `next build && next start`, then open `/claims/nope` and `/topics/nope` and see no page error, no current mode and no tabs; `nearcheck.ts` (features/meta.md) fails on any page error.
 
 - Store numbers come from the bundle at build time; after `brain publish`, run `pnpm bundle` before looking.

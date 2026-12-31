@@ -1,9 +1,9 @@
 import { asOfPath, isAfter } from "@blocklore/core";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AsOfForm } from "@/components/AsOfForm";
 import { ChangeFeed } from "@/components/ChangeFeed";
+import Link from "@/components/Link";
 import { Page, PageHeader } from "@/components/ui";
 import { asOfName, readAsOf } from "@/lib/asof";
 import { bundle } from "@/lib/data";

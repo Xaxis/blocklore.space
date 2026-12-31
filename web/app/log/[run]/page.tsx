@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Fragment } from "react";
+import Link from "@/components/Link";
 import { Block, Page, PageHeader } from "@/components/ui";
 import { bundle, getClaim } from "@/lib/data";
 import { dateTime, height, plural } from "@/lib/format";

@@ -5,12 +5,12 @@ import {
   type Review,
   type Revision,
 } from "@blocklore/core";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { AsOfForm } from "@/components/AsOfForm";
 import { Confidence, StatusChip } from "@/components/bits";
 import { CopyCommand } from "@/components/CopyCommand";
 import { Evidence } from "@/components/Evidence";
+import Link from "@/components/Link";
 import { ClaimReports } from "@/components/Report";
 import { Block, FeedItem, Page, PageHeader } from "@/components/ui";
 import { bundle, type snapshotFor } from "@/lib/data";

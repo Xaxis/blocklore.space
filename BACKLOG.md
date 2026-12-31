@@ -297,13 +297,13 @@ refers to ARCHITECTURE.md), `[-]` removed by the owner's decision, kept here as 
     judged fixable (`brain/src/redraft.ts`), by id and statement only, never the verifier's
     words.
 32. [x] The brain daemon (ADMIN.md): `pnpm brain daemon` under `blocklore-brain.service` syncs with
-    the site every 20 seconds (3 while the admin is open), applies the owner's signed commands
-    (approve and reject bound to content hashes, settings, lessons, agenda edits, ticks, ship,
-    start and stop a research session), and schedules research sessions as the owner set them:
-    off, daily at an hour, or continuous with rest, a daily cap and the budget. The research role
-    streams its turns to the admin; the owner's lessons and focus reach its task. Since
-    2026-11-21 every session runs on the owner's Claude subscription, never an API key, and the
-    plan's usage limit pauses research until it resets.
+    the site every minute (10 seconds while a reader has a page open, 3 while the admin is), applies
+    the owner's signed commands (approve and reject bound to content hashes, settings, lessons,
+    agenda edits, ticks, ship, start and stop a research session), and schedules research sessions
+    as the owner set them: off, daily at an hour, or continuous with rest, a daily cap and the
+    budget. The research role streams its turns to the admin; the owner's lessons and focus reach
+    its task. Since 2026-11-21 every session runs on the owner's Claude subscription, never an API
+    key, and the plan's usage limit pauses research until it resets.
 33. [x] The admin (ADMIN.md): `/admin`, signed in by a one-time mailed link (or `pnpm brain
     admin-link`), with the review queue, research control and its live feed, runs and spend, the
     agenda, lessons and focus, triage of reader suggestions, and settings. Ask's switch and

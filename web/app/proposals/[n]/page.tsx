@@ -7,9 +7,9 @@ import {
   bipSignaling,
 } from "@blocklore/core";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CitingClaims } from "@/components/CitingClaims";
+import Link from "@/components/Link";
 import { Block, FeedItem, Page, PageHeader } from "@/components/ui";
 import { VersionBits } from "@/components/VersionBits";
 import { bipHref, bipNumbers, getBip, readBipNumber } from "@/lib/bips";

@@ -1,7 +1,7 @@
 import { OC_IDENTITY, OC_KINDS, OC_RELAYS, OC_SCOPE } from "@blocklore/core";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { CopyCommand } from "@/components/CopyCommand";
+import Link from "@/components/Link";
 import { TableWrap } from "@/components/TableWrap";
 import { Block, Page, PageHeader } from "@/components/ui";
 import { date, dateTime, plural } from "@/lib/format";

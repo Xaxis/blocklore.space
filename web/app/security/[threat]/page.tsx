@@ -1,8 +1,8 @@
 import { idsIn, labTestLabel, labTestProject, SECP256K1_PREFIX, watchSpec } from "@blocklore/core";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ClaimLine } from "@/components/ClaimLine";
+import Link from "@/components/Link";
 import {
   Advisories,
   CveChecks,

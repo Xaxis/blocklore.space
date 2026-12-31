@@ -1,5 +1,5 @@
 import { type BundleClaim, type BundleTopic, DEPTHS, type Stamp } from "@blocklore/core";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { TableWrap } from "@/components/TableWrap";
 import { bundle, GROUPS, getClaim, topicClaims } from "@/lib/data";
 import { date, height } from "@/lib/format";

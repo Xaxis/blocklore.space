@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Page, PageHeader } from "@/components/ui";
 
 // The email digest's own page: the button a confirmation or unsubscribe link opens (the link only

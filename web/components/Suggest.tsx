@@ -2,8 +2,8 @@
 
 import type { QueueItem } from "@blocklore/core";
 import { QUEUE_STATUS_LABEL } from "@blocklore/core/vocab";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import Link from "@/components/Link";
 
 const TONE: Record<string, string> = {
   researching: "badge-info",

@@ -18,7 +18,17 @@
     "enabled": true,
     "rules": {
       "preset": "recommended",
-      "style": { "noDescendingSpecificity": "off" },
+      "style": {
+        "noDescendingSpecificity": "off",
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "paths": {
+              "next/link": "Import Link from @/components/Link: it fetches a page when a reader may follow the link, not whenever the link is on screen."
+            }
+          }
+        }
+      },
       "suspicious": { "noArrayIndexKey": "off" }
     }
   },

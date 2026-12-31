@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
-import Link from "next/link";
 import type { ReactNode } from "react";
+import Link from "@/components/Link";
 import "./globals.css";
 import { Mark } from "@/components/bits";
 import { BrainFeedProvider } from "@/components/brain/feed";

@@ -22,8 +22,8 @@ import {
   watchSpec,
 } from "@blocklore/core";
 import { labCounts } from "@blocklore/core/threatmap";
-import Link from "next/link";
 import type { ReactNode } from "react";
+import Link from "@/components/Link";
 import { TableWrap } from "@/components/TableWrap";
 import { date, dateTime, height, plural } from "@/lib/format";
 import s from "./Security.module.css";

@@ -1,9 +1,9 @@
 import { btc, nextHalvingHeight, nextRetargetHeight, subsidySats } from "@blocklore/core";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { BipName } from "@/components/BipName";
 import { ChangeFeed } from "@/components/ChangeFeed";
 import { CopyCommand } from "@/components/CopyCommand";
+import Link from "@/components/Link";
 import { Block, FeedItem, Page, PageHeader } from "@/components/ui";
 import { Wire } from "@/components/Wire";
 import { chainNow } from "@/lib/chain";

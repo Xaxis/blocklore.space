@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { AsOfForm } from "@/components/AsOfForm";
 import { ChangeFeed } from "@/components/ChangeFeed";
+import Link from "@/components/Link";
 import { Page, PageHeader } from "@/components/ui";
 import { bundle } from "@/lib/data";
 import { plural } from "@/lib/format";
