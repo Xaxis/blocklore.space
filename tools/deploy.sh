@@ -16,7 +16,10 @@
 #   - / answers 200 with the security headers and this commit's build marker;
 #   - its share card, icons, stylesheet, manifest, robots, sitemap and Atom feed answer with their
 #     types;
-#   - every page in the sitemap answers 200, and a missing page is a 404.
+#   - the sitemap's pages answer 200 on one domain (both serve the same deployment): every page
+#     when code changed since the build that was live, or the store changed only, each kind of
+#     page and the pages the change touched (Vercel's build has already rendered every page, and a
+#     page that throws stops it); a missing page is a 404.
 # A custom domain whose DNS does not point at Vercel yet is skipped with the records it needs; the
 # project's vercel.app domain is always checked.
 #
@@ -95,6 +98,11 @@ if [[ $check_only == 0 ]]; then
 fi
 
 # --- deploy -----------------------------------------------------------------------------------
+# The build that was live before this one, read off the site, says how much of it to sweep after.
+prev=""
+if [[ $check_only == 0 ]]; then
+  prev="$(curl -sS --max-time 20 "https://$apex/" 2>/dev/null | grep -oE 'name="blocklore-build" content="[0-9a-f]{7}"' | sed -nE '1s/.*content="([0-9a-f]+)"/\1/p' || true)"
+fi
 if [[ $check_only == 0 ]]; then
   if [[ -n "$(git -C "$root" status --porcelain -- web core knowledge package.json pnpm-lock.yaml pnpm-workspace.yaml EDITORIAL.md CLAIMS.md SOURCES.md SECURITY.md ARCHITECTURE.md)" ]]; then
     echo "note: uncommitted changes are not deployed; HEAD ($sha) is"
@@ -212,22 +220,42 @@ for domain in "${live[@]}"; do
     checks=$((checks + 1))
   fi
 
-  # Every page the sitemap lists answers 200 on this domain, 8 at a time. The sitemap grows with
-  # the store: one at a time, its 1,075 pages on two domains took 19 minutes on 2026-12-01, and the
-  # tick stopped the deploy at its 20-minute limit. Each answer is written down, so a page that
-  # never answered is caught as surely as one that answered wrong.
-  curl -sS --max-time 20 "$url/sitemap.xml" | grep -oE "<loc>[^<]+</loc>" | sed -E "s#<loc>https://$apex([^<]*)</loc>#\1#" >"$work/paths"
-  pages="$(wc -l <"$work/paths")"
-  [[ "$pages" -gt 0 ]] || fail "$url/sitemap.xml lists no pages"
-  sed -E 's#^$#/#' "$work/paths" | xargs -P 8 -I{} sh -c \
-    'echo "$(curl -sS --max-time 20 -H "X-Blocklore-Check: 1" -o /dev/null -w "%{http_code}" "$1" 2>/dev/null) $1"' \
-    _ "$url{}" >"$work/codes"
-  answered="$(wc -l <"$work/codes")"
-  [[ "$answered" == "$pages" ]] || fail "only $answered of the $pages pages in the sitemap were asked"
-  bad="$(grep -v '^200 ' "$work/codes" | sort | head -n 1 || true)"
-  [[ -z "$bad" ]] || fail "${bad#* } returned ${bad%% *} ($(grep -vc '^200 ' "$work/codes") pages in all)"
-  echo "  ok  all $pages pages in the sitemap answer 200"
-  checks=$((checks + 1))
+  # The sitemap's pages answer 200, 8 at a time, on the first domain only: both domains serve one
+  # deployment, and the checks above prove each domain serves it. Every page sent 4,800 requests a
+  # deploy, 9,640 of the site's 44,172 on 2026-12-31 (as curl/8.5.0), most of them for a store
+  # change that cannot break a page the build had already rendered. So every page when code
+  # changed since the build that was live (or that is unknown); else one page of each kind (its
+  # first path segment and depth) and the pages the changed store files are shown on. Each answer
+  # is written down, so a page that never answered is caught as surely as one that answered wrong.
+  if [[ -z "${swept:-}" ]]; then
+    swept=1
+    curl -sS --max-time 20 "$url/sitemap.xml" | grep -oE "<loc>[^<]+</loc>" | sed -E "s#<loc>https://$apex([^<]*)</loc>#\1#" | sed -E 's#^$#/#' >"$work/sitemap"
+    listed="$(wc -l <"$work/sitemap")"
+    [[ "$listed" -gt 0 ]] || fail "$url/sitemap.xml lists no pages"
+    scope="every page"
+    if [[ -n "$prev" ]] && git -C "$root" cat-file -e "$prev^{commit}" 2>/dev/null &&
+      [[ -z "$(git -C "$root" diff --name-only "$prev" "$sha" -- . ':!knowledge')" ]]; then
+      git -C "$root" diff --name-only "$prev" "$sha" -- knowledge | sed -nE \
+        -e 's#^knowledge/claims/([a-z0-9-]+)/([a-z0-9.-]+)\.yaml$#/claims/\2\n/topics/\1#p' \
+        -e 's#^knowledge/topics/([a-z0-9-]+)\.yaml$#/topics/\1#p' \
+        -e 's#^knowledge/debates/([a-z0-9-]+)\.yaml$#/debates/\1#p' \
+        -e 's#^knowledge/runs/[0-9]+/([a-z0-9-]+)\.yaml$#/log/\1#p' >"$work/touched"
+      { awk -F/ '!seen[$2 FS NF]++' "$work/sitemap"; grep -Fxf "$work/touched" "$work/sitemap" || true; } | sort -u >"$work/paths"
+      scope="each kind of page and those the store change since $prev touched"
+    else
+      cp "$work/sitemap" "$work/paths"
+    fi
+    pages="$(wc -l <"$work/paths")"
+    xargs -P 8 -I{} sh -c \
+      'echo "$(curl -sS --max-time 20 -H "X-Blocklore-Check: 1" -o /dev/null -w "%{http_code}" "$1" 2>/dev/null) $1"' \
+      _ "$url{}" <"$work/paths" >"$work/codes"
+    answered="$(wc -l <"$work/codes")"
+    [[ "$answered" == "$pages" ]] || fail "only $answered of the $pages pages were asked"
+    bad="$(grep -v '^200 ' "$work/codes" | sort | head -n 1 || true)"
+    [[ -z "$bad" ]] || fail "${bad#* } returned ${bad%% *} ($(grep -vc '^200 ' "$work/codes") pages in all)"
+    echo "  ok  $pages of the $listed pages in the sitemap answer 200 ($scope)"
+    checks=$((checks + 1))
+  fi
 
   code="$(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' "$url/no-such-page")"
   [[ "$code" == 404 ]] || fail "$url/no-such-page returned $code, not 404"

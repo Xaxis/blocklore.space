@@ -36,6 +36,7 @@ Proves it when: env --check ends "env ok: blocklore-kv connected; KV_REST_API_UR
 
 - `deploy.sh` needs `VERCEL_TOKEN` in `.env`; it never prints it.
 - Pushing does not deploy; run `tools/deploy.sh` after pushing.
+- `deploy.sh` sweeps the sitemap's pages on the first domain only (both serve one deployment). It sweeps every page with `--check` and when code changed since the build that was live; when only `knowledge/` changed, each kind of page (first path segment and depth, about 28) and the claim, topic, debate and log pages the change touched. Its line says which: `ok  28 of the 2392 pages in the sitemap answer 200 (each kind of page and those the store change since <sha> touched)` or `(every page)`. Before 2026-12-31 every deploy asked every page on both domains, 4,800 requests: 9,640 of the 44,172 requests in the logs that day, as `curl/8.5.0`.
 - Until DNS for blocklore.space is set, the script prints the A and CNAME records it needs and proves the vercel.app domain.
 - A long unbreakable word (an address, a hash) in a `1fr` grid column widens the page on a phone: `1fr` cannot shrink below its content. One-column grids use `minmax(0, 1fr)` and body text has `overflow-wrap: break-word`; `page-overflow` in a11y catches a regression.
 - Scrolling regions fail axe unless a keyboard can reach them. Commands and doc code wrap instead of scrolling; a wide doc table sits in a named, focusable region (`.table-scroll` in `web/app/about/[doc]/page.tsx`). Biome's `noNoninteractiveTabindex` is ignored there on purpose, with the reason inline.

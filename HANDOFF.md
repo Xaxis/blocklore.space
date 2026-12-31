@@ -68,6 +68,12 @@ owner can still overrule any of it from the admin.
 
 ## Done since 2026-12-09
 
+- **Search engines hear of each change, and deploys stop sweeping the whole site**: neither
+  Googlebot nor Bingbot read one page on 2026-12-31. After each deploy, ship sends the pages it
+  changed to IndexNow (`brain/src/indexnow.ts`), which Bing (and so ChatGPT search, Copilot and
+  DuckDuckGo) reads; `pnpm brain indexnow --all` sends the sitemap once. The 9,640 `curl/8.5.0`
+  requests that day were `tools/deploy.sh` asking all 2,392 pages on both domains each deploy; it
+  now asks them on one domain, and all of them only when code changed (28 or so otherwise).
 - **Every claim and topic has a Markdown twin** for assistants and agents: the page's address plus
   `.md`, or the page's own address asked for with `Accept: text/markdown` (`web/lib/markdown.ts`,
   rewrites in `web/next.config.ts`). A claim's twin is its whole record in about 1.3 KB where the page
