@@ -11,7 +11,7 @@ import {
   parseAsOf,
   topicAsOf,
 } from "../src/replay.ts";
-import type { Claim, Topic } from "../src/schema.ts";
+import { type Claim, Claim as ClaimSchema, type Topic } from "../src/schema.ts";
 import { validateClaim } from "../src/validate.ts";
 import { claim } from "./fixtures.ts";
 
@@ -77,6 +77,37 @@ const kept = made("halvings.kept");
 const late = made("halvings.late", t3);
 /** Withdrawn after the moment: it shows as it was. */
 const goneLater = withdrawnAt("halvings.gone-later", t3);
+/** Created at t1 without checks; a correction at t3 added them, recording that it had none. */
+const { checks: _none, ...unchecked } = made("halvings.checked", t1);
+const checked: Claim = {
+  ...made("halvings.checked", t1),
+  last_verified: { ...t3, run: "2026-11-22-daily", method: "quotes 1/1, chain 1/1" },
+  run: "2026-11-22-daily",
+  revisions: [
+    { rev: 1, at: t1, run: "2026-11-20-seed", change: "created" },
+    {
+      rev: 2,
+      at: t3,
+      run: "2026-11-22-daily",
+      change: "corrected",
+      note: "Added a check of the subsidy at the fourth halving.",
+      before: { checks: null },
+    },
+  ],
+};
+
+test("a revision that added checks undoes to the claim without the field", () => {
+  assert.ok(ClaimSchema.safeParse(checked).success);
+  const was = claimAsOf(checked, middle);
+  assert.ok(was);
+  assert.equal("checks" in was, false);
+  assert.deepEqual(
+    { ...was, last_verified: unchecked.last_verified },
+    { ...unchecked, revisions: [checked.revisions[0]] },
+  );
+  assert.ok(claimAsOf(checked, latest)?.checks?.length);
+});
+
 /** Withdrawn before the moment: it is absent. */
 const goneEarly = withdrawnAt("halvings.gone-early", t2);
 

@@ -17,13 +17,27 @@ export function isAfter(at: Stamp, m: Moment): boolean {
   return "time" in m ? Date.parse(at.time) > Date.parse(m.time) : at.height > m.height;
 }
 
+/**
+ * A revision undone: each field `before` names takes its old value, and a field it records as null
+ * goes away, since the claim did not have it yet (a revision that added `checks` to a claim without
+ * any). The claim comes back exactly as it was written, so an older edition's hash still matches.
+ */
+function restore<C extends Claim>(state: C, before: NonNullable<Revision["before"]>): C {
+  const out: Record<string, unknown> = { ...state };
+  for (const [k, v] of Object.entries(before)) {
+    if (v === null) delete out[k];
+    else if (v !== undefined) out[k] = v;
+  }
+  return out as C;
+}
+
 /** The claim as its first `n` revisions left it: later ones undone, each `before` restored. */
 export function claimAtRevision<C extends Claim>(claim: C, n: number): C {
   if (n >= claim.revisions.length) return claim;
   let state: C = claim;
   for (let i = claim.revisions.length - 1; i >= n; i--) {
     const before = claim.revisions[i]?.before;
-    if (before) state = { ...state, ...before } as C;
+    if (before) state = restore(state, before);
   }
   const kept = claim.revisions.slice(0, n);
   return { ...state, revisions: kept, run: (kept[kept.length - 1] as Revision).run };

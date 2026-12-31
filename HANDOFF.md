@@ -67,6 +67,17 @@ owner can still overrule any of it from the admin.
 
 ## Done since 2026-12-09
 
+- **The site deploys again after 39 hours of failed builds**: on 2026-12-30 at 02:29 UTC the
+  evaluator published a correction that gave `software-supply-chain.verify-commits` its first
+  `checks`, and the revision recorded the missing field as `checks: null`. The publisher's compile
+  checked the claim as an object and passed it; the YAML it wrote did not load, so every hourly
+  deploy from then failed on Vercel (41 of them, all showing "pnpm run build exited with 1") while
+  production stayed at 48afc80. `before` may now record a field as null, meaning the claim did not
+  have it yet, and replay removes it so older editions read as published (CLAIMS.md, "Revisions").
+  The publisher reads every file back through the store's own schema before writing any
+  (`unloadable` in `brain/src/publish.ts`), and `tools/deploy.sh` validates HEAD's store before
+  uploading, so a store the build would refuse fails in seconds with the file and field in the
+  error and in the Overlook heartbeat.
 - **The lab no longer fails on a release tagged before its files** (1e023e0): Core tagged 32.2,
   31.4 and 30.6 days before their binaries, and the 2026-12-21 lab failed on the missing
   SHA256SUMS, which Overlook showed as down. A tag is now out once its signed list answers

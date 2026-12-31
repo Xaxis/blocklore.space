@@ -7,9 +7,10 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import {
-  type Claim,
+  Claim,
   canonicalJson,
   compile,
+  Debate,
   embargoReasons,
   type GateTopic,
   gateReasons,
@@ -18,9 +19,11 @@ import {
   SOURCES_WORDS,
   type Stamp,
   type Store,
-  type Topic,
+  Topic,
 } from "@blocklore/core";
 import { loadStore } from "@blocklore/core/node";
+import { parse } from "yaml";
+import type { z } from "zod";
 import { recordAnswers, runAnswers } from "./answers.ts";
 import { canaryClash } from "./canary.ts";
 import { type ChainSource, chainSource } from "./chain.ts";
@@ -202,6 +205,33 @@ export function settleNow(now: Stamp, opts: { commit: boolean; push: boolean }):
   );
 }
 
+/**
+ * The files among `files` that the store would refuse to load, each with the first reason: every
+ * body read back as YAML through the schema core/src/node/load.ts loads it with. The compile above
+ * them checks objects, which can hold what YAML cannot say back (on 2026-12-30 a revision's
+ * `before.checks: null` compiled, was written, and the site's build refused the store for 39 hours).
+ */
+export function unloadable(
+  files: readonly [file: string, body: string, schema: z.ZodType][],
+): string[] {
+  const out: string[] = [];
+  for (const [file, body, schema] of files) {
+    let raw: unknown;
+    try {
+      raw = parse(body, { uniqueKeys: true });
+    } catch (e) {
+      out.push(`${path.relative(ROOT, file)}  (file): ${(e as Error).message.split("\n")[0]}`);
+      continue;
+    }
+    const r = schema.safeParse(raw);
+    if (!r.success) {
+      const i = r.error.issues[0];
+      out.push(`${path.relative(ROOT, file)}  ${i?.path.join(".") || "(file)"}: ${i?.message}`);
+    }
+  }
+  return out;
+}
+
 /** Compiles the would-be store; writes and commits only when it has no errors. */
 export function commitStore(
   o: Outcome,
@@ -224,17 +254,24 @@ export function commitStore(
     console.error(`publish: ${errors.length} compile errors; nothing written`);
     return 1;
   }
-  const written: string[] = [];
-  for (const c of o.writeClaims) {
-    const f = claimPath(c);
-    mkdirSync(path.dirname(f), { recursive: true });
-    writeFileSync(f, claimYaml(c));
-    written.push(f);
+  type File = [file: string, body: string, schema: z.ZodType];
+  const storeFiles: File[] = [
+    ...o.writeClaims.map((c): File => [claimPath(c), claimYaml(c), Claim]),
+    ...o.store.topics.map(
+      (t): File => [path.join(KNOWLEDGE, "topics", `${t.slug}.yaml`), topicYaml(t), Topic],
+    ),
+  ];
+  const debateFiles = debates.publish.map((d): File => [debatePath(d.slug), debateYaml(d), Debate]);
+  const unreadable = unloadable([...storeFiles, ...debateFiles]);
+  if (unreadable.length > 0) {
+    for (const e of unreadable) console.error(`error  ${e}`);
+    console.error(`publish: ${unreadable.length} files would not load; nothing written`);
+    return 1;
   }
-  for (const t of o.store.topics) {
-    const f = path.join(KNOWLEDGE, "topics", `${t.slug}.yaml`);
+  const written: string[] = [];
+  for (const [f, body] of storeFiles) {
     mkdirSync(path.dirname(f), { recursive: true });
-    writeFileSync(f, topicYaml(t));
+    writeFileSync(f, body);
     written.push(f);
   }
   const queue = path.join(KNOWLEDGE, "review-queue.json");
@@ -245,10 +282,9 @@ export function commitStore(
     writeFileSync(f, body);
     written.push(f);
   }
-  for (const d of debates.publish) {
-    const f = debatePath(d.slug);
+  for (const [f, body] of debateFiles) {
     mkdirSync(path.dirname(f), { recursive: true });
-    writeFileSync(f, debateYaml(d));
+    writeFileSync(f, body);
     written.push(f);
   }
   // The waiting debates live beside the waiting claims, never in the public repository.

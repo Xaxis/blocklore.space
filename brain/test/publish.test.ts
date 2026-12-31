@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { Claim, Topic } from "@blocklore/core";
-import { createClaim, updateClaim } from "../src/publish.ts";
+import { Claim, claimAtRevision, type Topic } from "@blocklore/core";
+import { parse } from "yaml";
+import { createClaim, unloadable, updateClaim } from "../src/publish.ts";
 import type { Candidate } from "../src/staging.ts";
-import { listedFlags, policyFlags, publicTopic } from "../src/store.ts";
+import { claimYaml, listedFlags, policyFlags, publicTopic } from "../src/store.ts";
 
 const t0 = { time: "2026-11-20T12:00:00Z", height: 976700 };
 const t1 = { time: "2026-12-01T12:00:00Z", height: 978300 };
@@ -62,6 +63,64 @@ test("a changed claim needs a reason, and keeps what it said before", () => {
   assert.deepEqual(u.claim.first_seen, t0);
   assert.equal(u.claim.statement, changed.statement);
   assert.equal("change" in u.claim, false);
+});
+
+// 2026-12-30: a correction gave software-supply-chain.verify-commits its first checks. The revision
+// recorded the claim's missing checks as null, the store's schema refused the file, and every build
+// failed until it was fixed.
+/** The candidate with a source the store's schema accepts, for tests that read files back. */
+const loadable: Candidate = {
+  ...cand,
+  sources: [
+    {
+      ...(cand.sources[0] as Candidate["sources"][number]),
+      title: "Bitcoin Core validation.cpp",
+      locator: "GetBlockSubsidy",
+    },
+  ],
+};
+
+test("a revision that adds checks to a claim without any is written as the store loads it", () => {
+  const c = createClaim(loadable, t0, "r0", "quotes 1/1");
+  assert.equal("checks" in c, false);
+  const u = updateClaim(
+    c,
+    {
+      ...loadable,
+      checks: [{ type: "chain.subsidy", height: 1050000, expect_sats: 156250000 }],
+      change: "corrected",
+      note: "Added a check of the subsidy at the fifth halving.",
+    },
+    t1,
+    "r1",
+    "quotes 1/1, chain 1/1",
+  );
+  assert.equal(u.changed, true);
+  const loaded = Claim.safeParse(parse(claimYaml(u.claim)));
+  assert.ok(loaded.success, loaded.error?.message);
+  assert.deepEqual(loaded.data.revisions[1]?.before, { checks: null });
+  // Undone, the revision gives back the claim with no checks field at all, as it was written.
+  const was = claimAtRevision(loaded.data, 1);
+  assert.equal("checks" in was, false);
+  assert.equal(was.statement, cand.statement);
+});
+
+test("the publisher names a file the store would refuse, and passes one it would load", () => {
+  const good = createClaim(loadable, t0, "r0", "quotes 1/1");
+  // A field the claim always has cannot have been absent: the store refuses null for it.
+  const bad = {
+    ...good,
+    revisions: [{ ...good.revisions[0], before: { sources: null } }],
+  } as unknown as Claim;
+  assert.deepEqual(unloadable([["/x/good.yaml", claimYaml(good), Claim]]), []);
+  const found = unloadable([
+    ["/x/good.yaml", claimYaml(good), Claim],
+    ["/x/bad.yaml", claimYaml(bad), Claim],
+    ["/x/broken.yaml", "a: 1\na: 2\n", Claim],
+  ]);
+  assert.equal(found.length, 2);
+  assert.match(found[0] as string, /bad\.yaml {2}revisions\.0\.before\.sources: /);
+  assert.match(found[1] as string, /broken\.yaml {2}\(file\): /);
 });
 
 test("a topic shows only published claims, and waits when none are", () => {

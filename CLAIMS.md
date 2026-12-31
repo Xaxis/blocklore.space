@@ -199,7 +199,9 @@ revisions:
 - `change` is `created`, `corrected` (it was wrong), `refined` (clearer or more precise, same
   substance), `sources` (sources added, replaced or removed), `status`, `confidence`, `depth`,
   `superseded`, `reviewed` or `withdrawn`.
-- `before` holds the previous values of exactly the fields that changed.
+- `before` holds the previous values of exactly the fields that changed. A field the claim did not
+  have yet is recorded as null (a correction that gives a claim its first `checks`), and undoing the
+  revision removes it, so an older edition reads exactly as it was published.
 - `corrected` revisions are the corrections log. Nothing is ever edited without a revision; the
   publisher refuses a claim whose earlier revisions differ from the last snapshot.
 - Re-verification that changes nothing updates `last_verified` only and adds no revision.

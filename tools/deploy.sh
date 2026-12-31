@@ -104,6 +104,14 @@ if [[ $check_only == 0 ]]; then
   mkdir "$work/src/.vercel"
   printf '{"projectId":"%s","orgId":"%s"}\n' "$project_id" "$org_id" >"$work/src/.vercel/project.json"
 
+  # The build compiles knowledge/ first and stops at any error. Checking HEAD's store here names
+  # the file in seconds, where a Vercel build said only "pnpm run build exited with 1" (2026-12-30
+  # to 31: 41 hourly deploys failed on one claim file before anyone read the build log).
+  if ! BLOCKLORE_KNOWLEDGE="$work/src/knowledge" node "$root/core/cli.ts" validate >"$work/validate.log" 2>&1; then
+    grep -E '^error' "$work/validate.log" | head -n 5 >&2
+    fail "knowledge/ does not validate, so the build would refuse it: $(grep -m 1 -E '^error' "$work/validate.log" | sed -E 's/^error +//')"
+  fi
+
   bl_vercel_cli
   echo "deploying $sha to $project (production) ..."
   if ! "${bl_vercel[@]}" deploy --prod --yes --global-config "$work/vercel" --cwd "$work/src" \

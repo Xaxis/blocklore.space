@@ -145,7 +145,10 @@ export const Verified = z.strictObject({
 });
 export type Verified = z.infer<typeof Verified>;
 
-/** The fields a revision's `before` may restore. */
+/**
+ * The fields a revision's `before` may restore. A null `checks` records that the claim had none
+ * before this revision added them: replay removes the field rather than setting it (replay.ts).
+ */
 export const RevisableFields = z.strictObject({
   statement: z.string().optional(),
   kind: z.enum(KINDS).optional(),
@@ -154,7 +157,7 @@ export const RevisableFields = z.strictObject({
   confidence: z.enum(CONFIDENCES).optional(),
   topics: z.array(slug).optional(),
   sources: z.array(Source).optional(),
-  checks: z.array(Check).optional(),
+  checks: z.array(Check).nullable().optional(),
   people: z.array(z.string()).optional(),
   superseded_by: claimId.nullable().optional(),
 });
