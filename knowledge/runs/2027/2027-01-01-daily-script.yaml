@@ -1,0 +1,34 @@
+id: 2027-01-01-daily-script
+kind: daily
+started:
+  time: 2027-01-01T00:01:59Z
+  height: 982538
+finished:
+  time: 2027-01-01T00:12:50Z
+  height: 982540
+agent: Claude Code headless, research role and verifier role (opus)
+summary: The notes of this run are withheld, since part of it was held as a possible security finding.
+read: []
+published: []
+revised: []
+rejected:
+  - statement: "(script.witness-scriptsig-exact: withheld, it touches a gated subject)"
+    reason: "verifier: Duplicate. The evidence supports the statement, but the published claim
+      transactions.witness-malleated-check already says it: the scriptSig of a native witness spend
+      must be exactly empty, that of a P2SH-wrapped witness spend must be exactly one push of the
+      redeem script, and a code comment says anything else would reintroduce malleability. The
+      candidate repeats all three points and adds only the attribution to BIP 141. That source could
+      be added to the existing claim, and the existing claim can be placed in this topic's layout."
+  - statement: Bitcoin Core fails a script outside Tapscript that contains any of the 15 disabled opcodes.
+    reason: "research: Held earlier as a possible security finding. Published claims already cover the
+      2010 change and its reported reason, and no non-code source was read closely enough to support
+      the draft's fuller wording."
+  - statement: BIP 18 (hashScriptCheck) proposed replacing scriptSig and scriptPubKey.
+    reason: "research: its BIP status is Complete, and nothing was found on whether it was ever pursued"
+gated:
+  - topic: script
+    count: 28
+    reasons:
+      - contested topic
+open: []
+injections: []

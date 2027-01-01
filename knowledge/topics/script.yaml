@@ -26,7 +26,7 @@ sections:
       - script.address-bc1q
       - script.address-bc1p
   - id: holder-uses
-    title: Shared keys and time locks
+    title: Shared keys, time locks and secrets
     depth: holder
     claims:
       - script.holder-multisig
@@ -92,6 +92,7 @@ sections:
     claims:
       - script.tapscript-checksigadd
       - script.multi-a-max-keys
+      - taproot.tapscript-failed-sig
       - script.tapscript-sigops-budget
       - script.tapscript-limits
       - script.op-success
@@ -121,3 +122,4 @@ sections:
       - script.bip440-varops
       - script.bip441-restoration
       - script.gsr-tapleaf-c2-bundle
+      - cryptography.pq-signatures-520-bytes

@@ -79,6 +79,7 @@ sections:
     title: Checking commits
     depth: builder
     claims:
+      - software-supply-chain.verify-commits
       - software-supply-chain.verify-commits-root-of-trust
       - software-supply-chain.verify-commits-tree-sha512
       - software-supply-chain.verify-commits-clean-merge
