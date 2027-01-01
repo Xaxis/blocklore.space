@@ -1,0 +1,60 @@
+id: script.bip114-mast
+statement: BIP 114, "Merkelized Abstract Syntax Tree", assigned on 2 April 2016, proposed a new
+  witness program type that uses a Merkle tree to encode the mutually exclusive branches of a
+  script. Its status is Closed as of bips commit 242abfc.
+kind: event
+topics:
+  - script
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 114
+    url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0114.mediawiki
+    locator: Abstract
+    quote: a new witness program type that uses a Merkle tree to encode mutually exclusive branches in a
+      script
+    accessed: 2027-01-01
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 114
+    field: Status
+    expect: Closed
+first_seen:
+  time: 2027-01-01T00:51:45Z
+  height: 982543
+last_verified:
+  time: 2027-01-01T00:51:45Z
+  height: 982543
+  run: 2027-01-01-daily-script
+  method: quotes 1/1, code 1/1
+run: 2027-01-01-daily-script
+related:
+  - script.bip116-117
+  - taproot.script-tree-leaves
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2027-01-01T00:48:05Z
+  batch: 2027-01-01-evaluate-b4bf09b633
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-01T00:51:45Z
+      height: 982543
+    run: 2027-01-01-daily-script
+    change: created

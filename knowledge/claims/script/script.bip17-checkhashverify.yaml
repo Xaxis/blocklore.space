@@ -1,0 +1,61 @@
+id: script.bip17-checkhashverify
+statement: "BIP 17, assigned on 18 January 2012, specified another way to pay to a script's hash:
+  OP_CHECKHASHVERIFY, a redefinition of OP_NOP2 that would hash the end of the scriptSig, from the
+  last evaluated OP_CODESEPARATOR on, and compare it with the top stack item. Its status is Closed
+  as of bips commit 242abfc."
+kind: event
+topics:
+  - script
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 17
+    url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0017.mediawiki
+    locator: Specification
+    quote: beginning from the last evaluated OP_CODESEPARATOR onward
+    accessed: 2027-01-01
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 17
+    field: Status
+    expect: Closed
+first_seen:
+  time: 2027-01-01T00:51:45Z
+  height: 982543
+last_verified:
+  time: 2027-01-01T00:51:45Z
+  height: 982543
+  run: 2027-01-01-daily-script
+  method: quotes 1/1, code 1/1
+run: 2027-01-01-daily-script
+related:
+  - script.bip12-op-eval
+  - script.p2sh
+  - script.cltv
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2027-01-01T00:48:05Z
+  batch: 2027-01-01-evaluate-b4bf09b633
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-01T00:51:45Z
+      height: 982543
+    run: 2027-01-01-daily-script
+    change: created

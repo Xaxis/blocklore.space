@@ -66,6 +66,7 @@ sections:
     depth: builder
     claims:
       - script.cltv
+      - script.cltv-type-and-sequence
       - script.csv
   - id: rules-and-policy
     title: Consensus rules and relay policy
@@ -106,7 +107,10 @@ sections:
     claims:
       - script.disabled-opcodes-2010
       - script.disabled-opcodes-reason
+      - script.bip12-op-eval
+      - script.bip17-checkhashverify
       - script.p2sh-activation
+      - script.bip114-mast
   - id: proposals
     title: Proposed changes
     depth: researcher
@@ -119,7 +123,10 @@ sections:
       - covenants.internalkey-what-it-does
       - covenants.txhash-what-it-does
       - covenants.apo-what-it-does
+      - script.bip449-tweakadd
       - script.bip440-varops
+      - script.bip440-costs
       - script.bip441-restoration
+      - script.bip441-numbers-and-stack
       - script.gsr-tapleaf-c2-bundle
       - cryptography.pq-signatures-520-bytes

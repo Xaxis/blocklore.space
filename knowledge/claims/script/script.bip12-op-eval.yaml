@@ -1,0 +1,68 @@
+id: script.bip12-op-eval
+statement: BIP 12, assigned on 18 October 2011, proposed OP_EVAL, a redefinition of OP_NOP1 that
+  would pop the top stack item and run it as a script, with recursion limited to a depth of 2. BIP
+  16 (P2SH) says it replaces BIP 12, whose status is Closed as of bips commit 242abfc.
+kind: event
+topics:
+  - script
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 12
+    url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0012.mediawiki
+    locator: Specification
+    quote: pops the item from the top of the stack, deserializes it,
+    accessed: 2027-01-01
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 16
+    url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0016.mediawiki
+    locator: Rationale
+    quote: This BIP replaces BIP 12, which proposed a new Script opcode
+    accessed: 2027-01-01
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 12
+    field: Status
+    expect: Closed
+first_seen:
+  time: 2027-01-01T00:51:45Z
+  height: 982543
+last_verified:
+  time: 2027-01-01T00:51:45Z
+  height: 982543
+  run: 2027-01-01-daily-script
+  method: quotes 2/2, code 1/1
+run: 2027-01-01-daily-script
+related:
+  - script.p2sh
+  - script.p2sh-activation
+  - script.bip17-checkhashverify
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2027-01-01T00:48:05Z
+  batch: 2027-01-01-evaluate-b4bf09b633
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-01T00:51:45Z
+      height: 982543
+    run: 2027-01-01-daily-script
+    change: created

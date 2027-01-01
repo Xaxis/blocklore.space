@@ -1,0 +1,61 @@
+id: script.bip441-numbers-and-stack
+statement: In its proposed 0xc2 leaf version, BIP 441 (version 0.2.2, a Draft as of bips commit
+  242abfc) would lift the 32-bit size restriction on script numbers and treat all of them as
+  unsigned, and would limit the stack to 8,000,000 bytes in total and 32,768 elements instead of
+  1,000.
+kind: fact
+topics:
+  - script
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 441
+    url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0441.mediawiki
+    locator: Specification, numerical values and stack limits
+    quote: Introduces a total stack byte limit of 8,000,000 bytes
+    accessed: 2027-01-01
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 441
+    field: Status
+    expect: Draft
+first_seen:
+  time: 2027-01-01T00:51:45Z
+  height: 982543
+last_verified:
+  time: 2027-01-01T00:51:45Z
+  height: 982543
+  run: 2027-01-01-daily-script
+  method: quotes 1/1, code 1/1
+run: 2027-01-01-daily-script
+related:
+  - script.bip441-restoration
+  - script.scriptnum-4-bytes
+  - script.element-and-stack-limits
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2027-01-01T00:48:05Z
+  batch: 2027-01-01-evaluate-b4bf09b633
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-01T00:51:45Z
+      height: 982543
+    run: 2027-01-01-daily-script
+    change: created

@@ -1,0 +1,26 @@
+id: 2027-01-01-evaluate-b4bf09b633
+kind: review
+started:
+  time: 2027-01-01T00:48:05Z
+  height: 982543
+finished:
+  time: 2027-01-01T00:51:45Z
+  height: 982543
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 7 published, 1 rejected, 0 held."
+read: []
+published:
+  - script.bip114-mast
+  - script.bip449-tweakadd
+  - script.cltv-type-and-sequence
+  - script.bip17-checkhashverify
+  - script.bip12-op-eval
+  - script.bip440-costs
+  - script.bip441-numbers-and-stack
+revised: []
+rejected:
+  - statement: "(script: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []
