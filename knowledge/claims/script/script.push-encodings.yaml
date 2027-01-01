@@ -1,0 +1,68 @@
+id: script.push-encodings
+statement: "Script can push the same data in several encodings. Bitcoin Core's CheckMinimalPush
+  tests for the minimal one: OP_0 for empty data, OP_1 to OP_16 for the single bytes 1 to 16,
+  OP_1NEGATE for the single byte 0x81, a direct length byte for other data up to 75 bytes,
+  OP_PUSHDATA1 up to 255 bytes and OP_PUSHDATA2 up to 65,535 bytes (as of commit bc8779d)."
+kind: mechanism
+topics:
+  - script
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/script.cpp, CheckMinimalPush
+    url: https://github.com/bitcoin/bitcoin/blob/bc8779d0269c3da882cbc0da8910e1eac7d98080/src/script/script.cpp
+    locator: CheckMinimalPush
+    quote: Must have used a direct push (opcode indicating number of bytes pushed + those bytes).
+    accessed: 2027-01-01
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: bc8779d0269c3da882cbc0da8910e1eac7d98080
+    path: src/script/script.cpp
+    text: return opcode == OP_PUSHDATA1;
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: bc8779d0269c3da882cbc0da8910e1eac7d98080
+    path: src/script/script.cpp
+    text: // Should have used OP_1 .. OP_16.
+    live: true
+first_seen:
+  time: 2027-01-01T00:58:53Z
+  height: 982544
+last_verified:
+  time: 2027-01-01T00:58:53Z
+  height: 982544
+  run: 2027-01-01-daily-script
+  method: quotes 1/1, code 2/2
+run: 2027-01-01-daily-script
+related:
+  - script.minimaldata-policy
+  - script.opcodes-enum
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2027-01-01T00:55:32Z
+  batch: 2027-01-01-evaluate-8291f6a2b0
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-01T00:58:53Z
+      height: 982544
+    run: 2027-01-01-daily-script
+    change: created

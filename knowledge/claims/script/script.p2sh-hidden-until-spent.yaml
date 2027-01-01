@@ -1,0 +1,55 @@
+id: script.p2sh-hidden-until-spent
+statement: A pay-to-script-hash (P2SH) output shows only the hash of the script that controls it, so
+  an observer cannot tell from the output alone what kind of script it is. Spending the output
+  reveals that redeem script on the blockchain.
+kind: mechanism
+topics:
+  - script
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: learnmeabitcoin, P2SH
+    url: https://learnmeabitcoin.com/technical/script/p2sh/
+    locator: P2SH, what the locking script shows
+    quote: it's impossible to know what kind of locking script that hash came from by just looking at it
+    accessed: 2027-01-01
+    supports: direct
+first_seen:
+  time: 2027-01-01T00:58:53Z
+  height: 982544
+last_verified:
+  time: 2027-01-01T00:58:53Z
+  height: 982544
+  run: 2027-01-01-daily-script
+  method: quotes 1/1
+run: 2027-01-01-daily-script
+related:
+  - script.p2sh
+  - script.holder-p2sh-redeemer
+  - script.address-3-p2sh
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2027-01-01T00:55:32Z
+  batch: 2027-01-01-evaluate-8291f6a2b0
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-01T00:58:53Z
+      height: 982544
+    run: 2027-01-01-daily-script
+    change: created

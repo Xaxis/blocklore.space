@@ -31,6 +31,7 @@ sections:
     claims:
       - script.holder-multisig
       - script.holder-p2sh-redeemer
+      - script.p2sh-hidden-until-spent
       - taproot.multisig-looks-single
       - script.holder-timelock
       - script.holder-escrow-timeout
@@ -42,7 +43,9 @@ sections:
       - script.stack-machine
       - script.evaluation-order
       - script.opcodes-enum
+      - script.push-encodings
       - script.scriptnum-4-bytes
+      - script.number-encoding
       - script.conditionals
       - script.op-checksig
       - script.checkmultisig-dummy
@@ -80,6 +83,8 @@ sections:
       - script.consensus-script-flags
       - bip-process.taproot-always-enforced
       - script.standard-script-flags
+      - script.minimaldata-policy
+      - script.scriptsig-push-only-policy
       - script.nullfail-policy
       - script.upgradable-nops-policy
   - id: limits
@@ -90,6 +95,7 @@ sections:
       - script.element-and-stack-limits
       - script.p2sh-520-p2wsh-10000
       - script.block-sigops
+      - script.p2sh-sigop-counting
       - script.policy-script-sizes
       - script.policy-sigops
   - id: tapscript
@@ -110,12 +116,14 @@ sections:
     title: Design and implementation details
     depth: researcher
     claims:
+      - script.op-success-precedence
       - script.const-scriptcode-policy
       - script.execution-cache
   - id: history
     title: History
     depth: researcher
     claims:
+      - script.op-return-original
       - script.disabled-opcodes-2010
       - script.disabled-opcodes-reason
       - script.bip12-op-eval

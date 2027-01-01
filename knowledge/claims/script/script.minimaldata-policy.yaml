@@ -1,0 +1,79 @@
+id: script.minimaldata-policy
+statement: "Bitcoin Core requires minimally encoded data pushes as relay policy, not as a consensus
+  rule: SCRIPT_VERIFY_MINIMALDATA, which its source describes as requiring minimal encodings for all
+  push operations, is among the standard script flags in src/policy/policy.h and not among the flags
+  GetBlockScriptFlags applies to blocks (as of commit bc8779d)."
+kind: fact
+topics:
+  - script
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.h, SCRIPT_VERIFY_MINIMALDATA
+    url: https://github.com/bitcoin/bitcoin/blob/bc8779d0269c3da882cbc0da8910e1eac7d98080/src/script/interpreter.h
+    locator: Script verification flags, SCRIPT_VERIFY_MINIMALDATA
+    quote: Require minimal encodings for all push operations
+    accessed: 2027-01-01
+    supports: partial
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/policy/policy.h, STANDARD_SCRIPT_VERIFY_FLAGS
+    url: https://github.com/bitcoin/bitcoin/blob/bc8779d0269c3da882cbc0da8910e1eac7d98080/src/policy/policy.h
+    locator: STANDARD_SCRIPT_VERIFY_FLAGS
+    quote: SCRIPT_VERIFY_MINIMALDATA |
+    accessed: 2027-01-01
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/validation.cpp, GetBlockScriptFlags
+    url: https://github.com/bitcoin/bitcoin/blob/bc8779d0269c3da882cbc0da8910e1eac7d98080/src/validation.cpp
+    locator: GetBlockScriptFlags, the complete set of flags it applies to blocks
+    quote: GetBlockScriptFlags
+    accessed: 2027-01-01
+    supports: partial
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: bc8779d0269c3da882cbc0da8910e1eac7d98080
+    path: src/policy/policy.h
+    text: SCRIPT_VERIFY_MINIMALDATA |
+    live: true
+first_seen:
+  time: 2027-01-01T00:58:53Z
+  height: 982544
+last_verified:
+  time: 2027-01-01T00:58:53Z
+  height: 982544
+  run: 2027-01-01-daily-script
+  method: quotes 3/3, code 1/1
+run: 2027-01-01-daily-script
+related:
+  - script.push-encodings
+  - script.standard-script-flags
+  - script.consensus-script-flags
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2027-01-01T00:55:32Z
+  batch: 2027-01-01-evaluate-8291f6a2b0
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-01T00:58:53Z
+      height: 982544
+    run: 2027-01-01-daily-script
+    change: created

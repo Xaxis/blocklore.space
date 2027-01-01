@@ -1,0 +1,56 @@
+id: script.op-success-precedence
+statement: After the BIP 141 and BIP 341 checks, BIP 342 has a tapscript decoded opcode by opcode
+  before any of it runs. If an OP_SUCCESS opcode is encountered, validation succeeds at once, even
+  if later bytes would fail to decode. BIP 342 says this precedence avoids difficulties in
+  specifying various edge cases.
+kind: mechanism
+topics:
+  - script
+  - taproot
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 342
+    url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0342.mediawiki
+    locator: Specification, script validation, OP_SUCCESSx step and its rationale note
+    quote: This is true even if later bytes in the tapscript would fail to decode otherwise.
+    accessed: 2027-01-01
+    supports: direct
+first_seen:
+  time: 2027-01-01T00:58:53Z
+  height: 982544
+last_verified:
+  time: 2027-01-01T00:58:53Z
+  height: 982544
+  run: 2027-01-01-daily-script
+  method: quotes 1/1
+run: 2027-01-01-daily-script
+related:
+  - script.op-success
+  - script.op-success-policy
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2027-01-01T00:55:32Z
+  batch: 2027-01-01-evaluate-8291f6a2b0
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-01T00:58:53Z
+      height: 982544
+    run: 2027-01-01-daily-script
+    change: created

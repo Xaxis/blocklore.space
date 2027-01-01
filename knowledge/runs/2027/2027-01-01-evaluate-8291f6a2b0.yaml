@@ -1,0 +1,25 @@
+id: 2027-01-01-evaluate-8291f6a2b0
+kind: review
+started:
+  time: 2027-01-01T00:55:32Z
+  height: 982543
+finished:
+  time: 2027-01-01T00:58:53Z
+  height: 982544
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 8 published, 0 rejected, 0 held."
+read: []
+published:
+  - script.op-return-original
+  - script.minimaldata-policy
+  - script.scriptsig-push-only-policy
+  - script.number-encoding
+  - script.p2sh-hidden-until-spent
+  - script.push-encodings
+  - script.op-success-precedence
+  - script.p2sh-sigop-counting
+revised: []
+rejected: []
+gated: []
+open: []
+injections: []

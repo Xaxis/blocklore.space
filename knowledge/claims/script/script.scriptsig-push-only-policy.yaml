@@ -1,0 +1,61 @@
+id: script.scriptsig-push-only-policy
+statement: As relay policy, Bitcoin Core treats a transaction as non-standard, with the reason
+  "scriptsig-not-pushonly", when any input's scriptSig contains an operation other than a data push,
+  whatever type of output it spends (src/policy/policy.cpp, as of commit bc8779d).
+kind: fact
+topics:
+  - script
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/policy/policy.cpp, IsStandardTx
+    url: https://github.com/bitcoin/bitcoin/blob/bc8779d0269c3da882cbc0da8910e1eac7d98080/src/policy/policy.cpp
+    locator: IsStandardTx, input checks
+    quote: reason = "scriptsig-not-pushonly";
+    accessed: 2027-01-01
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: bc8779d0269c3da882cbc0da8910e1eac7d98080
+    path: src/policy/policy.cpp
+    text: if (!txin.scriptSig.IsPushOnly()) {
+    live: true
+first_seen:
+  time: 2027-01-01T00:58:53Z
+  height: 982544
+last_verified:
+  time: 2027-01-01T00:58:53Z
+  height: 982544
+  run: 2027-01-01-daily-script
+  method: quotes 1/1, code 1/1
+run: 2027-01-01-daily-script
+related:
+  - script.p2sh-push-only
+  - script.policy-script-sizes
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2027-01-01T00:55:32Z
+  batch: 2027-01-01-evaluate-8291f6a2b0
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-01T00:58:53Z
+      height: 982544
+    run: 2027-01-01-daily-script
+    change: created

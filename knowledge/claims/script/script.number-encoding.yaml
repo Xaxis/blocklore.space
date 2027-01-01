@@ -1,0 +1,61 @@
+id: script.number-encoding
+statement: Script numbers are stored on the stack as byte strings with the least significant byte
+  first and the sign in the top bit of the last byte. A comment in Bitcoin Core's CScriptNum gives
+  the example that +255 and -255 encode to 0xff00 and 0xff80 (as of commit bc8779d).
+kind: mechanism
+topics:
+  - script
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/script.h, CScriptNum
+    url: https://github.com/bitcoin/bitcoin/blob/bc8779d0269c3da882cbc0da8910e1eac7d98080/src/script/script.h
+    locator: CScriptNum, minimal encoding comment and serialize
+    quote: is +-255, which encode to 0xff00 and 0xff80 respectively.
+    accessed: 2027-01-01
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: bc8779d0269c3da882cbc0da8910e1eac7d98080
+    path: src/script/script.h
+    text: "result.push_back(neg ? 0x80 : 0);"
+    live: true
+first_seen:
+  time: 2027-01-01T00:58:53Z
+  height: 982544
+last_verified:
+  time: 2027-01-01T00:58:53Z
+  height: 982544
+  run: 2027-01-01-daily-script
+  method: quotes 1/1, code 1/1
+run: 2027-01-01-daily-script
+related:
+  - script.scriptnum-4-bytes
+  - script.truth-values
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2027-01-01T00:55:32Z
+  batch: 2027-01-01-evaluate-8291f6a2b0
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-01T00:58:53Z
+      height: 982544
+    run: 2027-01-01-daily-script
+    change: created
