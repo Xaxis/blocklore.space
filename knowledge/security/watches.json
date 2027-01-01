@@ -1,9 +1,9 @@
 {
- "updated": "2027-01-01T15:04:52Z",
+ "updated": "2027-01-01T16:03:11Z",
  "watches": [
   {
    "id": "hashrate",
-   "at": "2027-01-01T15:04:52Z",
+   "at": "2027-01-01T16:03:11Z",
    "height": null,
    "status": "ok",
    "value": 24.2,
@@ -250,19 +250,19 @@
     }
    ],
    "data": {
-    "blocks": 1068,
+    "blocks": 1064,
     "pools": [
      {
       "name": "Foundry USA",
-      "blocks": 258
+      "blocks": 257
      },
      {
       "name": "AntPool",
-      "blocks": 217
+      "blocks": 215
      },
      {
       "name": "F2Pool",
-      "blocks": 178
+      "blocks": 177
      },
      {
       "name": "SpiderPool",
@@ -289,8 +289,8 @@
   },
   {
    "id": "block-gaps",
-   "at": "2027-01-01T15:04:52Z",
-   "height": 982632,
+   "at": "2027-01-01T16:03:11Z",
+   "height": 982635,
    "status": "ok",
    "value": 60.2,
    "history": [
@@ -536,19 +536,19 @@
     }
    ],
    "data": {
-    "from": 982488,
-    "to": 982632,
+    "from": 982491,
+    "to": 982635,
     "longest": {
      "height": 982612,
      "minutes": 60.2
     },
-    "median": 7.2
+    "median": 7.4
    }
   },
   {
    "id": "timestamps",
-   "at": "2027-01-01T15:04:52Z",
-   "height": 982632,
+   "at": "2027-01-01T16:03:11Z",
+   "height": 982635,
    "status": "ok",
    "value": 7.1,
    "history": [
@@ -794,8 +794,8 @@
     }
    ],
    "data": {
-    "from": 982488,
-    "to": 982632,
+    "from": 982491,
+    "to": 982635,
     "backward": [
      {
       "height": 982521,
@@ -823,8 +823,8 @@
   },
   {
    "id": "difficulty",
-   "at": "2027-01-01T15:04:52Z",
-   "height": 982632,
+   "at": "2027-01-01T16:03:11Z",
+   "height": 982635,
    "status": "ok",
    "value": -5.94,
    "history": [
@@ -1042,8 +1042,8 @@
    "data": {
     "period": 981792,
     "last": -5.94,
-    "projected": 7.76,
-    "minutes": 9.28,
+    "projected": 7.64,
+    "minutes": 9.29,
     "adjustments": [
      {
       "height": 959616,
@@ -1098,8 +1098,8 @@
   },
   {
    "id": "reorgs",
-   "at": "2027-01-01T15:04:52Z",
-   "height": 982632,
+   "at": "2027-01-01T16:03:11Z",
+   "height": 982635,
    "status": "ok",
    "value": 1,
    "history": [
@@ -1322,8 +1322,8 @@
   },
   {
    "id": "advisories",
-   "at": "2027-01-01T10:00:28Z",
-   "height": 982607,
+   "at": "2027-01-01T16:03:11Z",
+   "height": 982635,
    "status": "ok",
    "value": 0,
    "history": [
@@ -1509,6 +1509,11 @@
     },
     {
      "at": "2026-12-31T10:03:57Z",
+     "value": 0,
+     "status": "ok"
+    },
+    {
+     "at": "2027-01-01T16:03:11Z",
      "value": 0,
      "status": "ok"
     }
