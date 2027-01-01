@@ -1,0 +1,85 @@
+id: 2027-01-01-reverify
+kind: reverify
+started:
+  time: 2027-01-01T04:22:51Z
+  height: 982570
+finished:
+  time: 2027-01-01T04:23:07Z
+  height: 982570
+agent: "Deterministic recheck (no model): the same checks a claim passed to publish"
+summary: Checked the 30 least recently verified claims again against their sources and the chain.
+  All still hold as cited.
+read:
+  - url: https://mempool.space/block/0000000000004c78956f8643262f3622acf22486b120421f893c0553702ba7b5
+    why: recheck of halvings-and-supply.block-124724-underpaid
+  - url: https://en.bitcoin.it/wiki/Controlled_supply
+    why: recheck of halvings-and-supply.block-124724-underpaid
+  - url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/src/validation.cpp
+    why: recheck of halvings-and-supply.first-era-half
+  - url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/src/rpc/blockchain.cpp
+    why: recheck of halvings-and-supply.getblockstats-subsidy
+  - url: https://mempool.space/block/0000000000000000000320283a032748cef8227873ff4872689bf23f1cda83a5
+    why: recheck of halvings-and-supply.halving-block-fees
+  - url: https://forklog.com/en/bitcoin-block-840000-sees-users-pay-2-4-million-in-fees/
+    why: recheck of halvings-and-supply.halving-block-fees
+  - url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/src/node/miner.cpp
+    why: recheck of halvings-and-supply.miner-template-subsidy
+  - url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/src/kernel/chainparams.cpp
+    why: recheck of halvings-and-supply.regtest-interval
+  - url: https://bitcoin.org/bitcoin.pdf
+    why: recheck of halvings-and-supply.whitepaper-incentive
+  - url: https://delvingbitcoin.org/t/addressing-the-diminishing-block-subsidy/2640/13
+    why: recheck of halvings-and-supply.argument-dynamic-block-size-lopp
+  - url: https://delvingbitcoin.org/t/addressing-the-diminishing-block-subsidy/2640/1
+    why: recheck of halvings-and-supply.argument-tail-emission-sho
+  - url: https://github.com/bitcoin/bips/blob/8a959f1c18583398b56f5e727c26ce2d2619020e/bip-0431.mediawiki
+    why: recheck of fees-and-mempool.bip431-status
+  - url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/doc/release-notes/release-notes-30.0.md
+    why: recheck of fees-and-mempool.blockmintxfee-core30
+  - url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/src/policy/policy.h
+    why: recheck of fees-and-mempool.blockmintxfee-core30
+  - url: https://delvingbitcoin.org/t/an-overview-of-the-cluster-mempool-proposal/393/1
+    why: recheck of fees-and-mempool.cluster-eviction-motivation
+  - url: https://bitcoinops.org/en/topics/cluster-mempool/
+    why: recheck of fees-and-mempool.cluster-eviction-motivation
+  - url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/doc/release-notes/release-notes-29.0.md
+    why: recheck of fees-and-mempool.ephemeral-dust
+  - url: https://bitcoinops.org/en/topics/ephemeral-anchors/
+    why: recheck of fees-and-mempool.ephemeral-dust
+  - url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/doc/release-notes/release-notes-28.0.md
+    why: recheck of fees-and-mempool.estimatesmartfee-economical
+  - url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/src/rpc/fees.cpp
+    why: recheck of fees-and-mempool.estimatesmartfee-economical
+  - url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/doc/release-notes/release-notes-31.0.md
+    why: recheck of fees-and-mempool.package-relay-zero-fee-parent
+  - url: https://github.com/bitcoin/bips/blob/8a959f1c18583398b56f5e727c26ce2d2619020e/bip-0433.mediawiki
+    why: recheck of fees-and-mempool.pay-to-anchor
+  - url: https://delvingbitcoin.org/t/sibling-eviction-for-v3-transactions/472/1
+    why: recheck of fees-and-mempool.sibling-eviction
+  - url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/src/wallet/wallet.h
+    why: recheck of fees-and-mempool.wallet-confirm-target
+  - url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/src/wallet/init.cpp
+    why: recheck of fees-and-mempool.wallet-confirm-target
+  - url: https://github.com/bitcoin/bips/blob/0d99ffd39fdaf75209c43b1f8ec3fbbc23f10814/bip-0050.mediawiki
+    why: recheck of consensus-security.bip50-resolution
+  - url: https://github.com/bitcoin/bips/blob/0d99ffd39fdaf75209c43b1f8ec3fbbc23f10814/bip-0054.md
+    why: recheck of consensus-security.bip54-overview
+  - url: https://bitcoinops.org/en/topics/consensus-cleanup-soft-fork/
+    why: recheck of consensus-security.bip54-overview
+  - url: https://github.com/bitcoin/bips/blob/0d99ffd39fdaf75209c43b1f8ec3fbbc23f10814/bip-0066.mediawiki
+    why: recheck of consensus-security.bip66-activation-height
+  - url: https://github.com/bitcoin/bitcoin/blob/dbe9eacd17ae1cc24581081613123a40b44a9f31/src/kernel/chainparams.cpp
+    why: recheck of consensus-security.bip66-activation-height
+  - url: https://bitcoin.org/en/alert/2015-07-04-spv-mining
+    why: recheck of consensus-security.bip66-spv-mining-split-2015
+  - url: https://github.com/bitcoin/bitcoin/blob/dbe9eacd17ae1cc24581081613123a40b44a9f31/src/consensus/merkle.cpp
+    why: recheck of consensus-security.cve-2012-2459-defense
+published: []
+revised: []
+rejected: []
+gated: []
+open:
+  - "cryptography.bip461-deterministic-ecdsa: check 1 (bip.field): BIP 461 Status: Complete"
+  - "self-custody.clipboard-malware: source 1: quote not found at the locator; source 2: quote not
+    found at the locator"
+injections: []
