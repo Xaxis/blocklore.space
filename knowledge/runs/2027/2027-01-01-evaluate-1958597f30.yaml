@@ -1,0 +1,26 @@
+id: 2027-01-01-evaluate-1958597f30
+kind: review
+started:
+  time: 2027-01-01T00:51:50Z
+  height: 982543
+finished:
+  time: 2027-01-01T00:55:27Z
+  height: 982543
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 8 waiting claim(s): 7 published, 1 rejected, 0 held."
+read: []
+published:
+  - script.csv-needs-version-2
+  - script.holder-escrow-timeout
+  - script.conditionals
+  - script.evaluation-order
+  - script.const-scriptcode-policy
+  - script.execution-cache
+  - script.hash-lock
+revised: []
+rejected:
+  - statement: "(script: withheld, rejected by the evaluator)"
+    reason: the first verifier (opus) said revise; its revision waits to be checked afresh
+gated: []
+open: []
+injections: []

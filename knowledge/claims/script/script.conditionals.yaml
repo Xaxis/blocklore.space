@@ -1,0 +1,68 @@
+id: script.conditionals
+statement: Script branches with OP_IF, OP_NOTIF, OP_ELSE and OP_ENDIF. Bitcoin Core's EvalScript
+  pushes each tested condition onto a separate condition stack, vfExec, and skips ordinary opcodes
+  while any enclosing condition is false; a script that ends with a branch still open fails with
+  SCRIPT_ERR_UNBALANCED_CONDITIONAL (as of commit bc8779d).
+kind: mechanism
+topics:
+  - script
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.cpp, EvalScript
+    url: https://github.com/bitcoin/bitcoin/blob/bc8779d0269c3da882cbc0da8910e1eac7d98080/src/script/interpreter.cpp
+    locator: EvalScript, conditional execution
+    quote: "} else if (fExec || (OP_IF <= opcode && opcode <= OP_ENDIF))"
+    accessed: 2027-01-01
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: bc8779d0269c3da882cbc0da8910e1eac7d98080
+    path: src/script/interpreter.cpp
+    text: vfExec.push_back(fValue);
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: bc8779d0269c3da882cbc0da8910e1eac7d98080
+    path: src/script/interpreter.cpp
+    text: if (!vfExec.empty())
+    live: true
+first_seen:
+  time: 2027-01-01T00:55:27Z
+  height: 982543
+last_verified:
+  time: 2027-01-01T00:55:27Z
+  height: 982543
+  run: 2027-01-01-daily-script
+  method: quotes 1/1, code 2/2
+run: 2027-01-01-daily-script
+related:
+  - script.tapscript-minimalif
+  - script.stack-machine
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2027-01-01T00:51:50Z
+  batch: 2027-01-01-evaluate-1958597f30
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-01T00:55:27Z
+      height: 982543
+    run: 2027-01-01-daily-script
+    change: created

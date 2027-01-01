@@ -1,0 +1,69 @@
+id: script.execution-cache
+statement: "Bitcoin Core can skip running a transaction's scripts again: CheckInputScripts in
+  src/validation.cpp first looks in a script execution cache, whose entries are a salted hash of the
+  transaction's witness hash and the script verification flags, so an earlier success is reused only
+  under the same flags (as of commit bc8779d)."
+kind: mechanism
+topics:
+  - script
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/validation.cpp, CheckInputScripts
+    url: https://github.com/bitcoin/bitcoin/blob/bc8779d0269c3da882cbc0da8910e1eac7d98080/src/validation.cpp
+    locator: CheckInputScripts, cache lookup
+    quote: First check if script executions have been cached with the same
+    accessed: 2027-01-01
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: bc8779d0269c3da882cbc0da8910e1eac7d98080
+    path: src/validation.cpp
+    text: hasher.Write(UCharCast(tx.GetWitnessHash().begin()), 32).Write((unsigned char*)&flags,
+      sizeof(flags))
+    live: true
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: bc8779d0269c3da882cbc0da8910e1eac7d98080
+    path: src/validation.cpp
+    text: contains(hashCacheEntry, !cacheFullScriptStore)
+    live: true
+first_seen:
+  time: 2027-01-01T00:55:27Z
+  height: 982543
+last_verified:
+  time: 2027-01-01T00:55:27Z
+  height: 982543
+  run: 2027-01-01-daily-script
+  method: quotes 1/1, code 2/2
+run: 2027-01-01-daily-script
+related:
+  - script.consensus-script-flags
+  - script.standard-script-flags
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2027-01-01T00:51:50Z
+  batch: 2027-01-01-evaluate-1958597f30
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-01T00:55:27Z
+      height: 982543
+    run: 2027-01-01-daily-script
+    change: created

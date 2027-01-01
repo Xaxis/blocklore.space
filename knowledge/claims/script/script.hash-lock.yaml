@@ -1,0 +1,56 @@
+id: script.hash-lock
+statement: A hash lock is a spending condition that requires revealing a secret, called the
+  preimage, whose hash was written into the contract. Hash Time Locked Contracts (HTLCs), used in
+  Lightning payment channels and cross-chain atomic swaps, pair a hash lock with a time lock for the
+  refund.
+kind: definition
+topics:
+  - script
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech, Hash Time Locked Contract (HTLC)
+    url: https://bitcoinops.org/en/topics/htlc/
+    locator: Topic page, opening paragraphs
+    quote: the receiver needs to reveal the preimage to a hash digest encoded in the contract
+    accessed: 2027-01-01
+    supports: direct
+first_seen:
+  time: 2027-01-01T00:55:27Z
+  height: 982543
+last_verified:
+  time: 2027-01-01T00:55:27Z
+  height: 982543
+  run: 2027-01-01-daily-script
+  method: quotes 1/1
+run: 2027-01-01-daily-script
+related:
+  - script.curious-conditions
+  - cryptography.script-hash-opcodes
+  - lightning.htlc
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2027-01-01T00:51:50Z
+  batch: 2027-01-01-evaluate-1958597f30
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-01T00:55:27Z
+      height: 982543
+    run: 2027-01-01-daily-script
+    change: created

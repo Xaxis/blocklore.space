@@ -1,0 +1,70 @@
+id: script.const-scriptcode-policy
+statement: "Bitcoin Core PR #11423, merged in May 2018, added a policy rule that fails non-SegWit
+  scripts containing OP_CODESEPARATOR, even in an unexecuted branch, or triggering FindAndDelete,
+  the legacy step that removes a signature from the script being signed. The flag,
+  SCRIPT_VERIFY_CONST_SCRIPTCODE, is among the standard script flags as of commit bc8779d."
+kind: trace
+topics:
+  - script
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: pr
+    title: "Bitcoin Core PR #11423"
+    url: https://github.com/bitcoin/bitcoin/pull/11423
+    locator: Pull request description
+    quote: in non-segwit scripts (even in an unexecuted branch)
+    accessed: 2027-01-01
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.h, SCRIPT_VERIFY_CONST_SCRIPTCODE
+    url: https://github.com/bitcoin/bitcoin/blob/bc8779d0269c3da882cbc0da8910e1eac7d98080/src/script/interpreter.h
+    locator: Script verification flags, SCRIPT_VERIFY_CONST_SCRIPTCODE
+    quote: Making OP_CODESEPARATOR and FindAndDelete fail any non-segwit scripts
+    accessed: 2027-01-01
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: bc8779d0269c3da882cbc0da8910e1eac7d98080
+    path: src/policy/policy.h
+    text: SCRIPT_VERIFY_CONST_SCRIPTCODE |
+    live: true
+first_seen:
+  time: 2027-01-01T00:55:27Z
+  height: 982543
+last_verified:
+  time: 2027-01-01T00:55:27Z
+  height: 982543
+  run: 2027-01-01-daily-script
+  method: quotes 2/2, code 1/1
+run: 2027-01-01-daily-script
+related:
+  - script.standard-script-flags
+  - script.tapscript-codeseparator
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2027-01-01T00:51:50Z
+  batch: 2027-01-01-evaluate-1958597f30
+  checks:
+    - every quote and check confirmed again (quotes 2/2, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-01T00:55:27Z
+      height: 982543
+    run: 2027-01-01-daily-script
+    change: created

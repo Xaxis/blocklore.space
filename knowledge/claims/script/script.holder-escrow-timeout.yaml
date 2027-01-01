@@ -1,0 +1,56 @@
+id: script.holder-escrow-timeout
+statement: One Bitcoin script can offer several ways to spend that open at different times. BIP
+  112's example is an escrow that any two of three parties can spend at any time, and that one named
+  party can spend alone once 30 days have passed since it was funded.
+kind: mechanism
+topics:
+  - script
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 112
+    url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0112.mediawiki
+    locator: Motivation, escrow with timeout
+    quote: An escrow that times out automatically 30 days after being funded can be established in the
+      following way.
+    accessed: 2027-01-01
+    supports: direct
+first_seen:
+  time: 2027-01-01T00:55:27Z
+  height: 982543
+last_verified:
+  time: 2027-01-01T00:55:27Z
+  height: 982543
+  run: 2027-01-01-daily-script
+  method: quotes 1/1
+run: 2027-01-01-daily-script
+related:
+  - script.holder-timelock
+  - script.csv
+  - script.conditionals
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2027-01-01T00:51:50Z
+  batch: 2027-01-01-evaluate-1958597f30
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-01T00:55:27Z
+      height: 982543
+    run: 2027-01-01-daily-script
+    change: created

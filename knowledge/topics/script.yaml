@@ -33,13 +33,17 @@ sections:
       - script.holder-p2sh-redeemer
       - taproot.multisig-looks-single
       - script.holder-timelock
+      - script.holder-escrow-timeout
+      - script.hash-lock
   - id: language
     title: The language
     depth: builder
     claims:
       - script.stack-machine
+      - script.evaluation-order
       - script.opcodes-enum
       - script.scriptnum-4-bytes
+      - script.conditionals
       - script.op-checksig
       - script.checkmultisig-dummy
       - script.nulldummy
@@ -68,6 +72,7 @@ sections:
       - script.cltv
       - script.cltv-type-and-sequence
       - script.csv
+      - script.csv-needs-version-2
   - id: rules-and-policy
     title: Consensus rules and relay policy
     depth: builder
@@ -101,6 +106,12 @@ sections:
       - script.tapscript-minimalif
       - script.tapscript-pubkey-types
       - script.tapscript-codeseparator
+  - id: design-details
+    title: Design and implementation details
+    depth: researcher
+    claims:
+      - script.const-scriptcode-policy
+      - script.execution-cache
   - id: history
     title: History
     depth: researcher
