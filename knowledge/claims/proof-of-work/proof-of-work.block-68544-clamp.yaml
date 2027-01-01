@@ -1,0 +1,82 @@
+id: proof-of-work.block-68544-clamp
+statement: "Bitcoin's factor-of-four limit on difficulty changes capped the retarget at block
+  68,544, mined on 16 July 2010: the period before it measured 289,434 seconds, under the floor of
+  302,400 seconds (one quarter of two weeks), so nBits went from 0x1c05a3f4 to 0x1c0168fd, exactly
+  quadrupling difficulty from about 45.39 to about 181.54."
+kind: event
+topics:
+  - proof-of-work
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: chain
+    title: Block 68,544 on mempool.space
+    url: https://mempool.space/block/0000000000519051eb5f3c5943cdbc176a0eff4e1fbc3e08287bdb76299b8e5c
+    locator: Block 68,544 header, bits 469854461 (0x1c0168fd), timestamp 1279297779, difficulty
+      181.5432893640505
+    accessed: 2027-01-01
+    supports: direct
+  - tier: T1
+    kind: chain
+    title: Block 68,543 on mempool.space
+    url: https://mempool.space/block/0000000003dfbfa2b33707e691ab2ab7cda7503be2c2cce43d1b21cd1cc757fb
+    locator: Block 68,543 header, bits 470131700 (0x1c05a3f4), timestamp 1279297671 (289,434 seconds
+      after block 66,528, timestamp 1279008237)
+    accessed: 2027-01-01
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/pow.cpp, CalculateNextWorkRequired
+    url: https://github.com/bitcoin/bitcoin/blob/bc8779d0269c3da882cbc0da8910e1eac7d98080/src/pow.cpp
+    locator: CalculateNextWorkRequired, lower limit on the measured timespan
+    quote: nActualTimespan = params.nPowTargetTimespan/4;
+    accessed: 2027-01-01
+    supports: direct
+checks:
+  - type: chain.block-hash
+    height: 68544
+    expect: 0000000000519051eb5f3c5943cdbc176a0eff4e1fbc3e08287bdb76299b8e5c
+  - type: chain.header
+    height: 68544
+    field: bits
+    expect: 1c0168fd
+  - type: chain.header
+    height: 68543
+    field: bits
+    expect: 1c05a3f4
+  - type: chain.header
+    height: 68543
+    field: time
+    expect: 1279297671
+  - type: chain.header
+    height: 66528
+    field: time
+    expect: 1279008237
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: bc8779d0269c3da882cbc0da8910e1eac7d98080
+    path: src/pow.cpp
+    text: nActualTimespan = params.nPowTargetTimespan/4;
+    live: true
+first_seen:
+  time: 2027-01-01T01:50:15Z
+  height: 982551
+last_verified:
+  time: 2027-01-01T01:50:15Z
+  height: 982551
+  run: 2027-01-01-daily-proof-of-work
+  method: quotes 3/3, code 1/1, chain 5/5 (esplora pair agreed)
+run: 2027-01-01-daily-proof-of-work
+related:
+  - proof-of-work.clamp-factor-four
+  - proof-of-work.retarget-formula
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-01T01:50:15Z
+      height: 982551
+    run: 2027-01-01-daily-proof-of-work
+    change: created

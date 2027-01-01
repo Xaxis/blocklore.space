@@ -1,0 +1,69 @@
+id: proof-of-work.slower-blocks-before-981792
+statement: Bitcoin mining difficulty fell at two retargets in a row in December 2026, by about 7.2
+  percent at block 979,776 and about 5.9 percent at block 981,792. Even after the first cut, blocks
+  up to block 981,791 were timestamped about 10 minutes 38 seconds apart on average, slower than the
+  10-minute target.
+kind: event
+topics:
+  - proof-of-work
+depth: user
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: chain
+    title: Block 981,791 on mempool.space
+    url: https://mempool.space/block/000000000000000000004b878e3886f7d4b4af9bb5f05cf95090d9ab69c92f4a
+    locator: Block 981,791 header, timestamp 1798345860 (1,286,060 seconds after block 979,776, over
+      2,015 intervals, about 638.2 seconds each), difficulty 134676186573113.92
+    accessed: 2027-01-01
+    supports: direct
+  - tier: T1
+    kind: chain
+    title: Block 981,792 on mempool.space
+    url: https://mempool.space/block/00000000000000000001ccca3c473aaeff098227ccc95e14941237cd37284894
+    locator: Block 981,792 header, difficulty 126670117964737.34, about 5.9 percent below 134676186573113.92
+    accessed: 2027-01-01
+    supports: direct
+checks:
+  - type: chain.header
+    height: 979775
+    field: bits
+    expect: 1701f0a3
+  - type: chain.header
+    height: 979776
+    field: bits
+    expect: "17021709"
+  - type: chain.header
+    height: 979776
+    field: time
+    expect: 1797059800
+  - type: chain.header
+    height: 981791
+    field: time
+    expect: 1798345860
+  - type: chain.header
+    height: 981792
+    field: bits
+    expect: 170238da
+first_seen:
+  time: 2027-01-01T01:50:15Z
+  height: 982551
+last_verified:
+  time: 2027-01-01T01:50:15Z
+  height: 982551
+  run: 2027-01-01-daily-proof-of-work
+  method: quotes 2/2, chain 5/5 (esplora pair agreed)
+run: 2027-01-01-daily-proof-of-work
+related:
+  - proof-of-work.slower-blocks-before-979776
+  - proof-of-work.retarget-981792
+  - proof-of-work.difficulty-fixed-within-period
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-01T01:50:15Z
+      height: 982551
+    run: 2027-01-01-daily-proof-of-work
+    change: created

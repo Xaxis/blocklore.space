@@ -1,0 +1,76 @@
+id: proof-of-work.largest-drop-2021
+statement: On 3 July 2021, at block 689,472, Bitcoin's mining difficulty fell by about 27.9 percent,
+  reported at the time as its biggest decrease since 2009. Over the preceding 2,016 blocks, block
+  timestamps were about 13 minutes 53 seconds apart on average, against the 10-minute target.
+kind: event
+topics:
+  - proof-of-work
+depth: user
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: chain
+    title: Block 689,472 on mempool.space
+    url: https://mempool.space/block/000000000000000000124347f70edac39e58d972c79086d860929baf07e455aa
+    locator: Block 689,472 header, bits 387160270 (0x171398ce), timestamp 1625294046, difficulty
+      14363025673659.965
+    accessed: 2027-01-01
+    supports: direct
+  - tier: T1
+    kind: chain
+    title: Block 689,471 on mempool.space
+    url: https://mempool.space/block/00000000000000000009cbc816ab1d430e7a9cc24ffdb6702870112c84a9657c
+    locator: Block 689,471 header, bits 386801401 (0x170e1ef9), difficulty 19932791027262.742, timestamp
+      1625293501 (1,678,665 seconds after block 687,456, over 2,015 intervals)
+    accessed: 2027-01-01
+    supports: direct
+  - tier: T3
+    kind: media
+    title: The Block, Bitcoin network undergoes largest difficulty drop ever by nearly 28%
+    url: https://www.theblock.co/post/110425/bitcoin-largest-difficulty-drop-ever
+    locator: Article text, on the size of the decrease
+    quote: This is the biggest decrease in mining difficulty since the network went live in 2009
+    published: 2021-07-03
+    accessed: 2027-01-01
+    supports: direct
+checks:
+  - type: chain.block-hash
+    height: 689472
+    expect: 000000000000000000124347f70edac39e58d972c79086d860929baf07e455aa
+  - type: chain.header
+    height: 689472
+    field: bits
+    expect: 171398ce
+  - type: chain.header
+    height: 689471
+    field: bits
+    expect: 170e1ef9
+  - type: chain.header
+    height: 689471
+    field: time
+    expect: 1625293501
+  - type: chain.header
+    height: 687456
+    field: time
+    expect: 1623614836
+first_seen:
+  time: 2027-01-01T01:50:15Z
+  height: 982551
+last_verified:
+  time: 2027-01-01T01:50:15Z
+  height: 982551
+  run: 2027-01-01-daily-proof-of-work
+  method: quotes 3/3, chain 5/5 (esplora pair agreed)
+run: 2027-01-01-daily-proof-of-work
+related:
+  - proof-of-work.difficulty-drop-975744
+  - proof-of-work.difficulty-fixed-within-period
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-01T01:50:15Z
+      height: 982551
+    run: 2027-01-01-daily-proof-of-work
+    change: created

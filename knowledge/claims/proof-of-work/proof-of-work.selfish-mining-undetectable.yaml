@@ -1,0 +1,61 @@
+id: proof-of-work.selfish-mining-undetectable
+statement: The 2023 paper "Undetectable Selfish Mining" (arXiv:2309.06847) describes a selfish
+  mining variant that, in a stylized model of network delay, leaves a pattern of orphaned blocks
+  statistically identical to that of only honest miners with higher network delay, and reports that
+  in this model it is strictly profitable for attackers with 38.2 percent of total hashrate.
+kind: fact
+topics:
+  - proof-of-work
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: paper
+    title: Undetectable Selfish Mining (arXiv:2309.06847)
+    url: https://arxiv.org/abs/2309.06847
+    locator: Abstract, on the pattern of orphaned blocks
+    quote: the pattern of orphaned blocks is statistically identical to a world with only honest miners
+      but higher network delay
+    published: 2023-09-13
+    accessed: 2027-01-01
+    supports: direct
+  - tier: T2
+    kind: paper
+    title: Undetectable Selfish Mining (arXiv:2309.06847)
+    url: https://arxiv.org/abs/2309.06847
+    locator: Abstract, on the model
+    quote: we consider a stylized model where honest miners with network delay produce orphaned blocks
+      at each height independently
+    published: 2023-09-13
+    accessed: 2027-01-01
+    supports: direct
+  - tier: T2
+    kind: paper
+    title: Undetectable Selfish Mining (arXiv:2309.06847)
+    url: https://arxiv.org/abs/2309.06847
+    locator: Abstract, on profitability at 38.2 percent of the total hashrate
+    quote: We further show that our strategy is strictly profitable for attackers with
+    published: 2023-09-13
+    accessed: 2027-01-01
+    supports: direct
+first_seen:
+  time: 2027-01-01T01:50:15Z
+  height: 982551
+last_verified:
+  time: 2027-01-01T01:50:15Z
+  height: 982551
+  run: 2027-01-01-daily-proof-of-work
+  method: quotes 3/3
+run: 2027-01-01-daily-proof-of-work
+related:
+  - proof-of-work.selfish-mining-eyal-sirer
+  - proof-of-work.selfish-mining-detection-test
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-01T01:50:15Z
+      height: 982551
+    run: 2027-01-01-daily-proof-of-work
+    change: created

@@ -1,0 +1,41 @@
+id: proof-of-work.timestamps-out-of-order
+statement: "Bitcoin block timestamps do not always increase from one block to the next: a 2018 study
+  (arXiv:1801.07447) counted 13,618 of the 500,000 blocks mined up to November 2017 with a timestamp
+  earlier than the previous block's, about 1,000 of them by more than 10 minutes."
+kind: fact
+topics:
+  - proof-of-work
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: paper
+    title: Block arrivals in the Bitcoin blockchain (arXiv:1801.07447)
+    url: https://ar5iv.labs.arxiv.org/html/1801.07447
+    locator: Section II.B, Block timestamps
+    quote: 13,618 of them have a timestamp prior to that of the previous block
+    published: 2018-01-23
+    accessed: 2027-01-01
+    supports: direct
+first_seen:
+  time: 2027-01-01T01:50:15Z
+  height: 982551
+last_verified:
+  time: 2027-01-01T01:50:15Z
+  height: 982551
+  run: 2027-01-01-daily-proof-of-work
+  method: quotes 1/1
+run: 2027-01-01-daily-proof-of-work
+related:
+  - proof-of-work.median-time-past
+  - proof-of-work.max-future-block-time
+  - consensus-security.bip54-mainnet-timestamp-seams
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-01T01:50:15Z
+      height: 982551
+    run: 2027-01-01-daily-proof-of-work
+    change: created

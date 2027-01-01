@@ -1,0 +1,112 @@
+id: 2027-01-01-daily-proof-of-work
+kind: daily
+started:
+  time: 2027-01-01T01:38:45Z
+  height: 982548
+finished:
+  time: 2027-01-01T01:50:15Z
+  height: 982551
+agent: Claude Code headless, research role and verifier role (opus)
+summary: The topic already had 65 published claims, so this run filled gaps instead of restating
+  them, and wrote 14 new claims. It added the retarget at block 981,792 (27 December 2026), the
+  second fall in a row, and two historic retargets checked against block headers (blocks 68,544 and
+  689,472). It also added why a block is never due, recalculated confirmation counts, out-of-order
+  timestamps, the 2106 timestamp limit, testnet5 (BIP 95), a proof bounding chain length under BIP
+  54, stale tip relay (BIP 332) and three selfish mining papers.
+read:
+  - url: https://mempool.space/api/block/00000000000000000001ccca3c473aaeff098227ccc95e14941237cd37284894
+    why: header of block 981,792; the same values were read from blockstream.info
+  - url: https://mempool.space/api/block/000000000000000000004b878e3886f7d4b4af9bb5f05cf95090d9ab69c92f4a
+    why: header of block 981,791, the end of the latest full period
+  - url: https://mempool.space/api/v1/mining/difficulty-adjustments/all
+    why: to find the largest rise and the largest fall among all retargets
+  - url: https://mempool.space/api/block/000000000000000000124347f70edac39e58d972c79086d860929baf07e455aa
+    why: header of block 689,472; blocks 689,471 and 687,456 were read the same way
+  - url: https://mempool.space/api/block/0000000000519051eb5f3c5943cdbc176a0eff4e1fbc3e08287bdb76299b8e5c
+    why: header of block 68,544; blocks 68,543 and 66,528 were read the same way
+  - url: https://www.theblock.co/post/110425/bitcoin-largest-difficulty-drop-ever
+    why: report that the July 2021 fall was the biggest since 2009
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/bc8779d0269c3da882cbc0da8910e1eac7d98080/src/pow.cpp
+    why: limits on the measured timespan
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/bc8779d0269c3da882cbc0da8910e1eac7d98080/src/kernel/chainparams.cpp
+    why: confirmed the mainnet constants and nMinimumChainWork are unchanged, and that no testnet5
+      parameters are in it
+  - url: https://raw.githubusercontent.com/bitcoin/bitcoin/bc8779d0269c3da882cbc0da8910e1eac7d98080/src/primitives/block.h
+    why: type of the nTime header field
+  - url: https://raw.githubusercontent.com/bitcoin/bips/242abfcffd4c15bba17513ef707931063954bebb/bip-0054.md
+    why: checked that the published BIP 54 timestamp claims still match the text
+  - url: https://raw.githubusercontent.com/bitcoin/bips/242abfcffd4c15bba17513ef707931063954bebb/bip-0095.md
+    why: testnet5 rules
+  - url: https://raw.githubusercontent.com/bitcoin/bips/242abfcffd4c15bba17513ef707931063954bebb/bip-0332.md
+    why: stale tip relay and what the stale block rate shows
+  - url: https://api.github.com/repos/bitcoin/bitcoin/pulls/35793
+    why: the BIP 54 implementation pull request is still open and not merged
+  - url: https://bitcoin.org/bitcoin.pdf
+    why: confirmation table in section 11
+  - url: https://ar5iv.labs.arxiv.org/html/1702.02867
+    why: recalculated confirmation table and the memoryless property; HTML copy cited because the
+      checker could not read the arXiv PDF
+  - url: https://arxiv.org/abs/1702.02867
+    why: abstract and submission dates of the same paper
+  - url: https://ar5iv.labs.arxiv.org/html/1801.07447
+    why: exponential mining times and the count of out-of-order timestamps; HTML copy cited because the
+      checker could not read the arXiv PDF
+  - url: https://arxiv.org/abs/1801.07447
+    why: submission date of the same paper
+  - url: https://arxiv.org/abs/1805.08281
+    why: selfish mining and the difficulty adjustment (abstract)
+  - url: https://arxiv.org/abs/2208.05748
+    why: statistical test for selfish mining (abstract)
+  - url: https://arxiv.org/abs/2309.06847
+    why: selfish mining variant that is hard to detect (abstract)
+  - url: https://delvingbitcoin.org/posts/by_number/2899/1.json
+    why: proof bounding chain length under the BIP 54 timestamp rules
+  - url: https://delvingbitcoin.org/t/modifying-bip54-to-support-future-ntime-soft-fork/2163.json
+    why: discussion of BIP 54 and the 2106 timestamp limit
+  - url: https://bitcoinops.org/en/newsletters/2026/10/02/
+    why: coverage of the chain length proof
+  - url: https://bitcoinops.org/en/newsletters/2026/08/07/
+    why: coverage of stale tip relay
+  - url: https://bitcoinops.org/en/newsletters/2026/01/02/
+    why: coverage of the 2106 timestamp overflow
+  - url: https://bitcoinops.org/en/newsletters/2026/12/18/
+    why: 2026 items on mining, timestamps and BIP 54
+published:
+  - proof-of-work.bip54-chain-length-bound
+  - proof-of-work.bip95-testnet5
+  - proof-of-work.block-68544-clamp
+  - proof-of-work.largest-drop-2021
+  - proof-of-work.next-block-wait-memoryless
+  - proof-of-work.retarget-981792
+  - proof-of-work.selfish-mining-detection-test
+  - proof-of-work.selfish-mining-needs-retarget
+  - proof-of-work.selfish-mining-undetectable
+  - proof-of-work.slower-blocks-before-981792
+  - proof-of-work.stale-rate-signal
+  - proof-of-work.timestamp-2106-overflow
+  - proof-of-work.timestamps-out-of-order
+revised: []
+rejected:
+  - statement: The factor-of-four limit has taken effect only once on mainnet, at block 68,544.
+    reason: 'research: The list of retargets suggests it, but the page summary read here is not evidence
+      enough for "only".'
+  - statement: Selfish mining has been observed on Bitcoin.
+    reason: "research: No source read in this run supports it; the detection paper's abstract names
+      other chains."
+  - statement: Positions on changing BIP 54 to leave room for a 2106 timestamp soft fork.
+    reason: "research: These are attributed arguments from a longer thread that need each side quoted in
+      its own words."
+gated:
+  - topic: proof-of-work
+    count: 1
+    reasons:
+      - a security subject in its sources' own words
+open:
+  - The previous layout listed proof-of-work.greedy-attacker-incentive, which is in neither the
+    existing claims nor the list of other topics. It was left out of the new layout; the publisher's
+    records would show whether it was withdrawn or is still waiting.
+  - The three selfish mining papers were read only as abstracts. Reading them in full would show
+    what the detection paper found for Bitcoin itself.
+  - The Delving thread on the chain length bound was read only in part; its last posts could hold
+    later refinements to the figures.
+injections: []

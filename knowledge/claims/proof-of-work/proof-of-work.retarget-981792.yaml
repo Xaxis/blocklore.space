@@ -1,0 +1,80 @@
+id: proof-of-work.retarget-981792
+statement: "At the retarget at block 981,792, mined on 27 December 2026, Bitcoin's nBits changed
+  from 0x17021709 to 0x170238da, lowering difficulty from about 134.68 trillion to about 126.67
+  trillion: the period from block 979,776 to block 981,791 measured 1,286,060 seconds, longer than
+  the two-week target of 1,209,600 seconds."
+kind: event
+topics:
+  - proof-of-work
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: chain
+    title: Block 981,792 on mempool.space
+    url: https://mempool.space/block/00000000000000000001ccca3c473aaeff098227ccc95e14941237cd37284894
+    locator: Block 981,792 header, bits 386021594 (0x170238da), timestamp 1798348127, difficulty
+      126670117964737.34
+    accessed: 2027-01-01
+    supports: direct
+  - tier: T1
+    kind: chain
+    title: Block 981,791 on mempool.space
+    url: https://mempool.space/block/000000000000000000004b878e3886f7d4b4af9bb5f05cf95090d9ab69c92f4a
+    locator: Block 981,791 header, bits 386012937 (0x17021709), timestamp 1798345860 (1,286,060 seconds
+      after block 979,776, timestamp 1797059800)
+    accessed: 2027-01-01
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/pow.cpp, CalculateNextWorkRequired
+    url: https://github.com/bitcoin/bitcoin/blob/bc8779d0269c3da882cbc0da8910e1eac7d98080/src/pow.cpp
+    locator: CalculateNextWorkRequired, limits on the measured timespan
+    quote: nActualTimespan = params.nPowTargetTimespan*4;
+    accessed: 2027-01-01
+    supports: partial
+checks:
+  - type: chain.block-hash
+    height: 981792
+    expect: 00000000000000000001ccca3c473aaeff098227ccc95e14941237cd37284894
+  - type: chain.header
+    height: 981792
+    field: bits
+    expect: 170238da
+  - type: chain.header
+    height: 981792
+    field: time
+    expect: 1798348127
+  - type: chain.header
+    height: 981791
+    field: bits
+    expect: "17021709"
+  - type: chain.header
+    height: 981791
+    field: time
+    expect: 1798345860
+  - type: chain.header
+    height: 979776
+    field: time
+    expect: 1797059800
+first_seen:
+  time: 2027-01-01T01:50:15Z
+  height: 982551
+last_verified:
+  time: 2027-01-01T01:50:15Z
+  height: 982551
+  run: 2027-01-01-daily-proof-of-work
+  method: quotes 3/3, chain 6/6 (esplora pair agreed)
+run: 2027-01-01-daily-proof-of-work
+related:
+  - proof-of-work.retarget-979776
+  - proof-of-work.retarget-formula
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-01T01:50:15Z
+      height: 982551
+    run: 2027-01-01-daily-proof-of-work
+    change: created

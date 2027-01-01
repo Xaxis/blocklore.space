@@ -1,0 +1,63 @@
+id: proof-of-work.bip95-testnet5
+statement: BIP 95 (Testnet 5, assigned 22 June 2026) removes testnet4's 20-minute minimum-difficulty
+  exception, which it says was persistently exploited, sets the easiest target to 0x1a0fffff, a
+  minimum difficulty of about 1,000,000, and applies the BIP 54 rules, timewarp fixes included, from
+  block 1.
+kind: fact
+topics:
+  - proof-of-work
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 95, Testnet 5
+    url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0095.md
+    locator: Abstract
+    quote: Testnet 5 removes the difficulty exception defined in Testnet 4.
+    accessed: 2027-01-01
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 95, Testnet 5
+    url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0095.md
+    locator: Specification, proof-of-work limit
+    quote: corresponding to a minimum difficulty of approximately 1,000,000.
+    accessed: 2027-01-01
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 95, Testnet 5
+    url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0095.md
+    locator: Specification, BIP 54 rules
+    quote: The rules specified in [BIP 54 version 1.0.0][BIP54] are active on Testnet 5 from block 1.
+    accessed: 2027-01-01
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bips
+    ref: 242abfcffd4c15bba17513ef707931063954bebb
+    path: bip-0095.md
+    text: "0x1a0fffff"
+first_seen:
+  time: 2027-01-01T01:50:15Z
+  height: 982551
+last_verified:
+  time: 2027-01-01T01:50:15Z
+  height: 982551
+  run: 2027-01-01-daily-proof-of-work
+  method: quotes 3/3, code 1/1
+run: 2027-01-01-daily-proof-of-work
+related:
+  - proof-of-work.testnet-min-difficulty
+  - proof-of-work.bip94-testnet4
+  - proof-of-work.bip54-timewarp-rule
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-01T01:50:15Z
+      height: 982551
+    run: 2027-01-01-daily-proof-of-work
+    change: created

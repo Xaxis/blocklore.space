@@ -21,10 +21,13 @@ sections:
     title: Why block times vary
     depth: user
     claims:
+      - proof-of-work.next-block-wait-memoryless
       - proof-of-work.difficulty-fixed-within-period
-      - proof-of-work.faster-blocks-before-977760
+      - proof-of-work.slower-blocks-before-981792
       - proof-of-work.slower-blocks-before-979776
+      - proof-of-work.faster-blocks-before-977760
       - proof-of-work.difficulty-drop-975744
+      - proof-of-work.largest-drop-2021
       - proof-of-work.temporary-forks
       - proof-of-work.block-times-vary
   - id: most-work
@@ -65,19 +68,24 @@ sections:
       - proof-of-work.retarget-interval
       - proof-of-work.retarget-formula
       - proof-of-work.clamp-factor-four
+      - proof-of-work.block-68544-clamp
       - proof-of-work.bad-diffbits
       - proof-of-work.permitted-difficulty-transition
       - proof-of-work.testnet-min-difficulty
+      - proof-of-work.bip95-testnet5
       - proof-of-work.regtest-no-retargeting
       - proof-of-work.block-32256-retarget
       - proof-of-work.retarget-977760
       - proof-of-work.retarget-979776
+      - proof-of-work.retarget-981792
   - id: time-and-work
     title: Timestamps and chainwork
     depth: builder
     claims:
       - proof-of-work.median-time-past
       - proof-of-work.max-future-block-time
+      - proof-of-work.timestamps-out-of-order
+      - proof-of-work.timestamp-2106-overflow
       - proof-of-work.chainwork-per-block
   - id: defenses
     title: Defenses against fee sniping and pool power
@@ -100,8 +108,10 @@ sections:
       - consensus-security.bip54-overview
       - proof-of-work.bip54-timewarp-rule
       - proof-of-work.bip54-murch-zawy-rule
+      - proof-of-work.bip54-chain-length-bound
       - proof-of-work.bip54-grace-period-widened
       - proof-of-work.bip54-grace-period-rationale
+      - consensus-security.bip54-mainnet-timestamp-seams
       - proof-of-work.bip54-forward-blocks
       - proof-of-work.riard-forward-blocks-argument
       - proof-of-work.bip54-core-implementation-pr
@@ -118,4 +128,8 @@ sections:
       - proof-of-work.equal-work-tie-break
       - proof-of-work.selfish-mining-optimal-strategies
       - proof-of-work.selfish-mining-countermeasure-weaker
+      - proof-of-work.selfish-mining-needs-retarget
+      - proof-of-work.selfish-mining-detection-test
+      - proof-of-work.selfish-mining-undetectable
+      - proof-of-work.stale-rate-signal
       - proof-of-work.selfish-mining-no-practical-fix
