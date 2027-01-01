@@ -1,0 +1,61 @@
+id: script.truth-values
+statement: "Script has no separate true and false type: Bitcoin Core's CastToBool reads a stack
+  value as false when it is empty or all its bytes are zero, and also when it is negative zero,
+  meaning zeros ending in the byte 0x80. Every other value is true (as of commit bc8779d)."
+kind: mechanism
+topics:
+  - script
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.cpp, CastToBool
+    url: https://github.com/bitcoin/bitcoin/blob/bc8779d0269c3da882cbc0da8910e1eac7d98080/src/script/interpreter.cpp
+    locator: CastToBool
+    quote: // Can be negative zero
+    accessed: 2027-01-01
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: bc8779d0269c3da882cbc0da8910e1eac7d98080
+    path: src/script/interpreter.cpp
+    text: // Can be negative zero
+    live: true
+first_seen:
+  time: 2027-01-01T01:02:47Z
+  height: 982544
+last_verified:
+  time: 2027-01-01T01:02:47Z
+  height: 982544
+  run: 2027-01-01-daily-script
+  method: quotes 1/1, code 1/1
+run: 2027-01-01-daily-script
+related:
+  - script.number-encoding
+  - script.conditionals
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2027-01-01T00:58:58Z
+  batch: 2027-01-01-evaluate-8e3eed8857
+  checks:
+    - every quote and check confirmed again (quotes 1/1, code 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-01T01:02:47Z
+      height: 982544
+    run: 2027-01-01-daily-script
+    change: created

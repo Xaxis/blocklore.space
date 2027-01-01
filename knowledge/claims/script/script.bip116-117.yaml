@@ -1,0 +1,81 @@
+id: script.bip116-117
+statement: BIP 116 specifies MERKLEBRANCHVERIFY, a redefinition of OP_NOP4 that fails a script
+  unless a supplied Merkle proof leads to a committed root. BIP 117 specifies running a script left
+  on the stack when a SegWit redeem script finishes. Both were assigned on 25 August 2017 and are
+  Draft as of bips commit 242abfc.
+kind: fact
+topics:
+  - script
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 116
+    url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0116.mediawiki
+    locator: Specification
+    quote: MERKLEBRANCHVERIFY redefines the existing NOP4 opcode.
+    accessed: 2027-01-01
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 117
+    url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0117.mediawiki
+    locator: Specification
+    quote: popped and interpreted as a serialized script and executed,
+    accessed: 2027-01-01
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 117
+    url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0117.mediawiki
+    locator: Specification, restrictions on tail calls
+    quote: only from within a segwit redeem script
+    accessed: 2026-12-31
+    supports: direct
+checks:
+  - type: bip.field
+    bip: 116
+    field: Status
+    expect: Draft
+  - type: bip.field
+    bip: 117
+    field: Status
+    expect: Draft
+first_seen:
+  time: 2027-01-01T01:02:47Z
+  height: 982544
+last_verified:
+  time: 2027-01-01T01:02:47Z
+  height: 982544
+  run: 2027-01-01-daily-script
+  method: quotes 3/3, code 2/2
+run: 2027-01-01-daily-script
+related:
+  - script.bip114-mast
+  - script.upgradable-nops-policy
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2027-01-01T00:58:58Z
+  batch: 2027-01-01-evaluate-8e3eed8857
+  checks:
+    - every quote and check confirmed again (quotes 3/3, code 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+    - worded by the second verifier (sonnet) of 2027-01-01-evaluate-b4bf09b633, then checked afresh
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-01T01:02:47Z
+      height: 982544
+    run: 2027-01-01-daily-script
+    change: created

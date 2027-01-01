@@ -1,0 +1,56 @@
+id: script.tapscript-initial-stack
+statement: "BIP 342 applies two stack limits to a tapscript's starting data as well as to its
+  execution: the initial stack taken from the witness may hold at most 1,000 elements, an extension
+  of the earlier rule, and each element, there or in a push opcode, may be at most 520 bytes."
+kind: mechanism
+topics:
+  - script
+  - taproot
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 342
+    url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0342.mediawiki
+    locator: Specification, Resource limits
+    quote: The existing limit of maximum 520 bytes per stack element remains, both in the initial stack
+      and in push opcodes.
+    accessed: 2027-01-01
+    supports: direct
+first_seen:
+  time: 2027-01-01T01:02:47Z
+  height: 982544
+last_verified:
+  time: 2027-01-01T01:02:47Z
+  height: 982544
+  run: 2027-01-01-daily-script
+  method: quotes 1/1
+run: 2027-01-01-daily-script
+related:
+  - script.tapscript-limits
+  - script.element-and-stack-limits
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2027-01-01T00:58:58Z
+  batch: 2027-01-01-evaluate-8e3eed8857
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-01T01:02:47Z
+      height: 982544
+    run: 2027-01-01-daily-script
+    change: created

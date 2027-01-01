@@ -1,0 +1,25 @@
+id: 2027-01-01-evaluate-8e3eed8857
+kind: review
+started:
+  time: 2027-01-01T00:58:58Z
+  height: 982544
+finished:
+  time: 2027-01-01T01:02:47Z
+  height: 982544
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 7 waiting claim(s): 6 published, 1 rejected, 0 held."
+read: []
+published:
+  - script.tapscript-unknown-key-policy
+  - script.truth-values
+  - script.bip116-117
+  - script.tapscript-multisig-options
+  - script.who-sets-the-lock
+  - script.tapscript-initial-stack
+revised: []
+rejected:
+  - statement: "(script: withheld, rejected by the evaluator)"
+    reason: the second verifier (sonnet) said revise
+gated: []
+open: []
+injections: []

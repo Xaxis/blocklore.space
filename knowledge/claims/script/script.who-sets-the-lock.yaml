@@ -1,0 +1,54 @@
+id: script.who-sets-the-lock
+statement: "Whoever creates a Bitcoin transaction sets the locks on the coins it pays out: each
+  amount, called an output, gets its own small program, a locking script. Whoever later spends that
+  output must provide the data that unlocks it."
+kind: mechanism
+topics:
+  - script
+depth: curious
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: learnmeabitcoin, Script
+    url: https://learnmeabitcoin.com/technical/script/
+    locator: Location, where locking and unlocking scripts are placed
+    quote: A locking script (ScriptPubKey) is placed on every output you create in a transaction
+    accessed: 2027-01-01
+    supports: direct
+first_seen:
+  time: 2027-01-01T01:02:47Z
+  height: 982544
+last_verified:
+  time: 2027-01-01T01:02:47Z
+  height: 982544
+  run: 2027-01-01-daily-script
+  method: quotes 1/1
+run: 2027-01-01-daily-script
+related:
+  - script.what-it-is
+  - script.signature-lock
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: script"
+  at: 2027-01-01T00:58:58Z
+  batch: 2027-01-01-evaluate-8e3eed8857
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-01T01:02:47Z
+      height: 982544
+    run: 2027-01-01-daily-script
+    change: created

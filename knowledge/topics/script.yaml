@@ -14,6 +14,7 @@ sections:
     depth: curious
     claims:
       - script.what-it-is
+      - script.who-sets-the-lock
       - script.signature-lock
       - script.curious-conditions
       - script.all-must-succeed
@@ -46,6 +47,7 @@ sections:
       - script.push-encodings
       - script.scriptnum-4-bytes
       - script.number-encoding
+      - script.truth-values
       - script.conditionals
       - script.op-checksig
       - script.checkmultisig-dummy
@@ -107,16 +109,19 @@ sections:
       - taproot.tapscript-failed-sig
       - script.tapscript-sigops-budget
       - script.tapscript-limits
+      - script.tapscript-initial-stack
       - script.op-success
       - script.op-success-policy
       - script.tapscript-minimalif
       - script.tapscript-pubkey-types
+      - script.tapscript-unknown-key-policy
       - script.tapscript-codeseparator
   - id: design-details
     title: Design and implementation details
     depth: researcher
     claims:
       - script.op-success-precedence
+      - script.tapscript-multisig-options
       - script.const-scriptcode-policy
       - script.execution-cache
   - id: history
@@ -143,6 +148,7 @@ sections:
       - covenants.txhash-what-it-does
       - covenants.apo-what-it-does
       - script.bip449-tweakadd
+      - script.bip116-117
       - script.bip440-varops
       - script.bip440-costs
       - script.bip441-restoration
