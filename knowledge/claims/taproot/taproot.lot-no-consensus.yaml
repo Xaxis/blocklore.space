@@ -1,0 +1,53 @@
+id: taproot.lot-no-consensus
+statement: Optech reported on 24 February 2021 that a summary of a second meeting on Taproot
+  activation parameters found no overwhelming consensus for either LOT=true or LOT=false. LOT
+  (LockinOnTimeout) is the BIP 8 parameter that decides whether nodes require mandatory signaling to
+  activate a soft fork.
+kind: event
+topics:
+  - taproot
+  - bip-process
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech newsletter of 24 February 2021
+    url: https://bitcoinops.org/en/newsletters/2021/02/24/
+    locator: Taproot activation discussion
+    quote: there wasn't overwhelming consensus for either LOT=true or LOT=false
+    published: 2021-02-24
+    accessed: 2027-01-02
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech newsletter of 24 February 2021
+    url: https://bitcoinops.org/en/newsletters/2021/02/24/
+    locator: Taproot activation discussion
+    quote: that determines whether or not nodes will require mandatory signaling for activation of the
+      fork
+    published: 2021-02-24
+    accessed: 2027-01-02
+    supports: direct
+first_seen:
+  time: 2027-01-02T01:32:36Z
+  height: 982694
+last_verified:
+  time: 2027-01-02T01:32:36Z
+  height: 982694
+  run: 2027-01-02-daily-taproot
+  method: quotes 2/2
+run: 2027-01-02-daily-taproot
+related:
+  - bip-process.bip8-mechanism
+  - taproot.speedy-trial-proposed
+  - taproot.bip343-mandatory
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-02T01:32:36Z
+      height: 982694
+    run: 2027-01-02-daily-taproot
+    change: created

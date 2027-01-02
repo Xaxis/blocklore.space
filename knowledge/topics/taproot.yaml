@@ -23,6 +23,7 @@ sections:
       - taproot.bech32m-breaks-old-senders
       - taproot.core-wallet-tr-default
       - taproot.activation-height
+      - taproot.old-nodes-anyone-can-spend
   - id: privacy-and-efficiency
     title: Privacy and efficiency
     depth: holder
@@ -43,12 +44,15 @@ sections:
       - taproot.schnorr-linearity
       - segwit.taproot-is-v1
       - taproot.other-v1-unencumbered
+      - taproot.no-p2sh-wrapping
       - taproot.key-or-script-path
       - taproot.output-key-commitment
       - taproot.keyonly-tweak
+      - taproot.likeliest-key-internal
       - taproot.nums-internal-key
       - taproot.nums-rerandomized
       - taproot.script-tree-leaves
+      - taproot.huffman-tree
       - taproot.branch-sorting
       - taproot.checksigadd
       - taproot.tapscript-failed-sig
@@ -62,7 +66,10 @@ sections:
       - taproot.key-path-trace
       - taproot.sighash-trace
       - taproot.tapleaf-hash-trace
+      - taproot.wallet-test-vectors
       - taproot.merge-pr
+      - taproot.core-wallet-signing
+      - taproot.core-musig2-wallet
       - taproot.core-version-timeline
       - taproot.getdeploymentinfo-script-flags
   - id: tapscript-details
@@ -70,10 +77,14 @@ sections:
     depth: researcher
     claims:
       - taproot.control-block
+      - taproot.depth-limit-reason
+      - taproot.parity-bit
       - taproot.op-success
       - taproot.tapscript-limits
       - script.tapscript-sigops-budget
+      - taproot.sighash-epoch
       - taproot.annex-reserved
+      - taproot.annex-loss-warning
       - taproot.annex-nonstandard
       - taproot.batch-verification
   - id: adoption
@@ -81,14 +92,26 @@ sections:
     depth: researcher
     claims:
       - taproot.utxo-share-july-2025
+      - taproot.utxo-share-november-2026
+  - id: design-history
+    title: Design and review history
+    depth: researcher
+    claims:
+      - taproot.draft-bips-2019
+      - taproot.draft-changes-2019
+      - taproot.group-review-2019
+      - taproot.digest-change-2020
   - id: activation-history
     title: Activation history
     depth: researcher
     claims:
+      - taproot.lot-no-consensus
       - taproot.speedy-trial-proposed
       - taproot.speedy-trial-original-timeline
+      - taproot.speedy-trial-time-compromise
       - taproot.speedy-trial
       - taproot.speedy-trial-params-pr
+      - taproot.bip343-mandatory
       - taproot.lock-in
       - taproot.test-networks
       - taproot.bips-deployed

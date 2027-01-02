@@ -1,0 +1,48 @@
+id: taproot.core-wallet-signing
+statement: "Bitcoin Core PR #21365, merged on 17 June 2021, gave Bitcoin Core's descriptor wallets
+  the ability to sign Taproot spends, both key path spends and script path spends that use a
+  tapscript."
+kind: event
+topics:
+  - taproot
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: pr
+    title: "Bitcoin Core PR #21365, Basic Taproot signing support for descriptor wallets"
+    url: https://github.com/bitcoin/bitcoin/pull/21365
+    locator: Title
+    quote: Basic Taproot signing support for descriptor wallets
+    accessed: 2027-01-02
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech newsletter of 23 June 2021
+    url: https://bitcoinops.org/en/newsletters/2021/06/23/
+    locator: "Notable code and documentation changes, Bitcoin Core #21365"
+    quote: both keypath spends using only the P2TR public key and scriptpath spends using a tapscript
+    published: 2021-06-23
+    accessed: 2027-01-02
+    supports: direct
+first_seen:
+  time: 2027-01-02T01:32:36Z
+  height: 982694
+last_verified:
+  time: 2027-01-02T01:32:36Z
+  height: 982694
+  run: 2027-01-02-daily-taproot
+  method: quotes 2/2
+run: 2027-01-02-daily-taproot
+related:
+  - taproot.merge-pr
+  - taproot.core-wallet-tr-default
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-02T01:32:36Z
+      height: 982694
+    run: 2027-01-02-daily-taproot
+    change: created

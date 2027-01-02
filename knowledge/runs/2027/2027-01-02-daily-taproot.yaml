@@ -1,0 +1,137 @@
+id: 2027-01-02-daily-taproot
+kind: daily
+started:
+  time: 2027-01-02T01:21:28Z
+  height: 982693
+finished:
+  time: 2027-01-02T01:32:36Z
+  height: 982694
+agent: Claude Code headless, research role and verifier role (opus)
+summary: The topic already had 64 published claims covering most of the scope, including the
+  activation height with its block hash, so this run filled gaps instead of restating them. It adds
+  23 candidates on design reasons in BIPs 340 and 341, MuSig2 and Taproot signing support in
+  wallets, the 2019 and 2020 draft and review history, the activation debate around BIP 8 and BIP
+  343, and a Taproot UTXO count dated November 2026. The layout gains a design history section and
+  drops taproot.input-share-july-2025, which was listed but is not among the published claims
+  supplied.
+read:
+  - url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0341.mediawiki
+    why: design footnotes, tree construction advice, backward compatibility, test vectors
+  - url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0340.mediawiki
+    why: implicit Y coordinates and conversion of existing public keys
+  - url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0342.mediawiki
+    why: checked the signature message extension; no new claim drawn from it
+  - url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0343.mediawiki
+    why: the alternative mandatory activation parameters and the BIP's status
+  - url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0086.mediawiki
+    why: checked single-key outputs; already covered by published claims
+  - url: https://github.com/bitcoin/bitcoin/blob/5efa7403e671c5fde7923fa24677ddb665d2635d/src/script/interpreter.cpp
+    why: the epoch constant in SignatureHashSchnorr
+  - url: https://github.com/bitcoin/bitcoin/blob/5efa7403e671c5fde7923fa24677ddb665d2635d/src/test/script_tests.cpp
+    why: the BIP 341 wallet vector test case
+  - url: https://github.com/bitcoin/bitcoin/blob/5efa7403e671c5fde7923fa24677ddb665d2635d/src/wallet/wallet.h
+    why: checked the wallet's default address type, which is still BECH32
+  - url: https://github.com/bitcoin/bitcoin/blob/5efa7403e671c5fde7923fa24677ddb665d2635d/src/policy/policy.cpp
+    why: looked for a stated dust threshold for Taproot outputs
+  - url: https://github.com/bitcoin/bitcoin/blob/5efa7403e671c5fde7923fa24677ddb665d2635d/doc/release-notes/release-notes-31.0.md
+    why: looked for the release that shipped MuSig2 wallet support; no mention found
+  - url: https://github.com/bitcoin/bitcoin/pull/29675
+    why: MuSig2 wallet support, merge date
+  - url: https://github.com/bitcoin/bitcoin/pull/21365
+    why: Taproot wallet signing, merge date
+  - url: https://bitcoinops.org/en/topics/taproot/
+    why: index of Optech coverage
+  - url: https://bitcoinops.org/en/topics/musig/
+    why: index of Optech coverage
+  - url: https://bitcoinops.org/en/newsletters/2019/05/14/
+    why: first draft BIPs
+  - url: https://bitcoinops.org/en/newsletters/2019/09/25/
+    why: discussion of dropping P2SH-wrapped Taproot
+  - url: https://bitcoinops.org/en/newsletters/2019/10/16/
+    why: changes to the drafts
+  - url: https://bitcoinops.org/en/newsletters/2019/10/23/
+    why: the organized review's schedule
+  - url: https://bitcoinops.org/en/newsletters/2019/12/28/
+    why: the review's sign-up count
+  - url: https://bitcoinops.org/en/newsletters/2020/06/10/
+    why: the scriptPubKeys amendment to BIP 341
+  - url: https://bitcoinops.org/en/newsletters/2021/02/24/
+    why: the LockinOnTimeout discussion
+  - url: https://bitcoinops.org/en/newsletters/2021/04/14/
+    why: the median time past and height compromise
+  - url: https://bitcoinops.org/en/newsletters/2021/05/05/
+    why: signaling in the first weeks
+  - url: https://bitcoinops.org/en/newsletters/2021/06/23/
+    why: coverage of PR 21365
+  - url: https://bitcoinops.org/en/newsletters/2021/11/17/
+    why: activation and pools not mining Taproot spends
+  - url: https://bitcoinops.org/en/newsletters/2021/11/24/
+    why: looked for a follow-up on pools; none found
+  - url: https://bitcoinops.org/en/newsletters/2021/12/22/
+    why: year in review of the activation
+  - url: https://bitcoinops.org/en/newsletters/2025/10/24/
+    why: coverage of PR 29675
+  - url: https://www.ledger.com/blog-musig2-ledger-bitcoin-app
+    why: MuSig2 support in a hardware signer
+  - url: https://bitcoinops.org/en/newsletters/2026/12/11/
+    why: independent coverage of MuSig2 in the Ledger Bitcoin app, added after the first check
+  - url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0327.mediawiki
+    why: how MuSig2 Taproot outputs appear on chain
+  - url: https://bitcoinops.org/en/newsletters/2025/04/25/
+    why: looked for coverage of the Ledger 2.4.0 release; none found
+  - url: https://arxiv.org/html/2612.26891
+    why: Taproot share of unspent outputs at block 978,255
+  - url: https://arxiv.org/abs/2612.26891
+    why: the preprint's submission date
+  - url: https://delvingbitcoin.org/t/exact-blockspace-lower-bounds-for-mainnet-p2mr-migration-block-961-000-census/3951
+    why: a second Taproot output count, not used in a claim
+published:
+  - taproot.annex-loss-warning
+  - taproot.bip343-mandatory
+  - taproot.core-musig2-wallet
+  - taproot.core-wallet-signing
+  - taproot.depth-limit-reason
+  - taproot.digest-change-2020
+  - taproot.draft-bips-2019
+  - taproot.draft-changes-2019
+  - taproot.group-review-2019
+  - taproot.huffman-tree
+  - taproot.likeliest-key-internal
+  - taproot.lot-no-consensus
+  - taproot.no-p2sh-wrapping
+  - taproot.old-nodes-anyone-can-spend
+  - taproot.parity-bit
+  - taproot.sighash-epoch
+  - taproot.speedy-trial-time-compromise
+  - taproot.utxo-share-november-2026
+  - taproot.wallet-test-vectors
+revised: []
+rejected:
+  - statement: The dust threshold for a Taproot output is 330 sats in Bitcoin Core.
+    reason: "research: The code read does not state the figure for Taproot, and the Stack Exchange
+      answer could not be fetched."
+  - statement: Taproot's share of transactions or spent outputs in December 2026.
+    reason: "research: The only figures found were on vendor and aggregator pages with differing methods."
+  - statement: There were 54,321,146 Taproot outputs at block 961,000.
+    reason: "research: A Delving Bitcoin post gives this count within a census of exposed outputs; its
+      method for Taproot was not checked against another source."
+  - statement: Taproot did not lock in during its first signaling period.
+    reason: "research: Optech's 5 May 2021 issue shows sample output for one period but does not say
+      this directly."
+  - statement: Which Bitcoin Core release first shipped MuSig2 wallet signing.
+    reason: "research: The 31.0 release notes do not mention it and no other source read names the
+      release."
+gated:
+  - topic: taproot
+    count: 4
+    reasons:
+      - contested topic
+      - safety topic
+open:
+  - What share of Taproot spends use the key path versus the script path? A dated measurement from a
+    full node with a published method would settle it.
+  - When did the large pools noted in November 2021 begin mining Taproot spends? Pool statements or
+    block-level data from late 2021 would settle it.
+  - The original May 2019 mailing list post could not be read (the archive refused the fetch), so
+    the draft BIPs claim rests on Optech. The post's message id would allow citing the primary.
+injections: []

@@ -1,0 +1,73 @@
+id: taproot.bip343-mandatory
+statement: "BIP 343, assigned on 25 April 2021, specified another way to activate Taproot: BIP 8
+  signaling on bit 2 from block 681,408 with a 90% threshold, and mandatory signaling in the last
+  period before a timeout at block 760,032. It describes itself as compatible with Bitcoin Core's
+  Speedy Trial deployment. Its status is Closed as of block 982,693."
+kind: fact
+topics:
+  - taproot
+  - bip-process
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 343, Mandatory activation of taproot deployment
+    url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0343.mediawiki
+    locator: Specification, start height
+    quote: This BIP will begin an activation signaling period using bit 2 at blockheight 681408
+    accessed: 2027-01-02
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 343, Mandatory activation of taproot deployment
+    url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0343.mediawiki
+    locator: Specification, lockinontimeout
+    quote: Lockinontimeout (LOT) is set to true so mandatory signaling will be enforced in the last
+      signaling period
+    accessed: 2027-01-02
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 343, Mandatory activation of taproot deployment
+    url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0343.mediawiki
+    locator: Specification, timeout height
+    quote: The signaling period will timeout at blockheight 760032 with a latest activation height of
+      762048.
+    accessed: 2027-01-02
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: BIP 343, Mandatory activation of taproot deployment
+    url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0343.mediawiki
+    locator: Compatibility with the Speedy Trial deployment
+    quote: deployment is compatible with the
+    accessed: 2027-01-02
+    supports: partial
+checks:
+  - type: bip.field
+    bip: 343
+    field: Status
+    expect: Closed
+first_seen:
+  time: 2027-01-02T01:32:36Z
+  height: 982694
+last_verified:
+  time: 2027-01-02T01:32:36Z
+  height: 982694
+  run: 2027-01-02-daily-taproot
+  method: quotes 4/4, code 1/1
+run: 2027-01-02-daily-taproot
+related:
+  - bip-process.bip8-mechanism
+  - taproot.speedy-trial
+  - taproot.lot-no-consensus
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-02T01:32:36Z
+      height: 982694
+    run: 2027-01-02-daily-taproot
+    change: created

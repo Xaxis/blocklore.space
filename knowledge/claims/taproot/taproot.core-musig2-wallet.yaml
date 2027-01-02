@@ -1,0 +1,51 @@
+id: taproot.core-musig2-wallet
+statement: "Bitcoin Core PR #29675, merged on 14 October 2025, added MuSig2 signing to the Bitcoin
+  Core wallet, so a wallet that has imported a musig() descriptor can receive to and spend from
+  Taproot outputs controlled by a key aggregated from several signers."
+kind: event
+topics:
+  - taproot
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: pr
+    title: "Bitcoin Core PR #29675, wallet: Be able to receive and spend inputs involving MuSig2
+      aggregate keys"
+    url: https://github.com/bitcoin/bitcoin/pull/29675
+    locator: Description, first sentence
+    quote: This PR implements MuSig2 signing so that the wallet can receive and spend from imported
+    accessed: 2027-01-02
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech newsletter of 24 October 2025
+    url: https://bitcoinops.org/en/newsletters/2025/10/24/
+    locator: "Notable code and documentation changes, Bitcoin Core #29675"
+    quote: introduces support for receiving and spending taproot outputs controlled by MuSig2 aggregate
+      keys
+    published: 2025-10-24
+    accessed: 2027-01-02
+    supports: direct
+first_seen:
+  time: 2027-01-02T01:32:36Z
+  height: 982694
+last_verified:
+  time: 2027-01-02T01:32:36Z
+  height: 982694
+  run: 2027-01-02-daily-taproot
+  method: quotes 2/2
+run: 2027-01-02-daily-taproot
+related:
+  - taproot.multisig-looks-single
+  - self-custody.musig-descriptor
+  - wallet-standards.psbt-musig2-fields
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-02T01:32:36Z
+      height: 982694
+    run: 2027-01-02-daily-taproot
+    change: created

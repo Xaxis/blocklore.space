@@ -1,0 +1,49 @@
+id: taproot.no-p2sh-wrapping
+statement: Taproot has no P2SH-wrapped form. BIP 341 gives the reason that P2SH-wrapped outputs
+  provide only 80-bit collision security, because P2SH uses a 160-bit hash, and says this becomes a
+  security risk when an output includes data from more than one party.
+kind: fact
+topics:
+  - taproot
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: "BIP 341, Taproot: SegWit version 1 spending rules"
+    url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0341.mediawiki
+    locator: Footnote on why P2SH-wrapped outputs are not supported
+    quote: Using P2SH-wrapped outputs only provides 80-bit collision security due to the use of a
+      160-bit hash.
+    accessed: 2027-01-02
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech newsletter of 16 October 2019
+    url: https://bitcoinops.org/en/newsletters/2019/10/16/
+    locator: Taproot update
+    quote: No support for P2SH-wrapped taproot addresses
+    published: 2019-10-16
+    accessed: 2027-01-02
+    supports: partial
+first_seen:
+  time: 2027-01-02T01:32:36Z
+  height: 982694
+last_verified:
+  time: 2027-01-02T01:32:36Z
+  height: 982694
+  run: 2027-01-02-daily-taproot
+  method: quotes 2/2
+run: 2027-01-02-daily-taproot
+related:
+  - taproot.other-v1-unencumbered
+  - taproot.draft-changes-2019
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-02T01:32:36Z
+      height: 982694
+    run: 2027-01-02-daily-taproot
+    change: created

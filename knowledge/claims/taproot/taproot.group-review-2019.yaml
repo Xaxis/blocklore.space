@@ -1,0 +1,49 @@
+id: taproot.group-review-2019
+statement: Before Taproot's code was merged, its draft BIPs went through an organized public review
+  with weekly meetings from November 2019. Participants were asked for about four hours a week over
+  seven weeks, and Optech reported that more than 150 people signed up to help.
+kind: event
+topics:
+  - taproot
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech newsletter of 23 October 2019
+    url: https://bitcoinops.org/en/newsletters/2019/10/23/
+    locator: Taproot review
+    quote: The expected commitment is four hours a week for seven weeks
+    published: 2019-10-23
+    accessed: 2027-01-02
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech newsletter of 28 December 2019, year-in-review
+    url: https://bitcoinops.org/en/newsletters/2019/12/28/
+    locator: Taproot
+    quote: that had more than 150 people sign up to help review
+    published: 2019-12-28
+    accessed: 2027-01-02
+    supports: direct
+first_seen:
+  time: 2027-01-02T01:32:36Z
+  height: 982694
+last_verified:
+  time: 2027-01-02T01:32:36Z
+  height: 982694
+  run: 2027-01-02-daily-taproot
+  method: quotes 2/2
+run: 2027-01-02-daily-taproot
+related:
+  - taproot.draft-bips-2019
+  - taproot.merge-pr
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-02T01:32:36Z
+      height: 982694
+    run: 2027-01-02-daily-taproot
+    change: created

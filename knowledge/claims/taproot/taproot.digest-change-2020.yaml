@@ -1,0 +1,51 @@
+id: taproot.digest-change-2020
+statement: "BIPs repository PR #920, reported by Optech on 10 June 2020, amended BIP 341 by adding a
+  direct commitment to the scriptPubKeys of the outputs being spent to what Taproot signatures sign.
+  Optech said this makes it easier for hardware wallets to take part safely in coinjoins."
+kind: event
+topics:
+  - taproot
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech newsletter of 10 June 2020
+    url: https://bitcoinops.org/en/newsletters/2020/06/10/
+    locator: "Notable code and documentation changes, BIPs #920"
+    quote: updates the BIP341 specification of taproot to require signatures to directly commit to the
+      scriptPubKeys
+    published: 2020-06-10
+    accessed: 2027-01-02
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech newsletter of 10 June 2020
+    url: https://bitcoinops.org/en/newsletters/2020/06/10/
+    locator: "Notable code and documentation changes, BIPs #920"
+    quote: This makes it easier for hardware wallets to safely participate in coinjoins and other
+      collaboratively generated transactions.
+    published: 2020-06-10
+    accessed: 2027-01-02
+    supports: direct
+first_seen:
+  time: 2027-01-02T01:32:36Z
+  height: 982694
+last_verified:
+  time: 2027-01-02T01:32:36Z
+  height: 982694
+  run: 2027-01-02-daily-taproot
+  method: quotes 2/2
+run: 2027-01-02-daily-taproot
+related:
+  - transactions.bip341-scriptpubkeys
+  - taproot.sighash-trace
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-02T01:32:36Z
+      height: 982694
+    run: 2027-01-02-daily-taproot
+    change: created

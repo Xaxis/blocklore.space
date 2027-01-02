@@ -1,0 +1,50 @@
+id: taproot.huffman-tree
+statement: "BIP 341 advises shaping a Taproot script tree by how likely each script is to be used: a
+  balanced tree when all are equally likely, or a Huffman tree when the probabilities are known,
+  which puts likelier scripts nearer the root, where a spend needs a shorter Merkle path."
+kind: mechanism
+topics:
+  - taproot
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: "BIP 341, Taproot: SegWit version 1 spending rules"
+    url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0341.mediawiki
+    locator: Constructing and spending Taproot outputs
+    quote: If probabilities for each condition are known, consider constructing the tree as a Huffman
+      tree.
+    accessed: 2027-01-02
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: "BIP 341, Taproot: SegWit version 1 spending rules"
+    url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0341.mediawiki
+    locator: Constructing and spending Taproot outputs
+    quote: This can be a balanced tree if each of the conditions these scripts correspond to are equally
+      likely.
+    accessed: 2027-01-02
+    supports: direct
+first_seen:
+  time: 2027-01-02T01:32:36Z
+  height: 982694
+last_verified:
+  time: 2027-01-02T01:32:36Z
+  height: 982694
+  run: 2027-01-02-daily-taproot
+  method: quotes 2/2
+run: 2027-01-02-daily-taproot
+related:
+  - taproot.script-tree-leaves
+  - taproot.control-block
+  - taproot.depth-limit-reason
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-02T01:32:36Z
+      height: 982694
+    run: 2027-01-02-daily-taproot
+    change: created

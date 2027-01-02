@@ -1,0 +1,40 @@
+id: taproot.old-nodes-anyone-can-spend
+statement: Taproot is a backward compatible soft fork, so node software that was never upgraded
+  keeps following the chain, but BIP 341 says such nodes treat every SegWit version 1 output,
+  Taproot outputs included, as spendable by anyone and so do not fully check those spends.
+kind: fact
+topics:
+  - taproot
+depth: user
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: "BIP 341, Taproot: SegWit version 1 spending rules"
+    url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0341.mediawiki
+    locator: Backward compatibility
+    quote: Non-upgraded nodes, however, will consider all SegWit version 1 witness programs as
+      anyone-can-spend scripts.
+    accessed: 2027-01-02
+    supports: direct
+first_seen:
+  time: 2027-01-02T01:32:36Z
+  height: 982694
+last_verified:
+  time: 2027-01-02T01:32:36Z
+  height: 982694
+  run: 2027-01-02-daily-taproot
+  method: quotes 1/1
+run: 2027-01-02-daily-taproot
+related:
+  - taproot.activation-height
+  - taproot.pools-omitting-spends
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-02T01:32:36Z
+      height: 982694
+    run: 2027-01-02-daily-taproot
+    change: created

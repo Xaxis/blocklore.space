@@ -1,0 +1,59 @@
+id: taproot.draft-changes-2019
+statement: Optech's newsletter of 16 October 2019 reported changes to the draft Taproot BIPs, among
+  them public keys of 32 bytes instead of 33, no support for P2SH-wrapped Taproot addresses, and a
+  maximum script tree depth raised from 32 levels to 128.
+kind: event
+topics:
+  - taproot
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech newsletter of 16 October 2019
+    url: https://bitcoinops.org/en/newsletters/2019/10/16/
+    locator: Taproot update
+    quote: The maximum depth of the merkle tree has been increased from 32 levels to 128 levels.
+    published: 2019-10-16
+    accessed: 2027-01-02
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech newsletter of 16 October 2019
+    url: https://bitcoinops.org/en/newsletters/2019/10/16/
+    locator: Taproot update
+    quote: 32-byte public keys instead of 33-byte keys
+    published: 2019-10-16
+    accessed: 2027-01-02
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech newsletter of 16 October 2019
+    url: https://bitcoinops.org/en/newsletters/2019/10/16/
+    locator: Taproot update
+    quote: No support for P2SH-wrapped taproot addresses
+    published: 2019-10-16
+    accessed: 2027-01-02
+    supports: direct
+first_seen:
+  time: 2027-01-02T01:32:36Z
+  height: 982694
+last_verified:
+  time: 2027-01-02T01:32:36Z
+  height: 982694
+  run: 2027-01-02-daily-taproot
+  method: quotes 3/3
+run: 2027-01-02-daily-taproot
+related:
+  - taproot.draft-bips-2019
+  - taproot.no-p2sh-wrapping
+  - taproot.control-block
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-02T01:32:36Z
+      height: 982694
+    run: 2027-01-02-daily-taproot
+    change: created

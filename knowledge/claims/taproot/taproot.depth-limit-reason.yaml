@@ -1,0 +1,49 @@
+id: taproot.depth-limit-reason
+statement: "BIP 341 explains why 128 levels are enough for a Taproot script tree: in an optimally
+  built tree, a longer branch would belong to a script with a chance of use below 1 in 2^128, which
+  is the design's security bound, so that script could probably be left out."
+kind: fact
+topics:
+  - taproot
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: "BIP 341, Taproot: SegWit version 1 spending rules"
+    url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0341.mediawiki
+    locator: Footnote on the Merkle path length limit of 128
+    quote: but to have branches longer than 128 you would need to have scripts with an execution chance
+      below 1 in
+    accessed: 2027-01-02
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: "BIP 341, Taproot: SegWit version 1 spending rules"
+    url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0341.mediawiki
+    locator: Footnote on the Merkle path length limit of 128
+    quote: As that is our security bound, scripts that truly have such a low chance can probably be
+      removed entirely.
+    accessed: 2027-01-02
+    supports: direct
+first_seen:
+  time: 2027-01-02T01:32:36Z
+  height: 982694
+last_verified:
+  time: 2027-01-02T01:32:36Z
+  height: 982694
+  run: 2027-01-02-daily-taproot
+  method: quotes 2/2
+run: 2027-01-02-daily-taproot
+related:
+  - taproot.control-block
+  - taproot.huffman-tree
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-02T01:32:36Z
+      height: 982694
+    run: 2027-01-02-daily-taproot
+    change: created

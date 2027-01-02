@@ -1,0 +1,53 @@
+id: taproot.sighash-epoch
+statement: BIP 341 puts a zero byte, which it calls the sighash epoch, in front of the signature
+  message before hashing it, so that future signature algorithms making invasive changes to how
+  hashing is done can reuse the same tagged hash. Bitcoin Core writes this byte as the constant
+  EPOCH in SignatureHashSchnorr (as of commit 5efa7403).
+kind: trace
+topics:
+  - taproot
+depth: researcher
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: "BIP 341, Taproot: SegWit version 1 spending rules"
+    url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0341.mediawiki
+    locator: Footnote on the 0x00 prefix of the signature hash
+    quote: This prefix is called the sighash epoch, and allows reusing the
+    accessed: 2027-01-02
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/script/interpreter.cpp, SignatureHashSchnorr
+    url: https://github.com/bitcoin/bitcoin/blob/5efa7403e671c5fde7923fa24677ddb665d2635d/src/script/interpreter.cpp
+    locator: SignatureHashSchnorr
+    quote: static constexpr uint8_t EPOCH = 0;
+    accessed: 2027-01-02
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 5efa7403e671c5fde7923fa24677ddb665d2635d
+    path: src/script/interpreter.cpp
+    text: static constexpr uint8_t EPOCH = 0;
+first_seen:
+  time: 2027-01-02T01:32:36Z
+  height: 982694
+last_verified:
+  time: 2027-01-02T01:32:36Z
+  height: 982694
+  run: 2027-01-02-daily-taproot
+  method: quotes 2/2, code 1/1
+run: 2027-01-02-daily-taproot
+related:
+  - taproot.sighash-trace
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-02T01:32:36Z
+      height: 982694
+    run: 2027-01-02-daily-taproot
+    change: created

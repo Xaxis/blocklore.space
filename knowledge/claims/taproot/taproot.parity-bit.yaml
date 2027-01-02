@@ -1,0 +1,47 @@
+id: taproot.parity-bit
+statement: A Taproot script path spend reveals one bit giving the parity of the output key's Y
+  coordinate. BIP 341 says the bit is not strictly needed to verify the script commitment, but is
+  needed to allow batch verification, because it fixes which curve point the 32-byte key stands for.
+kind: mechanism
+topics:
+  - taproot
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: "BIP 341, Taproot: SegWit version 1 spending rules"
+    url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0341.mediawiki
+    locator: "Footnote: Why is it necessary to reveal a bit in a script path spend"
+    quote: The parity of the Y coordinate is necessary to lift the X coordinate
+    accessed: 2027-01-02
+    supports: direct
+  - tier: T1
+    kind: bip
+    title: "BIP 341, Taproot: SegWit version 1 spending rules"
+    url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0341.mediawiki
+    locator: "Footnote: Why is it necessary to reveal a bit in a script path spend"
+    quote: commitment as described above, it is necessary to allow batch verification.
+    accessed: 2027-01-02
+    supports: direct
+first_seen:
+  time: 2027-01-02T01:32:36Z
+  height: 982694
+last_verified:
+  time: 2027-01-02T01:32:36Z
+  height: 982694
+  run: 2027-01-02-daily-taproot
+  method: quotes 2/2
+run: 2027-01-02-daily-taproot
+related:
+  - taproot.control-block
+  - taproot.batch-verification
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-02T01:32:36Z
+      height: 982694
+    run: 2027-01-02-daily-taproot
+    change: created

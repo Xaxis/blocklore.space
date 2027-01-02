@@ -1,0 +1,42 @@
+id: taproot.likeliest-key-internal
+statement: When designing a Taproot output whose spending conditions include some that need only a
+  single key (after any key aggregation), BIP 341 says the most likely of those should become the
+  internal key, which makes that condition available through the key path instead of a revealed
+  script.
+kind: mechanism
+topics:
+  - taproot
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: "BIP 341, Taproot: SegWit version 1 spending rules"
+    url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0341.mediawiki
+    locator: Constructing and spending Taproot outputs
+    quote: consist of just a single key (after aggregation), the most likely one should be made the
+      internal key.
+    accessed: 2027-01-02
+    supports: direct
+first_seen:
+  time: 2027-01-02T01:32:36Z
+  height: 982694
+last_verified:
+  time: 2027-01-02T01:32:36Z
+  height: 982694
+  run: 2027-01-02-daily-taproot
+  method: quotes 1/1
+run: 2027-01-02-daily-taproot
+related:
+  - taproot.nums-internal-key
+  - taproot.huffman-tree
+  - taproot.output-key-commitment
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-02T01:32:36Z
+      height: 982694
+    run: 2027-01-02-daily-taproot
+    change: created

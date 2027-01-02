@@ -1,0 +1,54 @@
+id: taproot.wallet-test-vectors
+statement: BIP 341 publishes test vectors for wallet developers that cover computing the output
+  script, key path spending and building control blocks. Bitcoin Core runs BIP 341 wallet vectors in
+  the test case bip341_keypath_test_vectors in src/test/script_tests.cpp (as of commit 5efa7403).
+kind: trace
+topics:
+  - taproot
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: "BIP 341, Taproot: SegWit version 1 spending rules"
+    url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0341.mediawiki
+    locator: Test vectors
+    quote: Test vectors for wallet operation (scriptPubKey computation, key path spending, control block
+      construction) can be found
+    accessed: 2027-01-02
+    supports: direct
+  - tier: T1
+    kind: code
+    title: Bitcoin Core src/test/script_tests.cpp
+    url: https://github.com/bitcoin/bitcoin/blob/5efa7403e671c5fde7923fa24677ddb665d2635d/src/test/script_tests.cpp
+    locator: bip341_keypath_test_vectors
+    quote: BOOST_AUTO_TEST_CASE(bip341_keypath_test_vectors)
+    accessed: 2027-01-02
+    supports: direct
+checks:
+  - type: code.contains
+    repo: bitcoin/bitcoin
+    ref: 5efa7403e671c5fde7923fa24677ddb665d2635d
+    path: src/test/script_tests.cpp
+    text: BOOST_AUTO_TEST_CASE(bip341_keypath_test_vectors)
+first_seen:
+  time: 2027-01-02T01:32:36Z
+  height: 982694
+last_verified:
+  time: 2027-01-02T01:32:36Z
+  height: 982694
+  run: 2027-01-02-daily-taproot
+  method: quotes 2/2, code 1/1
+run: 2027-01-02-daily-taproot
+related:
+  - taproot.key-path-trace
+  - taproot.sighash-trace
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-02T01:32:36Z
+      height: 982694
+    run: 2027-01-02-daily-taproot
+    change: created

@@ -1,0 +1,39 @@
+id: taproot.annex-loss-warning
+statement: BIP 341 warns that, until another soft fork gives the Taproot annex a meaning, including
+  one in a transaction may lead to permanent loss of funds.
+kind: fact
+topics:
+  - taproot
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: "BIP 341, Taproot: SegWit version 1 spending rules"
+    url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0341.mediawiki
+    locator: Footnote on the purpose of the annex
+    quote: users SHOULD NOT include <code>annex</code> in transactions, or it may lead to PERMANENT FUND
+      LOSS.
+    accessed: 2027-01-02
+    supports: direct
+first_seen:
+  time: 2027-01-02T01:32:36Z
+  height: 982694
+last_verified:
+  time: 2027-01-02T01:32:36Z
+  height: 982694
+  run: 2027-01-02-daily-taproot
+  method: quotes 1/1
+run: 2027-01-02-daily-taproot
+related:
+  - taproot.annex-reserved
+  - taproot.annex-nonstandard
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-02T01:32:36Z
+      height: 982694
+    run: 2027-01-02-daily-taproot
+    change: created
