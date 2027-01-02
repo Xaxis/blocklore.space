@@ -1,0 +1,56 @@
+id: taproot.implicit-y-security
+statement: BIP 340 public keys leave out which of two possible Y coordinates a point has, and
+  verifiers take the even one. BIP 340 says this implicit choice halves the set of valid public keys
+  but does not reduce security.
+kind: fact
+topics:
+  - taproot
+  - cryptography
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 340, Schnorr Signatures for secp256k1
+    url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0340.mediawiki
+    locator: Design, Implicit Y coordinates
+    quote: Despite halving the size of the set of valid public keys, implicit Y coordinates are not a
+      reduction in security.
+    accessed: 2027-01-02
+    supports: direct
+first_seen:
+  time: 2027-01-02T02:07:44Z
+  height: 982698
+last_verified:
+  time: 2027-01-02T02:07:44Z
+  height: 982698
+  run: 2027-01-02-daily-taproot
+  method: quotes 1/1
+run: 2027-01-02-daily-taproot
+related:
+  - taproot.bip340-schnorr
+  - taproot.parity-bit
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: cryptography"
+  at: 2027-01-02T02:05:00Z
+  batch: 2027-01-02-evaluate-b7697b1bba
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-02T02:07:44Z
+      height: 982698
+    run: 2027-01-02-daily-taproot
+    change: created

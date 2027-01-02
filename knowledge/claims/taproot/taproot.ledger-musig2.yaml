@@ -1,0 +1,85 @@
+id: taproot.ledger-musig2
+statement: "The Ledger Bitcoin app, which runs on Ledger's hardware signing devices, supports
+  MuSig2, a scheme in which several signers jointly control a Taproot output that looks like a
+  single-signer one. Ledger announced the support in version 2.4.0 on 24 April 2025, and Optech
+  Newsletter #435 (11 December 2026) reported that version 2.6.0 changed the app's MuSig2 signing
+  sessions."
+kind: event
+topics:
+  - taproot
+  - self-custody
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: docs
+    title: Ledger blog, MuSig2 in the Ledger Bitcoin app
+    url: https://www.ledger.com/blog-musig2-ledger-bitcoin-app
+    locator: Article, opening announcement
+    quote: has arrived in version 2.4.0 of Ledger Bitcoin app
+    published: 2025-04-24
+    accessed: 2027-01-02
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: "Bitcoin Optech Newsletter #435"
+    url: https://bitcoinops.org/en/newsletters/2026/12/11/#ledger-bitcoin-app-2-6-0-adds-bip322-message-signing
+    locator: Changes to services and client software, Ledger Bitcoin app 2.6.0, second sentence
+    quote: It also changes its MuSig2 signing sessions
+    published: 2026-12-11
+    accessed: 2027-01-02
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: "Bitcoin Optech Newsletter #435"
+    url: https://bitcoinops.org/en/newsletters/2026/12/11/#ledger-bitcoin-app-2-6-0-adds-bip322-message-signing
+    locator: Changes to services and client software, Ledger Bitcoin app 2.6.0, first sentence
+    quote: Version 2.6.0 of the Ledger Bitcoin app adds support for BIP322 generic signed messages
+    published: 2026-12-11
+    accessed: 2027-01-02
+    supports: partial
+  - tier: T1
+    kind: bip
+    title: BIP 327
+    url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0327.mediawiki
+    locator: Introduction, Motivation
+    quote: MuSig2 Taproot outputs are indistinguishable for a blockchain observer from regular,
+      single-signer Taproot outputs
+    accessed: 2027-01-02
+    supports: partial
+first_seen:
+  time: 2027-01-02T02:07:44Z
+  height: 982698
+last_verified:
+  time: 2027-01-02T02:07:44Z
+  height: 982698
+  run: 2027-01-02-daily-taproot
+  method: quotes 4/4
+run: 2027-01-02-daily-taproot
+related:
+  - taproot.multisig-looks-single
+  - taproot.core-musig2-wallet
+  - self-custody.musig-descriptor
+review:
+  by: evaluator
+  reasons:
+    - "safety topic: self-custody"
+  at: 2027-01-02T02:05:00Z
+  batch: 2027-01-02-evaluate-b7697b1bba
+  checks:
+    - every quote and check confirmed again (quotes 4/4)
+    - "structural rules held: primary evidence, independent sources, no advice voice, no accusation"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-02T02:07:44Z
+      height: 982698
+    run: 2027-01-02-daily-taproot
+    change: created

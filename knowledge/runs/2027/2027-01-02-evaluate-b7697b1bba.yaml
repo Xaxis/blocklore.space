@@ -1,0 +1,21 @@
+id: 2027-01-02-evaluate-b7697b1bba
+kind: review
+started:
+  time: 2027-01-02T02:05:00Z
+  height: 982697
+finished:
+  time: 2027-01-02T02:07:44Z
+  height: 982698
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 4 waiting claim(s): 4 published, 0 rejected, 0 held."
+read: []
+published:
+  - taproot.ledger-musig2
+  - taproot.implicit-y-security
+  - taproot.existing-keys-convert
+  - taproot.pools-omitting-spends
+revised: []
+rejected: []
+gated: []
+open: []
+injections: []

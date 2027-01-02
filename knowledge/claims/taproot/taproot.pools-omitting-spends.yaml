@@ -1,0 +1,67 @@
+id: taproot.pools-omitting-spends
+statement: "Optech reported on 17 November 2021, three days after Taproot activated, that several
+  large mining pools were not mining blocks containing Taproot spends. It offered two possible
+  explanations: the pools had signaled readiness falsely, or they chose transactions with older or
+  custom software while following a Taproot-enforcing node."
+kind: event
+topics:
+  - taproot
+  - mining-and-pools
+depth: researcher
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech newsletter of 17 November 2021
+    url: https://bitcoinops.org/en/newsletters/2021/11/17/
+    locator: News, Taproot activated
+    quote: As of this writing, several large mining pools are not mining blocks containing taproot spends.
+    published: 2021-11-17
+    accessed: 2027-01-02
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech newsletter of 17 November 2021
+    url: https://bitcoinops.org/en/newsletters/2021/11/17/
+    locator: News, Taproot activated
+    quote: while also using an older node or custom software to choose which transactions to include in
+      their blocks.
+    published: 2021-11-17
+    accessed: 2027-01-02
+    supports: direct
+first_seen:
+  time: 2027-01-02T02:07:44Z
+  height: 982698
+last_verified:
+  time: 2027-01-02T02:07:44Z
+  height: 982698
+  run: 2027-01-02-daily-taproot
+  method: quotes 2/2
+run: 2027-01-02-daily-taproot
+related:
+  - taproot.activation-height
+  - taproot.lock-in
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: mining-and-pools"
+  at: 2027-01-02T02:05:00Z
+  batch: 2027-01-02-evaluate-b7697b1bba
+  checks:
+    - every quote and check confirmed again (quotes 2/2)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-02T02:07:44Z
+      height: 982698
+    run: 2027-01-02-daily-taproot
+    change: created

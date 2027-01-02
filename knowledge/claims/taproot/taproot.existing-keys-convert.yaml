@@ -1,0 +1,56 @@
+id: taproot.existing-keys-convert
+statement: "Public keys from existing Bitcoin key generation methods, including BIP 32 wallets, can
+  be used with BIP 340 Schnorr signatures: a 33-byte compressed public key becomes a 32-byte BIP 340
+  key by dropping its first byte."
+kind: mechanism
+topics:
+  - taproot
+  - cryptography
+depth: builder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T1
+    kind: bip
+    title: BIP 340, Schnorr Signatures for secp256k1
+    url: https://github.com/bitcoin/bips/blob/242abfcffd4c15bba17513ef707931063954bebb/bip-0340.mediawiki
+    locator: Public Key Conversion
+    quote: (assuming they use the 33-byte compressed encoding) need to be converted by dropping the
+      first byte.
+    accessed: 2027-01-02
+    supports: direct
+first_seen:
+  time: 2027-01-02T02:07:44Z
+  height: 982698
+last_verified:
+  time: 2027-01-02T02:07:44Z
+  height: 982698
+  run: 2027-01-02-daily-taproot
+  method: quotes 1/1
+run: 2027-01-02-daily-taproot
+related:
+  - taproot.bip340-schnorr
+  - taproot.implicit-y-security
+review:
+  by: evaluator
+  reasons:
+    - "contested topic: cryptography"
+  at: 2027-01-02T02:05:00Z
+  batch: 2027-01-02-evaluate-b7697b1bba
+  checks:
+    - every quote and check confirmed again (quotes 1/1)
+    - "structural rules held: primary evidence, no predicted outcome, counted with care, neutral
+      words"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-02T02:07:44Z
+      height: 982698
+    run: 2027-01-02-daily-taproot
+    change: created

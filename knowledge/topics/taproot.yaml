@@ -31,6 +31,7 @@ sections:
       - taproot.key-path-hides-scripts
       - taproot.script-path-reveals-one
       - taproot.multisig-looks-single
+      - taproot.ledger-musig2
       - taproot.unspendable-script-path
       - taproot.key-path-witness
       - taproot.single-sig-size
@@ -41,6 +42,7 @@ sections:
     claims:
       - taproot.three-bips
       - taproot.bip340-schnorr
+      - taproot.existing-keys-convert
       - taproot.schnorr-linearity
       - segwit.taproot-is-v1
       - taproot.other-v1-unencumbered
@@ -79,6 +81,7 @@ sections:
       - taproot.control-block
       - taproot.depth-limit-reason
       - taproot.parity-bit
+      - taproot.implicit-y-security
       - taproot.op-success
       - taproot.tapscript-limits
       - script.tapscript-sigops-budget
@@ -113,6 +116,7 @@ sections:
       - taproot.speedy-trial-params-pr
       - taproot.bip343-mandatory
       - taproot.lock-in
+      - taproot.pools-omitting-spends
       - taproot.test-networks
       - taproot.bips-deployed
       - taproot.buried-deployment
