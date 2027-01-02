@@ -1,0 +1,39 @@
+id: lightning.security-releases-2026
+statement: From August to December 2026, Eclair shipped eight point releases with security fixes,
+  and Core Lightning and LDK shipped five each, according to Bitcoin Optech's year-in-review of 18
+  December 2026.
+kind: fact
+topics:
+  - lightning
+depth: holder
+status: established
+confidence: medium
+people: []
+sources:
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech 2026 Year-in-Review
+    url: https://bitcoinops.org/en/newsletters/2026/12/18/#vulns
+    locator: Vulnerability disclosures, summary of point releases
+    quote: From August to December, Eclair shipped eight point releases with security fixes
+    published: 2026-12-18
+    accessed: 2027-01-02
+    supports: direct
+first_seen:
+  time: 2027-01-02T00:12:04Z
+  height: 982684
+last_verified:
+  time: 2027-01-02T00:12:04Z
+  height: 982684
+  run: 2027-01-02-daily-lightning
+  method: quotes 1/1
+run: 2027-01-02-daily-lightning
+related:
+  - lightning.software-bugs
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-02T00:12:04Z
+      height: 982684
+    run: 2027-01-02-daily-lightning
+    change: created

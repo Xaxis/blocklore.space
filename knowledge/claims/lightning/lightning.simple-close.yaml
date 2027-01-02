@@ -1,0 +1,53 @@
+id: lightning.simple-close
+statement: BOLT 2's simplified closing negotiation (option_simple_close, bits 60/61 in BOLT 9) lets
+  each Lightning peer create its own closing transaction, for which it pays the fee. It sends the
+  details in a closing_complete message, and the other peer signs and answers with closing_sig.
+kind: mechanism
+topics:
+  - lightning
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: bolt
+    title: "BOLT 2: Peer Protocol for Channel Management"
+    url: https://github.com/lightning/bolts/blob/191462825ae341f0a27098765c075f01ca9bc6c2/02-peer-protocol.md
+    locator: "Closing Negotiation: closing_complete and closing_sig"
+    quote: Each peer creates their own closing transaction where they pay the fee
+    accessed: 2027-01-02
+    supports: direct
+  - tier: T1
+    kind: bolt
+    title: "BOLT 9: Assigned Feature Flags"
+    url: https://github.com/lightning/bolts/blob/191462825ae341f0a27098765c075f01ca9bc6c2/09-features.md
+    locator: Feature table, bits 60/61
+    quote: Simplified closing negotiation
+    accessed: 2027-01-02
+    supports: direct
+checks:
+  - type: code.contains
+    repo: lightning/bolts
+    ref: 191462825ae341f0a27098765c075f01ca9bc6c2
+    path: 09-features.md
+    text: option_simple_close
+    live: true
+first_seen:
+  time: 2027-01-02T00:12:04Z
+  height: 982684
+last_verified:
+  time: 2027-01-02T00:12:04Z
+  height: 982684
+  run: 2027-01-02-daily-lightning
+  method: quotes 2/2, code 1/1
+run: 2027-01-02-daily-lightning
+related:
+  - lightning.closing-a-channel
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-02T00:12:04Z
+      height: 982684
+    run: 2027-01-02-daily-lightning
+    change: created

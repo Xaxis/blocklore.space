@@ -1,0 +1,70 @@
+id: 2027-01-02-daily-lightning
+kind: daily
+started:
+  time: 2027-01-02T00:00:16Z
+  height: 982682
+finished:
+  time: 2027-01-02T00:12:04Z
+  height: 982684
+agent: Claude Code headless, research role and verifier role (opus)
+summary: The notes of this run are withheld, since part of it was held as a possible security finding.
+read: []
+published:
+  - lightning.bolt11-single-payment-hash
+  - lightning.bolt12-payer-proofs
+  - lightning.channel-reserve
+  - lightning.cln-peer-storage-stale
+  - lightning.closing-a-channel
+  - lightning.lnd-anchors-required
+  - lightning.lnd-bolt12-receive
+  - lightning.lnd-close-reorg
+  - lightning.onion-message-jamming
+  - lightning.onion-messages-only-channels
+  - lightning.peer-storage
+  - lightning.security-releases-2026
+  - lightning.simple-close
+  - lightning.taproot-channels-merged
+  - lightning.zero-fee-commitments-merged
+revised:
+  - id: lightning.lnd-security-support
+    change: corrected
+    note: LND changed the policy after this claim was published. Commit 4c224afa (20 December 2026)
+      replaced two maintained release lines with one, so the statement that both maintained lines
+      receive security fixes no longer holds at the repository's head.
+rejected:
+  - statement: "(lightning.cln-channel-announcement-dos: withheld, it touches a gated subject)"
+    reason: "verifier: The versions (25.02 through 26.04), the fix in 26.04.1, the disclosure date of 24
+      October 2026 and the repeated abort on restart all match the Delving Bitcoin post and Optech.
+      The claim is rejected under the exploit rule: it states what the crafted message must contain
+      to crash a vulnerable node, which is the detail someone would need to cause the crash. That
+      rule applies even when the sources publish the same detail. A version that says only that a
+      bug in handling gossip channel announcements could crash the node, with the affected versions,
+      the restart behavior and the fix, would avoid this problem."
+  - statement: In December 2026 Eclair and then LDK fixed the same splicing bug, which could let a
+      malicious channel peer steal the value of pending payments (HTLCs) by aborting a splice,
+      renegotiating it and later broadcasting a revoked commitment. Bitcoin Optech said that in LDK
+      only nodes accepting splices initiated by peers, which is off by default, were affected.
+    reason: "verifier: Optech's newsletters of 11 and 18 December 2026 support the facts: Eclair and
+      then LDK fixed the same splicing bug, it could cost a node the value of pending HTLCs, and in
+      LDK only nodes accepting splices initiated by peers were affected, which is off by default.
+      The claim is rejected under the exploit rule: it lists, in order, the steps a malicious peer
+      would take to steal the funds. That rule applies even when the sources publish the same
+      sequence. A version that says only that a splicing bug could let a malicious channel peer
+      steal the value of pending payments, with who was affected and the fixes, would avoid this
+      problem."
+  - statement: The held drafts on Core Lightning's security support policy and on Phoenix being
+      unaffected by the Eclair bugs
+    reason: "research: their sources were not read again in this run, so they are left as they were"
+  - statement: LND 0.22.0-beta, Eclair 0.14.10 and Core Lightning 26.12 security fixes described one by one
+    reason: "research: only short release summaries were read, and the individual write-ups were not"
+  - statement: The size or capacity of the Lightning Network
+    reason: "research: no dated source with a stated method was read in this run"
+gated:
+  - topic: lightning
+    count: 3
+    reasons:
+      - an argument
+      - names René Pickhardt
+      - a security subject in its sources' own words
+open: []
+injections: []

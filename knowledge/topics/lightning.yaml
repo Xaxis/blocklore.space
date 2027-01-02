@@ -24,7 +24,9 @@ sections:
       - lightning.routing-fees
       - lightning.payment-failure
       - lightning.inbound-liquidity
+      - lightning.channel-reserve
       - lightning.multipart-payments
+      - lightning.closing-a-channel
   - id: custody-and-safety
     title: Custody, backups and watching the chain
     depth: holder
@@ -32,6 +34,7 @@ sections:
       - lightning.custodial-wallets
       - lightning.custody-tradeoff
       - lightning.channel-backups
+      - lightning.cln-peer-storage-stale
       - lightning.old-state-danger
       - lightning.watch-the-chain
       - lightning.watchtowers
@@ -40,10 +43,12 @@ sections:
     depth: holder
     claims:
       - lightning.software-bugs
+      - lightning.security-releases-2026
       - lightning.responsible-disclosure
       - lightning.lnd-security-support
       - lightning.lnd-onion-bomb
       - lightning.lnd-failback-theft
+      - lightning.lnd-close-reorg
       - lightning.eclair-preimage-extraction
       - lightning.eclair-channel-opening-dos
       - lightning.cln-assertion-dos
@@ -69,7 +74,12 @@ sections:
       - lightning.route-blinding
       - lightning.gossip
       - lightning.anchor-outputs
+      - lightning.lnd-anchors-required
+      - lightning.simple-close
+      - lightning.peer-storage
+      - lightning.bolt11-single-payment-hash
       - lightning.offers
+      - lightning.lnd-bolt12-receive
       - lightning.implementations
   - id: replacement-cycling
     title: Replacement cycling
@@ -86,7 +96,7 @@ sections:
       - lightning.replacement-cycling-cltv-delta
       - lightning.replacement-cycling-lnd-sweeper
   - id: channel-jamming
-    title: Channel jamming and its defenses
+    title: Jamming and its defenses
     depth: researcher
     claims:
       - lightning.channel-jamming
@@ -100,6 +110,8 @@ sections:
       - lightning.jamming-eclair-max-cltv
       - lightning.jamming-lnd-local-reputation
       - lightning.jamming-open-problem
+      - lightning.onion-message-jamming
+      - lightning.onion-messages-only-channels
   - id: liquidity
     title: Liquidity
     depth: researcher
@@ -113,9 +125,12 @@ sections:
       - lightning.dual-funding-merged
       - lightning.quiescence-merged
       - lightning.bolt12-merged
+      - lightning.bolt12-payer-proofs
       - lightning.splicing
       - lightning.splicing-merged
       - lightning.attribution-data-merged
       - lightning.zero-fee-commitments
+      - lightning.zero-fee-commitments-merged
       - fees-and-mempool.truc-rules
       - lightning.simple-taproot-channels
+      - lightning.taproot-channels-merged

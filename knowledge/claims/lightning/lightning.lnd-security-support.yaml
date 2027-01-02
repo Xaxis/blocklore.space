@@ -1,8 +1,9 @@
 id: lightning.lnd-security-support
-statement: LND's security policy (SECURITY.md at commit 8cdbf85c) says both maintained LND release
-  lines receive security fixes, while an end-of-life line receives no further releases, including
-  security fixes. It recommends running the latest minor release of the most recent major line a
-  node can upgrade to.
+statement: "Since a commit of 20 December 2026, LND's security policy (SECURITY.md) says only the
+  most recent release line is maintained: security fixes are not backported, and the previous line
+  reaches end of life the day a new major release ships. The earlier text (commit 8cdbf85c)
+  maintained two lines. LND's lifecycle web page, read on 2 January 2027, still described two
+  maintained lines."
 kind: fact
 topics:
   - lightning
@@ -13,29 +14,45 @@ people: []
 sources:
   - tier: T1
     kind: code
-    title: LND SECURITY.md
-    url: https://github.com/lightningnetwork/lnd/blob/8cdbf85c0860caf252d1e3e4db508c87dec8c1f0/SECURITY.md#L6-L15
-    locator: Supported versions and end of life
-    quote: Both maintained lines receive security fixes.
-    accessed: 2026-11-26
+    title: LND SECURITY.md at commit 24e95194
+    url: https://github.com/lightningnetwork/lnd/blob/24e95194c8aceb69004c37c15b84446719019623/SECURITY.md
+    locator: Supported versions
+    quote: Security fixes are shipped in minor releases on that line and are not backported to earlier
+      lines.
+    accessed: 2027-01-02
     supports: direct
   - tier: T1
     kind: code
-    title: LND SECURITY.md
-    url: https://github.com/lightningnetwork/lnd/blob/8cdbf85c0860caf252d1e3e4db508c87dec8c1f0/SECURITY.md#L6-L15
-    locator: Supported versions and end of life
-    quote: no further releases of any kind, including security fixes
-    accessed: 2026-11-26
+    title: LND SECURITY.md at commit 24e95194
+    url: https://github.com/lightningnetwork/lnd/blob/24e95194c8aceb69004c37c15b84446719019623/SECURITY.md
+    locator: End of life
+    quote: When a new major release ships, the previous line reaches end of life that day.
+    accessed: 2027-01-02
     supports: direct
   - tier: T1
-    kind: code
-    title: LND SECURITY.md
-    url: https://github.com/lightningnetwork/lnd/blob/8cdbf85c0860caf252d1e3e4db508c87dec8c1f0/SECURITY.md#L6-L15
-    locator: Recommendation
-    quote: We recommend running the latest minor release of the most recent major line
-    accessed: 2026-11-26
+    kind: commit
+    title: LND commit 4c224afa, 20 December 2026
+    url: https://github.com/lightningnetwork/lnd/commit/4c224afa390fdb8ba36d38e41930741f813af5c1
+    locator: Commit message, subject line
+    quote: "docs: update SECURITY.md to single supported release line"
+    published: 2026-12-20
+    accessed: 2027-01-02
+    supports: direct
+  - tier: T2
+    kind: docs
+    title: LND release lifecycle page
+    url: https://security.lightning.engineering/lifecycle/
+    locator: Maintained lines
+    quote: Lightning Labs maintains the two most recent LND release lines
+    accessed: 2027-01-02
     supports: direct
 checks:
+  - type: code.contains
+    repo: lightningnetwork/lnd
+    ref: 24e95194c8aceb69004c37c15b84446719019623
+    path: SECURITY.md
+    text: only the most recent lnd release line
+    live: true
   - type: code.contains
     repo: lightningnetwork/lnd
     ref: 8cdbf85c0860caf252d1e3e4db508c87dec8c1f0
@@ -45,11 +62,11 @@ first_seen:
   time: 2026-11-26T02:05:44Z
   height: 977608
 last_verified:
-  time: 2026-12-28T04:29:35Z
-  height: 981938
-  run: 2026-12-28-reverify
-  method: recheck, quotes 3/3, code 1/1
-run: 2026-11-26-daily-lightning
+  time: 2027-01-02T00:12:04Z
+  height: 982684
+  run: 2027-01-02-daily-lightning
+  method: quotes 4/4, code 2/2
+run: 2027-01-02-daily-lightning
 related:
   - lightning.lnd-onion-bomb
 revisions:
@@ -59,3 +76,48 @@ revisions:
       height: 977608
     run: 2026-11-26-daily-lightning
     change: created
+  - rev: 2
+    at:
+      time: 2027-01-02T00:12:04Z
+      height: 982684
+    run: 2027-01-02-daily-lightning
+    change: corrected
+    note: LND changed the policy after this claim was published. Commit 4c224afa (20 December 2026)
+      replaced two maintained release lines with one, so the statement that both maintained lines
+      receive security fixes no longer holds at the repository's head.
+    before:
+      statement: LND's security policy (SECURITY.md at commit 8cdbf85c) says both maintained LND release
+        lines receive security fixes, while an end-of-life line receives no further releases,
+        including security fixes. It recommends running the latest minor release of the most recent
+        major line a node can upgrade to.
+      sources:
+        - tier: T1
+          kind: code
+          title: LND SECURITY.md
+          url: https://github.com/lightningnetwork/lnd/blob/8cdbf85c0860caf252d1e3e4db508c87dec8c1f0/SECURITY.md#L6-L15
+          locator: Supported versions and end of life
+          quote: Both maintained lines receive security fixes.
+          accessed: 2026-11-26
+          supports: direct
+        - tier: T1
+          kind: code
+          title: LND SECURITY.md
+          url: https://github.com/lightningnetwork/lnd/blob/8cdbf85c0860caf252d1e3e4db508c87dec8c1f0/SECURITY.md#L6-L15
+          locator: Supported versions and end of life
+          quote: no further releases of any kind, including security fixes
+          accessed: 2026-11-26
+          supports: direct
+        - tier: T1
+          kind: code
+          title: LND SECURITY.md
+          url: https://github.com/lightningnetwork/lnd/blob/8cdbf85c0860caf252d1e3e4db508c87dec8c1f0/SECURITY.md#L6-L15
+          locator: Recommendation
+          quote: We recommend running the latest minor release of the most recent major line
+          accessed: 2026-11-26
+          supports: direct
+      checks:
+        - type: code.contains
+          repo: lightningnetwork/lnd
+          ref: 8cdbf85c0860caf252d1e3e4db508c87dec8c1f0
+          path: SECURITY.md
+          text: Both maintained lines receive security fixes.

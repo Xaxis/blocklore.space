@@ -1,0 +1,56 @@
+id: lightning.lnd-anchors-required
+statement: "Since LND 0.22.0-beta, both peers must support anchor outputs to open a new channel with
+  an LND node. LND PR #11422, merged on 26 November 2026, stopped new channels in the older static
+  remote key format; existing channels of that type keep working."
+kind: event
+topics:
+  - lightning
+depth: builder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: pr
+    title: "LND PR #11422"
+    url: https://github.com/lightningnetwork/lnd/pull/11422
+    locator: Description
+    quote: In this PR, we stop opening new legacy and static remote key channels.
+    accessed: 2027-01-02
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: "Bitcoin Optech Newsletter #437"
+    url: https://bitcoinops.org/en/newsletters/2027/01/01/#lnd-v0-22-0-beta
+    locator: Releases, LND v0.22.0-beta
+    quote: Both peers must now support anchor outputs to open a channel
+    published: 2027-01-01
+    accessed: 2027-01-02
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: "Bitcoin Optech Newsletter #434"
+    url: https://bitcoinops.org/en/newsletters/2026/12/04/#lnd-11422
+    locator: "Notable code changes, LND #11422"
+    quote: Existing static remote key channels are unaffected.
+    published: 2026-12-04
+    accessed: 2027-01-02
+    supports: direct
+first_seen:
+  time: 2027-01-02T00:12:04Z
+  height: 982684
+last_verified:
+  time: 2027-01-02T00:12:04Z
+  height: 982684
+  run: 2027-01-02-daily-lightning
+  method: quotes 3/3
+run: 2027-01-02-daily-lightning
+related:
+  - lightning.anchor-outputs
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-02T00:12:04Z
+      height: 982684
+    run: 2027-01-02-daily-lightning
+    change: created

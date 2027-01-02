@@ -1,0 +1,60 @@
+id: lightning.lnd-close-reorg
+statement: Among disclosed Lightning bugs, LND versions before 0.21.0 stopped tracking a
+  cooperatively closed channel after one confirmation, so if a chain reorganization followed, a peer
+  could publish a revoked state without being penalized. The bug was disclosed on Delving Bitcoin on
+  13 August 2026. Bitcoin Optech says 0.21.0 is the first release with the fix.
+kind: event
+topics:
+  - lightning
+depth: holder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: delving
+    title: "Delving Bitcoin: Disclosure: LND doesn't wait for enough confirmations when closing channels"
+    url: https://delvingbitcoin.org/t/disclosure-lnd-doesnt-wait-for-enough-confirmations-when-closing-channels/2800/1
+    locator: Post 1, impact
+    quote: resulting in a loss of funds up to the entire channel amount
+    published: 2026-08-13
+    accessed: 2027-01-02
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech newsletter of 21 August 2026
+    url: https://bitcoinops.org/en/newsletters/2026/08/21/#reorg-vulnerability-in-lnd-channel-closes
+    locator: News, Reorg vulnerability in LND channel closes
+    quote: an LND node would forget about a collaboratively closed channel immediately after the first
+      onchain confirmation
+    published: 2026-08-21
+    accessed: 2027-01-02
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech newsletter of 21 August 2026
+    url: https://bitcoinops.org/en/newsletters/2026/08/21/#reorg-vulnerability-in-lnd-channel-closes
+    locator: News, Reorg vulnerability in LND channel closes, correction
+    quote: The first release with the fix is 0.21.0, so operators running any 0.20 version should upgrade.
+    published: 2026-08-21
+    accessed: 2027-01-02
+    supports: direct
+first_seen:
+  time: 2027-01-02T00:12:04Z
+  height: 982684
+last_verified:
+  time: 2027-01-02T00:12:04Z
+  height: 982684
+  run: 2027-01-02-daily-lightning
+  method: quotes 3/3
+run: 2027-01-02-daily-lightning
+related:
+  - lightning.commitment-revocation
+  - lightning.closing-a-channel
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-02T00:12:04Z
+      height: 982684
+    run: 2027-01-02-daily-lightning
+    change: created
