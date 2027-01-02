@@ -1,0 +1,99 @@
+id: 2027-01-02-reverify
+kind: reverify
+started:
+  time: 2027-01-02T04:28:28Z
+  height: 982712
+finished:
+  time: 2027-01-02T04:29:25Z
+  height: 982713
+agent: "Deterministic recheck (no model): the same checks a claim passed to publish"
+summary: Checked the 30 least recently verified claims again against their sources and the chain.
+  All still hold as cited.
+read:
+  - url: https://github.com/bitcoin/bitcoin/blob/dbe9eacd17ae1cc24581081613123a40b44a9f31/test/functional/feature_block.py
+    why: recheck of consensus-security.cve-2012-2459-test
+  - url: https://github.com/bitcoin/bips/blob/0d99ffd39fdaf75209c43b1f8ec3fbbc23f10814/bip-0054.md
+    why: recheck of consensus-security.cve-2017-12842-what
+  - url: https://bitcoinops.org/en/newsletters/2018/12/28/
+    why: recheck of consensus-security.cve-2017-12842-what
+  - url: https://bitcoinops.org/en/topics/merkle-tree-vulnerabilities/
+    why: recheck of consensus-security.cve-2017-12842-what
+  - url: https://github.com/bitcoin/bitcoin/blob/dbe9eacd17ae1cc24581081613123a40b44a9f31/src/consensus/tx_check.cpp
+    why: recheck of consensus-security.cve-2018-17144-code
+  - url: https://github.com/bitcoin/bitcoin/blob/dbe9eacd17ae1cc24581081613123a40b44a9f31/doc/release-notes/release-notes-0.16.3.md
+    why: recheck of consensus-security.cve-2018-17144-fix-release
+  - url: https://bitcoincore.org/en/2018/09/20/notice/
+    why: recheck of consensus-security.cve-2018-17144-hashrate-upgraded
+  - url: https://github.com/bitcoin/bitcoin/blob/dbe9eacd17ae1cc24581081613123a40b44a9f31/test/functional/p2p_invalid_block.py
+    why: recheck of consensus-security.cve-2018-17144-test
+  - url: https://bitcoincore.org/en/security-advisories/
+    why: recheck of consensus-security.disclosure-after-eol
+  - url: https://bitcoincore.org/en/lifecycle/
+    why: recheck of consensus-security.disclosure-after-eol
+  - url: https://github.com/bitcoin/bitcoin/blob/dbe9eacd17ae1cc24581081613123a40b44a9f31/src/consensus/amount.h
+    why: recheck of consensus-security.max-money-sanity-check
+  - url: https://bitcoincore.org/en/2024/10/08/disclose-mutated-blocks-hindering-propagation/
+    why: recheck of consensus-security.mutated-blocks-advisory-2024
+  - url: https://bitcoinops.org/en/newsletters/2024/03/06/#bitcoin-core-29412
+    why: recheck of consensus-security.mutated-blocks-early-check
+  - url: https://bitcoinops.org/en/topics/consensus-cleanup-soft-fork/
+    why: recheck of consensus-security.slow-validation-what-it-is
+  - url: https://en.bitcoin.it/wiki/Value_overflow_incident
+    why: recheck of consensus-security.value-overflow-2010
+  - url: https://bitcointalk.org/index.php?topic=823
+    why: recheck of consensus-security.value-overflow-2010
+  - url: https://github.com/bitcoin/bitcoin/commit/d4c6b90ca3f9b47adb1b2724a0c3514f80635c84
+    why: recheck of consensus-security.value-overflow-2010
+  - url: https://github.com/bitcoin/bitcoin/blob/d4c6b90ca3f9b47adb1b2724a0c3514f80635c84/main.h
+    why: recheck of consensus-security.value-overflow-fix-2010
+  - url: https://gnusha.org/pi/bitcoindev/Z8eUQCfCWjdivIzn@erisian.com.au/
+    why: recheck of covenants.argument-ctv-csfs-recursion
+  - url: https://gnusha.org/pi/bitcoindev/Z8tes4tXo53_DRpU@erisian.com.au/
+    why: recheck of covenants.argument-ctv-csfs-recursion
+  - url: https://developer.bitcoin.org/devguide/transactions.html
+    why: recheck of cryptography.addresses-hash-public-keys
+  - url: https://eprint.iacr.org/2019/023
+    why: recheck of cryptography.biased-nonce-keys-recovered
+  - url: https://github.com/bitcoin/bips/blob/0d99ffd39fdaf75209c43b1f8ec3fbbc23f10814/bip-0361.mediawiki
+    why: recheck of cryptography.bip361-phases
+  - url: https://bitcoinops.org/en/newsletters/2026/04/24/#bips-1895
+    why: recheck of cryptography.bip361-phases
+  - url: https://github.com/bitcoin/bips/blob/0d99ffd39fdaf75209c43b1f8ec3fbbc23f10814/bip-0066.mediawiki
+    why: recheck of cryptography.bip66-openssl-consensus-risk
+  - url: https://bitcoincore.org/en/releases/0.12.0/
+    why: recheck of cryptography.bip66-openssl-consensus-risk
+  - url: https://help.blockstream.com/education/glossary/passphrase.md
+    why: recheck of self-custody.passphrase-tradeoff
+  - url: https://github.com/bitcoin/bips/blob/a7f91321f25b5be8d93e901775621c21519e80b7/bip-0039.mediawiki
+    why: recheck of self-custody.passphrase-tradeoff
+  - url: https://bitcoin.design/guide/glossary/
+    why: recheck of self-custody.seed-is-control
+  - url: https://github.com/bitcoin/bips/blob/a7f91321f25b5be8d93e901775621c21519e80b7/bip-0032.mediawiki
+    why: recheck of self-custody.seed-is-control
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/CAAANnUy08NBOq3B++80Rpna2qkD6NJV9RdV9v0Oi8c3G8eq_4g@mail.gmail.com/
+    why: recheck of fees-and-mempool.argument-guida-filters-outlast-funding
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/f4f6831a-d6b8-4f32-8a4e-c0669cc0a7b8n@googlegroups.com/
+    why: recheck of fees-and-mempool.argument-hughes-not-file-storage
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/rhfyCHr4RfaEalbfGejVdolYCVWIyf84PT2062DQbs5-eU8BPYty5sGyvI3hKeRZQtVC7rn_ugjUWFnWCymz9e9Chbn7FjWJePllFhZRKYk=@protonmail.com/
+    why: recheck of fees-and-mempool.argument-poinsot-nudge-ineffective
+  - url: https://github.com/bitcoinknots/bitcoin/blob/b4c8f9f4aa5715c98d0d550fc1395c2cc7a416f1/src/policy/policy.h
+    why: recheck of fees-and-mempool.knots-baremultisig-default
+  - url: https://github.com/bitcoinknots/bitcoin/blob/b4c8f9f4aa5715c98d0d550fc1395c2cc7a416f1/src/init.cpp
+    why: recheck of fees-and-mempool.knots-baremultisig-default
+  - url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/src/policy/policy.h
+    why: recheck of fees-and-mempool.knots-baremultisig-default
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/03be4934-f0ff-4b58-880d-861d63a4f970@dashjr.org/
+    why: recheck of fees-and-mempool.argument-dashjr-filters-effective
+  - url: https://mailing-list.bitcoindevs.xyz/bitcoindev/d18b4149-5523-44bd-8332-2b7962f4b674@dashjr.org/
+    why: recheck of fees-and-mempool.argument-dashjr-filters-effective
+  - url: https://github.com/bitcoin/bitcoin/blob/f81190c0bed3584858c51a7c07588f1b8d5b3f10/doc/release-notes/release-notes-30.0.md
+    why: recheck of fees-and-mempool.core30-op-return-outputs
+published: []
+revised: []
+rejected: []
+gated: []
+open:
+  - "cryptography.bip461-deterministic-ecdsa: check 1 (bip.field): BIP 461 Status: Complete"
+  - "self-custody.clipboard-malware: source 1: quote not found at the locator; source 2: quote not
+    found at the locator"
+injections: []
