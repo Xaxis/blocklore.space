@@ -1,0 +1,20 @@
+id: 2027-01-02-evaluate-42d84a11a5
+kind: review
+started:
+  time: 2027-01-02T00:46:14Z
+  height: 982690
+finished:
+  time: 2027-01-02T00:48:18Z
+  height: 982690
+agent: "the evaluator: recheck, structural rules, two independent verifiers (opus and sonnet)"
+summary: "The evaluator decided 3 waiting claim(s): 3 published, 0 rejected, 0 held."
+read: []
+published:
+  - lightning.lnd-gossip-filter-dos
+  - lightning.eclair-start-batch-dos
+  - lightning.argument-pickhardt-two-party-scaling
+revised: []
+rejected: []
+gated: []
+open: []
+injections: []

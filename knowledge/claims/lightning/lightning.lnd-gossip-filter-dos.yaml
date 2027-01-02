@@ -1,0 +1,74 @@
+id: lightning.lnd-gossip-filter-dos
+statement: "Among disclosed Lightning bugs, LND 0.18.2 and earlier had a denial-of-service bug,
+  disclosed on Delving Bitcoin on 22 July 2025, by which an attacker repeatedly requesting historic
+  gossip messages could make a node run out of memory. The disclosure gives two defenses: updating
+  to at least LND 0.18.3, or setting the option ignore-historical-gossip-filters to true."
+kind: event
+topics:
+  - lightning
+depth: holder
+status: established
+confidence: high
+people: []
+sources:
+  - tier: T1
+    kind: delving
+    title: "Delving Bitcoin: Disclosure: LND gossip timestamp filter DoS"
+    url: https://delvingbitcoin.org/t/disclosure-lnd-gossip-timestamp-filter-dos/1859/1
+    locator: Post 1, opening
+    quote: 0.18.2 and below are vulnerable to a denial-of-service (DoS) attack
+    published: 2025-07-22
+    accessed: 2027-01-02
+    supports: direct
+  - tier: T1
+    kind: delving
+    title: "Delving Bitcoin: Disclosure: LND gossip timestamp filter DoS"
+    url: https://delvingbitcoin.org/t/disclosure-lnd-gossip-timestamp-filter-dos/1859/1
+    locator: Post 1, recommendation
+    quote: Update to at least LND 0.18.3 or set
+    published: 2025-07-22
+    accessed: 2027-01-02
+    supports: direct
+  - tier: T2
+    kind: optech
+    title: Bitcoin Optech newsletter of 25 July 2025
+    url: https://bitcoinops.org/en/newsletters/2025/07/25/#lnd-gossip-filter-dos-vulnerability
+    locator: News, LND gossip filter DoS vulnerability
+    quote: An attacker could repeatedly request historic gossip messages from an LND node until it ran
+      out of memory and was terminated.
+    published: 2025-07-25
+    accessed: 2027-01-02
+    supports: direct
+first_seen:
+  time: 2027-01-02T00:48:18Z
+  height: 982690
+last_verified:
+  time: 2027-01-02T00:48:18Z
+  height: 982690
+  run: 2027-01-02-daily-lightning
+  method: quotes 3/3
+run: 2027-01-02-daily-lightning
+related:
+  - lightning.gossip
+  - lightning.lnd-onion-bomb
+review:
+  by: evaluator
+  reasons:
+    - held by the gate
+  at: 2027-01-02T00:46:14Z
+  batch: 2027-01-02-evaluate-42d84a11a5
+  checks:
+    - every quote and check confirmed again (quotes 3/3)
+    - "structural rules held: primary evidence"
+    - independent verifier (opus) accepted
+    - independent verifier (sonnet) accepted
+  models:
+    - opus
+    - sonnet
+revisions:
+  - rev: 1
+    at:
+      time: 2027-01-02T00:48:18Z
+      height: 982690
+    run: 2027-01-02-daily-lightning
+    change: created

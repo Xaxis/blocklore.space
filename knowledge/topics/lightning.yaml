@@ -47,10 +47,12 @@ sections:
       - lightning.responsible-disclosure
       - lightning.lnd-security-support
       - lightning.lnd-onion-bomb
+      - lightning.lnd-gossip-filter-dos
       - lightning.lnd-failback-theft
       - lightning.lnd-close-reorg
       - lightning.eclair-preimage-extraction
       - lightning.eclair-channel-opening-dos
+      - lightning.eclair-start-batch-dos
       - lightning.cln-assertion-dos
       - lightning.cln-26-06-7-security-release
       - lightning.cln-offline-flag
@@ -117,6 +119,7 @@ sections:
     depth: researcher
     claims:
       - lightning.liquidity-ads
+      - lightning.argument-pickhardt-two-party-scaling
   - id: recent-spec-work
     title: Recent spec work
     depth: researcher
